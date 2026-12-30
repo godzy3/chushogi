@@ -3,9 +3,20 @@
 #include <string>
 
 namespace gui {
+struct Canvas;
+struct LanForm {
+    std::vector<std::string> addresses;
+    std::size_t adapter=0;
+    std::string ip, port="24680";
+    bool join=false, edit_port=false;
+    void input();
+    std::uint16_t number() const;
+};
+
 struct Interface {
     Font face{};
     Match match;
+    LanForm form;
     std::unique_ptr<Characters> cast;
     bool characters = false;
     Playback playback;
@@ -18,7 +29,7 @@ struct Interface {
     bool dialog_at_press = false;
     Vector2 origin{};
     std::string notice;
-    double expires = 0;
+    double expires = 0, accept_after = 0;
     int page = 0;
     std::filesystem::path folder;
     std::filesystem::path pending_file;
@@ -26,6 +37,11 @@ struct Interface {
     explicit Interface(std::filesystem::path directory);
     ~Interface();
     void input(const View& v);
+    void network_menu();
+    void network_tick();
+    void network_panel(const Canvas& box);
+    void connected();
+    void dismiss();
     void overlay(const View& v);
     void notify(std::string text);
     void open(Dialog d);

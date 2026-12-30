@@ -1,17 +1,18 @@
 #pragma once
-#include "chushogi/board.hpp"
+#include "lan/session.hpp"
 #include <algorithm>
 #include <utility>
 
 namespace gui {
 using namespace chushogi;
 
-enum class Dialog { None, Promote, Stay, New, Resign, Draw, Help, Load, ConfirmLoad, History, Gallery, Quit };
+enum class Dialog { None, Promote, Stay, New, Resign, Draw, Help, Load, ConfirmLoad, History, Gallery, Lan, Disconnect, Respond, Lost, Quit };
 
 // Keep a two-step route provisional until every choice has been made.
 // No separate GUI rules: all destinations come from Game::moves_from.
 struct Match {
     Game game;
+    lan::Session net{game};
     Dialog dialog = Dialog::None;
     std::optional<Square> selected, via;
     std::vector<Move> choices;
@@ -33,25 +34,42 @@ struct Match {
         dialog = Dialog::None;
     }
     void replace(Game value) {
+        if (!net.offline()) return;
         cancel();
         animation.reset();
         game = std::move(value);
     }
     void undo() {
+        if (!net.offline()) return;
         cancel();
         animation.reset();
         game.undo();
     }
-    void commit(Move move) {
-        moving = game.board().at(move.from).value();
+    void animate(const Board& before, Move move) {
+        moving = before.at(move.from).value();
         captured={};
-        if (move.via) captured[0]=game.board().at(*move.via);
-        if (move.to!=move.from) captured[move.via?1:0]=game.board().at(move.to);
-        if (game.play(move)) {
-            animation = move;
-            progress = 0;
-        }
+        if (move.via) captured[0]=before.at(*move.via);
+        if (move.to!=move.from) captured[move.via?1:0]=before.at(move.to);
+        animation = move;
+        progress = 0;
+    }
+    void commit(Move move) {
+        const auto before=game.board();
+        const auto ply=game.ply();
+        if (net.offline()) game.play(move);
+        else net.play(move);
+        if (game.ply()>ply) animate(before,move);
         cancel();
+    }
+    void poll() {
+        if (!net.playing()) {
+            net.poll();
+            return;
+        }
+        const auto before=game.board();
+        const auto ply=game.ply();
+        net.poll();
+        if (game.ply()>ply) animate(before,game.move_at(ply));
     }
     void decide(bool yes) {
         if (dialog == Dialog::Promote) {
@@ -61,8 +79,17 @@ struct Match {
         } else if (dialog == Dialog::Stay && yes) commit(*pending);
         else {
             if (yes && dialog == Dialog::New) replace(Game{});
-            if (yes && dialog == Dialog::Resign) game.resign();
-            if (yes && dialog == Dialog::Draw) game.agree_draw();
+            if (yes && dialog == Dialog::Resign) {
+                if (net.offline()) game.resign();
+                else net.resign();
+            }
+            if (yes && dialog == Dialog::Draw) {
+                if (net.offline()) game.agree_draw();
+                else net.offer_draw();
+            }
+            if (dialog == Dialog::Respond) net.answer(yes);
+            if ((yes && dialog == Dialog::Disconnect) || dialog == Dialog::Lost || dialog == Dialog::Lan)
+                net.close();
             cancel();
         }
     }
@@ -78,7 +105,7 @@ struct Match {
         return {};
     }
     bool click(Square s) {
-        if (dialog != Dialog::None || game.ending() != Ending::Ongoing || !s.valid()) return false;
+        if (dialog != Dialog::None || !net.can_act() || !s.valid()) return false;
         if (selected) {
             if (!via && s == selected) {
                 for (auto m : choices) {

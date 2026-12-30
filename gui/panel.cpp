@@ -1,4 +1,5 @@
 #include "panel.hpp"
+#include "canvas.hpp"
 #include "chushogi/record.hpp"
 #include "charset.hpp"
 #include <raymath.h>
@@ -10,10 +11,6 @@
 namespace gui {
 namespace fs = std::filesystem;
 namespace {
-constexpr Color ink{18,34,42,255}, paper{249,243,223,255}, gold{226,188,117,255},
-    jade{44,72,78,255}, subdued{170,190,189,255}, line{66,83,84,255},
-    red{225,122,94,255}, raised{32,52,60,255};
-
 Font font() {
     std::set<int> codes;
     for (int i=32; i<=126; ++i) codes.insert(i);
@@ -51,50 +48,6 @@ std::string result(const Game& game) {
         default: return "持将棋";
     }
 }
-
-// Local panel coordinates are expressed at an 840px reference height.
-struct Canvas {
-    Font face;
-    float x, y, k;
-    bool active;
-    Vector2 pos(float a,float b) const { return {x+k*a,y+k*b}; }
-    Rectangle rect(float a,float b,float w,float h) const { return {x+k*a,y+k*b,k*w,k*h}; }
-    void text(std::string value,float a,float b,float size,Color color=paper,
-              float align=0, float gap=1) const {
-        auto p = pos(a,b);
-        auto extent = MeasureTextEx(face,value.c_str(),size*k,gap*k);
-        p.x = std::round(p.x-extent.x*align);
-        p.y = std::round(p.y-extent.y/2);
-        DrawTextEx(face,value.c_str(),p,size*k,gap*k,color);
-    }
-    void stroke(float a,float b,float c,float d,Color color,float w=1) const {
-        DrawLineEx(pos(a,b),pos(c,d),w*k,color);
-    }
-    void circle(float a,float b,float r,Color color) const {DrawCircleV(pos(a,b),r*k,color);}
-    void ring(float a,float b,float r,Color color,float w=1) const {
-        DrawRing(pos(a,b),(r-w)*k,r*k,0,360,48,color);
-    }
-    bool hot(Rectangle r) const {
-        return active && CheckCollisionPointRec(GetMousePosition(),r);
-    }
-    void tile(float a,float b,float r,Color color,bool up=true) const {
-        Vector2 v[5] = {};
-        int i=0;
-        for (Vector2 p : {Vector2{0,-1},{-.69f,-.69f},{-.86f,.87f},{.86f,.87f},{.69f,-.69f}})
-            v[i++]=pos(a+p.x*r*(up?1:-1),b+p.y*r*(up?1:-1));
-        DrawTriangleFan(v,5,color);
-    }
-    bool button(std::string label,float a,float b,float w,float h,bool primary=false,
-                bool enabled=true,Color color=paper) const {
-        auto r = rect(a,b,w,h);
-        bool hover = enabled && hot(r);
-        Color fill = primary ? (hover?Color{251,213,143,255}:gold) : (hover?jade:raised);
-        DrawRectangleRounded(r,.14f,6,enabled?fill:ink);
-        DrawRectangleRoundedLinesEx(r,.14f,6,k,primary?gold:line);
-        text(label,a+w/2,b+h/2,20,!enabled?subdued:primary?ink:color,.5f,2);
-        return hover && IsMouseButtonPressed(MOUSE_LEFT_BUTTON);
-    }
-};
 
 void crest(const Canvas& c,float a,float b) {
     c.ring(a,b,23,gold,1.4f);
@@ -201,6 +154,7 @@ void Interface::save() {
     notify(ok && out ? "棋譜を保存しました" : "保存できませんでした");
 }
 bool Interface::load(const fs::path& path) {
+    if (!match.net.offline()) return false;
     std::ifstream in(path);
     Game g;
     if (!read_record(in,g)) return false;
@@ -226,7 +180,7 @@ void Interface::input(const View& v) {
     hover.reset();
     inspecting = false;
     if (IsKeyPressed(KEY_ESCAPE)) {
-        if (m.dialog != Dialog::None || m.selected) open(Dialog::None);
+        if (m.dialog != Dialog::None || m.selected) dismiss();
         else open(Dialog::Quit);
         return;
     }
@@ -234,15 +188,17 @@ void Interface::input(const View& v) {
         const auto& clips=cast->motions(cast->kind(page));
         if (!clips.empty()) playback.tick(GetFrameTime(),clips.at(playback.index).last);
     }
+    if (m.dialog==Dialog::Lan && m.net.offline()) form.input();
     if (m.dialog != Dialog::None) return;
+    if (IsKeyPressed(KEY_N)) {network_menu();return;}
     if (IsKeyPressed(KEY_F1)) {open(Dialog::Help);return;}
     if (IsKeyPressed(KEY_G) && cast) {hover=v.pick(GetMousePosition());open(Dialog::Gallery);return;}
     if (IsKeyPressed(KEY_TAB)) reverse = !reverse;
     if (IsKeyPressed(KEY_C) && cast) characters=!characters;
     if (IsKeyPressed(KEY_V)) camera=(camera+1)%3;
-    if (IsKeyPressed(KEY_U)) {m.undo();pressed.reset();dragging=false;}
+    if (m.net.offline() && IsKeyPressed(KEY_U)) {m.undo();pressed.reset();dragging=false;}
     if (IsKeyPressed(KEY_S)) save();
-    if (IsKeyPressed(KEY_L)) {open(Dialog::Load);return;}
+    if (m.net.offline() && IsKeyPressed(KEY_L)) {open(Dialog::Load);return;}
     const auto cursor = GetMousePosition();
     hover = v.pick(cursor);
     if (IsMouseButtonPressed(MOUSE_RIGHT_BUTTON)) {
@@ -251,7 +207,7 @@ void Interface::input(const View& v) {
         m.cancel();
     }
     inspecting = hover && IsMouseButtonDown(MOUSE_RIGHT_BUTTON);
-    if (inspecting || m.animation) return;
+    if (inspecting || m.animation || !m.net.can_act()) return;
     if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON) && cursor.x<v.width-v.panel) {
         if (!hover) { m.cancel(); return; }
         auto p = m.game.board().at(*hover);
@@ -338,7 +294,10 @@ void Interface::overlay(const View& v) {
     if (reverse) preview.side=opposite(preview.side);
     diagram(c,preview);
     std::string hint="駒を選んで移動先を指定";
-    if (game.ending()!=Ending::Ongoing) hint = "終局　新しい対局を始められます";
+    if (game.ending()!=Ending::Ongoing) hint = m.net.playing()?"終局　棋譜を保存できます":"終局　新しい対局を始められます";
+    else if (m.net.pending()) hint="ホストの確認を待っています";
+    else if (m.net.offered()) hint="持将棋の返答を待っています";
+    else if (m.net.playing() && !m.net.can_act()) hint="相手の手を待っています";
     else if (inspecting) hint = piece ? "緑は味方、赤は相手の利き" : "緑は先手、赤は後手の利き";
     else if (m.via) hint="二歩目を選択。同じ升で確定";
     else if (m.selected) hint=m.choices.empty()?"この駒は動けません":"移動先を選択　右クリックで解除";
@@ -357,28 +316,41 @@ void Interface::overlay(const View& v) {
     }
     const auto start = game.ply()>3?game.ply()-3:0;
     for (auto i=start;i<game.ply();++i) move_row(c,game,i,458+30.f*(i-start));
-    if (c.button("待った",28,562,131,42,false,m.has_record())) m.undo();
-    if (c.button("新規対局",171,562,131,42,true)) open(Dialog::New);
-    if (c.button("棋譜保存",28,614,131,42)) save();
-    if (c.button("読込",171,614,131,42)) open(Dialog::Load);
-    if (c.button("盤面反転",28,666,131,42)) reverse=!reverse;
-    if (c.button(camera==0?"視点  斜め":camera==1?"視点  真上":"視点  旧版",171,666,131,42))
+    const bool local=m.net.offline();
+    if (m.net.playing()) {
+        c.text(m.net.side()==Side::Black?"LAN   先手":"LAN   後手",29,579,19,gold);
+        c.text(game.ending()!=Ending::Ongoing?"終局":m.net.can_act()?"自分の番":"待機中",173,579,18,paper,.5f);
+        if (c.button("切断",224,560,78,38)) network_menu();
+    } else if (c.button("LAN 対局",28,560,274,38,false,local,gold)) network_menu();
+    if (c.button("待った",28,604,131,38,false,local && m.has_record())) m.undo();
+    if (c.button("新規対局",171,604,131,38,local,local)) open(Dialog::New);
+    if (c.button("棋譜保存",28,648,131,38)) save();
+    if (c.button("読込",171,648,131,38,false,local)) open(Dialog::Load);
+    if (c.button("盤面反転",28,692,131,38)) reverse=!reverse;
+    if (c.button(camera==0?"視点  斜め":camera==1?"視点  真上":"視点  旧版",171,692,131,38))
         camera=(camera+1)%3;
-    if (c.button(characters?"通常駒へ":"キャラへ",28,718,131,42,false,bool(cast),gold)) characters=!characters;
-    if (c.button("駒図鑑",171,718,131,42,false,bool(cast),gold)) open(Dialog::Gallery);
-    if (c.button("持将棋",28,774,131,42,false,game.ending()==Ending::Ongoing)) open(Dialog::Draw);
-    if (c.button("投了",171,774,131,42,false,game.ending()==Ending::Ongoing,red)) open(Dialog::Resign);
+    if (c.button(characters?"通常駒へ":"キャラへ",28,736,131,38,false,bool(cast),gold)) characters=!characters;
+    if (c.button("駒図鑑",171,736,131,38,false,bool(cast),gold)) open(Dialog::Gallery);
+    if (c.button("持将棋",28,780,131,38,false,m.net.can_act())) open(Dialog::Draw);
+    if (c.button("投了",171,780,131,38,false,m.net.can_act(),red)) open(Dialog::Resign);
 
     if (m.dialog!=Dialog::None) {
         DrawRectangle(0,0,v.width,v.height,{9,19,21,136});
         const auto d = m.dialog;
         const bool list = d==Dialog::Load || d==Dialog::History;
-        const float h = d==Dialog::Gallery?760.f:list?590.f:d==Dialog::Help?588.f:242.f;
+        const float h = d==Dialog::Gallery?760.f:list?590.f:d==Dialog::Help?616.f:d==Dialog::Lan?466.f:242.f;
         // A board press that opened a promotion choice must not also confirm it.
-        Canvas box{face,(v.width-500*k)/2,(v.height-h*k)/2,k,dialog_at_press};
+        Canvas box{face,(v.width-500*k)/2,(v.height-h*k)/2,k,dialog_at_press && GetTime()>=accept_after};
         DrawRectangleRounded(box.rect(0,0,500,h),.05f,6,ink);
         DrawRectangleRoundedLinesEx(box.rect(0,0,500,h),.05f,6,k,gold);
-        if (d==Dialog::Gallery) {
+        if (d==Dialog::Lan) {
+            network_panel(box);
+        } else if (d==Dialog::Lost) {
+            box.text(m.net.error()==lan::Error::Protocol?"通信内容に誤りがあります":
+                     m.net.error()==lan::Error::Timeout?"相手の応答がありません":"接続が切れました",250,52,27,paper,.5f);
+            box.text("現在の局面と棋譜を手元に残します",250,107,21,subdued,.5f);
+            if (box.button("ローカルに戻る",135,155,230,54,true)) dismiss();
+        } else if (d==Dialog::Gallery) {
             const int n=cast->count();
             const int previous=page;
             if (box.button("<",24,294,52,54) || IsKeyPressed(KEY_LEFT) || GetMouseWheelMove()>0)
@@ -465,9 +437,10 @@ void Interface::overlay(const View& v) {
                 "元の升に戻ると居食い。同じ升なら一歩止め。","じっとは選択した駒をもう一度クリック。",
                 "Tab  盤面反転　　 V  視点変更　　 U  待った","C  通常駒・キャラ切替　　 G  駒図鑑",
                 "図鑑は左右で駒、上下で動作を変更。","空白キーで図鑑を一時停止、対局中は早送り。",
+                "N  LAN 対局の設定・切断",
                 "S  棋譜保存　　 L  読込　　 Esc  取消・終了"})
                 box.text(message,32,101+j++*37.f,18);
-            if (box.button("閉じる",170,515,160,46,true)) m.cancel();
+            if (box.button("閉じる",170,545,160,46,true)) m.cancel();
         } else {
             std::string title,detail,yes="はい",no="いいえ";
             switch (d) {
@@ -478,7 +451,11 @@ void Interface::overlay(const View& v) {
                 yes="成る";no="不成";break;
             }
             case Dialog::Stay: title="じっとしますか？";detail="駒を動かさず相手に手番を渡します";break;
-            case Dialog::Draw: title="持将棋にしますか？";detail="双方の合意で引き分けとなります";yes="合意";break;
+            case Dialog::Draw:
+                title=local?"持将棋にしますか？":"持将棋を提案しますか？";
+                detail="双方の合意で引き分けとなります";yes=local?"合意":"提案する";break;
+            case Dialog::Respond: title="持将棋の提案です";detail="合意すると引き分けになります";yes="合意する";no="断る";break;
+            case Dialog::Disconnect: title="LAN 対局を切断しますか？";detail="現在の局面と棋譜を手元に残します";yes="切断する";break;
             case Dialog::Resign: title="投了しますか？";detail=game.turn()==Side::Black?"先手の負けとなります":"後手の負けとなります";break;
             case Dialog::Quit: title="終了しますか？";detail="未保存の対局は失われます";break;
             case Dialog::ConfirmLoad: title="棋譜を読み込みますか？";detail="未保存の対局は失われます";break;
@@ -498,7 +475,7 @@ void Interface::overlay(const View& v) {
                 else m.decide(true);
             }
         }
-        if (IsMouseButtonPressed(MOUSE_RIGHT_BUTTON)) m.cancel();
+        if (IsMouseButtonPressed(MOUSE_RIGHT_BUTTON)) dismiss();
     }
     if (GetTime()<expires) {
         DrawRectangleRounded(board.rect(left/k/2-155,20,310,49),.24f,6,ink);

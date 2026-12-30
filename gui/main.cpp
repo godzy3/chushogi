@@ -43,6 +43,65 @@ void verify_record(Interface& ui) {
     ui.expires=0;
 }
 
+void verify_lan(Interface& host,const Assets& assets) {
+    Interface guest(host.folder);
+    const auto ip="127.0.0.1";
+    auto& h=host.match;
+    auto& c=guest.match;
+    const View v(GetScreenWidth(),GetScreenHeight(),0,false);
+    host.camera=0;
+    h.replace(Game{});
+    for (auto ui:{&host,&guest}) {
+        ui->form.addresses={ip};
+        ui->open(Dialog::Lan);
+    }
+    guest.form.join=true;
+    guest.form.ip=ip;
+    for (auto invalid:{"", "0", "65536", "1a"}) {
+        guest.form.port=invalid;
+        if (guest.form.number()) throw std::runtime_error("Invalid port accepted");
+    }
+    guest.form.port="24680";
+    frame(guest,assets,v,"lan.png");
+    if (!h.net.start(true,ip,0)) throw std::runtime_error("Loopback listener failed");
+    guest.form.port=std::to_string(h.net.port());
+    if (!c.net.start(false,ip,guest.form.number())) throw std::runtime_error("Loopback connect failed");
+    auto wait=[&](auto ready) {
+        const auto limit=std::chrono::steady_clock::now()+std::chrono::seconds(3);
+        while (!ready()) {
+            if (std::chrono::steady_clock::now()>limit) throw std::runtime_error("LAN UI timeout");
+            host.network_tick();
+            guest.network_tick();
+            WaitTime(.001);
+        }
+    };
+    wait([&]{return h.net.state()==lan::State::Approval && c.net.state()==lan::State::Waiting;});
+    frame(host,assets,v,"lan-host.png");
+    if (!h.net.approve()) throw std::runtime_error("Approval failed");
+    host.connected();
+    wait([&]{return c.net.playing();});
+    if (!guest.reverse || host.reverse || c.dialog!=Dialog::None || h.dialog!=Dialog::None)
+        throw std::runtime_error("LAN seat selection failed");
+    host.expires=guest.expires=0;
+    h.click({4,8}); h.click({4,7});
+    wait([&]{return c.game.ply()==1;});
+    c.animation.reset();
+    frame(guest,assets,View(v.width,v.height,0,true),"lan-play.png");
+    c.click({4,5}); c.click({4,6});
+    wait([&]{return c.game.ply()==2;});
+    h.animation.reset();
+    if (!h.net.offer_draw()) throw std::runtime_error("Draw offer failed");
+    wait([&]{return c.dialog==Dialog::Respond;});
+    guest.dismiss();
+    wait([&]{return h.net.can_act() && !c.net.offered();});
+    host.open(Dialog::Disconnect);
+    h.decide(true);
+    wait([&]{return c.dialog==Dialog::Lost;});
+    guest.dismiss();
+    if (!c.net.offline() || !h.net.offline() || c.game.board()!=h.game.board() || c.game.ply()!=2)
+        throw std::runtime_error("LAN game lost on disconnect");
+}
+
 void verify(Interface& ui, const Assets& assets) {
     if (assets.texture_count()!=47) throw std::runtime_error("Unexpected texture count");
     if (!ui.cast) throw std::runtime_error("Missing characters");
@@ -153,12 +212,13 @@ void verify(Interface& ui, const Assets& assets) {
     ui.camera=1;
     ui.open(Dialog::Help);
     frame(ui,assets,View(v.width,v.height,1,false),"help.png");
+    verify_lan(ui,assets);
 }
 } // namespace
 
 int main(int argc,char** argv) {
     const bool capture = argc==2 && std::string_view(argv[1])=="--verify";
-    SetConfigFlags(FLAG_MSAA_4X_HINT | FLAG_WINDOW_RESIZABLE | (capture? FLAG_WINDOW_HIDDEN : 0));
+    SetConfigFlags(FLAG_MSAA_4X_HINT | FLAG_WINDOW_RESIZABLE | FLAG_WINDOW_ALWAYS_RUN | (capture? FLAG_WINDOW_HIDDEN : 0));
     InitWindow(1280,840,"中将棋  |  CHU SHOGI");
     if (!IsWindowReady()) return 1;
     SetWindowMinSize(960,640);
@@ -180,8 +240,10 @@ int main(int argc,char** argv) {
             }
             SetTargetFPS(60);
             while (!ui.exit) {
+                ui.network_tick();
                 if (WindowShouldClose()) {
-                    if (!ui.match.has_record()) break;
+                    if (ui.match.dialog==Dialog::Lan) ui.dismiss();
+                    if (!ui.match.has_record() && ui.match.net.offline()) break;
                     ui.open(Dialog::Quit);
                 }
                 if (IsWindowMinimized()) { WaitTime(0.1); PollInputEvents(); continue; }
