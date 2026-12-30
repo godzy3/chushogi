@@ -146,6 +146,15 @@ void Board::place(Square square, std::optional<Piece> piece) {
     cells_[index_of(square)] = piece;
 }
 
+bool Board::controls_from(Square from, Square target) const {
+    if (!from.valid() || !target.valid()) return false;
+    const auto piece = at(from);
+    if (!piece) return false;
+    bool hit = false;
+    visit_targets(*this, from, *piece, [&](Square to) { hit |= to == target; });
+    return hit;
+}
+
 bool Board::controls(Side side, Square target) const {
     if (!target.valid()) return false;
     for (int y = 1; y <= board_size; ++y) {
@@ -153,9 +162,7 @@ bool Board::controls(Side side, Square target) const {
             const Square from{x, y};
             auto piece = at(from);
             if (!piece || piece->side != side) continue;
-            bool hit = false;
-            visit_targets(*this, from, *piece, [&](Square to) { hit |= to == target; });
-            if (hit) return true;
+            if (controls_from(from, target)) return true;
         }
     }
     return false;
@@ -192,35 +199,10 @@ std::vector<Move> Board::moves_from(Square from) const {
     return moves;
 }
 
-void Board::apply_unchecked(const Move& move) {
-    auto piece = at(move.from);
+void Board::apply_unchecked(const Move& move, Piece result) {
     place(move.from, std::nullopt);
     if (move.via) place(*move.via, std::nullopt);
-    place(move.to, piece);
-}
-
-std::vector<Move> Game::moves_from(Square from) const {
-    if (!from.valid()) return {};
-    auto piece = board_.at(from);
-    if (!piece || piece->side != turn_) return {};
-    return board_.moves_from(from);
-}
-
-bool Game::play(const Move& move) {
-    const auto candidates = moves_from(move.from);
-    if (std::ranges::find(candidates, move) == candidates.end()) return false;
-    history_.push_back(board_);
-    board_.apply_unchecked(move);
-    turn_ = opposite(turn_);
-    return true;
-}
-
-bool Game::undo() {
-    if (history_.empty()) return false;
-    board_ = history_.back();
-    history_.pop_back();
-    turn_ = opposite(turn_);
-    return true;
+    place(move.to, result);
 }
 
 } // namespace chushogi

@@ -14,7 +14,10 @@ if(pos LESS 0)
 endif()
 foreach(expected IN ITEMS "Moves (1) 4g" "Invalid move." "Ply 1 | White (-)"
         "Ply 2 | Black (+)" "Ply 3 | White (-)" "Ply 2 | Black (+)"
-        "Ply 0 | Black (+)" "Nothing to undo." "Invalid square." "Invalid square.")
+        "Ply 0 | Black (+)" "Nothing to undo." "Invalid square." "Invalid square."
+        "Promotion not allowed." "4d 4d+" "+DE*" "Ply 7 | White (-)" "7. 4e 4d+"
+        "accept or decline?" "Ply 7 | White (-)" "accept or decline?" "Draw by agreement."
+        "Game over." "Ply 7 | White (-)" "Black wins by resignation." "Invalid record name.")
     string(FIND "${output}" "${expected}" pos)
     if(pos LESS 0)
         message(FATAL_ERROR "Missing CLI output: ${expected}")

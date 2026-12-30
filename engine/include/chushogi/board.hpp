@@ -44,8 +44,13 @@ struct Move {
     Square from;
     Square to;
     std::optional<Square> via{}; // 二段移動。居食い・じっとでは to == from
+    bool promote = false;
     bool operator==(const Move&) const = default;
 };
+
+std::optional<Kind> promotion_of(Kind kind);
+enum class MoveError { None, Finished, Invalid, Promotion, ProtectedLion, CounterLion, Repetition };
+enum class Ending { Ongoing, RoyalCapture, Checkmate, MaterialWin, BareDraw, Resignation, AgreedDraw };
 
 class Board {
 public:
@@ -58,30 +63,50 @@ public:
     std::vector<Move> moves_from(Square from) const;
     // 味方の占有マスも含む直接の利き。
     bool controls(Side side, Square target) const;
+    bool controls_from(Square from, Square target) const;
     bool operator==(const Board&) const = default;
 
 private:
     friend class Game;
-    void apply_unchecked(const Move& move);
+    void apply_unchecked(const Move& move, Piece result);
     std::array<std::optional<Piece>, board_size * board_size> cells_{};
 };
 
 class Game {
 public:
     explicit Game(Board board = Board::initial(), Side turn = Side::Black)
-        : board_(board), turn_(turn) {}
-    const Board& board() const { return board_; }
-    Side turn() const { return turn_; }
+        : position_{board, turn, false} {}
+    const Board& board() const { return position_.board; }
+    Side turn() const { return position_.turn; }
     std::size_t ply() const { return history_.size(); }
+    bool standard_start() const;
+    Move move_at(std::size_t index) const { return history_.at(index).move; }
+    Ending ending() const { return ending_; }
+    std::optional<Side> winner() const;
     std::vector<Move> moves_from(Square from) const;
+    MoveError try_play(const Move& move);
     bool play(const Move& move);
+    bool resign();
+    bool agree_draw();
     bool undo();
 
 private:
-    Board board_;
-    Side turn_;
-    // 一手を単位に保存する。二個食いも一度の undo で両方の駒が戻る。
-    std::vector<Board> history_;
+    struct Position {
+        Board board;
+        Side turn;
+        bool counter_lion_ban;
+        bool operator==(const Position&) const = default;
+    };
+    struct Entry { Position before; Move move; };
+    Position position_;
+    Ending ending_ = Ending::Ongoing;
+    std::optional<Side> winner_;
+    std::vector<Entry> history_;
+    // Board の候補について、指し手一覧と着手の両方から同じ判定を使う。
+    MoveError evaluate(const Move& move, Position& next) const;
+    bool repeats(const Move& move, const Position& next) const;
+    bool has_defence() const;
+    void adjudicate();
 };
 
 } // namespace chushogi

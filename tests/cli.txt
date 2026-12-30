@@ -8,4 +8,22 @@ new
 undo
 13a 1a
 1i 1h trailing
+4h 4g+
+4h 4g
+4e 4f
+4g 4f
+1d 1e
+4f 4e
+1e 1f
+moves 4e
+4e 4d+
+history
+draw
+decline
+draw
+accept
+1f 1g
+undo
+resign
+load ../bad
 quit

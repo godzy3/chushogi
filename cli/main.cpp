@@ -1,6 +1,8 @@
-#include "chushogi/board.hpp"
+#include "chushogi/record.hpp"
 
 #include <charconv>
+#include <cstdio>
+#include <fstream>
 #include <iomanip>
 #include <iostream>
 #include <sstream>
@@ -23,46 +25,122 @@ constexpr Label labels[] = {
 };
 static_assert(std::size(labels) == static_cast<std::size_t>(Kind::Count));
 
+void status(const Game& game) {
+    std::cout << "Ply " << game.ply() << " | ";
+    if (game.ending() == Ending::BareDraw) {
+        std::cout << "Draw: bare royals.\n";
+    } else if (game.ending() == Ending::AgreedDraw) {
+        std::cout << "Draw by agreement.\n";
+    } else if (auto winner = game.winner()) {
+        std::cout << (*winner == Side::Black ? "Black" : "White") << " wins by ";
+        switch (game.ending()) {
+        case Ending::Checkmate: std::cout << "checkmate"; break;
+        case Ending::MaterialWin: std::cout << "material"; break;
+        case Ending::RoyalCapture: std::cout << "royal capture"; break;
+        default: std::cout << "resignation"; break;
+        }
+        std::cout << ".\n";
+    } else {
+        std::cout << (game.turn() == Side::Black ? "Black (+)" : "White (-)") << " to move\n";
+    }
+}
+
 void display(const Game& game, bool ascii) {
     std::cout << "\n   ";
-    for (int x = 1; x <= board_size; ++x) std::cout << std::setw(3) << x << ' ';
+    for (int x = 1; x <= board_size; ++x) std::cout << std::setw(3) << x << "  ";
     std::cout << '\n';
     for (int y = 1; y <= board_size; ++y) {
         std::cout << ' ' << static_cast<char>('a' + y - 1) << ' ';
         for (int x = 1; x <= board_size; ++x) {
             const auto piece = game.board().at({x, y});
             if (!piece) {
-                std::cout << "  . ";
+                std::cout << "  .  ";
                 continue;
             }
             const auto label = labels[static_cast<std::size_t>(piece->kind)];
             std::cout << (piece->side == Side::Black ? '+' : '-')
-                      << (ascii ? label.ascii : label.kanji) << ' ';
+                      << (ascii ? label.ascii : label.kanji)
+                      << (piece->kind >= Kind::Tokin ? "* " : "  ");
         }
         std::cout << '\n';
     }
-    std::cout << "Ply " << game.ply() << " | "
-              << (game.turn() == Side::Black ? "Black (+)" : "White (-)") << " to move\n";
+    status(game);
 }
 
-std::optional<Square> parse_square(std::string_view text) {
-    if (text.size() < 2 || text.size() > 3 || text.front() == '0') return {};
-    const char* last = text.data() + text.size() - 1;
-    Square s{0, text.back() - 'a' + 1};
-    auto [end, error] = std::from_chars(text.data(), last, s.x);
-    if (error != std::errc{} || end != last || !s.valid()) return {};
-    return s;
+const char* explain(MoveError error) {
+    switch (error) {
+    case MoveError::Finished: return "Game over. Use undo or new.";
+    case MoveError::Promotion: return "Promotion not allowed.";
+    case MoveError::ProtectedLion: return "Protected lion.";
+    case MoveError::CounterLion: return "Counter-capture of a lion is forbidden this turn.";
+    case MoveError::Repetition: return "Fourth occurrence. Choose another move.";
+    default: return "Invalid move.";
+    }
 }
 
-std::string name(Square s) {
-    return std::to_string(s.x) + static_cast<char>('a' + s.y - 1);
+bool record_command(Game& game, const std::vector<std::string>& words) {
+    const auto& cmd = words.front();
+    if (words.size() != (cmd == "replay" ? 3u : 2u)) {
+        std::cout << "Usage: save NAME | load NAME | replay NAME PLY\n";
+        return false;
+    }
+    auto& slot = words[1];
+    if (slot.size() > 48 || slot.find_first_not_of(
+            "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-") != std::string::npos) {
+        std::cout << "Invalid record name.\n";
+        return false;
+    }
+    auto path = "chushogi-" + slot + ".csk";
+    if (cmd == "save") {
+        std::ostringstream out;
+        if (!write_record(out, game)) {
+            std::cout << "Cannot serialize this game.\n";
+            return false;
+        }
+        auto text = out.str();
+        // Exclusive create: never overwrite an existing game.
+        std::FILE* file = nullptr;
+#ifdef _MSC_VER
+        fopen_s(&file, path.c_str(), "wbx");
+#else
+        file = std::fopen(path.c_str(), "wbx");
+#endif
+        if (!file) {
+            std::cout << "Cannot create record. Choose a new name.\n";
+            return false;
+        }
+        auto count = std::fwrite(text.data(), 1, text.size(), file);
+        if (std::fclose(file) != 0 || count != text.size()) std::cout << "Write failed.\n";
+        else std::cout << "Saved " << path << '\n';
+        return false;
+    }
+    std::optional<std::size_t> ply;
+    if (cmd == "replay") {
+        const auto& number = words[2];
+        const auto end = number.data() + number.size();
+        auto [ptr, ec] = std::from_chars(number.data(), end, ply.emplace());
+        if (ec != std::errc{} || ptr != end) {
+            std::cout << "Invalid ply.\n";
+            return false;
+        }
+    }
+    std::ifstream input(path, std::ios::binary);
+    if (!input || !read_record(input, game, ply)) {
+        std::cout << "Cannot read record or requested ply.\n";
+        return false;
+    }
+    return true;
 }
 
 void help() {
-    std::cout << "Chu Shogi | Phase 1 | movement only, no promotion or adjudication\n"
+    std::cout << "Chu Shogi | Phase 2\n"
+                 "  + Black | - White | * promoted piece\n"
                  "  moves 6j       list destinations (via>to for two steps)\n"
                  "  4h 4g          move from to\n"
                  "  from via to    two steps, use from == to to return\n"
+                 "  4e 4d+         promote (omit + to decline)\n"
+                 "  history | save NAME | load NAME | replay NAME PLY\n"
+                 "  resign | draw (then accept or decline)\n"
                  "  board | undo | new | help | quit\n";
 }
 } // namespace
@@ -74,6 +152,7 @@ int main(int argc, char** argv) {
         return 2;
     }
     Game game;
+    bool draw_pending = false;
     help();
     display(game, ascii);
     std::string line;
@@ -83,9 +162,34 @@ int main(int argc, char** argv) {
         for (std::string word; in >> word;) words.push_back(word);
         if (words.empty()) continue;
         const auto& cmd = words.front();
-        if (words.size() == 1) {
-            if (cmd == "quit" || cmd == "exit") break;
+        if (words.size() == 1 && (cmd == "quit" || cmd == "exit")) break;
+        if (draw_pending) {
+            if (words.size() != 1 || (cmd != "accept" && cmd != "decline")) {
+                std::cout << "Opponent: accept or decline?\n";
+                continue;
+            }
+            draw_pending = false;
+            if (cmd == "accept") game.agree_draw();
+            status(game);
+            continue;
+        }
+        if (cmd == "save" || cmd == "load" || cmd == "replay") {
+            if (!record_command(game, words)) continue;
+        } else if (words.size() == 1) {
             if (cmd == "help") { help(); continue; }
+            if (cmd == "history") {
+                for (std::size_t i = 0; i < game.ply(); ++i)
+                    std::cout << i + 1 << ". " << move_text(game.move_at(i)) << '\n';
+                status(game);
+                continue;
+            }
+            if (cmd == "resign") { game.resign(); status(game); continue; }
+            if (cmd == "draw") {
+                draw_pending = game.ending() == Ending::Ongoing;
+                if (draw_pending) std::cout << "Opponent: accept or decline?\n";
+                else status(game);
+                continue;
+            }
             if (cmd == "new") game = Game{};
             else if (cmd == "undo") {
                 if (!game.undo()) { std::cout << "Nothing to undo.\n"; continue; }
@@ -100,21 +204,19 @@ int main(int argc, char** argv) {
             std::cout << "Moves (" << moves.size() << ")";
             for (auto move : moves) {
                 std::cout << ' ';
-                if (move.via) std::cout << name(*move.via) << '>';
-                std::cout << name(move.to);
+                if (move.via) std::cout << square_name(*move.via) << '>';
+                std::cout << square_name(move.to) << (move.promote ? "+" : "");
             }
             std::cout << '\n';
             continue;
         } else if (words.size() <= 3) {
-            auto from = parse_square(cmd);
-            auto to = parse_square(words.back());
-            auto via = words.size() == 3 ? parse_square(words[1]) : std::nullopt;
-            if (!from || !to || (words.size() == 3 && !via)) {
+            auto move = parse_move(line);
+            if (!move) {
                 std::cout << "Invalid square.\n";
                 continue;
             }
-            if (!game.play({*from, *to, via})) {
-                std::cout << "Invalid move.\n";
+            if (auto error = game.try_play(*move); error != MoveError::None) {
+                std::cout << explain(error) << '\n';
                 continue;
             }
         } else {

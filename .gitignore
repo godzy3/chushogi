@@ -73,3 +73,6 @@ Testing/
 
 # Visual Studio local state
 /.vs/
+
+# Local game records
+chushogi-*.csk
