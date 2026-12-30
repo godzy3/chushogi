@@ -1,0 +1,406 @@
+#include "panel.hpp"
+#include "chushogi/record.hpp"
+#include "charset.hpp"
+#include <raymath.h>
+#include <cmath>
+#include <ctime>
+#include <fstream>
+#include <set>
+
+namespace gui {
+namespace fs = std::filesystem;
+namespace {
+constexpr Color ink{18,34,42,255}, paper{249,243,223,255}, gold{226,188,117,255},
+    jade{44,72,78,255}, subdued{170,190,189,255}, line{66,83,84,255},
+    red{225,122,94,255}, raised{32,52,60,255};
+
+Font font() {
+    std::set<int> codes;
+    for (int i=32; i<=126; ++i) codes.insert(i);
+    for (const char* p = charset; *p;) {
+        int count = 0;
+        codes.insert(GetCodepointNext(p,&count));
+        p += count;
+    }
+    std::vector<int> chars(codes.begin(),codes.end());
+    for (auto path : {"C:/Windows/Fonts/yumindb.ttf","C:/Windows/Fonts/yumin.ttf"}) {
+        if (!FileExists(path)) continue;
+        auto f = LoadFontEx(path,44,chars.data(),static_cast<int>(chars.size()));
+        if (f.texture.id && f.texture.id != GetFontDefault().texture.id) {
+            SetTextureFilter(f.texture,TEXTURE_FILTER_BILINEAR);
+            return f;
+        }
+    }
+    throw std::runtime_error("Japanese font missing (Yu Mincho)");
+}
+
+std::string description(Move m) {
+    std::string value = square_name(m.from) + "  >  ";
+    if (m.via) value += square_name(*m.via)+"  >  ";
+    return value+square_name(m.to)+(m.promote?"  成":"");
+}
+
+std::string result(const Game& game) {
+    std::string winner = game.winner() == Side::Black ? "先手" : "後手";
+    switch (game.ending()) {
+        case Ending::Ongoing: return game.turn() == Side::Black ? "先手の番" : "後手の番";
+        case Ending::Checkmate: return winner+"勝ち　詰み";
+        case Ending::RoyalCapture: return winner+"勝ち　捕獲";
+        case Ending::Resignation: return winner+"勝ち　投了";
+        case Ending::MaterialWin: return winner+"勝ち　駒枯れ";
+        default: return "持将棋";
+    }
+}
+
+// Local panel coordinates are expressed at an 840px reference height.
+struct Canvas {
+    Font face;
+    float x, y, k;
+    bool active;
+    Vector2 pos(float a,float b) const { return {x+k*a,y+k*b}; }
+    Rectangle rect(float a,float b,float w,float h) const { return {x+k*a,y+k*b,k*w,k*h}; }
+    void text(std::string value,float a,float b,float size,Color color=paper,
+              float align=0, float gap=1) const {
+        auto p = pos(a,b);
+        auto extent = MeasureTextEx(face,value.c_str(),size*k,gap*k);
+        p.x = std::round(p.x-extent.x*align);
+        p.y = std::round(p.y-extent.y/2);
+        DrawTextEx(face,value.c_str(),p,size*k,gap*k,color);
+    }
+    void stroke(float a,float b,float c,float d,Color color,float w=1) const {
+        DrawLineEx(pos(a,b),pos(c,d),w*k,color);
+    }
+    void circle(float a,float b,float r,Color color) const {DrawCircleV(pos(a,b),r*k,color);}
+    void ring(float a,float b,float r,Color color,float w=1) const {
+        DrawRing(pos(a,b),(r-w)*k,r*k,0,360,48,color);
+    }
+    bool hot(Rectangle r) const {
+        return active && CheckCollisionPointRec(GetMousePosition(),r);
+    }
+    void tile(float a,float b,float r,Color color,bool up=true) const {
+        Vector2 v[5] = {};
+        int i=0;
+        for (Vector2 p : {Vector2{0,-1},{-.69f,-.69f},{-.86f,.87f},{.86f,.87f},{.69f,-.69f}})
+            v[i++]=pos(a+p.x*r*(up?1:-1),b+p.y*r*(up?1:-1));
+        DrawTriangleFan(v,5,color);
+    }
+    bool button(std::string label,float a,float b,float w,float h,bool primary=false,
+                bool enabled=true,Color color=paper) const {
+        auto r = rect(a,b,w,h);
+        bool hover = enabled && hot(r);
+        Color fill = primary ? (hover?Color{251,213,143,255}:gold) : (hover?jade:raised);
+        DrawRectangleRounded(r,.14f,6,enabled?fill:ink);
+        DrawRectangleRoundedLinesEx(r,.14f,6,k,primary?gold:line);
+        text(label,a+w/2,b+h/2,20,!enabled?subdued:primary?ink:color,.5f,2);
+        return hover && IsMouseButtonPressed(MOUSE_LEFT_BUTTON);
+    }
+};
+
+void crest(const Canvas& c,float a,float b) {
+    c.ring(a,b,23,gold,1.4f);
+    for (int i=0;i<5;++i) {
+        float theta = i*PI*.4f;
+        float x=std::sin(theta), y=-std::cos(theta);
+        c.circle(a+x*10.7f,b+y*10.7f,7.6f,gold);
+        c.stroke(a+x*5,b+y*5,a+x*12,b+y*12,ink,1.15f);
+    }
+    c.circle(a,b,5.7f,ink);
+    c.circle(a,b,3.8f,gold);
+}
+
+void diagram(const Canvas& c, Piece piece) {
+    // Derive the miniature from the same move generator used on the board.
+    Board empty;
+    empty.place({6,6},piece);
+    auto moves = empty.moves_from({6,6});
+    constexpr float step=18, cx=253, cy=285;
+    for (int n=-2;n<=2;++n) {
+        float t = step*n;
+        c.stroke(cx-45,cy+t-9,cx+45,cy+t-9,line);
+        c.stroke(cx+t-9,cy-45,cx+t-9,cy+45,line);
+    }
+    c.stroke(cx+45,cy-45,cx+45,cy+45,line);
+    c.stroke(cx-45,cy+45,cx+45,cy+45,line);
+    c.tile(cx,cy,6,gold,piece.side == Side::Black);
+    for (auto move : moves) {
+        if (move.via) continue;
+        float dx=float(move.to.x-6),dy=float(move.to.y-6);
+        float d = std::max(std::abs(dx),std::abs(dy));
+        if (d<=2) c.circle(cx+dx*step,cy+dy*step,3,gold);
+        if (d==3) {
+            c.stroke(cx+dx*3,cy+dy*3,cx+dx*12,cy+dy*12,gold,1.5f);
+            c.circle(cx+dx*12,cy+dy*12,4,gold);
+        }
+    }
+}
+
+void move_row(const Canvas& c,const Game& game,std::size_t i,float y) {
+    c.text(std::to_string(i+1),54,y,17,subdued,1);
+    c.tile(78,y,6,i%2?subdued:gold,i%2==0);
+    c.text(description(game.move_at(i)),100,y,19);
+}
+} // namespace
+
+Interface::Interface(fs::path directory) : face(font()), folder(std::move(directory)) {}
+Interface::~Interface() { UnloadFont(face); }
+
+void Interface::notify(std::string text) {
+    notice = std::move(text);
+    expires = GetTime()+2.7;
+}
+void Interface::open(Dialog d) {
+    match.cancel();
+    pressed.reset();
+    dragging = false;
+    match.dialog = d;
+    page = 0;
+    if (d == Dialog::History && match.game.ply()) page = int((match.game.ply()-1)/10);
+    if (d == Dialog::Load) {
+        files.clear();
+        std::error_code ec;
+        for (fs::directory_iterator it(folder,ec); !ec && it!=fs::directory_iterator{}; it.increment(ec)) {
+            const auto& p = it->path();
+            if (p.extension()!=".csk" || it->is_symlink(ec) || !it->is_regular_file(ec)) continue;
+            auto name = p.stem().u8string();
+            if (name.starts_with(u8"chushogi-") && name.size()>9 && name.size()<=57 &&
+                name.find_first_not_of(u8"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_")==name.npos)
+                files.push_back(p);
+        }
+        std::sort(files.rbegin(),files.rend());
+    }
+}
+void Interface::save() {
+    auto now = std::time(nullptr);
+    std::tm time{};
+#ifdef _MSC_VER
+    localtime_s(&time,&now);
+#else
+    localtime_r(&now,&time);
+#endif
+    char stamp[32];
+    std::strftime(stamp,sizeof stamp,"%Y%m%d-%H%M%S",&time);
+    std::string base = std::string("chushogi-")+stamp;
+    auto path = folder/(base+".csk");
+    for (int n=1;fs::exists(path);++n) path = folder/(base+"-"+std::to_string(n)+".csk");
+    std::ofstream out(path);
+    bool ok = write_record(out,match.game);
+    out.close();
+    notify(ok && out ? "棋譜を保存しました" : "保存できませんでした");
+}
+bool Interface::load(const fs::path& path) {
+    std::ifstream in(path);
+    Game g;
+    if (!read_record(in,g)) return false;
+    match.replace(std::move(g));
+    notify("棋譜を読み込みました");
+    return true;
+}
+
+void Interface::input(const View& v) {
+    auto& m = match;
+    dialog_at_press = m.dialog != Dialog::None;
+    if (m.animation) {
+        m.progress += GetFrameTime()/(m.animation->via || m.animation->promote ? .39f : .21f);
+        if (m.progress>=1) m.animation.reset();
+    }
+    hover.reset();
+    inspecting = false;
+    if (IsKeyPressed(KEY_ESCAPE)) {
+        if (m.dialog != Dialog::None || m.selected) open(Dialog::None);
+        else open(Dialog::Quit);
+        return;
+    }
+    if (m.dialog != Dialog::None) return;
+    if (IsKeyPressed(KEY_F1)) {open(Dialog::Help);return;}
+    if (IsKeyPressed(KEY_TAB)) reverse = !reverse;
+    if (IsKeyPressed(KEY_V)) camera=(camera+1)%3;
+    if (IsKeyPressed(KEY_U)) {m.undo();pressed.reset();dragging=false;}
+    if (IsKeyPressed(KEY_S)) save();
+    if (IsKeyPressed(KEY_L)) {open(Dialog::Load);return;}
+    const auto cursor = GetMousePosition();
+    hover = v.pick(cursor);
+    if (IsMouseButtonPressed(MOUSE_RIGHT_BUTTON)) {
+        pressed.reset();
+        dragging=false;
+        m.cancel();
+    }
+    inspecting = hover && IsMouseButtonDown(MOUSE_RIGHT_BUTTON);
+    if (inspecting || m.animation) return;
+    if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON) && cursor.x<v.width-v.panel) {
+        if (!hover) { m.cancel(); return; }
+        auto p = m.game.board().at(*hover);
+        if (p && p->side == m.game.turn() && !m.via && m.game.ending() == Ending::Ongoing) {
+            pressed = hover;
+            origin = cursor;
+            return;
+        }
+        if (!m.click(*hover) && m.selected) notify("その位置には指せません");
+    }
+    if (pressed && !dragging && Vector2Distance(cursor,origin)>6*v.scale) {
+        dragging=true;
+        if (m.selected!=pressed) m.click(*pressed);
+    }
+    if (pressed && !IsMouseButtonDown(MOUSE_LEFT_BUTTON)) {
+        if (hover && (!dragging || hover!=pressed)) {
+            if (!m.click(*hover)) notify("その位置には指せません");
+        }
+        pressed.reset();
+        dragging=false;
+    }
+}
+
+void Interface::overlay(const View& v) {
+    auto& m=match;
+    const auto& game=m.game;
+    float k=v.scale;
+    const bool active = m.dialog==Dialog::None;
+    const float left=float(v.width-v.panel);
+    Canvas c{face,left,(v.height-840*k)/2,k,active};
+    Canvas board{face,0,0,k,false};
+    for (int i=1;i<=12;++i) {
+        auto p = v.screen(center({i,reverse?13:0}));
+        auto q = v.screen(center({reverse?0:13,i}));
+        auto edge = v.screen(center({i,reverse?12:1}));
+        auto right = v.screen(center({reverse?1:12,i}));
+        auto a = Vector2Lerp(edge,p,.84f), b=Vector2Lerp(right,q,.84f);
+        Color brown{92,57,25,215};
+        board.text(std::to_string(i),a.x/k,a.y/k,16,brown,.5f);
+        board.text(std::string(1,char('a'+i-1)),b.x/k,b.y/k,17,brown,.5f);
+    }
+    if (inspecting && hover) arrows(game.board(),v,*hover,false);
+    else if (m.selected && !m.via && !dragging) arrows(game.board(),v,*m.selected,true);
+
+    DrawRectangle(v.width-v.panel,0,v.panel,v.height,ink);
+    DrawRectangle(v.width-v.panel,0,2,v.height,gold);
+    crest(c,53,57);
+    c.text("中将棋",96,48,40,paper,0,7);
+    c.text("CHU SHOGI",99,81,13,gold,0,5);
+    bool help = c.hot(c.rect(269,35,38,38));
+    c.ring(288,54,14,help?gold:subdued,1.2f);
+    c.text("?",288,54,22,help?gold:paper,.5f);
+    if (help && IsMouseButtonPressed(MOUSE_LEFT_BUTTON)) open(Dialog::Help);
+    for (int y : {112,185,388,547}) c.stroke(28,float(y),302,float(y),line);
+    c.tile(43,149,12,gold,game.turn()==Side::Black);
+    c.text(result(game),66,149,game.ending()==Ending::Ongoing?27.f:20.f);
+    c.text(std::to_string(game.ply())+" 手",302,149,20,gold,1);
+
+    auto square = m.selected ? m.selected : hover;
+    auto piece = square ? game.board().at(*square) : std::nullopt;
+    auto preview = piece.value_or(Piece{Side::Black,Kind::Lion});
+    c.text(m.selected?"選択中":piece?"盤上の駒":"駒の案内",29,221,17,gold);
+    c.text(piece_name(preview.kind),28,268,34,paper,0,3);
+    if (piece) c.text(square_name(*square)+(piece->side==Side::Black?"   先手":"   後手"),30,307,19,subdued);
+    else c.text("二段移動・居食い",30,307,17,subdued);
+    if (reverse) preview.side=opposite(preview.side);
+    diagram(c,preview);
+    std::string hint="駒を選んで移動先を指定";
+    if (game.ending()!=Ending::Ongoing) hint = "終局　新しい対局を始められます";
+    else if (inspecting) hint = piece ? "緑は味方、赤は相手の利き" : "緑は先手、赤は後手の利き";
+    else if (m.via) hint="二歩目を選択。同じ升で確定";
+    else if (m.selected) hint=m.choices.empty()?"この駒は動けません":"移動先を選択　右クリックで解除";
+    else if (piece) {
+        if (auto promotion=promotion_of(preview.kind)) hint=std::string("成り先　")+piece_name(*promotion);
+        else hint="右クリックで利きを表示";
+    }
+    c.text(hint,29,357,17,subdued);
+    c.text("棋 譜",29,420,20,gold);
+    bool history = c.hot(c.rect(224,400,80,40));
+    c.text("一覧  >",301,420,17,history?gold:paper,1);
+    if (history && IsMouseButtonPressed(MOUSE_LEFT_BUTTON)) open(Dialog::History);
+    if (game.ply()==0) {
+        c.tile(43,484,8,subdued);
+        c.text("平手　初期局面",66,484,20,subdued);
+    }
+    const auto start = game.ply()>3?game.ply()-3:0;
+    for (auto i=start;i<game.ply();++i) move_row(c,game,i,458+30.f*(i-start));
+    if (c.button("待った",28,571,131,47,false,m.has_record())) m.undo();
+    if (c.button("新規対局",171,571,131,47,true)) open(Dialog::New);
+    if (c.button("棋譜保存",28,629,131,47)) save();
+    if (c.button("読込",171,629,131,47)) open(Dialog::Load);
+    if (c.button("盤面反転",28,687,131,47)) reverse=!reverse;
+    if (c.button(camera==0?"視点  斜め":camera==1?"視点  真上":"視点  旧版",171,687,131,47))
+        camera=(camera+1)%3;
+    if (c.button("持将棋",28,759,131,47,false,game.ending()==Ending::Ongoing)) open(Dialog::Draw);
+    if (c.button("投了",171,759,131,47,false,game.ending()==Ending::Ongoing,red)) open(Dialog::Resign);
+
+    if (m.dialog!=Dialog::None) {
+        DrawRectangle(0,0,v.width,v.height,{9,19,21,136});
+        const auto d = m.dialog;
+        const bool list = d==Dialog::Load || d==Dialog::History;
+        const float h = list?590.f:d==Dialog::Help?480.f:242.f;
+        // A board press that opened a promotion choice must not also confirm it.
+        Canvas box{face,(v.width-500*k)/2,(v.height-h*k)/2,k,dialog_at_press};
+        DrawRectangleRounded(box.rect(0,0,500,h),.05f,6,ink);
+        DrawRectangleRoundedLinesEx(box.rect(0,0,500,h),.05f,6,k,gold);
+        if (list) {
+            box.text(d==Dialog::Load?"棋譜の読み込み":"対局の棋譜",30,45,27,gold);
+            const int count=int(d==Dialog::Load?files.size():game.ply());
+            if (!count) box.text("棋譜はありません",250,270,21,subdued,.5f);
+            if (GetMouseWheelMove()!=0) page=std::clamp(page+(GetMouseWheelMove()>0?-1:1),0,std::max(0,(count-1)/10));
+            for (int j=0;j<10 && page*10+j<count;++j) {
+                const int i=page*10+j;
+                const float y=79+j*42.f;
+                if (d==Dialog::History) move_row(box,game,i,y+18);
+                else {
+                    auto name=files[i].stem().string().substr(9);
+                    if (name.size()>28) name=name.substr(0,13)+"..."+name.substr(name.size()-12);
+                    if (box.button(name,28,y,444,36)) {
+                        if (m.has_record()) {
+                            pending_file=files[i];
+                            open(Dialog::ConfirmLoad);
+                        } else if (!load(files[i])) notify("読み込めない棋譜です");
+                        break;
+                    }
+                }
+            }
+            if (box.button("<",30,516,54,44,false,page>0)) --page;
+            box.text(std::to_string(page+1)+" / "+std::to_string(std::max(1,(count+9)/10)),159,538,19,subdued,.5f);
+            if (box.button(">",230,516,54,44,false,(page+1)*10<count)) ++page;
+            if (box.button("閉じる",322,516,148,44,true)) m.cancel();
+        } else if (d==Dialog::Help) {
+            box.text("対局の操作",32,46,29,gold);
+            int j=0;
+            for (auto message : {"駒をクリックして移動先を選びます。","ドラッグでも駒を動かせます。",
+                "右ボタン長押しで、その升への利きを表示。","二段移動は一枚目を取った後で行き先を選択。",
+                "元の升に戻ると居食い。同じ升なら一歩止め。","じっとは選択した駒をもう一度クリック。",
+                "Tab  盤面反転　　 V  視点変更　　 U  待った","S  棋譜保存　　 L  読込　　 Esc  取消・終了"})
+                box.text(message,32,101+j++*37.f,18);
+            if (box.button("閉じる",170,403,160,46,true)) m.cancel();
+        } else {
+            std::string title,detail,yes="はい",no="いいえ";
+            switch (d) {
+            case Dialog::Promote: {
+                auto kind=game.board().at(m.pending->from)->kind;
+                title="成りますか？";
+                detail=std::string(piece_name(kind))+"    >    "+piece_name(*promotion_of(kind));
+                yes="成る";no="不成";break;
+            }
+            case Dialog::Stay: title="じっとしますか？";detail="駒を動かさず相手に手番を渡します";break;
+            case Dialog::Draw: title="持将棋にしますか？";detail="双方の合意で引き分けとなります";yes="合意";break;
+            case Dialog::Resign: title="投了しますか？";detail=game.turn()==Side::Black?"先手の負けとなります":"後手の負けとなります";break;
+            case Dialog::Quit: title="終了しますか？";detail="未保存の対局は失われます";break;
+            case Dialog::ConfirmLoad: title="棋譜を読み込みますか？";detail="未保存の対局は失われます";break;
+            default: title="新しい対局を始めますか？";detail="未保存の対局は失われます";break;
+            }
+            box.text(title,250,52,30,paper,.5f);
+            box.text(detail,250,107,21,subdued,.5f);
+            if (box.button(no,45,155,193,54)) m.decide(false);
+            if (box.button(yes,260,155,193,54,true)) {
+                if (d==Dialog::Quit) exit=true;
+                else if (d==Dialog::ConfirmLoad) {
+                    if (!load(pending_file)) {
+                        m.cancel();
+                        notify("読み込めない棋譜です");
+                    }
+                }
+                else m.decide(true);
+            }
+        }
+        if (IsMouseButtonPressed(MOUSE_RIGHT_BUTTON)) m.cancel();
+    }
+    if (GetTime()<expires) {
+        DrawRectangleRounded(board.rect(left/k/2-155,20,310,49),.24f,6,ink);
+        board.text(notice,left/k/2,44,19,paper,.5f);
+    }
+}
+} // namespace gui

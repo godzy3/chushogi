@@ -1,0 +1,252 @@
+#include "assets.hpp"
+#include <raymath.h>
+#include <rlgl.h>
+#include <algorithm>
+#include <charconv>
+#include <cmath>
+#include <fstream>
+#include <stdexcept>
+#include <string_view>
+
+namespace gui {
+namespace {
+// Only the ASCII LWS2X dialect in DATA/NORMAL: one mesh, named materials,
+// independent normal indices, and UV coordinates indexed by vertex.
+class Reader {
+    std::string_view text;
+public:
+    explicit Reader(std::string_view data) : text(data) {}
+    void skip() {
+        text.remove_prefix(std::min(text.size(), text.find_first_not_of(" \n\t\r;,")));
+    }
+    bool take(std::string_view token) {
+        skip();
+        if (!text.starts_with(token)) return false;
+        text.remove_prefix(token.size());
+        return true;
+    }
+    void expect(std::string_view token) {
+        if (!take(token)) throw std::runtime_error("X: expected " + std::string(token));
+    }
+    std::string until(char delimiter) {
+        skip();
+        auto n = text.find(delimiter);
+        if (n == text.npos) throw std::runtime_error("X: incomplete token");
+        auto value = text.substr(0,n);
+        text.remove_prefix(n+1);
+        return std::string(value.substr(0, value.find_last_not_of(" \t\r\n")+1));
+    }
+    template<class T> T number() {
+        skip();
+        T v{};
+        const auto [end,ec] = std::from_chars(text.data(), text.data()+text.size(), v);
+        if (ec != std::errc{} || !std::isfinite(v)) throw std::runtime_error("X: invalid number");
+        text.remove_prefix(end-text.data());
+        return v;
+    }
+    int count() {
+        int n = number<int>();
+        if (n < 0 || n > 65536) throw std::runtime_error("X: invalid count");
+        return n;
+    }
+    Vector3 point() {
+        // Direct3D left-handed -> raylib right-handed.
+        return {number<float>(), number<float>(), -number<float>()};
+    }
+    unsigned char channel() {
+        return static_cast<unsigned char>(255 * std::clamp(number<float>(),0.f,1.f)+0.5f);
+    }
+    std::vector<Vector3> points() {
+        std::vector<Vector3> values(count());
+        for (auto& v : values) v = point();
+        return values;
+    }
+    std::vector<std::vector<int>> faces() {
+        std::vector<std::vector<int>> result(count());
+        for (auto& face : result) {
+            const int n = count();
+            if (n < 3 || n > 16) throw std::runtime_error("X: invalid polygon");
+            face.resize(n);
+            for (int& i : face) i = count();
+        }
+        return result;
+    }
+};
+
+// Same order and individual scales as lpNormalList / lpNormalScale in sh_norm.cpp.
+constexpr const char* names[] = {
+    "FUHYOU","CHUNIN","DOUSHO","GINSHO","KINSHO","MOUHYOU","MOUKO","KIRIN","HOUOU",
+    "KYOSHA","HENSHA","SHUGYOU","OUGYOU","KAKUGYOU","HISHA","RYOUMA","RYUOU",
+    "HONNO","SISI","SUIZOU","OUSHOU","shougiban","tatami"
+};
+constexpr float scales[] = {
+    1,1.04f,1.08f,1.12f,1.12f,1.12f,1.12f,1.16f,1.16f,1.04f,1.08f,1.04f,
+    1.04f,1.12f,1.12f,1.16f,1.16f,1.16f,1.16f,1.16f,1.20f
+};
+constexpr const char* labels[] = {
+    "歩兵","仲人","銅将","銀将","金将","猛豹","盲虎","麒麟","鳳凰","香車","反車","竪行",
+    "横行","角行","飛車","龍馬","龍王","奔王","獅子","酔象","玉将","と金","酔象","横行",
+    "竪行","飛車","角行","飛鹿","獅子","奔王","白駒","鯨鯢","飛牛","奔猪","龍馬","龍王",
+    "角鷹","飛鷲","太子"
+};
+static_assert(std::size(labels) == static_cast<int>(Kind::Count));
+} // namespace
+
+ModelData read_model(const std::filesystem::path& path) {
+    std::ifstream in(path, std::ios::binary);
+    std::string data{std::istreambuf_iterator<char>(in), {}};
+    const auto start = data.find("\nMaterial ");
+    if (!data.starts_with("xof 0302txt ") || start == data.npos)
+        throw std::runtime_error("Cannot load LWS2X file: " + path.string());
+    Reader r(std::string_view(data).substr(start));
+    std::map<std::string,Part> materials;
+    while (r.take("Material")) {
+        auto& mat = materials[r.until('{')];
+        mat.color = {r.channel(),r.channel(),r.channel(),r.channel()};
+        for (int i=0; i<7; ++i) r.number<float>(); // power, specular, emissive
+        if (r.take("TextureFilename")) {
+            r.expect("{"); r.expect("\"");
+            mat.bitmap = r.until('"');
+            if (!mat.bitmap.ends_with(".bmp") ||
+                mat.bitmap.find_first_not_of("abcdefghijklmnopqrstuvwxyz0123456789_.") != std::string::npos)
+                throw std::runtime_error("X: invalid bitmap name");
+            r.expect("}");
+        }
+        r.expect("}");
+    }
+    r.expect("Mesh"); r.expect("{");
+    const auto points = r.points();
+    const auto faces = r.faces();
+    r.expect("MeshMaterialList"); r.expect("{");
+    ModelData model(r.count());
+    std::vector<int> groups(r.count());
+    for (auto& index : groups) index = r.count();
+    for (auto& part : model) {
+        r.expect("{");
+        part = materials.at(r.until('}'));
+    }
+    r.expect("}"); r.expect("MeshNormals"); r.expect("{");
+    const auto normals = r.points();
+    const auto indices = r.faces();
+    r.expect("}"); r.expect("MeshTextureCoords"); r.expect("{");
+    std::vector<Vector2> uv(r.count());
+    for (auto& t : uv) t = {r.number<float>(),r.number<float>()};
+    r.expect("}"); r.expect("}");
+    if (groups.size()!=faces.size() || indices.size()!=faces.size() || uv.size()!=points.size())
+        throw std::runtime_error("X: inconsistent mesh data");
+    for (std::size_t i=0; i<faces.size(); ++i) {
+        auto& vertices = model.at(groups[i]).vertices;
+        const auto& face = faces[i];
+        for (std::size_t j=2; j<face.size(); j+=2) {
+            // Reverse winding along with the Z reflection. Separate hard edges
+            // from smoothed corners using the original per-corner normals.
+            for (auto k : {std::size_t{0},std::min(j+1,face.size()-1),j,j-1}) {
+                auto v = face[k];
+                vertices.push_back({points.at(v),normals.at(indices[i].at(k)),uv.at(v)});
+            }
+        }
+    }
+    return model;
+}
+
+int model_index(Kind kind) {
+    if (kind < Kind::Tokin) return static_cast<int>(kind);
+    for (int i=0; i<21; ++i) if (promotion_of(static_cast<Kind>(i)) == kind) return i;
+    throw std::invalid_argument("No model for piece");
+}
+const char* piece_name(Kind kind) { return labels[static_cast<int>(kind)]; }
+Vector3 center(Square s) {
+    return {0.0075f+(s.x-6.5f)*pitch, surface, -0.0067f+(s.y-6.5f)*pitch};
+}
+
+Assets::Assets(const std::filesystem::path& dir) {
+    for (int i=0; i<23; ++i)
+        models_[i] = read_model(dir / (std::string(names[i])+".X"));
+    for (const auto& model : models_) for (const auto& part : model) {
+        if (part.bitmap.empty() || textures_.contains(part.bitmap)) continue;
+        auto tex = LoadTexture((dir/part.bitmap).string().c_str());
+        if (!tex.id) throw std::runtime_error("Cannot load " + part.bitmap);
+        GenTextureMipmaps(&tex);
+        SetTextureFilter(tex, TEXTURE_FILTER_TRILINEAR);
+        SetTextureWrap(tex, TEXTURE_WRAP_CLAMP);
+        textures_.emplace(part.bitmap,tex);
+    }
+    // Soft contact shadow following the original pentagonal footprint.
+    auto image = GenImageColor(96,96,BLANK);
+    for (int y=0;y<96;++y) for (int x=0;x<96;++x) {
+        float u = std::abs(x-47.5f), v = y-47.5f;
+        float distance = std::max({u-24-v*0.16f, v-28, u*0.31f-v-30});
+        ImageDrawPixel(&image,x,y,ColorAlpha({54,23,4,255},std::clamp(0.32f-distance*0.035f,0.f,0.55f)));
+    }
+    shadow_ = LoadTextureFromImage(image);
+    UnloadImage(image);
+    SetTextureFilter(shadow_,TEXTURE_FILTER_BILINEAR);
+}
+Assets::~Assets() {
+    for (auto& [key,t] : textures_) UnloadTexture(t);
+    UnloadTexture(shadow_);
+}
+
+void Assets::draw(int index, float side, float flip, float light) const {
+    const float c = std::cos(flip*PI), s = std::sin(flip*PI);
+    for (const auto& part : models_[index]) {
+        rlSetTexture(part.bitmap.empty() ? rlGetTextureIdDefault() : textures_.at(part.bitmap).id);
+        rlBegin(RL_QUADS);
+        for (const Vertex& v : part.vertices) {
+            const auto n = v.normal;
+            const float up = n.y*c + n.x*s;
+            const float dot = 0.91f*up + side*(0.27f*n.z - 0.32f*(n.x*c-n.y*s));
+            const float intensity = light*(0.53f+0.47f*std::clamp(dot,0.f,1.f));
+            auto tint = [&](unsigned char x){return static_cast<unsigned char>(x*intensity);};
+            rlColor4ub(tint(part.color.r),tint(part.color.g),tint(part.color.b),part.color.a);
+            rlTexCoord2f(v.uv.x,v.uv.y);
+            rlVertex3f(v.point.x,v.point.y,v.point.z);
+        }
+        rlEnd();
+    }
+    rlSetTexture(0);
+}
+
+void Assets::table() const {
+    for (int i=-2; i<2; ++i) {
+        rlPushMatrix();
+        rlTranslatef((i+0.5f)*3.02f,-0.15f,0);
+        rlRotatef(90,0,1,0);
+        draw(22,1,0,0.76f);
+        rlPopMatrix();
+    }
+    // Fade the board's shadow into the original tatami without baking it into the BMP.
+    for (int i=0; i<24; ++i) {
+        const float size = 2.44f + .032f*i;
+        DrawPlane({.065f,.09f+.002f*i,.055f}, {size,size}, {24,14,5,13});
+    }
+    draw(21);
+}
+
+void Assets::piece(Piece p, Vector3 base, float flip, float lift) const {
+    const int index = model_index(p.kind);
+    const float scale = scales[index], side = p.side == Side::Black ? 1.f : -1.f;
+    rlPushMatrix();
+    rlTranslatef(base.x,base.y+0.001f,base.z);
+    rlRotatef(side < 0 ? 180.f : 0.f,0,1,0);
+    rlScalef(scale,scale,scale);
+    rlPushMatrix();
+    rlTranslatef(0.005f*side,0,0.005f*side);
+    rlSetTexture(shadow_.id);
+    rlBegin(RL_QUADS);
+    rlColor4ub(255,255,255,lift>0.05f?110:240);
+    rlTexCoord2f(0,0); rlVertex3f(-.108f,0,-.108f);
+    rlTexCoord2f(0,1); rlVertex3f(-.108f,0, .108f);
+    rlTexCoord2f(1,1); rlVertex3f( .108f,0, .108f);
+    rlTexCoord2f(1,0); rlVertex3f( .108f,0,-.108f);
+    rlEnd();
+    rlSetTexture(0);
+    rlPopMatrix();
+    // Turn a promoted piece over on its long axis, then rest its sloping face flat.
+    rlTranslatef(0, .002f + .027f*flip + lift,0);
+    rlRotatef(-6.7f*flip,1,0,0);
+    rlRotatef(180*flip,0,0,1);
+    draw(index,side,flip);
+    rlPopMatrix();
+}
+} // namespace gui

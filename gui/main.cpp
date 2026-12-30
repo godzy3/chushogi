@@ -1,0 +1,143 @@
+#include "panel.hpp"
+#include "chushogi/record.hpp"
+#include <rlgl.h>
+#include <chrono>
+#include <fstream>
+#include <stdexcept>
+
+namespace {
+using namespace gui;
+namespace fs = std::filesystem;
+
+void frame(Interface& ui, const Assets& assets, const View& v, const char* output=nullptr) {
+    BeginDrawing();
+    ClearBackground({27,34,35,255});
+    draw_scene(assets,ui.match,v,ui.hover,ui.dragging,ui.inspecting);
+    ui.overlay(v);
+    if (output) {
+        rlDrawRenderBatchActive();
+        auto image = LoadImageFromScreen();
+        bool saved = ExportImage(image,output);
+        UnloadImage(image);
+        if (!saved) throw std::runtime_error("Screenshot export failed");
+    }
+    EndDrawing();
+}
+
+void verify_record(Interface& ui) {
+    // Keep test records separate from the player's files beside the executable.
+    const auto original=ui.folder;
+    const auto id=std::chrono::steady_clock::now().time_since_epoch().count();
+    ui.folder=fs::current_path()/("verify-record-"+std::to_string(id));
+    if (!fs::create_directory(ui.folder)) throw std::runtime_error("Cannot create test directory");
+    const auto board=ui.match.game.board();
+    ui.save();
+    ui.match.replace(Game{});
+    ui.open(Dialog::Load);
+    if (ui.files.size()!=1 || !ui.load(ui.files.front()) || ui.match.game.board()!=board ||
+        ui.match.game.ply()!=7 || !ui.match.game.move_at(6).promote)
+        throw std::runtime_error("GUI record round trip failed");
+    fs::remove(ui.files.front());
+    fs::remove(ui.folder);
+    ui.folder=original;
+    ui.expires=0;
+}
+
+void verify(Interface& ui, const Assets& assets) {
+    if (assets.texture_count()!=47) throw std::runtime_error("Unexpected texture count");
+    for (int mode=0;mode<3;++mode) for (bool reversed : {false,true}) {
+        View view(GetScreenWidth(),GetScreenHeight(),mode,reversed);
+        frame(ui,assets,view);
+        for (int y=1;y<=12;++y) for (int x=1;x<=12;++x) {
+            Square s{x,y};
+            if (view.pick(view.screen(center(s)))!=s) throw std::runtime_error("Camera picking failed");
+        }
+    }
+    auto& m=ui.match;
+    View v(GetScreenWidth(),GetScreenHeight(),0,false);
+    frame(ui,assets,v,"preview.png");
+    m.click({6,10});
+    frame(ui,assets,v,"selected.png");
+    m.cancel();
+    for (auto s : {"4h 4g","4e 4f","4g 4f","1d 1e","4f 4e","1e 1f"}) {
+        if (!m.game.play(parse_move(s).value())) throw std::runtime_error("Invalid opening");
+    }
+    m.click({4,5}); m.click({4,4});
+    if (m.dialog != Dialog::Promote) throw std::runtime_error("Promotion choice missing");
+    frame(ui,assets,v,"choice.png");
+    m.decide(true);
+    verify_record(ui);
+    frame(ui,assets,v,"promoted.png");
+    ui.camera=2;
+    ui.reverse=true;
+    frame(ui,assets,View(v.width,v.height,2,true),"legacy.png");
+    ui.reverse=false;
+    ui.camera=1;
+    Board samples;
+    for (int i=0; i<21; ++i) {
+        Kind kind=static_cast<Kind>(i);
+        Square pos{2+i%10,2+3*(i/10)};
+        samples.place(pos,Piece{Side::Black,kind});
+        if (auto promoted=promotion_of(kind)) {
+            if (model_index(*promoted)!=i) throw std::runtime_error("Wrong promoted model");
+            samples.place({pos.x,pos.y+1},Piece{Side::Black,*promoted});
+        }
+    }
+    m.replace(Game(samples));
+    frame(ui,assets,View(v.width,v.height,1,false),"models.png");
+    ui.open(Dialog::Help);
+    frame(ui,assets,View(v.width,v.height,1,false),"help.png");
+}
+} // namespace
+
+int main(int argc,char** argv) {
+    const bool capture = argc==2 && std::string_view(argv[1])=="--verify";
+    SetConfigFlags(FLAG_MSAA_4X_HINT | FLAG_WINDOW_RESIZABLE | (capture? FLAG_WINDOW_HIDDEN : 0));
+    InitWindow(1280,840,"中将棋  |  CHU SHOGI");
+    if (!IsWindowReady()) return 1;
+    SetWindowMinSize(960,640);
+    SetExitKey(KEY_NULL);
+    const fs::path folder=GetApplicationDirectory();
+    int status = 0;
+    try {
+        Assets assets(folder / "DATA/NORMAL");
+        Interface ui(folder);
+        if (capture) verify(ui,assets);
+        else {
+            const int monitor = GetCurrentMonitor();
+            const int w=GetMonitorWidth(monitor), h=GetMonitorHeight(monitor);
+            if (h<930 || w<1300) {
+                const int height=std::clamp(h-92,640,840);
+                const int width=std::clamp(height*32/21,960,std::max(960,w-32));
+                SetWindowSize(width,height);
+                SetWindowPosition((w-width)/2,std::max(30,(h-height)/2));
+            }
+            SetTargetFPS(60);
+            while (!ui.exit) {
+                if (WindowShouldClose()) {
+                    if (!ui.match.has_record()) break;
+                    ui.open(Dialog::Quit);
+                }
+                if (IsWindowMinimized()) { WaitTime(0.1); PollInputEvents(); continue; }
+                View v(GetScreenWidth(),GetScreenHeight(),ui.camera,ui.reverse);
+                ui.input(v);
+                frame(ui,assets,v);
+            }
+        }
+    } catch (const std::exception& e) {
+        std::ofstream(folder / "chushogi-error.log") << e.what();
+        if (!capture) {
+            SetTargetFPS(30);
+            while (!WindowShouldClose() && !IsKeyPressed(KEY_ESCAPE)) {
+                BeginDrawing();
+                ClearBackground({18,34,42,255});
+                DrawText("Could not open the game",42,60,30,RAYWHITE);
+                DrawText(e.what(),42,124,19,ORANGE);
+                EndDrawing();
+            }
+        }
+        status=2;
+    }
+    CloseWindow();
+    return status;
+}
