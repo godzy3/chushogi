@@ -11,6 +11,7 @@ struct Limits {
     int depth;
     int exchanges;
     std::chrono::milliseconds time;
+    int endgame_depth = 0; // optional deeper cap for sparse positions
 };
 Limits limits(Level level);
 

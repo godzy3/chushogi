@@ -67,6 +67,41 @@ void tactics() {
     CHECK(choose(trap, 2).to != Square{7,6});
 }
 
+void endgame() {
+    // A white tokin in the corner cannot move diagonally backwards.
+    // The approaching king can take it on the next turn even if it runs.
+    Board b;
+    b.place({10,10}, Piece{Black, King});
+    b.place({6,7}, Piece{Black, Tokin});
+    b.place({3,3}, Piece{White, King});
+    b.place({12,12}, Piece{White, Tokin});
+    Game chase(b);
+    const ai::Limits extend{1, 0, 5s, 3};
+    CHECK(ai::search(chase, {1,0,5s}).depth == 1);
+    CHECK(ai::search(Game{}, extend).depth == 1);
+    auto r = ai::search(chase, extend);
+    CHECK(r.depth == 3 && r.move == parse("10j 11k"));
+    CHECK(chase.board() == b && chase.ply() == 0 && chase.play(*r.move));
+    for (Square from : {Square{3,3}, Square{12,12}}) {
+        auto replies = chase.moves_from(from);
+        CHECK(!replies.empty());
+        for (const auto& reply : replies) {
+            auto g = chase;
+            CHECK(g.play(reply) && g.play(choose(g)));
+            CHECK(g.ending() == Ending::MaterialWin && g.winner() == Black);
+        }
+    }
+    // An immediate recapture of the only remaining guard yields a draw.
+    Board bare;
+    bare.place({1,1}, Piece{White, King});
+    bare.place({1,2}, Piece{Black, Gold});
+    bare.place({9,9}, Piece{Black, King});
+    Game save(bare, White);
+    CHECK(save.play(choose(save)) && save.ending() == Ending::BareDraw);
+    CHECK(ai::limits(ai::Level::Normal).endgame_depth == 5);
+    CHECK(ai::limits(ai::Level::Deep).time == 3s);
+}
+
 void history() {
     Board b;
     b.place({3,3}, Piece{Black,Lion});
@@ -195,6 +230,7 @@ void limits() {
 int main() {
     try {
         tactics();
+        endgame();
         history();
         exchanges();
         draw_policy();

@@ -22,6 +22,39 @@ void rejected(Game& g, Move m, MoveError expected) {
     CHECK(g.try_play(m) == expected);
     CHECK(g.board() == before && g.ply() == ply && g.turn() == turn);
     CHECK(std::ranges::count(g.moves_from(m.from), m) == 0);
+    CHECK(std::ranges::count(g.moves_from(m.from, Game::Filter::CapturesOrPromotions), m) == 0);
+}
+
+void tactical_moves() {
+    // Compare the fast path with playing every legal move. Include captures
+    // on the first leg only, double captures, igui, passes and quiet promotions.
+    auto count = [](const Board& b) {
+        int pieces = 0;
+        for (int y = 1; y <= board_size; ++y)
+            for (int x = 1; x <= board_size; ++x)
+                pieces += b.at({x,y}).has_value();
+        return pieces;
+    };
+    auto compare = [&](const Game& game, Square from) {
+        const auto before = count(game.board());
+        std::vector<Move> expected;
+        for (auto move : game.moves_from(from)) {
+            Game next = game;
+            CHECK(next.play(move));
+            if (move.promote || count(next.board()) < before) expected.push_back(move);
+        }
+        CHECK(!expected.empty());
+        CHECK(game.moves_from(from, Game::Filter::CapturesOrPromotions) == expected);
+    };
+    Board b;
+    b.place({6,6}, Piece{Black,Lion});
+    b.place({6,5}, Piece{White,Silver});
+    b.place({7,4}, Piece{White,Gold});
+    compare(Game(b), {6,6});
+    b.place({8,5}, Piece{Black,Bishop});
+    compare(Game(b), {8,5});
+    b.place({7,11}, Piece{White,Pawn});
+    compare(Game(b,White), {7,11});
 }
 
 void promotion() {
@@ -247,6 +280,7 @@ void records() {
 int main() {
     try {
         promotion();
+        tactical_moves();
         lion_protection();
         counter_lion();
         endings();

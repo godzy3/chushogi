@@ -90,7 +90,8 @@ public:
     const Board& board_before(std::size_t index) const { return history_.at(index).before.board; }
     Ending ending() const { return ending_; }
     std::optional<Side> winner() const;
-    std::vector<Move> moves_from(Square from) const;
+    enum class Filter { All, CapturesOrPromotions };
+    std::vector<Move> moves_from(Square from, Filter filter = Filter::All) const;
     MoveError try_play(const Move& move);
     bool play(const Move& move);
     bool resign();

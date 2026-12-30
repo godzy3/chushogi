@@ -241,15 +241,18 @@ MoveError Game::evaluate(const Move& move, Position& next) const {
     return MoveError::None;
 }
 
-std::vector<Move> Game::moves_from(Square from) const {
+std::vector<Move> Game::moves_from(Square from, Filter filter) const {
     if (ending_ != Ending::Ongoing || !from.valid()) return {};
     auto piece = board().at(from);
     if (!piece || piece->side != turn()) return {};
     std::vector<Move> result;
     Position next;
+    const bool all = filter == Filter::All;
     for (auto move : board().moves_from(from)) {
-        if (evaluate(move, next) == MoveError::None) result.push_back(move);
-        if (promotion_of(piece->kind)) {
+        const bool capture = !all && ((move.via && board().at(*move.via)) ||
+                                      (move.to != from && board().at(move.to)));
+        if ((all || capture) && evaluate(move, next) == MoveError::None) result.push_back(move);
+        if (all ? promotion_of(piece->kind).has_value() : can_promote(*piece, move, capture)) {
             move.promote = true;
             if (evaluate(move, next) == MoveError::None) result.push_back(move);
         }

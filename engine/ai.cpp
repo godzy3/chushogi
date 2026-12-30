@@ -13,7 +13,7 @@ Limits limits(Level level) {
     switch (level) {
     case Level::Easy: return {1, 0, 250ms};
     case Level::Deep: return {5, 4, 3000ms};
-    default: return {3, 2, 900ms};
+    default: return {3, 2, 900ms, 5};
     }
 }
 
@@ -69,12 +69,86 @@ int exposure(Kind kind, int defence, std::uint64_t attackers) {
     return std::max(cost / 12, cost - cheapest);
 }
 
+int distance(Square a, Square b) {
+    return std::max(std::abs(a.x - b.x), std::abs(a.y - b.y));
+}
+
+// Encourage supported attacks and restrict the last royal's escape routes.
+// Use direct controls as a heuristic only. Game still decides check and mate.
+struct EndingPieces {
+    struct Unit { Square square; Piece piece; };
+    std::array<Unit, 16> pieces;
+    Square king[2]{};
+    int force[2]{};
+    int count = 0;
+
+    void add(Square square, Piece p) {
+        if (count == int(pieces.size())) return;
+        pieces[count++] = {square,p};
+        const int side = static_cast<int>(p.side);
+        if (royal(p.kind)) king[side] = square;
+        else force[side] += value(p.kind);
+    }
+
+    int activity(int side, const Board& b, const Board::ControlMap& controls) const {
+        const int other = 1 - side;
+        const auto us = king[side], them = king[other];
+        int exits = 0;
+        for (int y = them.y - 1; y <= them.y + 1; ++y) {
+            for (int x = them.x - 1; x <= them.x + 1; ++x) {
+                Square s{x,y};
+                if (!s.valid() || s == them || controls[side][(y-1)*board_size+x-1]) continue;
+                const auto occupied = b.at(s);
+                if (!occupied || static_cast<int>(occupied->side) == side) ++exits;
+            }
+        }
+        const bool ahead = force[side] > force[other] + 75;
+        int score = (8 - exits) * (ahead ? 14 : 7) + std::max(0, 3 - exits) * 22;
+        // The king needs to join the attack even if the promotion zone is far away.
+        if (ahead) score += 8 * (board_size - distance(us,them));
+        int nearest = board_size;
+        for (int i = 0; i < count; ++i) {
+            const auto [s,p] = pieces[i];
+            if (royal(p.kind)) continue;
+            if (static_cast<int>(p.side) != side) {
+                nearest = std::min(nearest, distance(us,s));
+                continue;
+            }
+            // Keep a route back to our king. Losing the last escort can end
+            // the game immediately, even with our own king out of check.
+            const int separation = distance(us,s);
+            const int danger = distance(s,them);
+            score += 7 * (board_size - separation) + (separation == 1 ? 24 : 0);
+            score += (ahead ? 9 : 4) * (board_size - danger);
+            // The opposing king can herd an unguarded short-range piece
+            // into a corner. Count safe exits before it gets trapped.
+            if (danger <= 3 && separation > 1 && value(p.kind) <= 400 &&
+                !controls[side][(s.y-1)*board_size+s.x-1]) {
+                int safe = 0;
+                for (const Move& m : b.moves_from(s)) {
+                    if (!controls[other][(m.to.y-1)*board_size+m.to.x-1] && ++safe == 4) break;
+                }
+                score -= (4 - danger) * (12 + (4 - safe) * 12);
+            }
+            if (p.kind == Kind::Pawn || p.kind == Kind::GoBetween) {
+                const int step = side == 0 ? -1 : 1;
+                const int rank = side == 0 ? s.y : board_size + 1 - s.y;
+                const Square next{s.x,s.y+step};
+                if (rank > 4 && !b.at(next) && !controls[other][(next.y-1)*board_size+next.x-1])
+                    score += 80 / (rank-4);
+            }
+        }
+        return score - 16 * nearest;
+    }
+};
+
 Evaluation evaluate(const Game& game) {
     const Board& board = game.board();
     Board::Attackers attackers;
     const auto controls = board.control_map(&attackers);
     int scores[2]{}, royals[2]{}, worst[2]{};
-    int live = 0, endgame[2]{};
+    int live = 0, endgame[2]{}, royal_risk[2]{};
+    EndingPieces ending;
     bool attacked[2]{};
     const int us = static_cast<int>(game.turn());
     for (int y = 1; y <= board_size; ++y) {
@@ -94,6 +168,7 @@ Evaluation evaluate(const Game& game) {
             const auto kind = p->kind;
             if ((kind == Kind::Pawn || kind == Kind::Lance) && advance == board_size - 1) continue;
             ++live;
+            ending.add({x,y},*p);
             int score = value(kind);
             if (royal(kind)) {
                 ++royals[side];
@@ -115,7 +190,8 @@ Evaluation evaluate(const Game& game) {
                 // A fork is valuable, but most moves cannot cash in every threat at once.
                 const int risk = exposure(kind, defence, attackers[1 - side][index]);
                 score -= risk / 10;
-                worst[side] = std::max(worst[side], risk);
+                if (royal(kind)) royal_risk[side] = std::max(royal_risk[side], risk);
+                else worst[side] = std::max(worst[side], risk);
             }
             scores[side] += score;
         }
@@ -125,11 +201,22 @@ Evaluation evaluate(const Game& game) {
     // Ignoring check is allowed in Chu Shogi. Losing the last royal next turn
     // must outweigh even a large material gain, including at the search horizon.
     if (royals[them] == 1 && attacked[them]) return {win / 2, check};
+    const bool sparse = live < 16 && royals[0] == 1 && royals[1] == 1;
+    for (int s : {0,1}) {
+        if (sparse) {
+            // Do not count an escapable check as a hanging piece.
+            scores[s] += royal_risk[s] / 10;
+            endgame[s] += ending.activity(s, board, controls);
+        } else {
+            worst[s] = std::max(worst[s], royal_risk[s]);
+        }
+    }
     // Fade in endgame terms to avoid a sharp jump after a capture.
     for (int s : {0,1}) scores[s] += endgame[s] * std::clamp(16 - live, 0, 10) / 10;
     scores[them] -= worst[them] * 4 / 5;
     scores[us] -= worst[us] / 8;
-    return {scores[us] - scores[them] - (check ? 100 : 0), check};
+    // A check with an escape is tempo, not the loss of a royal.
+    return {scores[us] - scores[them] - (check ? (sparse ? 40 : 100) : 0), check};
 }
 
 // Draw offers are a playing preference, never an adjudication rule.
@@ -186,11 +273,23 @@ DrawPolicy draw_policy(const Game& game, Side computer) {
 
 // Prefer a fresh continuation over shuffling back and forth when their
 // evaluations are close. This is a root preference, not a repetition rule.
-int return_penalty(const Game& game) {
-    if (game.ending() != Ending::Ongoing) return 0;
+int return_penalty(const Game& game, bool sparse) {
+    const auto ply = game.ply();
+    if (game.ending() != Ending::Ongoing || ply < 2) return 0;
+    const auto last = game.move_at(ply - 1);
+    const auto& before = game.board_before(ply - 1);
+    if (last.promote || (last.via && before.at(*last.via)) ||
+        (last.to != last.from && before.at(last.to))) return 0;
     int cost = 0;
-    for (std::size_t back = 2; back <= 16 && back <= game.ply(); back += 2) {
-        if (game.board_before(game.ply() - back) == game.board()) cost += 35;
+    if (sparse && ply >= 3 && !last.via) {
+        const auto prior = game.move_at(ply - 3);
+        if (last.to == prior.from && last.from == prior.to) cost = 14;
+    }
+    const std::size_t window = sparse ? 32 : 16;
+    for (std::size_t back = 2; back <= window && back <= ply; back += 2) {
+        if (game.board_before(ply - back) == game.board()) cost += sparse ? 45 : 35;
+        if (sparse && back <= 12 && back < ply && game.move_at(ply - 1 - back).to == last.to)
+            cost += 8;
     }
     return cost;
 }
@@ -211,7 +310,12 @@ public:
         auto roots = generate(game, false);
         if (roots.empty() || stop_.stop_requested()) return best;
         best.move = roots.front().move;
-        for (int depth = 1; depth <= limits_.depth && !expired(); ++depth) {
+        int count = 0;
+        for (int y = 1; y <= board_size; ++y)
+            for (int x = 1; x <= board_size; ++x)
+                count += game.board().at({x,y}).has_value();
+        const int cap = count <= 8 ? std::max(limits_.depth, limits_.endgame_depth) : limits_.depth;
+        for (int depth = 1; depth <= cap && !expired(); ++depth) {
             int alpha = -infinity;
             auto chosen = roots.begin();
             for (auto it = roots.begin(); it != roots.end(); ++it) {
@@ -220,7 +324,7 @@ public:
                 // Always get a quick one-ply answer before extending exchanges.
                 int score = -negamax(game, depth - 1, depth == 1 ? 0 : limits_.exchanges,
                                      -infinity, -alpha, 1);
-                if (score > alpha && std::abs(score) < win / 2) score -= return_penalty(game);
+                if (score > alpha && std::abs(score) < win / 2) score -= return_penalty(game, count < 16);
                 game.undo();
                 if (aborted_) break;
                 if (score > alpha) {
@@ -258,6 +362,7 @@ private:
         std::vector<Candidate> moves;
         bool pass = false;
         const auto& board = game.board();
+        const auto filter = tactical ? Game::Filter::CapturesOrPromotions : Game::Filter::All;
         auto gain = [&](Square s) {
             const auto p = board.at(s);
             return !p ? 0 : royal(p->kind) ? 10000 : value(p->kind);
@@ -269,10 +374,9 @@ private:
                 const auto piece = board.at(from);
                 if (!piece || piece->side != game.turn()) continue;
                 const int cost = value(piece->kind);
-                for (const auto& move : game.moves_from(from)) {
+                for (const auto& move : game.moves_from(from, filter)) {
                     const int capture = (move.via ? gain(*move.via) : 0)
                                       + (move.to != from ? gain(move.to) : 0);
-                    if (tactical && !capture && !move.promote) continue;
                     const bool stay = move.to == from && !capture;
                     if (stay && std::exchange(pass, true)) continue;
                     const int bonus = move.promote ? value(*promotion_of(piece->kind)) - cost : 0;
