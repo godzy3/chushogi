@@ -1,0 +1,231 @@
+#include "chushogi/ai.hpp"
+
+#include <algorithm>
+#include <cstdlib>
+#include <iterator>
+#include <utility>
+
+namespace chushogi::ai {
+using namespace std::chrono_literals;
+
+Limits limits(Level level) {
+    switch (level) {
+    case Level::Easy: return {1, 0, 250ms};
+    case Level::Deep: return {5, 4, 3000ms};
+    default: return {3, 2, 900ms};
+    }
+}
+
+bool Opponent::to_move(const Game& game) const {
+    return game.ending() == Ending::Ongoing && game.turn() == side;
+}
+
+bool Opponent::can_undo(const Game& game) const {
+    if (game.ending() == Ending::Resignation || game.ending() == Ending::AgreedDraw) return true;
+    return game.ply() >= start + (game.turn() == side ? 1u : 2u);
+}
+
+bool Opponent::undo(Game& game) const {
+    if (!can_undo(game)) return false;
+    game.undo();
+    if (game.turn() == side && game.ply() > start) game.undo();
+    return true;
+}
+
+namespace {
+using Clock = std::chrono::steady_clock;
+constexpr int win = 1'000'000;
+constexpr int infinity = win + 1;
+
+// Heuristic values in hundredths of a pawn. Royal capture, checkmate and
+// material wins are scored separately, using the rules in Game::adjudicate.
+constexpr int values[] = {
+    100, 135, 250, 310, 365, 330, 360, 515, 510, 280, 365,
+    470, 470, 610, 690, 790, 865, 1420, 2050, 540, 2750,
+    365, 395, 470, 470, 690, 610, 610, 2050, 1420, 680,
+    640, 1030, 1030, 790, 865, 1350, 1430, 2750
+};
+static_assert(std::size(values) == static_cast<int>(Kind::Count));
+int value(Kind kind) { return values[static_cast<int>(kind)]; }
+bool royal(Kind k) { return k == Kind::King || k == Kind::Prince; }
+
+struct Evaluation {
+    int score;
+    bool in_check;
+};
+
+Evaluation evaluate(const Game& game) {
+    const Board& board = game.board();
+    const auto controls = board.control_map();
+    int scores[2]{}, royals[2]{};
+    bool attacked[2]{};
+    const int us = static_cast<int>(game.turn());
+    for (int y = 1; y <= board_size; ++y) {
+        for (int x = 1; x <= board_size; ++x) {
+            const auto index = (y - 1) * board_size + x - 1;
+            const int center = std::min(x - 1, board_size - x) + std::min(y - 1, board_size - y);
+            for (int side : {0,1}) {
+                auto count = controls[side][index];
+                if (count) scores[side] += 2 + center / 3 + std::min(count, 3);
+            }
+            const auto p = board.at({x,y});
+            if (!p) continue;
+            const int side = static_cast<int>(p->side);
+            const int defence = controls[side][index];
+            const int threat = controls[1 - side][index];
+            const int advance = side == 0 ? board_size - y : y - 1;
+            const auto kind = p->kind;
+            if ((kind == Kind::Pawn || kind == Kind::Lance) && advance == board_size - 1) continue;
+            int score = value(kind);
+            if (royal(kind)) {
+                ++royals[side];
+                attacked[side] |= threat > 0;
+                score += std::min(3, defence) * 15 - advance * 5;
+            } else {
+                score += center * (kind == Kind::Lion || kind == Kind::PromotedKirin ? 6 : 2);
+                if (promotion_of(kind)) score += advance * (kind == Kind::Pawn ? 6 : 3);
+            }
+            if (threat) {
+                // An undefended target is particularly costly just before the opponent moves.
+                score -= value(kind) / (defence ? 12 : 3) * (side != us ? 2 : 1);
+            }
+            scores[side] += score;
+        }
+    }
+    const int them = 1 - us;
+    const bool check = royals[us] == 1 && attacked[us];
+    // Ignoring check is allowed in Chu Shogi. Losing the last royal next turn
+    // must outweigh even a large material gain, including at the search horizon.
+    if (royals[them] == 1 && attacked[them]) return {win / 2, check};
+    return {scores[us] - scores[them] - (check ? 100 : 0), check};
+}
+
+struct Candidate {
+    Move move;
+    int priority;
+};
+
+class Search {
+public:
+    Search(Limits limits, std::stop_token stop)
+        : limits_(limits), stop_(stop), deadline_(Clock::now() + limits.time) {}
+
+    Result run(Game& game) {
+        Result best;
+        if (game.ending() != Ending::Ongoing || stop_.stop_requested()) return best;
+        auto roots = generate(game, false);
+        if (roots.empty() || stop_.stop_requested()) return best;
+        best.move = roots.front().move;
+        for (int depth = 1; depth <= limits_.depth && !expired(); ++depth) {
+            int alpha = -infinity;
+            auto chosen = roots.begin();
+            for (auto it = roots.begin(); it != roots.end(); ++it) {
+                if (expired()) break;
+                if (!game.play(it->move)) continue;
+                // Always get a quick one-ply answer before extending exchanges.
+                const int score = -negamax(game, depth - 1, depth == 1 ? 0 : limits_.exchanges,
+                                           -infinity, -alpha, 1);
+                game.undo();
+                if (aborted_) break;
+                if (score > alpha) {
+                    alpha = score;
+                    chosen = it;
+                }
+                if (alpha == win - 1) break;
+            }
+            if (aborted_) break;
+            best.move = chosen->move;
+            best.depth = depth;
+            std::rotate(roots.begin(), chosen, chosen + 1);
+            if (alpha >= win - depth) break;
+        }
+        best.nodes = nodes_;
+        return stop_.stop_requested() ? Result{} : best;
+    }
+
+private:
+    Limits limits_;
+    std::stop_token stop_;
+    Clock::time_point deadline_;
+    bool aborted_ = false;
+    std::uint64_t nodes_ = 0;
+
+    bool expired() {
+        if (stop_.stop_requested() || Clock::now() >= deadline_) aborted_ = true;
+        return aborted_;
+    }
+
+    std::vector<Candidate> generate(const Game& game, bool tactical) const {
+        std::vector<Candidate> moves;
+        bool pass = false;
+        const auto& board = game.board();
+        auto gain = [&](Square s) {
+            const auto p = board.at(s);
+            return !p ? 0 : royal(p->kind) ? 10000 : value(p->kind);
+        };
+        for (int y = 1; y <= board_size; ++y) {
+            if (stop_.stop_requested()) break;
+            for (int x = 1; x <= board_size; ++x) {
+                const Square from{x,y};
+                const auto piece = board.at(from);
+                if (!piece || piece->side != game.turn()) continue;
+                const int cost = value(piece->kind);
+                for (const auto& move : game.moves_from(from)) {
+                    const int capture = (move.via ? gain(*move.via) : 0)
+                                      + (move.to != from ? gain(move.to) : 0);
+                    if (tactical && !capture && !move.promote) continue;
+                    const bool stay = move.to == from && !capture;
+                    if (stay && std::exchange(pass, true)) continue;
+                    const int bonus = move.promote ? value(*promotion_of(piece->kind)) - cost : 0;
+                    const int priority = 16 * (capture + bonus) - (capture ? cost : 0);
+                    moves.push_back({move, stay ? -1 : priority});
+                }
+            }
+        }
+        std::stable_sort(moves.begin(), moves.end(), [](const Candidate& a, const Candidate& b) {
+            return a.priority > b.priority;
+        });
+        return moves;
+    }
+
+    int negamax(Game& game, int depth, int exchanges, int alpha, int beta, int distance) {
+        ++nodes_;
+        if (expired()) return 0;
+        if (game.ending() != Ending::Ongoing) {
+            if (!game.winner()) return 0;
+            return game.winner() == game.turn() ? win - distance : distance - win;
+        }
+        int best = -infinity;
+        bool tactical = false;
+        if (!depth) {
+            auto eval = evaluate(game);
+            if (!exchanges) return eval.score;
+            // Search captures and promotions past the horizon. In check, also
+            // consider quiet escapes and creating a second royal.
+            tactical = !eval.in_check;
+            if (tactical) {
+                best = eval.score;
+                if (best >= beta) return best;
+                alpha = std::max(alpha, best);
+            }
+        }
+        for (auto candidate : generate(game, tactical)) {
+            if (expired()) return 0;
+            if (!game.play(candidate.move)) continue;
+            const int score = -negamax(game, depth ? depth - 1 : 0, depth ? exchanges : exchanges - 1,
+                                       -beta, -alpha, distance + 1);
+            game.undo();
+            if (aborted_) return 0;
+            best = std::max(best, score);
+            alpha = std::max(alpha, best);
+            if (alpha >= beta) break;
+        }
+        return best == -infinity ? evaluate(game).score : best;
+    }
+};
+} // namespace
+
+Result search(Game game, Limits limits, std::stop_token stop) {
+    return Search(limits, stop).run(game);
+}
+} // namespace chushogi::ai

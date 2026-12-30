@@ -1,18 +1,21 @@
 #pragma once
 #include "lan/session.hpp"
+#include "thinking.hpp"
 #include <algorithm>
 #include <utility>
 
 namespace gui {
 using namespace chushogi;
 
-enum class Dialog { None, Promote, Stay, New, Resign, Draw, Help, Load, ConfirmLoad, History, Gallery, Lan, Disconnect, Respond, Lost, Quit };
+enum class Dialog { None, Promote, Stay, New, Resign, Draw, Help, Load, ConfirmLoad, History, Gallery, Computer, Lan, Disconnect, Respond, Lost, Quit };
 
 // Keep a two-step route provisional until every choice has been made.
 // No separate GUI rules: all destinations come from Game::moves_from.
 struct Match {
     Game game;
     lan::Session net{game};
+    std::optional<ai::Opponent> computer;
+    Thinking thinking;
     Dialog dialog = Dialog::None;
     std::optional<Square> selected, via;
     std::vector<Move> choices;
@@ -33,17 +36,41 @@ struct Match {
         choices.clear();
         dialog = Dialog::None;
     }
+    bool computer_turn() const {
+        return computer && computer->to_move(game);
+    }
+    bool can_act() const {
+        return net.can_act() && !computer_turn();
+    }
+    bool can_undo() const {
+        return net.offline() && (computer ? computer->can_undo(game) : has_record());
+    }
+    void stop_computer() {
+        thinking.cancel();
+        computer.reset();
+        cancel();
+    }
+    bool start_computer(Side side, ai::Level level, bool from_here) {
+        if (!net.offline() || (from_here && game.ending()!=Ending::Ongoing)) return false;
+        if (!from_here) replace(Game{});
+        const auto start=computer && computer->side==side ? computer->start : game.ply();
+        stop_computer();
+        computer=ai::Opponent{side,level,start};
+        return true;
+    }
     void replace(Game value) {
         if (!net.offline()) return;
-        cancel();
+        stop_computer();
         animation.reset();
         game = std::move(value);
     }
     void undo() {
-        if (!net.offline()) return;
+        if (!can_undo()) return;
+        thinking.cancel();
         cancel();
         animation.reset();
-        game.undo();
+        if (computer) computer->undo(game);
+        else game.undo();
     }
     void animate(const Board& before, Move move) {
         moving = before.at(move.from).value();
@@ -53,7 +80,24 @@ struct Match {
         animation = move;
         progress = 0;
     }
+    // Delay playback while a dialog is open or the previous move is visible.
+    bool poll_computer() {
+        if (!computer_turn() || !net.offline() || dialog!=Dialog::None) return true;
+        if (!thinking.active()) {
+            thinking.start(game,computer->level);
+        } else if (!animation && thinking.ready()) {
+            const auto move=thinking.take().move;
+            const auto before=game.board();
+            if (!move || !game.play(*move)) {
+                stop_computer();
+                return false;
+            }
+            animate(before,*move);
+        }
+        return true;
+    }
     void commit(Move move) {
+        if (!can_act()) return;
         const auto before=game.board();
         const auto ply=game.ply();
         if (net.offline()) game.play(move);
@@ -79,11 +123,11 @@ struct Match {
         } else if (dialog == Dialog::Stay && yes) commit(*pending);
         else {
             if (yes && dialog == Dialog::New) replace(Game{});
-            if (yes && dialog == Dialog::Resign) {
+            if (yes && dialog == Dialog::Resign && can_act()) {
                 if (net.offline()) game.resign();
                 else net.resign();
             }
-            if (yes && dialog == Dialog::Draw) {
+            if (yes && dialog == Dialog::Draw && !computer) {
                 if (net.offline()) game.agree_draw();
                 else net.offer_draw();
             }
@@ -105,7 +149,7 @@ struct Match {
         return {};
     }
     bool click(Square s) {
-        if (dialog != Dialog::None || !net.can_act() || !s.valid()) return false;
+        if (dialog != Dialog::None || !can_act() || !s.valid()) return false;
         if (selected) {
             if (!via && s == selected) {
                 for (auto m : choices) {

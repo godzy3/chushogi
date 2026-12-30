@@ -89,6 +89,8 @@ void opening() {
     Pair p;
     p.start();
     CHECK(!p.c.click({4,8}) && !p.c.net.resign() && !p.c.net.offer_draw());
+    CHECK(!p.c.start_computer(Side::Black,ai::Level::Easy,true));
+    CHECK(!p.h.start_computer(Side::White,ai::Level::Easy,false));
     CHECK(!p.h.net.play(parse_move("4h 4a").value()));
     p.move("4h 4g");
     p.h.undo();

@@ -26,4 +26,14 @@ accept
 undo
 resign
 load ../bad
+new
+ai white easy
+4h 4g
+undo
+draw
+ai off
+ai black easy
+undo
+ai off
+ai white invalid
 quit

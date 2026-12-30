@@ -1,4 +1,6 @@
 #include "match.hpp"
+#include "chushogi/record.hpp"
+#include <chrono>
 #include <iostream>
 #include <stdexcept>
 #include <string>
@@ -51,6 +53,79 @@ void lion() {
     CHECK(m.game.board().at(via)==b.at(via)); // jump over instead
 }
 
+void computer() {
+    using namespace std::chrono_literals;
+    Match m;
+    auto wait=[&] {
+        auto limit=std::chrono::steady_clock::now()+4s;
+        while (m.computer_turn()) {
+            CHECK(m.poll_computer() && std::chrono::steady_clock::now()<limit);
+            std::this_thread::sleep_for(1ms);
+        }
+    };
+    CHECK(m.start_computer(White, ai::Level::Easy, false));
+    CHECK(!m.can_undo() && m.can_act());
+    CHECK(m.click({4,8}) && m.click({4,7}) && m.animation);
+    CHECK(m.computer_turn() && m.can_undo() && !m.can_act());
+    CHECK(!m.click({4,5}) && m.poll_computer() && m.thinking.active());
+    m.commit(parse_move("4e 4f").value());
+    CHECK(m.game.ply()==1 && m.animation==parse_move("4h 4g"));
+    m.animation.reset();
+    wait();
+    CHECK(m.animation==m.game.move_at(1) && m.game.ply()==2 && m.can_act());
+    m.undo();
+    CHECK(m.game.ply()==0 && !m.animation && !m.thinking.active());
+    m.dialog=Dialog::Resign;
+    m.decide(true);
+    CHECK(m.game.winner()==White);
+    m.undo();
+    CHECK(m.can_act() && m.game.ply()==0);
+
+    CHECK(m.start_computer(Black, ai::Level::Easy, false));
+    CHECK(m.poll_computer() && m.thinking.active());
+    m.dialog=Dialog::Help;
+    CHECK(m.poll_computer() && m.game.ply()==0);
+    m.cancel();
+    wait();
+    CHECK(m.game.turn()==White && m.game.ply()==1 && !m.can_undo());
+    m.undo();
+    CHECK(m.game.ply()==1);
+    CHECK(m.start_computer(Black, ai::Level::Deep, true));
+    m.commit(parse_move("4e 4f").value());
+    CHECK(m.poll_computer() && m.thinking.active());
+    m.undo();
+    CHECK(!m.thinking.active() && m.can_act() && m.game.ply()==1);
+    CHECK(m.start_computer(White, ai::Level::Deep, true));
+    CHECK(m.poll_computer() && m.thinking.active());
+    m.replace(Game{});
+    CHECK(!m.thinking.active() && !m.computer && m.game.ply()==0);
+    CHECK(m.poll_computer() && m.game.ply()==0);
+
+    // Begin at a loaded ply, then take back only the human/AI pair.
+    m.commit(parse_move("4h 4g").value());
+    CHECK(m.start_computer(Black, ai::Level::Easy, true));
+    CHECK(!m.can_undo());
+    m.commit(parse_move("4e 4f").value());
+    m.animation.reset();
+    wait();
+    m.undo();
+    CHECK(m.game.ply()==1 && m.can_act() && !m.can_undo());
+    m.stop_computer();
+    CHECK(!m.computer && m.can_undo());
+
+    Board b;
+    b.place({6,6}, Piece{Black,Lion});
+    b.place({6,5}, Piece{White,Prince});
+    b.place({6,4}, Piece{White,King});
+    b.place({1,12}, Piece{Black,King});
+    m.replace(Game(b));
+    CHECK(m.start_computer(Black, ai::Level::Easy, true));
+    wait();
+    CHECK(m.game.winner()==Black && m.animation==parse_move("6f 6e 6d"));
+    CHECK(m.captured[0] && m.captured[1] && !m.can_act());
+    CHECK(!m.start_computer(White, ai::Level::Easy, true));
+}
+
 void choices() {
     Match m;
     CHECK(!m.has_record());
@@ -85,6 +160,7 @@ int main() {
     try {
         lion();
         choices();
+        computer();
     } catch (const std::exception& e) {
         std::cerr << e.what() << '\n';
         return 1;

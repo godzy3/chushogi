@@ -155,6 +155,20 @@ bool Board::controls_from(Square from, Square target) const {
     return hit;
 }
 
+Board::ControlMap Board::control_map() const {
+    ControlMap map{};
+    for (int y = 1; y <= board_size; ++y) {
+        for (int x = 1; x <= board_size; ++x) {
+            const Square from{x, y};
+            if (auto p = at(from)) {
+                auto& counts = map[static_cast<int>(p->side)];
+                visit_targets(*this, from, *p, [&](Square to) { ++counts[index_of(to)]; });
+            }
+        }
+    }
+    return map;
+}
+
 bool Board::controls(Side side, Square target) const {
     if (!target.valid()) return false;
     for (int y = 1; y <= board_size; ++y) {

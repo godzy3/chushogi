@@ -1,7 +1,7 @@
 add_library(chushogi_assets assets.cpp motion.cpp)
 target_link_libraries(chushogi_assets PUBLIC chushogi_engine raylib)
 target_include_directories(chushogi_assets PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
-add_library(chushogi_ui scene.cpp panel.cpp lan_panel.cpp characters.cpp figures.cpp)
+add_library(chushogi_ui scene.cpp panel.cpp ai_panel.cpp lan_panel.cpp characters.cpp figures.cpp)
 target_link_libraries(chushogi_ui PUBLIC chushogi_assets chushogi_lan)
 add_executable(chushogi main.cpp)
 target_link_libraries(chushogi PRIVATE chushogi_ui)

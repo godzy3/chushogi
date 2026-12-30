@@ -31,11 +31,14 @@ void verify_record(Interface& ui) {
     ui.folder=fs::current_path()/("verify-record-"+std::to_string(id));
     if (!fs::create_directory(ui.folder)) throw std::runtime_error("Cannot create test directory");
     const auto board=ui.match.game.board();
+    const auto ply=ui.match.game.ply();
+    if (!ply) throw std::runtime_error("Expected moves before saving a test game");
+    const auto last=ui.match.game.move_at(ply-1);
     ui.save();
     ui.match.replace(Game{});
     ui.open(Dialog::Load);
     if (ui.files.size()!=1 || !ui.load(ui.files.front()) || ui.match.game.board()!=board ||
-        ui.match.game.ply()!=7 || !ui.match.game.move_at(6).promote)
+        ui.match.game.ply()!=ply || ui.match.game.move_at(ply-1)!=last || ui.match.computer)
         throw std::runtime_error("GUI record round trip failed");
     fs::remove(ui.files.front());
     fs::remove(ui.folder);
@@ -100,6 +103,44 @@ void verify_lan(Interface& host,const Assets& assets) {
     guest.dismiss();
     if (!c.net.offline() || !h.net.offline() || c.game.board()!=h.game.board() || c.game.ply()!=2)
         throw std::runtime_error("LAN game lost on disconnect");
+}
+
+void verify_computer(Interface& ui,const Assets& assets) {
+    auto& m=ui.match;
+    m.replace(Game{});
+    const View v(GetScreenWidth(),GetScreenHeight(),0,false);
+    ui.expires=0;
+    ui.computer_menu();
+    frame(ui,assets,v,"ai.png");
+    ui.start_computer(false);
+    if (ui.reverse || !m.can_act() || !m.click({4,8}) || !m.click({4,7}))
+        throw std::runtime_error("AI opening failed");
+    ui.network_menu();
+    if (m.dialog==Dialog::Lan || !m.computer_turn() || m.can_act())
+        throw std::runtime_error("AI mode conflict");
+    ui.expires=0;
+    m.animation.reset();
+    ui.input(v);
+    if (!m.thinking.active()) throw std::runtime_error("AI worker did not start");
+    frame(ui,assets,v,"ai-thinking.png");
+    const auto limit=std::chrono::steady_clock::now()+std::chrono::seconds(5);
+    while (m.computer_turn()) {
+        if (!m.poll_computer() || std::chrono::steady_clock::now()>limit)
+            throw std::runtime_error("AI reply timeout");
+        WaitTime(.001);
+    }
+    if (!m.can_act() || m.game.ply()!=2 || m.animation!=m.game.move_at(1))
+        throw std::runtime_error("AI reply not animated");
+    m.animation.reset();
+    frame(ui,assets,v,"ai-play.png");
+    verify_record(ui);
+    ui.computer_menu();
+    ui.human=Side::White;
+    ui.start_computer(true);
+    if (!ui.reverse || m.game.ply()!=2 || !m.computer_turn() || !m.poll_computer())
+        throw std::runtime_error("AI resume from record failed");
+    m.stop_computer();
+    if (m.thinking.active() || !m.can_act()) throw std::runtime_error("AI cancellation failed");
 }
 
 void verify(Interface& ui, const Assets& assets) {
@@ -180,6 +221,7 @@ void verify(Interface& ui, const Assets& assets) {
     if (m.dialog != Dialog::Promote) throw std::runtime_error("Promotion choice missing");
     frame(ui,assets,v,"choice.png");
     m.decide(true);
+    if (m.game.ply()!=7 || !m.game.move_at(6).promote) throw std::runtime_error("Promotion failed");
     verify_record(ui);
     frame(ui,assets,v,"promoted.png");
     ui.characters=true;
@@ -213,6 +255,7 @@ void verify(Interface& ui, const Assets& assets) {
     ui.open(Dialog::Help);
     frame(ui,assets,View(v.width,v.height,1,false),"help.png");
     verify_lan(ui,assets);
+    verify_computer(ui,assets);
 }
 } // namespace
 

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(chushogi VERSION 0.6.0 LANGUAGES CXX)
+project(chushogi VERSION 0.7.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_EXTENSIONS OFF)
 option(CHUSHOGI_BUILD_GUI "Build the raylib 3D client" OFF)
@@ -25,7 +25,7 @@ else()
 endif()
 
 # Both clients share the rules without a graphics dependency in the engine.
-add_library(chushogi_engine engine/board.cpp engine/game.cpp engine/record.cpp)
+add_library(chushogi_engine engine/board.cpp engine/game.cpp engine/record.cpp engine/ai.cpp)
 target_compile_features(chushogi_engine PUBLIC cxx_std_20)
 target_include_directories(chushogi_engine PUBLIC engine/include)
 
@@ -43,6 +43,10 @@ if(BUILD_TESTING)
     add_executable(engine_tests tests/engine_tests.cpp)
     target_link_libraries(engine_tests PRIVATE chushogi_engine)
     add_test(NAME engine COMMAND engine_tests)
+    add_executable(ai_tests tests/ai_tests.cpp)
+    target_link_libraries(ai_tests PRIVATE chushogi_engine)
+    add_test(NAME ai COMMAND ai_tests)
+    set_tests_properties(ai PROPERTIES TIMEOUT 30)
     add_executable(rules_tests tests/rules_tests.cpp)
     target_link_libraries(rules_tests PRIVATE chushogi_engine)
     add_test(NAME rules COMMAND rules_tests)

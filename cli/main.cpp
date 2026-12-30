@@ -1,4 +1,5 @@
 #include "chushogi/record.hpp"
+#include "chushogi/ai.hpp"
 
 #include <charconv>
 #include <cstdio>
@@ -133,13 +134,14 @@ bool record_command(Game& game, const std::vector<std::string>& words) {
 }
 
 void help() {
-    std::cout << "Chu Shogi | Phase 2\n"
+    std::cout << "Chu Shogi | Phase 7\n"
                  "  + Black | - White | * promoted piece\n"
                  "  moves 6j       list destinations (via>to for two steps)\n"
                  "  4h 4g          move from to\n"
                  "  from via to    two steps, use from == to to return\n"
                  "  4e 4d+         promote (omit + to decline)\n"
                  "  history | save NAME | load NAME | replay NAME PLY\n"
+                 "  ai black|white [easy|normal|deep] (computer side) | ai off\n"
                  "  resign | draw (then accept or decline)\n"
                  "  board | undo | new | help | quit\n";
 }
@@ -152,6 +154,7 @@ int main(int argc, char** argv) {
         return 2;
     }
     Game game;
+    std::optional<ai::Opponent> computer;
     bool draw_pending = false;
     help();
     display(game, ascii);
@@ -173,8 +176,27 @@ int main(int argc, char** argv) {
             status(game);
             continue;
         }
-        if (cmd == "save" || cmd == "load" || cmd == "replay") {
+        if (cmd == "ai") {
+            if (words.size() == 2 && words[1] == "off") {
+                computer.reset();
+                std::cout << "AI off.\n";
+                continue;
+            }
+            if ((words.size() != 2 && words.size() != 3) || (words[1] != "black" && words[1] != "white") ||
+                (words.size() == 3 && words[2] != "easy" && words[2] != "normal" && words[2] != "deep")) {
+                std::cout << "Usage: ai black|white [easy|normal|deep] | ai off\n";
+                continue;
+            }
+            if (game.ending() != Ending::Ongoing) { status(game); continue; }
+            auto side = words[1] == "black" ? Side::Black : Side::White;
+            auto level = words.size() == 3 ? words[2] : "normal";
+            auto start = computer && computer->side == side ? computer->start : game.ply();
+            computer = ai::Opponent{side, level == "easy" ? ai::Level::Easy :
+                level == "deep" ? ai::Level::Deep : ai::Level::Normal, start};
+            std::cout << "AI plays " << words[1] << " (" << level << ").\n";
+        } else if (cmd == "save" || cmd == "load" || cmd == "replay") {
             if (!record_command(game, words)) continue;
+            computer.reset();
         } else if (words.size() == 1) {
             if (cmd == "help") { help(); continue; }
             if (cmd == "history") {
@@ -185,14 +207,15 @@ int main(int argc, char** argv) {
             }
             if (cmd == "resign") { game.resign(); status(game); continue; }
             if (cmd == "draw") {
+                if (computer) { std::cout << "Draw offers unavailable against AI.\n"; continue; }
                 draw_pending = game.ending() == Ending::Ongoing;
                 if (draw_pending) std::cout << "Opponent: accept or decline?\n";
                 else status(game);
                 continue;
             }
-            if (cmd == "new") game = Game{};
+            if (cmd == "new") { game = Game{}; computer.reset(); }
             else if (cmd == "undo") {
-                if (!game.undo()) { std::cout << "Nothing to undo.\n"; continue; }
+                if (!(computer ? computer->undo(game) : game.undo())) { std::cout << "Nothing to undo.\n"; continue; }
             } else if (cmd != "board") {
                 std::cout << "Unknown command. Type help.\n";
                 continue;
@@ -222,6 +245,16 @@ int main(int argc, char** argv) {
         } else {
             std::cout << "Too many arguments.\n";
             continue;
+        }
+        if (computer && computer->to_move(game)) {
+            auto reply = ai::search(game, ai::limits(computer->level));
+            if (reply.move && game.play(*reply.move)) {
+                std::cout << "AI move " << move_text(*reply.move)
+                          << " (depth " << reply.depth << ", nodes " << reply.nodes << ")\n";
+            } else {
+                computer.reset();
+                std::cout << "No AI move available. AI off.\n";
+            }
         }
         display(game, ascii);
     }

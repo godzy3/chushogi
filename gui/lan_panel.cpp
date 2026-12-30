@@ -40,6 +40,10 @@ void LanForm::input() {
 }
 
 void Interface::network_menu() {
+    if (match.computer) {
+        notify("AI 設定で二人対局に戻してください");
+        return;
+    }
     if (match.net.playing()) {
         open(Dialog::Disconnect);
     } else if (match.net.offline()) {

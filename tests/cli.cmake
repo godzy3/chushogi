@@ -17,7 +17,10 @@ foreach(expected IN ITEMS "Moves (1) 4g" "Invalid move." "Ply 1 | White (-)"
         "Ply 0 | Black (+)" "Nothing to undo." "Invalid square." "Invalid square."
         "Promotion not allowed." "4d 4d+" "+DE*" "Ply 7 | White (-)" "7. 4e 4d+"
         "accept or decline?" "Ply 7 | White (-)" "accept or decline?" "Draw by agreement."
-        "Game over." "Ply 7 | White (-)" "Black wins by resignation." "Invalid record name.")
+        "Game over." "Ply 7 | White (-)" "Black wins by resignation." "Invalid record name."
+        "AI plays white (easy)." "AI move " "Ply 2 | Black (+)" "Ply 0 | Black (+)"
+        "Draw offers unavailable against AI." "AI off." "AI plays black (easy)."
+        "AI move " "Ply 1 | White (-)" "Nothing to undo." "AI off." "Usage: ai ")
     string(FIND "${output}" "${expected}" pos)
     if(pos LESS 0)
         message(FATAL_ERROR "Missing CLI output: ${expected}")

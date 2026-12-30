@@ -63,6 +63,9 @@ public:
     std::vector<Move> moves_from(Square from) const;
     // 味方の占有マスも含む直接の利き。
     bool controls(Side side, Square target) const;
+    // 両陣営の各マスへの利きの数。各駒の移動先を一度ずつ列挙する。
+    using ControlMap = std::array<std::array<int, board_size * board_size>, 2>;
+    ControlMap control_map() const;
     bool controls_from(Square from, Square target) const;
     bool operator==(const Board&) const = default;
 

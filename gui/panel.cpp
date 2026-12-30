@@ -191,6 +191,7 @@ void Interface::input(const View& v) {
     if (m.dialog==Dialog::Lan && m.net.offline()) form.input();
     if (m.dialog != Dialog::None) return;
     if (IsKeyPressed(KEY_N)) {network_menu();return;}
+    if (IsKeyPressed(KEY_A) && m.net.offline()) {computer_menu();return;}
     if (IsKeyPressed(KEY_F1)) {open(Dialog::Help);return;}
     if (IsKeyPressed(KEY_G) && cast) {hover=v.pick(GetMousePosition());open(Dialog::Gallery);return;}
     if (IsKeyPressed(KEY_TAB)) reverse = !reverse;
@@ -199,6 +200,7 @@ void Interface::input(const View& v) {
     if (m.net.offline() && IsKeyPressed(KEY_U)) {m.undo();pressed.reset();dragging=false;}
     if (IsKeyPressed(KEY_S)) save();
     if (m.net.offline() && IsKeyPressed(KEY_L)) {open(Dialog::Load);return;}
+    if (!m.poll_computer()) notify("指し手がなく AI を解除しました");
     const auto cursor = GetMousePosition();
     hover = v.pick(cursor);
     if (IsMouseButtonPressed(MOUSE_RIGHT_BUTTON)) {
@@ -207,7 +209,7 @@ void Interface::input(const View& v) {
         m.cancel();
     }
     inspecting = hover && IsMouseButtonDown(MOUSE_RIGHT_BUTTON);
-    if (inspecting || m.animation || !m.net.can_act()) return;
+    if (inspecting || m.animation || !m.can_act()) return;
     if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON) && cursor.x<v.width-v.panel) {
         if (!hover) { m.cancel(); return; }
         auto p = m.game.board().at(*hover);
@@ -281,7 +283,9 @@ void Interface::overlay(const View& v) {
     if (help && IsMouseButtonPressed(MOUSE_LEFT_BUTTON)) open(Dialog::Help);
     for (int y : {112,185,388,547}) c.stroke(28,float(y),302,float(y),line);
     c.tile(43,149,12,gold,game.turn()==Side::Black);
-    c.text(result(game),66,149,game.ending()==Ending::Ongoing?27.f:20.f);
+    const bool vs_ai=m.computer && game.ending()==Ending::Ongoing;
+    c.text(vs_ai?(m.computer_turn()?"AI 思考中":"あなたの番"):result(game),66,149,
+           game.ending()==Ending::Ongoing?27.f:20.f);
     c.text(std::to_string(game.ply())+" 手",302,149,20,gold,1);
 
     auto square = m.selected ? m.selected : hover;
@@ -295,6 +299,7 @@ void Interface::overlay(const View& v) {
     diagram(c,preview);
     std::string hint="駒を選んで移動先を指定";
     if (game.ending()!=Ending::Ongoing) hint = m.net.playing()?"終局　棋譜を保存できます":"終局　新しい対局を始められます";
+    else if (m.computer_turn()) hint="AI が次の一手を読んでいます";
     else if (m.net.pending()) hint="ホストの確認を待っています";
     else if (m.net.offered()) hint="持将棋の返答を待っています";
     else if (m.net.playing() && !m.net.can_act()) hint="相手の手を待っています";
@@ -321,8 +326,16 @@ void Interface::overlay(const View& v) {
         c.text(m.net.side()==Side::Black?"LAN   先手":"LAN   後手",29,579,19,gold);
         c.text(game.ending()!=Ending::Ongoing?"終局":m.net.can_act()?"自分の番":"待機中",173,579,18,paper,.5f);
         if (c.button("切断",224,560,78,38)) network_menu();
-    } else if (c.button("LAN 対局",28,560,274,38,false,local,gold)) network_menu();
-    if (c.button("待った",28,604,131,38,false,local && m.has_record())) m.undo();
+    } else if (m.computer) {
+        c.text(m.computer->side==Side::Black?"AI 先手":"AI 後手",29,579,19,gold);
+        c.text(m.computer->level==ai::Level::Easy?"入門":m.computer->level==ai::Level::Normal?"標準":"じっくり",
+               153,579,17,subdued,.5f);
+        if (c.button("AI 設定",205,560,97,38)) computer_menu();
+    } else {
+        if (c.button("AI 対局",28,560,131,38,false,local,gold)) computer_menu();
+        if (c.button("LAN 対局",171,560,131,38,false,local,gold)) network_menu();
+    }
+    if (c.button("待った",28,604,131,38,false,m.can_undo())) m.undo();
     if (c.button("新規対局",171,604,131,38,local,local)) open(Dialog::New);
     if (c.button("棋譜保存",28,648,131,38)) save();
     if (c.button("読込",171,648,131,38,false,local)) open(Dialog::Load);
@@ -331,19 +344,21 @@ void Interface::overlay(const View& v) {
         camera=(camera+1)%3;
     if (c.button(characters?"通常駒へ":"キャラへ",28,736,131,38,false,bool(cast),gold)) characters=!characters;
     if (c.button("駒図鑑",171,736,131,38,false,bool(cast),gold)) open(Dialog::Gallery);
-    if (c.button("持将棋",28,780,131,38,false,m.net.can_act())) open(Dialog::Draw);
-    if (c.button("投了",171,780,131,38,false,m.net.can_act(),red)) open(Dialog::Resign);
+    if (c.button("持将棋",28,780,131,38,false,!m.computer && m.can_act())) open(Dialog::Draw);
+    if (c.button("投了",171,780,131,38,false,m.can_act(),red)) open(Dialog::Resign);
 
     if (m.dialog!=Dialog::None) {
         DrawRectangle(0,0,v.width,v.height,{9,19,21,136});
         const auto d = m.dialog;
         const bool list = d==Dialog::Load || d==Dialog::History;
-        const float h = d==Dialog::Gallery?760.f:list?590.f:d==Dialog::Help?616.f:d==Dialog::Lan?466.f:242.f;
+        const float h = d==Dialog::Gallery?760.f:list?590.f:d==Dialog::Help?616.f:d==Dialog::Computer?556.f:d==Dialog::Lan?466.f:242.f;
         // A board press that opened a promotion choice must not also confirm it.
         Canvas box{face,(v.width-500*k)/2,(v.height-h*k)/2,k,dialog_at_press && GetTime()>=accept_after};
         DrawRectangleRounded(box.rect(0,0,500,h),.05f,6,ink);
         DrawRectangleRoundedLinesEx(box.rect(0,0,500,h),.05f,6,k,gold);
-        if (d==Dialog::Lan) {
+        if (d==Dialog::Computer) {
+            computer_panel(box);
+        } else if (d==Dialog::Lan) {
             network_panel(box);
         } else if (d==Dialog::Lost) {
             box.text(m.net.error()==lan::Error::Protocol?"通信内容に誤りがあります":
@@ -437,7 +452,7 @@ void Interface::overlay(const View& v) {
                 "元の升に戻ると居食い。同じ升なら一歩止め。","じっとは選択した駒をもう一度クリック。",
                 "Tab  盤面反転　　 V  視点変更　　 U  待った","C  通常駒・キャラ切替　　 G  駒図鑑",
                 "図鑑は左右で駒、上下で動作を変更。","空白キーで図鑑を一時停止、対局中は早送り。",
-                "N  LAN 対局の設定・切断",
+                "A  AI 対局・設定　　 N  LAN 対局・切断",
                 "S  棋譜保存　　 L  読込　　 Esc  取消・終了"})
                 box.text(message,32,101+j++*37.f,18);
             if (box.button("閉じる",170,545,160,46,true)) m.cancel();
@@ -459,7 +474,7 @@ void Interface::overlay(const View& v) {
             case Dialog::Resign: title="投了しますか？";detail=game.turn()==Side::Black?"先手の負けとなります":"後手の負けとなります";break;
             case Dialog::Quit: title="終了しますか？";detail="未保存の対局は失われます";break;
             case Dialog::ConfirmLoad: title="棋譜を読み込みますか？";detail="未保存の対局は失われます";break;
-            default: title="新しい対局を始めますか？";detail="未保存の対局は失われます";break;
+            default: title=m.computer?"二人対局を始めますか？":"新しい対局を始めますか？";detail="未保存の対局は失われます";break;
             }
             box.text(title,250,52,30,paper,.5f);
             box.text(detail,250,107,21,subdued,.5f);

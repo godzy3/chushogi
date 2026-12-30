@@ -17,6 +17,8 @@ struct Interface {
     Font face{};
     Match match;
     LanForm form;
+    Side human=Side::Black;
+    ai::Level level=ai::Level::Normal;
     std::unique_ptr<Characters> cast;
     bool characters = false;
     Playback playback;
@@ -37,6 +39,9 @@ struct Interface {
     explicit Interface(std::filesystem::path directory);
     ~Interface();
     void input(const View& v);
+    void computer_menu();
+    void computer_panel(const Canvas& box);
+    void start_computer(bool from_here);
     void network_menu();
     void network_tick();
     void network_panel(const Canvas& box);
