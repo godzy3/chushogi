@@ -29,17 +29,21 @@ void lion() {
     CHECK(!m.via && !m.selected && m.game.board()==b);
     CHECK(m.click(from) && m.click(via) && m.click(to));
     CHECK(m.game.move_at(0)==Move{from,to,via} && m.game.ply()==1);
+    CHECK(m.captured[0]==b.at(via) && m.captured[1]==b.at(to));
     m.undo();
     CHECK(m.game.board()==b && !m.animation);
     CHECK(m.click(from) && m.click(via) && m.click(via));
     CHECK(m.game.move_at(0)==Move{from,via}); // stop after first capture
+    CHECK(m.captured[0]==b.at(via) && !m.captured[1]);
     m.undo();
     CHECK(m.click(from) && m.click(via) && m.click(from));
     CHECK(m.game.move_at(0)==Move{from,from,via} && !m.game.board().at(via));
+    CHECK(m.captured[0]==b.at(via) && !m.captured[1]);
     m.undo();
     CHECK(m.click(from) && m.click(from) && m.dialog==Dialog::Stay);
     m.decide(true);
     CHECK(m.game.ply()==1 && m.game.board()==b);
+    CHECK(!m.captured[0] && !m.captured[1]);
     m.undo();
     b.place({5,1},{});
     m.replace(Game(b));

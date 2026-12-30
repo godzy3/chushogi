@@ -15,6 +15,6 @@ struct View {
     void begin() const;
 };
 void draw_scene(const Assets& assets, const Characters* cast, const Match& match, const View& view,
-                std::optional<Square> hover, bool dragging, bool inspecting);
+                std::optional<Square> hover, bool dragging, bool inspecting,float clock);
 void arrows(const Board& board, const View& view, Square target, bool allies_only);
 } // namespace gui

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "chushogi/board.hpp"
+#include "motion.hpp"
 #include <raylib.h>
 #include <array>
 #include <filesystem>
@@ -13,12 +14,13 @@ using namespace chushogi;
 struct Vertex { Vector3 point, normal; Vector2 uv; };
 struct Part {
     Color color;
+    int joint = -1;
     std::string name;
     std::string bitmap;
     std::vector<Vertex> vertices;
 };
 using ModelData = std::vector<Part>;
-ModelData read_model(const std::filesystem::path& path);
+ModelData read_model(const std::filesystem::path& path, Rig* rig=nullptr);
 
 // The 18 promoted states use the backs of the original 21 physical pieces.
 int model_index(Kind kind);

@@ -8,6 +8,8 @@ struct Interface {
     Match match;
     std::unique_ptr<Characters> cast;
     bool characters = false;
+    Playback playback;
+    float motion_time=0;
     float angle = 0;
     int camera = 0;
     bool reverse = false, exit = false;

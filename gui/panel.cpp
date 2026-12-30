@@ -164,6 +164,7 @@ void Interface::open(Dialog d) {
     page = 0;
     if (d==Dialog::Gallery) {
         page=cast->index(piece ? piece->kind : Kind::Pawn);
+        playback={};
         angle=.45f;
     }
     if (d == Dialog::History && match.game.ply()) page = int((match.game.ply()-1)/10);
@@ -211,8 +212,15 @@ bool Interface::load(const fs::path& path) {
 void Interface::input(const View& v) {
     auto& m = match;
     dialog_at_press = m.dialog != Dialog::None;
+    if (characters && !dialog_at_press) motion_time=std::fmod(motion_time+GetFrameTime(),3600.f);
     if (m.animation) {
-        m.progress += GetFrameTime()/(m.animation->via || m.animation->promote ? .39f : .21f);
+        float duration=m.animation->via || m.animation->promote ? .39f : .21f;
+        if (characters) {
+            duration=m.captured[0] || m.captured[1] ? .90f : .56f;
+            if (m.animation->via) duration*=1.36f;
+        }
+        m.progress+=GetFrameTime()/duration;
+        if (!dialog_at_press && IsKeyPressed(KEY_SPACE)) m.progress=1;
         if (m.progress>=1) m.animation.reset();
     }
     hover.reset();
@@ -221,6 +229,10 @@ void Interface::input(const View& v) {
         if (m.dialog != Dialog::None || m.selected) open(Dialog::None);
         else open(Dialog::Quit);
         return;
+    }
+    if (m.dialog==Dialog::Gallery) {
+        const auto& clips=cast->motions(cast->kind(page));
+        if (!clips.empty()) playback.tick(GetFrameTime(),clips.at(playback.index).last);
     }
     if (m.dialog != Dialog::None) return;
     if (IsKeyPressed(KEY_F1)) {open(Dialog::Help);return;}
@@ -361,18 +373,20 @@ void Interface::overlay(const View& v) {
         DrawRectangle(0,0,v.width,v.height,{9,19,21,136});
         const auto d = m.dialog;
         const bool list = d==Dialog::Load || d==Dialog::History;
-        const float h = d==Dialog::Gallery?648.f:list?590.f:d==Dialog::Help?514.f:242.f;
+        const float h = d==Dialog::Gallery?760.f:list?590.f:d==Dialog::Help?588.f:242.f;
         // A board press that opened a promotion choice must not also confirm it.
         Canvas box{face,(v.width-500*k)/2,(v.height-h*k)/2,k,dialog_at_press};
         DrawRectangleRounded(box.rect(0,0,500,h),.05f,6,ink);
         DrawRectangleRoundedLinesEx(box.rect(0,0,500,h),.05f,6,k,gold);
         if (d==Dialog::Gallery) {
             const int n=cast->count();
+            const int previous=page;
             if (box.button("<",24,294,52,54) || IsKeyPressed(KEY_LEFT) || GetMouseWheelMove()>0)
                 page=(page+n-1)%n;
             if (box.button(">",424,294,52,54) || IsKeyPressed(KEY_RIGHT) || GetMouseWheelMove()<0)
                 page=(page+1)%n;
-            if (box.hot(box.rect(77,115,346,400)) && IsMouseButtonDown(MOUSE_LEFT_BUTTON))
+            if (previous!=page) playback={};
+            if (box.hot(box.rect(77,115,346,387)) && IsMouseButtonDown(MOUSE_LEFT_BUTTON))
                 angle+=GetMouseDelta().x/(90*k);
             auto kind=cast->kind(page);
             box.text("駒図鑑",30,44,24,gold);
@@ -382,9 +396,42 @@ void Interface::overlay(const View& v) {
             box.text(piece_name(kind),250,97,36,paper,.5f,4);
             box.circle(250,315,163,raised);
             box.ring(250,315,168,line);
-            cast->exhibit(kind,angle,k);
-            box.text("ドラッグで回転　左右キーで駒を変更",250,539,18,subdued,.5f);
-            if (box.button("閉じる",170,574,160,46,true) || (IsKeyPressed(KEY_G) && dialog_at_press)) m.cancel();
+            const auto& clips=cast->motions(kind);
+            const int count=int(clips.size());
+            Pose pose;
+            if (count) {
+                if (box.button("<",30,519,58,48,false,count>1) || IsKeyPressed(KEY_UP))
+                    playback.cycle(-1,count);
+                if (box.button(">",412,519,58,48,false,count>1) || IsKeyPressed(KEY_DOWN))
+                    playback.cycle(1,count);
+                const auto& clip=clips.at(playback.index);
+                box.text(clip.take.title,250,528,23,gold,.5f);
+                box.text(std::to_string(playback.index+1)+" / "+std::to_string(count)+"    "+clip.take.file,
+                         250,558,15,subdued,.5f);
+                if (clip.last>0) {
+                    if (box.hot(box.rect(25,584,351,32)) && IsMouseButtonDown(MOUSE_LEFT_BUTTON))
+                        playback.seek(((GetMouseX()-box.x)/k-32)*clip.last/338,clip.last);
+                    if (IsKeyPressed(KEY_SPACE)) playback.paused=!playback.paused;
+                    if (IsKeyPressed(KEY_COMMA)) playback.seek(std::floor(playback.frame)-1,clip.last);
+                    if (IsKeyPressed(KEY_PERIOD)) playback.seek(std::floor(playback.frame)+1,clip.last);
+                    const float end=32+338*std::min(1.f,playback.frame/clip.last);
+                    box.stroke(32,600,370,600,line,4);
+                    box.stroke(32,600,end,600,gold,4);
+                    box.circle(end,600,6,gold);
+                    box.text(std::to_string(int(playback.frame))+" / "+std::to_string(int(clip.last)),
+                             470,600,17,paper,1);
+                } else box.text("静止ポーズ",250,600,18,subdued,.5f);
+                if (box.button(playback.paused?"再生":"一時停止",30,686,209,46,false,clip.last>0))
+                    playback.paused=!playback.paused;
+                box.text("上下キーで動作を変更　ドラッグで回転",250,646,17,subdued,.5f);
+                pose={&clip,playback.frame};
+            } else {
+                box.text("基本姿勢",250,551,23,gold,.5f);
+                box.text("ドラッグで回転　左右キーで駒を変更",250,602,18,subdued,.5f);
+            }
+            cast->exhibit(kind,angle,k,pose,{0,-65*k});
+            if (box.button("閉じる",count?261.f:146.f,686,209,46,true) ||
+                (IsKeyPressed(KEY_G) && dialog_at_press)) m.cancel();
         } else if (list) {
             box.text(d==Dialog::Load?"棋譜の読み込み":"対局の棋譜",30,45,27,gold);
             const int count=int(d==Dialog::Load?files.size():game.ply());
@@ -417,9 +464,10 @@ void Interface::overlay(const View& v) {
                 "右ボタン長押しで、その升への利きを表示。","二段移動は一枚目を取った後で行き先を選択。",
                 "元の升に戻ると居食い。同じ升なら一歩止め。","じっとは選択した駒をもう一度クリック。",
                 "Tab  盤面反転　　 V  視点変更　　 U  待った","C  通常駒・キャラ切替　　 G  駒図鑑",
+                "図鑑は左右で駒、上下で動作を変更。","空白キーで図鑑を一時停止、対局中は早送り。",
                 "S  棋譜保存　　 L  読込　　 Esc  取消・終了"})
                 box.text(message,32,101+j++*37.f,18);
-            if (box.button("閉じる",170,441,160,46,true)) m.cancel();
+            if (box.button("閉じる",170,515,160,46,true)) m.cancel();
         } else {
             std::string title,detail,yes="はい",no="いいえ";
             switch (d) {

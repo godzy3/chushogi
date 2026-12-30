@@ -55,35 +55,94 @@ void tile(Square s, Color color, float amount = 0.97f) {
     DrawPlane(point, {pitch*amount,pitch*amount}, color);
 }
 
+float ease(float t) {
+    t=std::clamp(t,0.f,1.f);
+    return t*t*(3-2*t);
+}
+
+// The board uses a shorter, normalized timeline. The gallery plays every
+// original key at 30 fps, including long wind-ups and recovery holds.
+void character_step(const Assets& assets,const Characters& cast,const Match& m,
+                    Vector3 from,Vector3 to,float t,int step) {
+    auto piece=m.moving;
+    auto victim=m.captured[step];
+    const bool finish=!m.animation->via || step==1;
+    const bool promote=finish && m.animation->promote;
+    if (!finish && m.captured[1]) cast.piece(assets,*m.captured[1],center(m.animation->to));
+    const Vector3 delta=Vector3Subtract(to,from);
+    const bool far=std::max(std::abs(delta.x),std::abs(delta.z))>pitch*1.5f;
+    const auto* hit=victim?cast.find(victim->kind,Action::Hit):nullptr;
+    const auto* attack=victim?cast.find(piece.kind,Action::Attack):nullptr;
+    const auto* walk=far?cast.find(piece.kind,Action::Run):nullptr;
+    if (!walk) walk=cast.find(piece.kind,Action::Walk);
+    auto poseAt=[](const Motion* clip,float u) {
+        if (!clip) return Pose{};
+        return Pose{clip,clip->action_frame(u),ease(u*8)*ease((1-u)*8)};
+    };
+    if (victim) {
+        float reaction=(t-.33f)/.43f;
+        float remaining=1-ease((t-.55f)/.2f);
+        if (remaining>0) cast.piece(assets,*victim,to,0,poseAt(hit,reaction),0,remaining);
+    }
+    float travel=ease(t);
+    if (victim) {
+        const float approach=far?1-pitch/Vector3Length(delta):.12f;
+        travel=approach*ease(t/.37f)+(1-approach)*ease((t-.56f)/.44f);
+    }
+    float facing=std::atan2(delta.x,delta.z)-(piece.side==Side::Black?PI:0);
+    float turn=std::remainder(facing,2*PI)*ease(t*6)*ease((1-t)*6);
+    Pose pose=attack?poseAt(attack,t/.87f):poseAt(walk,t);
+    float lift=(pose.motion?.005f:.069f)*std::sin(PI*t);
+    if (promote) {
+        float flip=std::clamp((t-.64f)/.36f,0.f,1.f);
+        lift+=.085f*std::sin(flip*PI);
+        turn+=2*PI*ease(flip);
+        if (flip>=.5f) {
+            piece.kind=promotion_of(piece.kind).value();
+            pose={};
+        }
+    }
+    cast.piece(assets,piece,Vector3Lerp(from,to,travel),lift,pose,turn);
+}
+
 void animate(const Assets& assets, const Characters* cast, const Match& match) {
     const auto move = match.animation.value();
     float t = match.progress;
     auto start = center(move.from), end = center(move.to);
+    const int step=move.via && t>=.5f?1:0;
     if (move.via) {
         if (t < 0.5f) end = center(*move.via);
         else start = center(*move.via);
         t = t < .5f ? t*2 : t*2-1;
     }
-    const float smooth = t*t*(3-2*t);
+    if (cast) {
+        character_step(assets,*cast,match,start,end,t,step);
+        return;
+    }
+    const float smooth = ease(t);
     const float flip = move.promote ? smooth : float(match.moving.kind >= Kind::Tokin);
     auto p=Vector3Lerp(start,end,smooth);
     float lift=(move.promote ? .15f : .09f)*std::sin(t*PI);
-    if (cast) {
-        auto piece=match.moving;
-        if (move.promote && smooth>=.5f) piece.kind=promotion_of(piece.kind).value();
-        cast->piece(assets,piece,p,lift);
-    } else assets.piece(match.moving,p,flip,lift);
+    assets.piece(match.moving,p,flip,lift);
 }
 } // namespace
 
 void draw_scene(const Assets& assets, const Characters* cast, const Match& m, const View& v,
-                std::optional<Square> hover, bool dragging, bool inspecting) {
+                std::optional<Square> hover, bool dragging, bool inspecting,float clock) {
     v.begin();
     if (cast) cast->field();
     else assets.table();
     auto draw=[&](Piece piece,Vector3 point,float lift) {
-        if (cast) cast->piece(assets,piece,point,lift);
-        else assets.piece(piece,point,float(piece.kind>=Kind::Tokin),lift);
+        if (!cast) {
+            assets.piece(piece,point,float(piece.kind>=Kind::Tokin),lift);
+            return;
+        }
+        Pose pose;
+        if (auto idle=cast->find(piece.kind,Action::Idle)) {
+            float offset=std::abs(point.x*53+point.z*19);
+            pose={idle,std::fmod(clock*motion_fps+offset,idle->last+1),lift>0?1.f:.68f};
+        }
+        cast->piece(assets,piece,point,lift,pose);
     };
     const auto& board = m.game.board();
     if (m.game.ply()) {

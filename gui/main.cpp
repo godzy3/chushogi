@@ -12,7 +12,7 @@ namespace fs = std::filesystem;
 void frame(Interface& ui, const Assets& assets, const View& v, const char* output=nullptr) {
     BeginDrawing();
     ClearBackground({27,34,35,255});
-    draw_scene(assets,ui.characters?ui.cast.get():nullptr,ui.match,v,ui.hover,ui.dragging,ui.inspecting);
+    draw_scene(assets,ui.characters?ui.cast.get():nullptr,ui.match,v,ui.hover,ui.dragging,ui.inspecting,ui.motion_time);
     ui.overlay(v);
     if (output) {
         rlDrawRenderBatchActive();
@@ -47,11 +47,14 @@ void verify(Interface& ui, const Assets& assets) {
     if (assets.texture_count()!=47) throw std::runtime_error("Unexpected texture count");
     if (!ui.cast) throw std::runtime_error("Missing characters");
     int generated=0;
+    std::size_t loaded=0;
     for (int i=0;i<ui.cast->count();++i) {
         auto kind=ui.cast->kind(i);
         if (ui.cast->index(kind)!=i) throw std::runtime_error("Duplicate gallery entry");
         generated+=ui.cast->generated(kind);
+        loaded+=ui.cast->motions(kind).size();
     }
+    if (loaded!=catalog().size()) throw std::runtime_error("Incomplete animation collection");
     if (generated!=13 || ui.cast->count()!=30) throw std::runtime_error("Wrong gallery inventory");
     for (int i=0;i<int(Kind::Count);++i) {
         auto kind=static_cast<Kind>(i);
@@ -82,11 +85,31 @@ void verify(Interface& ui, const Assets& assets) {
     m.cancel();
     ui.open(Dialog::Gallery);
     frame(ui,assets,field,"gallery.png");
+    ui.playback={2,15,true};
+    frame(ui,assets,field,"attack.png");
+    ui.page=ui.cast->index(Kind::WhiteHorse);
+    ui.playback={2,8,true};
+    frame(ui,assets,field,"run.png");
+    ui.page=ui.cast->index(Kind::GoBetween);
+    ui.playback={1,11,true};
+    frame(ui,assets,field,"walk.png");
+    ui.playback={};
     ui.page=ui.cast->index(Kind::Lion);
     frame(ui,assets,field,"lion.png");
     ui.page=ui.cast->index(Kind::Phoenix);
     frame(ui,assets,field,"phoenix.png");
     m.cancel();
+    Board duel;
+    duel.place({6,7},Piece{Side::Black,Kind::Pawn});
+    duel.place({6,6},Piece{Side::White,Kind::Pawn});
+    m.replace(Game(duel));
+    if (!m.click({6,7}) || !m.click({6,6}) || !m.animation || !m.captured[0])
+        throw std::runtime_error("Pawn capture playback failed");
+    m.progress=.49f;
+    frame(ui,assets,field,"capture.png");
+    m.undo();
+    if (m.animation || m.game.board()!=duel) throw std::runtime_error("Animation undo failed");
+    m.replace(Game{});
     ui.characters=false;
     m.click({6,10});
     frame(ui,assets,v,"selected.png");

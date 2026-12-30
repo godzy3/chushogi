@@ -18,6 +18,8 @@ struct Match {
     std::optional<Move> pending;
     std::optional<Move> animation;
     Piece moving{};
+    // The engine commits immediately. Retain both victims for visual playback only.
+    std::array<std::optional<Piece>,2> captured{};
     float progress = 1;
 
     bool has_record() const {
@@ -42,6 +44,9 @@ struct Match {
     }
     void commit(Move move) {
         moving = game.board().at(move.from).value();
+        captured={};
+        if (move.via) captured[0]=game.board().at(*move.via);
+        if (move.to!=move.from) captured[move.via?1:0]=game.board().at(move.to);
         if (game.play(move)) {
             animation = move;
             progress = 0;

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(chushogi VERSION 0.4.0 LANGUAGES CXX)
+project(chushogi VERSION 0.5.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_EXTENSIONS OFF)
 option(CHUSHOGI_BUILD_GUI "Build the raylib 3D client" OFF)
@@ -32,11 +32,10 @@ target_include_directories(chushogi_engine PUBLIC engine/include)
 add_executable(chushogi_cli cli/main.cpp)
 target_link_libraries(chushogi_cli PRIVATE chushogi_engine)
 
+include(CTest)
 if(CHUSHOGI_BUILD_GUI)
     add_subdirectory(gui)
 endif()
-
-include(CTest)
 if(BUILD_TESTING)
     add_executable(engine_tests tests/engine_tests.cpp)
     target_link_libraries(engine_tests PRIVATE chushogi_engine)

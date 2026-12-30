@@ -115,7 +115,7 @@ Materials read_materials(Reader& r) {
     return materials;
 }
 
-void read_mesh(Reader& r, const Materials& materials, Matrix world, ModelData& result) {
+void read_mesh(Reader& r, const Materials& materials, Matrix world, ModelData& result, int joint) {
     r.until('{'); // optional mesh name
     auto points = r.points();
     const auto faces = r.faces();
@@ -127,6 +127,7 @@ void read_mesh(Reader& r, const Materials& materials, Matrix world, ModelData& r
     for (auto& part : model) {
         r.expect("{");
         part = materials.at(r.until('}'));
+        part.joint = joint;
     }
     r.expect("}"); r.expect("MeshNormals"); r.expect("{");
     auto normals = r.points();
@@ -161,12 +162,13 @@ void read_mesh(Reader& r, const Materials& materials, Matrix world, ModelData& r
     for (auto& part : model) result.push_back(std::move(part));
 }
 
-void read_nodes(Reader& r, const Materials& materials, Matrix parent, ModelData& result, int depth) {
+void read_nodes(Reader& r, const Materials& materials, Matrix parent, ModelData& result, int depth,
+                Rig* rig, int joint) {
     if (depth>32) throw std::runtime_error("X: too many nested frames");
     while (!r.empty()) {
-        if (r.take("Mesh")) read_mesh(r,materials,parent,result);
+        if (r.take("Mesh")) read_mesh(r,materials,parent,result,joint);
         else if (r.take("Frame")) {
-            r.until('{');
+            auto name=r.until('{');
             r.expect("FrameTransformMatrix"); r.expect("{");
             // Row-vector DirectX matrices, with Z reflected on both sides.
             float m[16];
@@ -174,14 +176,21 @@ void read_nodes(Reader& r, const Materials& materials, Matrix parent, ModelData&
             r.expect("}");
             Matrix local{m[0],m[4],-m[8],m[12], m[1],m[5],-m[9],m[13],
                         -m[2],-m[6],m[10],-m[14], m[3],m[7],-m[11],m[15]};
-            read_nodes(r,materials,MatrixMultiply(local,parent),result,depth+1);
+            Matrix world=MatrixMultiply(local,parent);
+            int child=-1;
+            if (rig) {
+                if (rig->size()>=joint_limit) throw std::runtime_error("X: too many joints");
+                child=int(rig->size());
+                rig->push_back({name,joint,local,MatrixInvert(world)});
+            }
+            read_nodes(r,materials,world,result,depth+1,rig,child);
             r.expect("}");
         } else break;
     }
 }
 } // namespace
 
-ModelData read_model(const std::filesystem::path& path) {
+ModelData read_model(const std::filesystem::path& path, Rig* rig) {
     std::ifstream in(path, std::ios::binary);
     std::string data{std::istreambuf_iterator<char>(in), {}};
     const auto start = data.find("\nMaterial ");
@@ -190,9 +199,78 @@ ModelData read_model(const std::filesystem::path& path) {
     Reader r(std::string_view(data).substr(start));
     const auto materials = read_materials(r);
     ModelData result;
-    read_nodes(r,materials,MatrixIdentity(),result,0);
+    if (rig) rig->clear();
+    read_nodes(r,materials,MatrixIdentity(),result,0,rig,-1);
     if (result.empty() || !r.empty()) throw std::runtime_error("X: unexpected content in "+path.string());
     return result;
+}
+
+Motion read_motion(const std::filesystem::path& directory, Take take,const Rig& rig) {
+    // Use only the AnimationSet. Several CHU exports contain invalid normals
+    // in their duplicate mesh, while the base model and keys are intact.
+    std::ifstream in(directory/take.file,std::ios::binary);
+    std::string data{std::istreambuf_iterator<char>(in),{}};
+    auto pos=data.find("\nAnimationSet ");
+    if (pos==data.npos || !data.starts_with("xof 0302txt "))
+        throw std::runtime_error("X: missing animation set");
+    Reader r(std::string_view(data).substr(pos));
+    r.expect("AnimationSet");
+    r.until('{');
+    Motion motion{take,std::vector<Track>(rig.size())};
+    std::vector<bool> found(rig.size());
+    while (r.take("Animation")) {
+        r.until('{');
+        r.expect("{");
+        auto name=r.until('}');
+        if (auto prefix=name.find("_vrt_");prefix!=name.npos) name.replace(prefix,5,"_cpr_");
+        auto it=std::ranges::find(rig,name,&Joint::name);
+        if (it==rig.end()) throw std::runtime_error("X: unknown joint "+name);
+        const auto index=it-rig.begin();
+        if (found[index]) throw std::runtime_error("X: repeated joint");
+        found[index]=true;
+        auto& track=motion.tracks[index];
+        while (r.take("AnimationKey")) {
+            r.expect("{");
+            int type=r.count(), count=r.count();
+            if (!count || type>2 || (type==0 && !track.rotation.empty()) ||
+                (type==1 && !track.scale.empty()) || (type==2 && !track.translation.empty()))
+                throw std::runtime_error("X: invalid channel");
+            for (int j=0;j<count;++j) {
+                float frame=float(r.count());
+                if (r.count()!=(type==0?4:3)) throw std::runtime_error("X: invalid animation key");
+                motion.last=std::max(motion.last,frame);
+                if (type==0) {
+                    // DirectX retained-mode stores (w,x,y,z) in the inverse
+                    // rotation convention. Conjugate and reflect Z together.
+                    float w=r.number<float>();
+                    auto v=r.point();
+                    Quaternion q{v.x,v.y,v.z,w};
+                    if (QuaternionLength(q)<.001f) throw std::runtime_error("X: invalid rotation");
+                    track.rotation.push_back({frame,QuaternionNormalize(q)});
+                } else if (type==1) {
+                    Vector3 s{r.number<float>(),r.number<float>(),r.number<float>()};
+                    if (std::min({s.x,s.y,s.z})<=0) throw std::runtime_error("X: invalid scale");
+                    track.scale.push_back({frame,s});
+                } else track.translation.push_back({frame,r.point()});
+            }
+            r.expect("}");
+        }
+        // Early HUH_04 contains 27 before 26. HUH_12 repeats frame 30.
+        // Keep the final value for a duplicate timestamp without editing the file.
+        auto order=[]<class T>(std::vector<Key<T>>& keys) {
+            std::ranges::stable_sort(keys,{},&Key<T>::frame);
+            auto first=std::unique(keys.rbegin(),keys.rend(),[](auto a,auto b){return a.frame==b.frame;});
+            keys.erase(keys.begin(),first.base());
+        };
+        order(track.rotation);
+        order(track.scale);
+        order(track.translation);
+        r.expect("}");
+    }
+    r.expect("}");
+    if (!r.empty() || std::ranges::find(found,false)!=found.end())
+        throw std::runtime_error("X: incomplete animation");
+    return motion;
 }
 
 int model_index(Kind kind) {
