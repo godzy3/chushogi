@@ -5,12 +5,13 @@
 #include <cmath>
 
 namespace gui {
-View::View(int w, int h, int mode, bool reverse) : width(w), height(h) {
+View::View(int w, int h, int mode, bool reverse, bool characters) : width(w), height(h) {
     scale = std::min(h / 840.f, w / 1100.f);
     panel = static_cast<int>(330 * scale);
-    const float distance = mode == 2 ? 2.94f : mode == 1 ? 35.f : 6.5f;
-    const float angle = mode == 2 ? 19.75f : mode == 1 ? 0.01f : 15.f;
-    const float span = std::max(2.74f, 2.84f*h/(w-panel)) * (mode == 2 ? 1.04f : 1.f);
+    const bool field=characters && mode==0;
+    const float distance = mode == 2 ? 2.94f : mode == 1 ? 35.f : field ? 9.f : 6.5f;
+    const float angle = mode == 2 ? 19.75f : mode == 1 ? 0.01f : field ? 29.f : 15.f;
+    const float span = std::max(field?2.42f:2.74f, (field?2.64f:2.84f)*h/(w-panel)) * (mode == 2 ? 1.04f : 1.f);
     const float side = reverse ? -1.f : 1.f;
     const float offset = mode == 2 ? .16f : mode == 1 ? 0.f : .057f;
     camera.target = {0,surface,side*offset};
@@ -54,7 +55,7 @@ void tile(Square s, Color color, float amount = 0.97f) {
     DrawPlane(point, {pitch*amount,pitch*amount}, color);
 }
 
-void animate(const Assets& assets, const Match& match) {
+void animate(const Assets& assets, const Characters* cast, const Match& match) {
     const auto move = match.animation.value();
     float t = match.progress;
     auto start = center(move.from), end = center(move.to);
@@ -65,15 +66,25 @@ void animate(const Assets& assets, const Match& match) {
     }
     const float smooth = t*t*(3-2*t);
     const float flip = move.promote ? smooth : float(match.moving.kind >= Kind::Tokin);
-    assets.piece(match.moving,Vector3Lerp(start,end,smooth),flip,
-                 (move.promote ? .15f : .09f)*std::sin(t*PI));
+    auto p=Vector3Lerp(start,end,smooth);
+    float lift=(move.promote ? .15f : .09f)*std::sin(t*PI);
+    if (cast) {
+        auto piece=match.moving;
+        if (move.promote && smooth>=.5f) piece.kind=promotion_of(piece.kind).value();
+        cast->piece(assets,piece,p,lift);
+    } else assets.piece(match.moving,p,flip,lift);
 }
 } // namespace
 
-void draw_scene(const Assets& assets, const Match& m, const View& v,
+void draw_scene(const Assets& assets, const Characters* cast, const Match& m, const View& v,
                 std::optional<Square> hover, bool dragging, bool inspecting) {
     v.begin();
-    assets.table();
+    if (cast) cast->field();
+    else assets.table();
+    auto draw=[&](Piece piece,Vector3 point,float lift) {
+        if (cast) cast->piece(assets,piece,point,lift);
+        else assets.piece(piece,point,float(piece.kind>=Kind::Tokin),lift);
+    };
     const auto& board = m.game.board();
     if (m.game.ply()) {
         auto last = m.game.move_at(m.game.ply()-1);
@@ -92,7 +103,7 @@ void draw_scene(const Assets& assets, const Match& m, const View& v,
                 tile(s,{41,102,87,53});
                 auto p = center(s);
                 p.y += .002f;
-                DrawCylinder(p,.024f,.024f,.001f,24,{15,76,67,235});
+                DrawCylinder(p,.024f,.024f,.001f,24,cast?Color{255,222,128,255}:Color{15,76,67,235});
             }
         }
     }
@@ -103,13 +114,13 @@ void draw_scene(const Assets& assets, const Match& m, const View& v,
         if (!p || (m.animation && m.animation->to == s)) continue;
         if (s == m.selected && (dragging || m.via)) continue;
         if (m.via == s) continue;
-        assets.piece(*p,center(s),float(p->kind >= Kind::Tokin),s == m.selected ? .04f : 0.f);
+        draw(*p,center(s),s == m.selected ? .04f : 0.f);
     }
-    if (m.animation) animate(assets,m);
+    if (m.animation) animate(assets,cast,m);
     else if (m.selected && (dragging || m.via)) {
         auto piece = board.at(*m.selected).value();
         auto p = dragging ? v.unproject(GetMousePosition()) : center(*m.via);
-        assets.piece(piece,p,float(piece.kind >= Kind::Tokin),dragging ? .12f : .04f);
+        draw(piece,p,dragging ? .12f : .04f);
     }
     EndMode3D();
 }

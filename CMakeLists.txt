@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(chushogi VERSION 0.3.0 LANGUAGES CXX)
+project(chushogi VERSION 0.4.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_EXTENSIONS OFF)
 option(CHUSHOGI_BUILD_GUI "Build the raylib 3D client" OFF)

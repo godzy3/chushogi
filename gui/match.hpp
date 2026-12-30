@@ -6,7 +6,7 @@
 namespace gui {
 using namespace chushogi;
 
-enum class Dialog { None, Promote, Stay, New, Resign, Draw, Help, Load, ConfirmLoad, History, Quit };
+enum class Dialog { None, Promote, Stay, New, Resign, Draw, Help, Load, ConfirmLoad, History, Gallery, Quit };
 
 // Keep a two-step route provisional until every choice has been made.
 // No separate GUI rules: all destinations come from Game::moves_from.

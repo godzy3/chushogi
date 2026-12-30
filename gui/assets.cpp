@@ -10,8 +10,7 @@
 
 namespace gui {
 namespace {
-// Only the ASCII LWS2X dialect in DATA/NORMAL: one mesh, named materials,
-// independent normal indices, and UV coordinates indexed by vertex.
+// ASCII LWS2X files in DATA/NORMAL and DATA/CHAR.
 class Reader {
     std::string_view text;
 public:
@@ -19,6 +18,7 @@ public:
     void skip() {
         text.remove_prefix(std::min(text.size(), text.find_first_not_of(" \n\t\r;,")));
     }
+    bool empty() { skip(); return text.empty(); }
     bool take(std::string_view token) {
         skip();
         if (!text.starts_with(token)) return false;
@@ -92,46 +92,58 @@ constexpr const char* labels[] = {
 static_assert(std::size(labels) == static_cast<int>(Kind::Count));
 } // namespace
 
-ModelData read_model(const std::filesystem::path& path) {
-    std::ifstream in(path, std::ios::binary);
-    std::string data{std::istreambuf_iterator<char>(in), {}};
-    const auto start = data.find("\nMaterial ");
-    if (!data.starts_with("xof 0302txt ") || start == data.npos)
-        throw std::runtime_error("Cannot load LWS2X file: " + path.string());
-    Reader r(std::string_view(data).substr(start));
+namespace {
+using Materials = std::map<std::string,Part>;
+Materials read_materials(Reader& r) {
     std::map<std::string,Part> materials;
     while (r.take("Material")) {
-        auto& mat = materials[r.until('{')];
+        const auto name = r.until('{');
+        auto& mat = materials[name];
+        mat.name = name;
         mat.color = {r.channel(),r.channel(),r.channel(),r.channel()};
         for (int i=0; i<7; ++i) r.number<float>(); // power, specular, emissive
         if (r.take("TextureFilename")) {
             r.expect("{"); r.expect("\"");
             mat.bitmap = r.until('"');
-            if (!mat.bitmap.ends_with(".bmp") ||
-                mat.bitmap.find_first_not_of("abcdefghijklmnopqrstuvwxyz0123456789_.") != std::string::npos)
+            if (mat.bitmap!="mou_kawa.PPM" && (!mat.bitmap.ends_with(".bmp") ||
+                mat.bitmap.find_first_not_of("abcdefghijklmnopqrstuvwxyz0123456789_.") != std::string::npos))
                 throw std::runtime_error("X: invalid bitmap name");
             r.expect("}");
         }
         r.expect("}");
     }
-    r.expect("Mesh"); r.expect("{");
-    const auto points = r.points();
+    return materials;
+}
+
+void read_mesh(Reader& r, const Materials& materials, Matrix world, ModelData& result) {
+    r.until('{'); // optional mesh name
+    auto points = r.points();
     const auto faces = r.faces();
     r.expect("MeshMaterialList"); r.expect("{");
     ModelData model(r.count());
     std::vector<int> groups(r.count());
     for (auto& index : groups) index = r.count();
+    if (groups.size()==1 && model.size()==1) groups.resize(faces.size(),groups.front());
     for (auto& part : model) {
         r.expect("{");
         part = materials.at(r.until('}'));
     }
     r.expect("}"); r.expect("MeshNormals"); r.expect("{");
-    const auto normals = r.points();
+    auto normals = r.points();
     const auto indices = r.faces();
-    r.expect("}"); r.expect("MeshTextureCoords"); r.expect("{");
-    std::vector<Vector2> uv(r.count());
-    for (auto& t : uv) t = {r.number<float>(),r.number<float>()};
-    r.expect("}"); r.expect("}");
+    r.expect("}");
+    std::vector<Vector2> uv(points.size());
+    if (r.take("MeshTextureCoords")) {
+        r.expect("{");
+        uv.resize(r.count());
+        for (auto& t : uv) t = {r.number<float>(),r.number<float>()};
+        r.expect("}");
+    }
+    r.expect("}");
+    for (auto& v : points) v=Vector3Transform(v,world);
+    auto normal=MatrixTranspose(MatrixInvert(world));
+    normal.m12=normal.m13=normal.m14=0;
+    for (auto& n : normals) n=Vector3Normalize(Vector3Transform(n,normal));
     if (groups.size()!=faces.size() || indices.size()!=faces.size() || uv.size()!=points.size())
         throw std::runtime_error("X: inconsistent mesh data");
     for (std::size_t i=0; i<faces.size(); ++i) {
@@ -146,7 +158,41 @@ ModelData read_model(const std::filesystem::path& path) {
             }
         }
     }
-    return model;
+    for (auto& part : model) result.push_back(std::move(part));
+}
+
+void read_nodes(Reader& r, const Materials& materials, Matrix parent, ModelData& result, int depth) {
+    if (depth>32) throw std::runtime_error("X: too many nested frames");
+    while (!r.empty()) {
+        if (r.take("Mesh")) read_mesh(r,materials,parent,result);
+        else if (r.take("Frame")) {
+            r.until('{');
+            r.expect("FrameTransformMatrix"); r.expect("{");
+            // Row-vector DirectX matrices, with Z reflected on both sides.
+            float m[16];
+            for (float& v : m) v=r.number<float>();
+            r.expect("}");
+            Matrix local{m[0],m[4],-m[8],m[12], m[1],m[5],-m[9],m[13],
+                        -m[2],-m[6],m[10],-m[14], m[3],m[7],-m[11],m[15]};
+            read_nodes(r,materials,MatrixMultiply(local,parent),result,depth+1);
+            r.expect("}");
+        } else break;
+    }
+}
+} // namespace
+
+ModelData read_model(const std::filesystem::path& path) {
+    std::ifstream in(path, std::ios::binary);
+    std::string data{std::istreambuf_iterator<char>(in), {}};
+    const auto start = data.find("\nMaterial ");
+    if (!data.starts_with("xof 0302txt ") || start == data.npos)
+        throw std::runtime_error("Cannot load LWS2X file: " + path.string());
+    Reader r(std::string_view(data).substr(start));
+    const auto materials = read_materials(r);
+    ModelData result;
+    read_nodes(r,materials,MatrixIdentity(),result,0);
+    if (result.empty() || !r.empty()) throw std::runtime_error("X: unexpected content in "+path.string());
+    return result;
 }
 
 int model_index(Kind kind) {

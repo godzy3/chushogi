@@ -6,6 +6,9 @@ namespace gui {
 struct Interface {
     Font face{};
     Match match;
+    std::unique_ptr<Characters> cast;
+    bool characters = false;
+    float angle = 0;
     int camera = 0;
     bool reverse = false, exit = false;
     std::optional<Square> pressed, hover;

@@ -12,7 +12,7 @@ namespace fs = std::filesystem;
 void frame(Interface& ui, const Assets& assets, const View& v, const char* output=nullptr) {
     BeginDrawing();
     ClearBackground({27,34,35,255});
-    draw_scene(assets,ui.match,v,ui.hover,ui.dragging,ui.inspecting);
+    draw_scene(assets,ui.characters?ui.cast.get():nullptr,ui.match,v,ui.hover,ui.dragging,ui.inspecting);
     ui.overlay(v);
     if (output) {
         rlDrawRenderBatchActive();
@@ -45,8 +45,24 @@ void verify_record(Interface& ui) {
 
 void verify(Interface& ui, const Assets& assets) {
     if (assets.texture_count()!=47) throw std::runtime_error("Unexpected texture count");
-    for (int mode=0;mode<3;++mode) for (bool reversed : {false,true}) {
-        View view(GetScreenWidth(),GetScreenHeight(),mode,reversed);
+    if (!ui.cast) throw std::runtime_error("Missing characters");
+    int generated=0;
+    for (int i=0;i<ui.cast->count();++i) {
+        auto kind=ui.cast->kind(i);
+        if (ui.cast->index(kind)!=i) throw std::runtime_error("Duplicate gallery entry");
+        generated+=ui.cast->generated(kind);
+    }
+    if (generated!=13 || ui.cast->count()!=30) throw std::runtime_error("Wrong gallery inventory");
+    for (int i=0;i<int(Kind::Count);++i) {
+        auto kind=static_cast<Kind>(i);
+        if (!ui.cast->has(kind) || std::string_view(piece_name(ui.cast->kind(ui.cast->index(kind))))!=piece_name(kind))
+            throw std::runtime_error("Wrong character assigned");
+    }
+    for (bool field : {false,true}) for (int mode=0;mode<3;++mode) for (bool reversed : {false,true}) {
+        ui.characters=field;
+        ui.camera=mode;
+        ui.reverse=reversed;
+        View view(GetScreenWidth(),GetScreenHeight(),mode,reversed,field);
         frame(ui,assets,view);
         for (int y=1;y<=12;++y) for (int x=1;x<=12;++x) {
             Square s{x,y};
@@ -54,8 +70,24 @@ void verify(Interface& ui, const Assets& assets) {
         }
     }
     auto& m=ui.match;
+    ui.characters=ui.reverse=false;
+    ui.camera=0;
     View v(GetScreenWidth(),GetScreenHeight(),0,false);
     frame(ui,assets,v,"preview.png");
+    ui.characters=true;
+    View field(v.width,v.height,0,false,true);
+    frame(ui,assets,field,"characters.png");
+    m.click({6,10});
+    frame(ui,assets,field,"character-selected.png");
+    m.cancel();
+    ui.open(Dialog::Gallery);
+    frame(ui,assets,field,"gallery.png");
+    ui.page=ui.cast->index(Kind::Lion);
+    frame(ui,assets,field,"lion.png");
+    ui.page=ui.cast->index(Kind::Phoenix);
+    frame(ui,assets,field,"phoenix.png");
+    m.cancel();
+    ui.characters=false;
     m.click({6,10});
     frame(ui,assets,v,"selected.png");
     m.cancel();
@@ -68,9 +100,15 @@ void verify(Interface& ui, const Assets& assets) {
     m.decide(true);
     verify_record(ui);
     frame(ui,assets,v,"promoted.png");
+    ui.characters=true;
+    frame(ui,assets,field,"character-promoted.png");
+    ui.characters=false;
     ui.camera=2;
     ui.reverse=true;
     frame(ui,assets,View(v.width,v.height,2,true),"legacy.png");
+    ui.characters=true;
+    frame(ui,assets,View(v.width,v.height,2,true,true),"character-reverse.png");
+    ui.characters=false;
     ui.reverse=false;
     ui.camera=1;
     Board samples;
@@ -85,6 +123,11 @@ void verify(Interface& ui, const Assets& assets) {
     }
     m.replace(Game(samples));
     frame(ui,assets,View(v.width,v.height,1,false),"models.png");
+    ui.characters=true;
+    ui.camera=0;
+    frame(ui,assets,View(v.width,v.height,0,false,true),"cast.png");
+    ui.characters=false;
+    ui.camera=1;
     ui.open(Dialog::Help);
     frame(ui,assets,View(v.width,v.height,1,false),"help.png");
 }
@@ -119,7 +162,7 @@ int main(int argc,char** argv) {
                     ui.open(Dialog::Quit);
                 }
                 if (IsWindowMinimized()) { WaitTime(0.1); PollInputEvents(); continue; }
-                View v(GetScreenWidth(),GetScreenHeight(),ui.camera,ui.reverse);
+                View v(GetScreenWidth(),GetScreenHeight(),ui.camera,ui.reverse,ui.characters);
                 ui.input(v);
                 frame(ui,assets,v);
             }

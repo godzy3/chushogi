@@ -13,6 +13,7 @@ using namespace chushogi;
 struct Vertex { Vector3 point, normal; Vector2 uv; };
 struct Part {
     Color color;
+    std::string name;
     std::string bitmap;
     std::vector<Vertex> vertices;
 };
