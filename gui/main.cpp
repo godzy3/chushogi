@@ -133,6 +133,10 @@ void verify_computer(Interface& ui,const Assets& assets) {
         throw std::runtime_error("AI reply not animated");
     m.animation.reset();
     frame(ui,assets,v,"ai-play.png");
+    ui.open(Dialog::Draw);
+    frame(ui,assets,v,"ai-draw.png");
+    m.decide(true);
+    if (!m.can_act() || m.game.ply()!=2) throw std::runtime_error("AI accepted an opening draw");
     verify_record(ui);
     ui.computer_menu();
     ui.human=Side::White;
@@ -141,6 +145,32 @@ void verify_computer(Interface& ui,const Assets& assets) {
         throw std::runtime_error("AI resume from record failed");
     m.stop_computer();
     if (m.thinking.active() || !m.can_act()) throw std::runtime_error("AI cancellation failed");
+
+    Board ending;
+    ending.place({1,12},Piece{Side::Black,Kind::King});
+    ending.place({12,1},Piece{Side::White,Kind::King});
+    ending.place({3,10},Piece{Side::Black,Kind::Gold});
+    ending.place({10,3},Piece{Side::White,Kind::Gold});
+    Game quiet(ending);
+    for (auto line : {"1l 1k","12a 12b","1k 2k","12b 11b","2k 2l","11b 11a",
+                      "2l 1l","11a 12a","1l 2k","12a 11b","2k 2l"})
+        if (!quiet.play(parse_move(line).value())) throw std::runtime_error("Invalid endgame");
+    m.replace(std::move(quiet));
+    ui.human=Side::Black;
+    ui.level=ai::Level::Easy;
+    ui.start_computer(true);
+    ui.expires=0;
+    const auto timeout=GetTime()+3;
+    while (m.computer_turn()) {
+        if (!m.poll_computer() || GetTime()>timeout) throw std::runtime_error("Endgame reply failed");
+        WaitTime(.001);
+    }
+    m.animation.reset();
+    ui.input(v);
+    if (m.dialog!=Dialog::Respond) throw std::runtime_error("Missing AI draw offer");
+    frame(ui,assets,v,"ai-offer.png");
+    ui.dismiss();
+    if (!m.can_act() || m.game.ply()!=12) throw std::runtime_error("Could not decline AI offer");
 }
 
 void verify(Interface& ui, const Assets& assets) {

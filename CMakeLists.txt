@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(chushogi VERSION 0.7.0 LANGUAGES CXX)
+project(chushogi VERSION 0.7.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_EXTENSIONS OFF)
 option(CHUSHOGI_BUILD_GUI "Build the raylib 3D client" OFF)
@@ -31,6 +31,11 @@ target_include_directories(chushogi_engine PUBLIC engine/include)
 
 add_executable(chushogi_cli cli/main.cpp)
 target_link_libraries(chushogi_cli PRIVATE chushogi_engine)
+
+option(CHUSHOGI_BUILD_ARENA "Compare the AI with Phase 7 using local Git history" OFF)
+if(CHUSHOGI_BUILD_ARENA)
+    include(tests/arena.cmake)
+endif()
 
 include(CTest)
 if(CHUSHOGI_BUILD_GUI)

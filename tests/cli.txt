@@ -36,4 +36,15 @@ ai black easy
 undo
 ai off
 ai white invalid
+new
+6j 6h
+7c 6e
+8i 8h
+7d 7e
+9j 4e
+4d 4e
+10k 5f
+ai black
+draw
+undo
 quit

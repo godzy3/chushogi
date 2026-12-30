@@ -201,6 +201,10 @@ void Interface::input(const View& v) {
     if (IsKeyPressed(KEY_S)) save();
     if (m.net.offline() && IsKeyPressed(KEY_L)) {open(Dialog::Load);return;}
     if (!m.poll_computer()) notify("指し手がなく AI を解除しました");
+    if (m.dialog==Dialog::Respond) {
+        accept_after=GetTime()+.3;
+        return;
+    }
     const auto cursor = GetMousePosition();
     hover = v.pick(cursor);
     if (IsMouseButtonPressed(MOUSE_RIGHT_BUTTON)) {
@@ -344,7 +348,7 @@ void Interface::overlay(const View& v) {
         camera=(camera+1)%3;
     if (c.button(characters?"通常駒へ":"キャラへ",28,736,131,38,false,bool(cast),gold)) characters=!characters;
     if (c.button("駒図鑑",171,736,131,38,false,bool(cast),gold)) open(Dialog::Gallery);
-    if (c.button("持将棋",28,780,131,38,false,!m.computer && m.can_act())) open(Dialog::Draw);
+    if (c.button("持将棋",28,780,131,38,false,m.can_act())) open(Dialog::Draw);
     if (c.button("投了",171,780,131,38,false,m.can_act(),red)) open(Dialog::Resign);
 
     if (m.dialog!=Dialog::None) {
@@ -467,9 +471,11 @@ void Interface::overlay(const View& v) {
             }
             case Dialog::Stay: title="じっとしますか？";detail="駒を動かさず相手に手番を渡します";break;
             case Dialog::Draw:
-                title=local?"持将棋にしますか？":"持将棋を提案しますか？";
-                detail="双方の合意で引き分けとなります";yes=local?"合意":"提案する";break;
-            case Dialog::Respond: title="持将棋の提案です";detail="合意すると引き分けになります";yes="合意する";no="断る";break;
+                title=m.computer?"AI に持将棋を提案しますか？":local?"持将棋にしますか？":"持将棋を提案しますか？";
+                detail="双方の合意で引き分けとなります";yes=local && !m.computer?"合意":"提案する";break;
+            case Dialog::Respond:
+                title=m.computer_offer?"AI から持将棋の提案です":"持将棋の提案です";
+                detail="合意すると引き分けになります";yes="合意する";no="断る";break;
             case Dialog::Disconnect: title="LAN 対局を切断しますか？";detail="現在の局面と棋譜を手元に残します";yes="切断する";break;
             case Dialog::Resign: title="投了しますか？";detail=game.turn()==Side::Black?"先手の負けとなります":"後手の負けとなります";break;
             case Dialog::Quit: title="終了しますか？";detail="未保存の対局は失われます";break;
@@ -487,7 +493,11 @@ void Interface::overlay(const View& v) {
                         notify("読み込めない棋譜です");
                     }
                 }
-                else m.decide(true);
+                else {
+                    m.decide(true);
+                    if (d==Dialog::Draw && m.computer)
+                        notify(game.ending()==Ending::AgreedDraw?"AI が持将棋に合意しました":"AI は対局を続けます");
+                }
             }
         }
         if (IsMouseButtonPressed(MOUSE_RIGHT_BUTTON)) dismiss();

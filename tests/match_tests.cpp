@@ -126,6 +126,55 @@ void computer() {
     CHECK(!m.start_computer(White, ai::Level::Easy, true));
 }
 
+void draw_against_computer() {
+    Match m;
+    CHECK(m.start_computer(White,ai::Level::Easy,false));
+    m.dialog=Dialog::Draw;
+    m.decide(true);
+    CHECK(m.can_act() && !m.has_record() && m.game.turn()==Black);
+    Game behind;
+    for (auto line : {"6j 6h","7c 6e","8i 8h","7d 7e","9j 4e","4d 4e","10k 5f"})
+        CHECK(behind.play(parse_move(line).value()));
+    m.replace(behind);
+    CHECK(m.start_computer(Black,ai::Level::Normal,true));
+    m.dialog=Dialog::Draw;
+    m.decide(false);
+    CHECK(m.can_act());
+    m.dialog=Dialog::Draw;
+    m.decide(true);
+    CHECK(m.game.ending()==Ending::AgreedDraw && !m.can_act());
+    m.undo();
+    CHECK(m.game.board()==behind.board() && m.game.ply()==7 && m.can_act());
+
+    Board board;
+    board.place({1,12},Piece{Black,King});
+    board.place({12,1},Piece{White,King});
+    board.place({3,10},Piece{Black,Gold});
+    board.place({10,3},Piece{White,Gold});
+    Game quiet(board);
+    for (auto line : {"1l 1k","12a 12b","1k 2k","12b 11b","2k 2l","11b 11a",
+                      "2l 1l","11a 12a","1l 2k","12a 11b","2k 2l"})
+        CHECK(quiet.play(parse_move(line).value()));
+    for (bool agree : {true,false}) {
+        m.replace(quiet);
+        CHECK(m.start_computer(White,ai::Level::Easy,true));
+        const auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(3);
+        while (m.computer_turn()) {
+            CHECK(m.poll_computer() && std::chrono::steady_clock::now()<deadline);
+            std::this_thread::sleep_for(std::chrono::milliseconds(1));
+        }
+        CHECK(m.animation && m.computer_offer && !m.can_act());
+        CHECK(m.poll_computer() && m.dialog==Dialog::None);
+        m.animation.reset();
+        CHECK(m.poll_computer() && m.dialog==Dialog::Respond && !m.click({2,12}));
+        m.decide(agree);
+        CHECK(m.game.ending()==(agree ? Ending::AgreedDraw : Ending::Ongoing));
+        if (agree) m.undo();
+        CHECK(!m.computer_offer && m.can_act() && m.game.ply()==12);
+        CHECK(!m.computer->offer_after_move(m.game));
+    }
+}
+
 void choices() {
     Match m;
     CHECK(!m.has_record());
@@ -161,6 +210,7 @@ int main() {
         lion();
         choices();
         computer();
+        draw_against_computer();
     } catch (const std::exception& e) {
         std::cerr << e.what() << '\n';
         return 1;

@@ -16,6 +16,7 @@ struct Match {
     lan::Session net{game};
     std::optional<ai::Opponent> computer;
     Thinking thinking;
+    bool computer_offer = false;
     Dialog dialog = Dialog::None;
     std::optional<Square> selected, via;
     std::vector<Move> choices;
@@ -40,7 +41,7 @@ struct Match {
         return computer && computer->to_move(game);
     }
     bool can_act() const {
-        return net.can_act() && !computer_turn();
+        return net.can_act() && !computer_turn() && !computer_offer;
     }
     bool can_undo() const {
         return net.offline() && (computer ? computer->can_undo(game) : has_record());
@@ -48,14 +49,19 @@ struct Match {
     void stop_computer() {
         thinking.cancel();
         computer.reset();
+        computer_offer=false;
         cancel();
     }
     bool start_computer(Side side, ai::Level level, bool from_here) {
         if (!net.offline() || (from_here && game.ending()!=Ending::Ongoing)) return false;
         if (!from_here) replace(Game{});
-        const auto start=computer && computer->side==side ? computer->start : game.ply();
+        ai::Opponent next{side,level,game.ply()};
+        if (computer && computer->side==side) {
+            next.start=computer->start;
+            next.next_offer=computer->next_offer;
+        }
         stop_computer();
-        computer=ai::Opponent{side,level,start};
+        computer=next;
         return true;
     }
     void replace(Game value) {
@@ -66,6 +72,7 @@ struct Match {
     }
     void undo() {
         if (!can_undo()) return;
+        computer_offer=false;
         thinking.cancel();
         cancel();
         animation.reset();
@@ -82,7 +89,9 @@ struct Match {
     }
     // Delay playback while a dialog is open or the previous move is visible.
     bool poll_computer() {
-        if (!computer_turn() || !net.offline() || dialog!=Dialog::None) return true;
+        if (!net.offline() || dialog!=Dialog::None) return true;
+        if (computer_offer && !animation) dialog=Dialog::Respond;
+        if (!computer_turn()) return true;
         if (!thinking.active()) {
             thinking.start(game,computer->level);
         } else if (!animation && thinking.ready()) {
@@ -93,6 +102,7 @@ struct Match {
                 return false;
             }
             animate(before,*move);
+            computer_offer=computer->offer_after_move(game);
         }
         return true;
     }
@@ -127,11 +137,16 @@ struct Match {
                 if (net.offline()) game.resign();
                 else net.resign();
             }
-            if (yes && dialog == Dialog::Draw && !computer) {
-                if (net.offline()) game.agree_draw();
-                else net.offer_draw();
+            if (yes && dialog == Dialog::Draw && can_act()) {
+                if (net.playing()) net.offer_draw();
+                else if (!computer || computer->accepts_draw(game)) game.agree_draw();
             }
-            if (dialog == Dialog::Respond) net.answer(yes);
+            if (dialog == Dialog::Respond) {
+                if (computer_offer) {
+                    computer_offer=false;
+                    if (yes) game.agree_draw();
+                } else net.answer(yes);
+            }
             if ((yes && dialog == Dialog::Disconnect) || dialog == Dialog::Lost || dialog == Dialog::Lan)
                 net.close();
             cancel();

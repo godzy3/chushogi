@@ -168,7 +168,7 @@ int main(int argc, char** argv) {
         if (words.size() == 1 && (cmd == "quit" || cmd == "exit")) break;
         if (draw_pending) {
             if (words.size() != 1 || (cmd != "accept" && cmd != "decline")) {
-                std::cout << "Opponent: accept or decline?\n";
+                std::cout << (computer ? "AI offers a draw. Type accept or decline.\n" : "Opponent: accept or decline?\n");
                 continue;
             }
             draw_pending = false;
@@ -191,8 +191,9 @@ int main(int argc, char** argv) {
             auto side = words[1] == "black" ? Side::Black : Side::White;
             auto level = words.size() == 3 ? words[2] : "normal";
             auto start = computer && computer->side == side ? computer->start : game.ply();
+            const auto next = computer && computer->side == side ? computer->next_offer : 0;
             computer = ai::Opponent{side, level == "easy" ? ai::Level::Easy :
-                level == "deep" ? ai::Level::Deep : ai::Level::Normal, start};
+                level == "deep" ? ai::Level::Deep : ai::Level::Normal, start, next};
             std::cout << "AI plays " << words[1] << " (" << level << ").\n";
         } else if (cmd == "save" || cmd == "load" || cmd == "replay") {
             if (!record_command(game, words)) continue;
@@ -207,7 +208,16 @@ int main(int argc, char** argv) {
             }
             if (cmd == "resign") { game.resign(); status(game); continue; }
             if (cmd == "draw") {
-                if (computer) { std::cout << "Draw offers unavailable against AI.\n"; continue; }
+                if (computer) {
+                    if (game.ending() == Ending::Ongoing) {
+                        if (computer->accepts_draw(game)) {
+                            game.agree_draw();
+                            std::cout << "AI accepts the draw.\n";
+                        } else std::cout << "AI declines the draw.\n";
+                    }
+                    status(game);
+                    continue;
+                }
                 draw_pending = game.ending() == Ending::Ongoing;
                 if (draw_pending) std::cout << "Opponent: accept or decline?\n";
                 else status(game);
@@ -249,6 +259,7 @@ int main(int argc, char** argv) {
         if (computer && computer->to_move(game)) {
             auto reply = ai::search(game, ai::limits(computer->level));
             if (reply.move && game.play(*reply.move)) {
+                draw_pending = computer->offer_after_move(game);
                 std::cout << "AI move " << move_text(*reply.move)
                           << " (depth " << reply.depth << ", nodes " << reply.nodes << ")\n";
             } else {
@@ -257,5 +268,6 @@ int main(int argc, char** argv) {
             }
         }
         display(game, ascii);
+        if (draw_pending) std::cout << "AI offers a draw. Type accept or decline.\n";
     }
 }

@@ -155,14 +155,21 @@ bool Board::controls_from(Square from, Square target) const {
     return hit;
 }
 
-Board::ControlMap Board::control_map() const {
+Board::ControlMap Board::control_map(Attackers* kinds) const {
+    static_assert(static_cast<int>(Kind::Count) <= 64);
     ControlMap map{};
+    if (kinds) *kinds = {};
     for (int y = 1; y <= board_size; ++y) {
         for (int x = 1; x <= board_size; ++x) {
             const Square from{x, y};
             if (auto p = at(from)) {
-                auto& counts = map[static_cast<int>(p->side)];
-                visit_targets(*this, from, *p, [&](Square to) { ++counts[index_of(to)]; });
+                const int side = static_cast<int>(p->side);
+                const auto bit = std::uint64_t{1} << static_cast<int>(p->kind);
+                visit_targets(*this, from, *p, [&](Square to) {
+                    const auto i = index_of(to);
+                    ++map[side][i];
+                    if (kinds) (*kinds)[side][i] |= bit;
+                });
             }
         }
     }

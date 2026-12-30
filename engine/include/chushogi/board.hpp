@@ -2,6 +2,7 @@
 
 #include <array>
 #include <cstddef>
+#include <cstdint>
 #include <optional>
 #include <vector>
 
@@ -65,7 +66,9 @@ public:
     bool controls(Side side, Square target) const;
     // 両陣営の各マスへの利きの数。各駒の移動先を一度ずつ列挙する。
     using ControlMap = std::array<std::array<int, board_size * board_size>, 2>;
-    ControlMap control_map() const;
+    // Optional bit set of attacking kinds per square, collected in the same pass.
+    using Attackers = std::array<std::array<std::uint64_t, board_size * board_size>, 2>;
+    ControlMap control_map(Attackers* kinds = nullptr) const;
     bool controls_from(Square from, Square target) const;
     bool operator==(const Board&) const = default;
 
@@ -84,6 +87,7 @@ public:
     std::size_t ply() const { return history_.size(); }
     bool standard_start() const;
     Move move_at(std::size_t index) const { return history_.at(index).move; }
+    const Board& board_before(std::size_t index) const { return history_.at(index).before.board; }
     Ending ending() const { return ending_; }
     std::optional<Side> winner() const;
     std::vector<Move> moves_from(Square from) const;

@@ -28,7 +28,10 @@ struct Opponent {
     Side side;
     Level level;
     std::size_t start; // Never undo past the point where the computer took over.
+    std::size_t next_offer = 0; // Earliest ply for another unsolicited draw offer.
     bool to_move(const Game& game) const;
+    bool accepts_draw(const Game& game) const;
+    bool offer_after_move(const Game& game);
     bool can_undo(const Game& game) const;
     bool undo(Game& game) const;
 };
