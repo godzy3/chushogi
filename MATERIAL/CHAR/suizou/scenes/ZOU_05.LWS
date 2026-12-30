@@ -1,0 +1,525 @@
+LWSC
+1
+
+FirstFrame 1
+LastFrame 16
+FrameStep 1
+PreviewFirstFrame 1
+PreviewLastFrame 16
+PreviewFrameStep 1
+FramesPerSecond 30.000000
+
+LoadObject ..\object\suizou_all.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  0 0 -4.190952e-009 0 0 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 3
+BoneFalloffType 3
+AddBone
+BoneName se1_Bone
+ShowBone 1 7
+BoneActive 1
+BoneRestPosition 0.000000 0.363000 0.000000
+BoneRestDirection 0.000000 12.000000 0.000000
+BoneRestLength 0.310000
+ScaleBoneStrength 0
+BoneStrength 1.000000
+BoneMotion (unnamed)
+  9
+  5
+  0 0.363 0 0 12 0 1 1 1
+  0 0 0 0 0
+  0 0.3270001 0 0 8.099999 0 1 1 1
+  4 0 0 0 0
+  0 0.363 0 0 12 0 1 1 1
+  8 0 0 0 0
+  0 0.336 0 0 8.7 0 1 1 1
+  12 0 0 0 0
+  0 0.363 0 0 12 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 45
+AddBone
+BoneName se2_Bone
+ShowBone 1 7
+BoneActive 1
+BoneRestPosition 0.000000 0.000000 -0.002000
+BoneRestDirection 179.999993 15.600000 0.000000
+BoneRestLength 0.106000
+ScaleBoneStrength 0
+BoneStrength 1.000000
+BoneMotion (unnamed)
+  9
+  5
+  0 0 -0.002000084 180 15.6 0 1 1 1
+  0 0 0 0 0
+  0 0 -0.002000084 180 -5.999998 0 1 1 1
+  4 0 0 0 0
+  0 0 -0.002000084 180 15.6 0 1 1 1
+  8 0 0 0 0
+  0 0 -0.002000084 180 -7.5 0 1 1 1
+  12 0 0 0 0
+  0 0 -0.002000084 180 15.6 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 43
+ParentObject 1
+AddBone
+BoneName kao_Bone
+ShowBone 1 7
+BoneActive 1
+BoneRestPosition 0.000000 0.000000 0.106000
+BoneRestDirection 0.000000 16.800003 0.000000
+BoneRestLength 0.106000
+ScaleBoneStrength 0
+BoneStrength 1.000000
+BoneMotion (unnamed)
+  9
+  6
+  0 0 0.1059999 0 16.8 0 1 1 1
+  0 0 0 0 0
+  0 0 0.1059999 0 28.19999 0 1 1 1
+  2 0 0 0 0
+  0 0 0.1059999 0 34.7619 0 1 1 1
+  4 0 0 0 0
+  0 0 0.1059999 0 31.8 0 1 1 1
+  8 0 0 0 0
+  0 0 0.1059999 0 33.97817 0 1 1 1
+  12 0 0 0 0
+  0 0 0.1059999 0 16.8 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 43
+ParentObject 2
+AddBone
+BoneName hana2_Bone
+ShowBone 1 7
+BoneActive 1
+BoneRestPosition 0.000000 0.000000 0.106000
+BoneRestDirection 0.000000 30.900008 0.000000
+BoneRestLength 0.106000
+ScaleBoneStrength 0
+BoneStrength 1.000000
+BoneMotion (unnamed)
+  9
+  5
+  0 0 0.1059999 0 30.90001 0 1 1 1
+  0 0 0 0 0
+  0 0 0.1059999 0 36 0 1 1 1
+  4 0 0 0 0
+  0 0 0.1059999 0 30.90001 0 1 1 1
+  8 0 0 0 0
+  0 0 0.1059999 0 45.47501 0 1 1 1
+  12 0 0 0 0
+  0 0 0.1059999 0 30.90001 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 43
+ParentObject 3
+AddBone
+BoneName hana3_Bone
+ShowBone 1 7
+BoneActive 1
+BoneRestPosition 0.000000 0.000000 0.106000
+BoneRestDirection 0.000000 28.500001 0.000000
+BoneRestLength 0.106000
+ScaleBoneStrength 0
+BoneStrength 1.000000
+BoneMotion (unnamed)
+  9
+  7
+  0 0 0.1059999 0 28.5 0 1 1 1
+  0 0 0 0 0
+  0 0 0.1059999 0 32.6625 0 1 1 1
+  2 0 0 0 0
+  0 0 0.1059999 0 18.52344 0 1 1 1
+  3 0 0 0 0
+  0 0 0.1059999 0 25.8 0 1 1 1
+  4 0 0 0 0
+  0 0 0.1059999 0 43.2 0 1 1 1
+  8 0 0 0 0
+  0 0 0.1059999 0 14.81249 0 1 1 1
+  12 0 0 0 0
+  0 0 0.1059999 0 28.5 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 43
+ParentObject 4
+AddBone
+BoneName hana4_Bone
+ShowBone 1 7
+BoneActive 1
+BoneRestPosition 0.000000 0.000000 0.106000
+BoneRestDirection 0.000000 10.799999 0.000000
+BoneRestLength 0.106000
+ScaleBoneStrength 0
+BoneStrength 1.000000
+BoneMotion (unnamed)
+  9
+  9
+  0 0 0.1059999 0 10.8 0 1 1 1
+  0 0 0 0 0
+  0 0 0.1059999 0 21.07499 0 1 1 1
+  2 0 0 0 0
+  0 0 0.1059999 0 12.62812 0 1 1 1
+  3 0 0 0 0
+  0 0 0.1059999 0 -15 0 1 1 1
+  4 0 0 0 0
+  0 0 0.1059999 0 8.635939 0 1 1 0.7600002
+  6 0 0 0 0
+  0 0 0.1059999 0 22.51947 0 1 1 0.678
+  7 0 0 0 0
+  0 0 0.1059999 0 28.8 0 1 1 0.568
+  8 0 0 0 0
+  0 0 0.1059999 0 -6.099998 0 1 1 1
+  12 0 0 0 0
+  0 0 0.1059999 0 10.8 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 235
+ParentObject 5
+AddBone
+BoneName o1_Bone
+ShowBone 1 7
+BoneActive 1
+BoneRestPosition 0.000000 0.000000 0.304000
+BoneRestDirection 0.000000 54.299998 0.000000
+BoneRestLength 0.070000
+ScaleBoneStrength 0
+BoneStrength 1.000000
+BoneMotion (unnamed)
+  9
+  5
+  0 0 0.3039999 0 54.3 0 1 1 1
+  0 0 0 0 0
+  0 0 0.3039999 11.7 24.9 0 1 1 1
+  4 0 0 0 0
+  0 0 0.3039999 0 54.3 0 1 1 1
+  8 0 0 0 0
+  0 0 0.3039999 -12.6 33.6 0 1 1 1
+  12 0 0 0 0
+  0 0 0.3039999 0 54.3 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 53
+ParentObject 1
+AddBone
+BoneName o2_Bone
+ShowBone 1 7
+BoneActive 1
+BoneRestPosition 0.000000 0.000000 0.070000
+BoneRestDirection 0.000000 22.800012 0.000000
+BoneRestLength 0.100000
+ScaleBoneStrength 0
+BoneStrength 1.000000
+BoneMotion (unnamed)
+  9
+  5
+  0 0 0.06999995 0 22.80001 0 1 1 1
+  0 0 0 0 0
+  0 0 0.06999995 9.899999 -2.399993 0 1 1 1
+  4 0 0 0 0
+  0 0 0.06999995 0 22.80001 0 1 1 1
+  8 0 0 0 0
+  0 0 0.06999995 -9.6 0.6000098 0 1 1 1
+  12 0 0 0 0
+  0 0 0.06999995 0 22.80001 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 53
+ParentObject 7
+AddBone
+BoneName maeasi_l_Bone
+ShowBone 1 7
+BoneActive 1
+BoneRestPosition 0.048000 -0.147000 -0.011000
+BoneRestDirection 0.000000 85.199985 0.000000
+BoneRestLength 0.106000
+ScaleBoneStrength 0
+BoneStrength 1.000000
+BoneMotion (unnamed)
+  9
+  7
+  0.04800002 -0.1470001 -0.01099997 0 85.19998 0 1 1 1
+  0 0 0 0 0
+  0.04800002 -0.1470001 -0.01099997 0 94.23749 0 1 1 1
+  2 0 0 0 0
+  0.04800002 -0.1470001 -0.01099997 0 114.6 0 1 1 1
+  4 0 0 0 0
+  0.04800002 -0.1470001 -0.01099997 0 85.19998 0 1 1 1
+  8 0 0 0 0
+  0.04800002 -0.1470001 -0.01099997 0 78.82498 0 1 1 1
+  10 0 0 0 0
+  0.04800002 -0.1470001 -0.01099997 0 68.69999 0 1 1 1
+  12 0 0 0 0
+  0.04800002 -0.1470001 -0.01099997 0 85.19998 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 46
+ParentObject 1
+AddBone
+BoneName maeasi_l_Bone
+ShowBone 1 7
+BoneActive 1
+BoneRestPosition 0.000000 0.000000 0.106000
+BoneRestDirection 0.000000 -6.899999 0.000000
+BoneRestLength 0.130000
+ScaleBoneStrength 0
+BoneStrength 1.000000
+BoneMotion (unnamed)
+  9
+  7
+  0 0 0.106 0 -6.899999 0 1 1 1
+  0 0 0 0 0
+  0 0 0.106 0 -11.325 0 1.06 1.06 0.7720002
+  2 0 0 0 0
+  0 0 0.106 0 -25.5 0 1 1 0.8140004
+  4 0 0 0 0
+  0 0 0.106 0 -6.899999 0 1 1 1
+  8 0 0 0 0
+  0 0 0.106 0 -23.79375 0 1 1 0.8916249
+  10 0 0 0 0
+  0 0 0.106 0 -39 0 1 1 0.8320001
+  12 0 0 0 0
+  0 0 0.106 0 -6.899999 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 233
+ParentObject 9
+AddBone
+BoneName usiroasi_l_Bone
+ShowBone 1 7
+BoneActive 1
+BoneRestPosition 0.060000 -0.114000 0.256000
+BoneRestDirection 0.000000 78.299985 0.000000
+BoneRestLength 0.118000
+ScaleBoneStrength 0
+BoneStrength 1.000000
+BoneMotion (unnamed)
+  9
+  6
+  0.06 -0.114 0.2560001 0 78.29999 0 1 1 1
+  0 0 0 0 0
+  0.06 -0.114 0.2560001 0 131.5875 0 1 1 1
+  2 0 0 0 0
+  0.06 -0.114 0.2560001 0 129 0 1 1 1
+  4 0 0 0 0
+  0.06 -0.114 0.2560001 0 78.29999 0 1 1 1
+  8 0 0 0 0
+  0.06 -0.114 0.2560001 0 37.5 0 1 1 1
+  12 0 0 0 0
+  0.06 -0.114 0.2560001 0 78.29999 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 45
+ParentObject 1
+AddBone
+BoneName usiroasi_l_Bone
+ShowBone 1 7
+BoneActive 1
+BoneRestPosition 0.000000 0.000000 0.106000
+BoneRestDirection 0.000000 0.000000 0.000000
+BoneRestLength 0.100000
+ScaleBoneStrength 0
+BoneStrength 1.000000
+BoneMotion (unnamed)
+  9
+  6
+  0 3.72529e-009 0.1060001 0 0 0 1 1 1
+  0 0 0 0 0
+  0 3.72529e-009 0.1060001 0 -26.5125 0 1 1 1
+  2 0 0 0 0
+  0 3.72529e-009 0.1060001 0 -47.7 0 1 1 1
+  4 0 0 0 0
+  0 3.72529e-009 0.1060001 0 0 0 1 1 1
+  8 0 0 0 0
+  0 3.72529e-009 0.1060001 0 -42.3 0 1 1 1
+  12 0 0 0 0
+  0 3.72529e-009 0.1060001 0 0 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 43
+ParentObject 11
+AddBone
+BoneName maeasi_r_Bone
+ShowBone 1 7
+BoneActive 1
+BoneRestPosition -0.048000 -0.147000 -0.008000
+BoneRestDirection 0.000000 87.000000 0.000000
+BoneRestLength 0.106000
+ScaleBoneStrength 0
+BoneStrength 1.000000
+BoneMotion (unnamed)
+  9
+  7
+  -0.048 -0.147 -0.007999956 0 87 0 1 1 1
+  0 0 0 0 0
+  -0.048 -0.147 -0.007999956 0 83.77499 0 1 1 1
+  2 0 0 0 0
+  -0.048 -0.147 -0.007999956 0 74.69998 0 1 1 1
+  4 0 0 0 0
+  -0.048 -0.147 -0.007999956 0 87 0 1 1 1
+  8 0 0 0 0
+  -0.048 -0.147 -0.007999956 0 101.6625 0 1 1 1
+  10 0 0 0 0
+  -0.048 -0.147 -0.007999956 0 111.9 0 1 1 1
+  12 0 0 0 0
+  -0.048 -0.147 -0.007999956 0 87 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 46
+ParentObject 1
+AddBone
+BoneName maeasi_r_Bone
+ShowBone 1 7
+BoneActive 1
+BoneRestPosition 0.000000 0.000000 0.106000
+BoneRestDirection 0.000000 -9.600002 0.000000
+BoneRestLength 0.124000
+ScaleBoneStrength 0
+BoneStrength 1.000000
+BoneMotion (unnamed)
+  9
+  6
+  0 0 0.106 0 -9.600001 0 1 1 1
+  0 0 0 0 0
+  0 0 0.106 0 -15.1875 0 1 1 0.7360001
+  2 0 0 0 0
+  0 0 0.106 0 -36.29999 0 1 1 0.8020001
+  4 0 0 0 0
+  0 0 0.106 0 -9.600001 0 1 1 1
+  8 0 0 0 0
+  0 0 0.106 0 -33.3 0 1 1 0.874
+  12 0 0 0 0
+  0 0 0.106 0 -9.600001 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 238
+ParentObject 13
+AddBone
+BoneName usiroasi_r_Bone
+ShowBone 1 7
+BoneActive 1
+BoneRestPosition -0.063000 -0.114000 0.253000
+BoneRestDirection 0.000000 77.099989 0.000000
+BoneRestLength 0.118000
+ScaleBoneStrength 0
+BoneStrength 1.000000
+BoneMotion (unnamed)
+  9
+  6
+  -0.063 -0.114 0.2530001 0 77.09999 0 1 1 1
+  0 0 0 0 0
+  -0.063 -0.114 0.2530001 0 44.39999 0 1 1 1
+  4 0 0 0 0
+  -0.063 -0.114 0.2530001 0 77.09999 0 1 1 1
+  8 0 0 0 0
+  -0.063 -0.114 0.2530001 0 122.8875 0 1 1 1
+  10 0 0 0 0
+  -0.063 -0.114 0.2530001 0 112.2 0 1 1 1
+  12 0 0 0 0
+  -0.063 -0.114 0.2530001 0 77.09999 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 46
+ParentObject 1
+AddBone
+BoneName usiroasi_r_Bone
+ShowBone 1 7
+BoneActive 1
+BoneRestPosition 0.000000 0.000000 0.118000
+BoneRestDirection 0.000000 0.000000 0.000000
+BoneRestLength 0.094000
+ScaleBoneStrength 0
+BoneStrength 1.000000
+BoneMotion (unnamed)
+  9
+  6
+  0 0 0.118 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0 0.118 0 -40.8 0 1 1 1
+  4 0 0 0 0
+  0 0 0.118 0 0 0 1 1 1
+  8 0 0 0 0
+  0 0 0.118 0 -7.125001 0 1 1 1
+  10 0 0 0 0
+  0 0 0.118 0 -39.6 0 1 1 1
+  12 0 0 0 0
+  0 0 0.118 0 0 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 46
+ParentObject 15
+ShadowOptions 7
+
+AmbientColor 255 255 255
+AmbIntensity 0.250000
+
+AddLight
+LightName Light
+ShowLight 1 7
+LightMotion (unnamed)
+  9
+  1
+  -2 2 -2 45 35 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1
+LightColor 255 255 255
+LgtIntensity 1.000000
+LightType 0
+ShadowType 1
+
+ShowCamera 1 7
+CameraMotion (unnamed)
+  9
+  1
+  0 0.2289231 -1.598897 0 0 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1
+ZoomFactor 3.200000
+Resolution 1
+PixelAspectRatio 2
+SegmentMemory 2200000
+Antialiasing 0
+AdaptiveSampling 1
+AdaptiveThreshold 16
+FilmSize 2
+FieldRendering 0
+MotionBlur 0
+DepthOfField 0
+
+SolidBackdrop 0
+BackdropColor 0 0 0
+ZenithColor 0 40 80
+SkyColor 120 180 240
+GroundColor 60 92 33
+NadirColor 100 80 60
+FogType 0
+DitherIntensity 1
+AnimatedDither 0
+
+RenderMode 2
+RayTraceEffects 0
+ClipRayColors 0
+DataOverlayLabel  
+SaveAnimationName ..\suizou_wlk.avi
+AnimationType 2
+EndPlugin
+FullSceneParamEval 0
+
+ViewMode 4
+ViewAimpoint 0.000000 0.000000 0.000000
+ViewDirection 0.300197 -0.314159 0.000000
+ViewZoomFactor 4.000000
+GridNumber 40
+GridSize 0.200000
+ShowMotionPath 1
+ShowBGImage 0
+ShowFogRadius 0
+ShowRedraw 0
+ShowSafeAreas 0
+ShowFieldChart 0

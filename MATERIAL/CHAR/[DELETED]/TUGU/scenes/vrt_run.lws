@@ -1,0 +1,604 @@
+LWSC
+1
+
+FirstFrame 24
+LastFrame 24
+FrameStep 1
+PreviewFirstFrame 1
+PreviewLastFrame 16
+PreviewFrameStep 1
+FramesPerSecond 30.000000
+
+LoadObject OBJECTS\copper\vrt_arml.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  9
+  0.016 0.195 0.0343 0 50 8 1 1 1
+  0 0 0 0 0
+  0.016 0.195 0.0343 0 50 8 1 1 1
+  4 0 0 0 0
+  0.016 0.195 0.0343 0 50 8 1 1 1
+  8 0 0 0 0
+  0.016 0.195 0.0343 0 50 8 1 1 1
+  12 0 0 0 0
+  0.016 0.195 0.0343 0 50 8 1 1 1
+  16 0 0 0 0
+  0.016 0.195 0.0343 0 40 8 1 1 1
+  20 0 0 0 0
+  0.016 0.195 0.0343 0 40 8 1 1 1
+  24 0 0 0 0
+  0.016 0.195 0.0343 0 40 8 1 1 1
+  28 0 0 0 0
+  0.016 0.195 0.0343 0 40 8 1 1 1
+  32 0 0 0 0
+EndBehavior 1
+LockedChannels 1536
+PivotPoint 0.016 0.195 0.0343
+ParentObject 3
+ShadowOptions 7
+
+LoadObject OBJECTS\copper\vrt_armr.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  9
+  -0.016 0.195 0.0343 0 50 -8 1 1 1
+  0 0 0 0 0
+  -0.016 0.195 0.0343 0 60 -8 1 1 1
+  4 0 0 0 0
+  -0.016 0.195 0.0343 0 50 -8 1 1 1
+  8 0 0 0 0
+  -0.016 0.195 0.0343 0 60 -8 1 1 1
+  12 0 0 0 0
+  -0.016 0.195 0.0343 0 50 -8 1 1 1
+  16 0 0 0 0
+  -0.016 0.195 0.0343 0 40 -8 1 1 1
+  20 0 0 0 0
+  -0.016 0.195 0.0343 0 40 -8 1 1 1
+  24 0 0 0 0
+  -0.016 0.195 0.0343 0 40 -8 1 1 1
+  28 0 0 0 0
+  -0.016 0.195 0.0343 0 40 -8 1 1 1
+  32 0 0 0 0
+EndBehavior 1
+LockedChannels 1541
+PivotPoint -0.016 0.195 0.0343
+ParentObject 3
+ShadowOptions 7
+
+LoadObject OBJECTS\copper\vrt_bdy.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  9
+  0 0.161 0.033 -5 -12 0 1 1 1
+  0 0 0 0 0
+  0 0.161 0.033 5 -20 0 1 1 1
+  4 0 0 0 0
+  0 0.161 0.033 -5 -12 0 1 1 1
+  8 0 0 0 0
+  0 0.161 0.033 5 -20 0 1 1 1
+  12 0 0 0 0
+  0 0.161 0.033 -5 -12 0 1 1 1
+  16 0 0 0 0
+  0 0.161 0.033 0 -15 0 1 1 1
+  20 0 0 0 0
+  0 0.161 0.033 0 -15 0 1 1 1
+  24 0 0 0 0
+  0 0.161 0.033 0 -15 0 1 1 1
+  28 0 0 0 0
+  0 0.161 0.033 0 -15 0 1 1 1
+  32 0 0 0 0
+EndBehavior 1
+LockedChannels 512
+PivotPoint 0 0.161 0.033
+ParentObject 18
+ShadowOptions 7
+
+LoadObject OBJECTS\copper\vrt_fotl.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  9
+  0.009 0.0141 0.036 0 -40 -10 1 1 1
+  0 0 0 0 0
+  0.009 0.0141 0.036 0 -20 -10 1 1 1
+  4 0 0 0 0
+  0.009 0.0141 0.036 0 -40 -10 1 1 1
+  8 0 0 0 0
+  0.009 0.0141 0.036 0 -20 -10 1 1 1
+  12 0 0 0 0
+  0.009 0.0141 0.036 0 -40 -10 1 1 1
+  16 0 0 0 0
+  0.009 0.0141 0.036 0 -20 -10 1 1 1
+  20 0 0 0 0
+  0.009 0.0141 0.036 0 -40 -10 1 1 1
+  24 0 0 0 0
+  0.009 0.0141 0.036 0 -20 -10 1 1 1
+  28 0 0 0 0
+  0.009 0.0141 0.036 0 -40 -10 1 1 1
+  32 0 0 0 0
+EndBehavior 1
+LockedChannels 40
+PivotPoint 0.009 0.0141 0.036
+ParentObject 10
+ShadowOptions 7
+
+LoadObject OBJECTS\copper\vrt_fotr.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  9
+  -0.009 0.0141 0.036 0 -20 5 1 1 1
+  0 0 0 0 0
+  -0.009 0.0141 0.036 0 -20 5 1 1 1
+  4 0 0 0 0
+  -0.009 0.0141 0.036 0 -20 5 1 1 1
+  8 0 0 0 0
+  -0.009 0.0141 0.036 0 -20 5 1 1 1
+  12 0 0 0 0
+  -0.009 0.0141 0.036 0 -20 5 1 1 1
+  16 0 0 0 0
+  -0.009 0.0141 0.036 0 -20 5 1 1 1
+  20 0 0 0 0
+  -0.009 0.0141 0.036 0 -20 5 1 1 1
+  24 0 0 0 0
+  -0.009 0.0141 0.036 0 -20 5 1 1 1
+  28 0 0 0 0
+  -0.009 0.0141 0.036 0 -20 5 1 1 1
+  32 0 0 0 0
+EndBehavior 1
+LockedChannels 1536
+PivotPoint -0.009 0.0141 0.036
+ParentObject 11
+ShadowOptions 7
+
+LoadObject OBJECTS\copper\vrt_hed.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  9
+  0 0.216 0.036 0 10 0 1 1 1
+  0 0 0 0 0
+  0 0.216 0.036 0 10 0 1 1 1
+  4 0 0 0 0
+  0 0.216 0.036 0 10 0 1 1 1
+  8 0 0 0 0
+  0 0.216 0.036 0 10 0 1 1 1
+  12 0 0 0 0
+  0 0.216 0.036 0 10 0 1 1 1
+  16 0 0 0 0
+  0 0.216 0.036 0 10 0 1 1 1
+  20 0 0 0 0
+  0 0.216 0.036 0 10 0 1 1 1
+  24 0 0 0 0
+  0 0.216 0.036 0 10 0 1 1 1
+  28 0 0 0 0
+  0 0.216 0.036 0 10 0 1 1 1
+  32 0 0 0 0
+EndBehavior 1
+LockedChannels 512
+PivotPoint 0 0.216 0.036
+ParentObject 3
+ShadowOptions 7
+
+LoadObject OBJECTS\copper\vrt_hndl.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  9
+  0.022 0.1312 0.0344 67.20002 0 47.6 1 1 1
+  0 0 0 0 0
+  0.022 0.1312 0.0344 67.20002 0 47.6 1 1 1
+  4 0 0 0 0
+  0.022 0.1312 0.0344 67.20002 0 47.6 1 1 1
+  8 0 0 0 0
+  0.022 0.1312 0.0344 67.20002 0 47.6 1 1 1
+  12 0 0 0 0
+  0.022 0.1312 0.0344 67.20002 0 47.6 1 1 1
+  16 0 0 0 0
+  0.022 0.1312 0.0344 67.20002 0 47.6 1 1 1
+  20 0 0 0 0
+  0.022 0.1312 0.0344 67.20002 0 47.6 1 1 1
+  24 0 0 0 0
+  0.022 0.1312 0.0344 67.20002 0 47.6 1 1 1
+  28 0 0 0 0
+  0.022 0.1312 0.0344 67.20002 0 47.6 1 1 1
+  32 0 0 0 0
+EndBehavior 1
+LockedChannels 16
+PivotPoint 0.022 0.1312 0.0344
+ParentObject 16
+ShadowOptions 7
+
+LoadObject OBJECTS\copper\vrt_hndr.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  9
+  -0.022 0.1312 0.0344 0 0 0 1 1 1
+  0 0 0 0 0
+  -0.022 0.1312 0.0344 0 0 0 1 1 1
+  4 0 0 0 0
+  -0.022 0.1312 0.0344 0 0 0 1 1 1
+  8 0 0 0 0
+  -0.022 0.1312 0.0344 0 0 0 1 1 1
+  12 0 0 0 0
+  -0.022 0.1312 0.0344 0 0 0 1 1 1
+  16 0 0 0 0
+  -0.022 0.1312 0.0344 0 0 0 1 1 1
+  20 0 0 0 0
+  -0.022 0.1312 0.0344 0 0 0 1 1 1
+  24 0 0 0 0
+  -0.022 0.1312 0.0344 0 0 0 1 1 1
+  28 0 0 0 0
+  -0.022 0.1312 0.0344 0 0 0 1 1 1
+  32 0 0 0 0
+EndBehavior 1
+LockedChannels 1536
+PivotPoint -0.022 0.1312 0.0344
+ParentObject 17
+ShadowOptions 7
+
+LoadObject OBJECTS\copper\vrt_ken.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  9
+  -0.021 0.12 0.034 0 0 0 1 1 1
+  0 0 0 0 0
+  -0.021 0.12 0.034 0 0 0 1 1 1
+  4 0 0 0 0
+  -0.021 0.12 0.034 0 0 0 1 1 1
+  8 0 0 0 0
+  -0.021 0.12 0.034 0 0 0 1 1 1
+  12 0 0 0 0
+  -0.021 0.12 0.034 0 0 0 1 1 1
+  16 0 0 0 0
+  -0.021 0.12 0.034 0 0 0 1 1 1
+  20 0 0 0 0
+  -0.021 0.12 0.034 0 0 0 1 1 1
+  24 0 0 0 0
+  -0.021 0.12 0.034 0 0 0 1 1 1
+  28 0 0 0 0
+  -0.021 0.12 0.034 0 0 0 1 1 1
+  32 0 0 0 0
+EndBehavior 1
+LockedChannels 1536
+PivotPoint -0.021 0.12 0.034
+ParentObject 8
+ShadowOptions 7
+
+LoadObject OBJECTS\copper\vrt_legl.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  9
+  0.009 0.07 0.035 0 -120 0 1 1 1
+  0 0 0 0 0
+  0.009 0.07 0.035 0 -43 0 1 1 1
+  4 0 0 0 0
+  0.009 0.07 0.035 0 -120 0 1 1 1
+  8 0 0 0 0
+  0.009 0.07 0.035 0 -43 0 1 1 1
+  12 0 0 0 0
+  0.009 0.07 0.035 0 -120 0 1 1 1
+  16 0 0 0 0
+  0.009 0.07 0.035 0 -43 0 1 1 1
+  20 0 0 0 0
+  0.009 0.07 0.035 0 -120 0 1 1 1
+  24 0 0 0 0
+  0.009 0.07 0.035 0 -43 0 1 1 1
+  28 0 0 0 0
+  0.009 0.07 0.035 0 -120 0 1 1 1
+  32 0 0 0 0
+EndBehavior 1
+PivotPoint 0.009 0.07 0.035
+ParentObject 14
+ShadowOptions 7
+
+LoadObject OBJECTS\copper\vrt_legr.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  9
+  -0.009 0.07 0.035 0 -50 0 1 1 1
+  0 0 0 0 0
+  -0.009 0.07 0.035 0 -140 0 1 1 1
+  4 0 0 0 0
+  -0.009 0.07 0.035 0 -50 0 1 1 1
+  8 0 0 0 0
+  -0.009 0.07 0.035 0 -140 0 1 1 1
+  12 0 0 0 0
+  -0.009 0.07 0.035 0 -50 0 1 1 1
+  16 0 0 0 0
+  -0.009 0.07 0.035 0 -140 0 1 1 1
+  20 0 0 0 0
+  -0.009 0.07 0.035 0 -50 0 1 1 1
+  24 0 0 0 0
+  -0.009 0.07 0.035 0 -140 0 1 1 1
+  28 0 0 0 0
+  -0.009 0.07 0.035 0 -50 0 1 1 1
+  32 0 0 0 0
+EndBehavior 1
+LockedChannels 1542
+PivotPoint -0.009 0.07 0.035
+ParentObject 15
+ShadowOptions 7
+
+LoadObject OBJECTS\copper\vrt_ribl.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  9
+  0 0.24 0.058 0 -40 0 1 1 1
+  0 0 0 0 0
+  0 0.24 0.058 0 -20 0 1 1 1
+  4 0 0 0 0
+  0 0.24 0.058 0 -40 0 1 1 1
+  8 0 0 0 0
+  0 0.24 0.058 0 -20 0 1 1 1
+  12 0 0 0 0
+  0 0.24 0.058 0 -40 0 1 1 1
+  16 0 0 0 0
+  0 0.24 0.058 0 0 0 1 1 1
+  20 0 0 0 0
+  0 0.24 0.058 0 -20 0 1 1 1
+  24 0 0 0 0
+  0 0.24 0.058 0 0 0 1 1 1
+  28 0 0 0 0
+  0 0.24 0.058 0 -20 0 1 1 1
+  32 0 0 0 0
+EndBehavior 1
+LockedChannels 1536
+PivotPoint 0 0.24 0.058
+ParentObject 6
+ShadowOptions 7
+
+LoadObject OBJECTS\copper\vrt_ribr.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  5
+  0 0.2399998 0.05800009 0 -30 0 1 1 1
+  0 0 0 0 0
+  0 0.2399998 0.05800009 0 -50 0 1 1 1
+  4 0 0 0 0
+  0 0.2399998 0.05800009 0 -30 0 1 1 1
+  8 0 0 0 0
+  0 0.2399998 0.05800009 0 -50 0 1 1 1
+  12 0 0 0 0
+  0 0.2399998 0.05800009 0 -30 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+PivotPoint 0 0.24 0.058
+ParentObject 6
+ShadowOptions 7
+
+LoadObject OBJECTS\copper\vrt_thil.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  9
+  0.009000152 0.1285 0.035 -5 90 10 1 1 1
+  0 0 0 0 0
+  0.009000152 0.1285 0.035 -5 -10 10 1 1 1
+  4 0 0 0 0
+  0.009000152 0.1285 0.035 -5 90 10 1 1 1
+  8 0 0 0 0
+  0.009000152 0.1285 0.035 -5 -10 10 1 1 1
+  12 0 0 0 0
+  0.009000152 0.1285 0.035 -5 90 10 1 1 1
+  16 0 0 0 0
+  0.009000152 0.1285 0.035 -5 -10 10 1 1 1
+  20 0 0 0 0
+  0.009000152 0.1285 0.035 -5 90 10 1 1 1
+  24 0 0 0 0
+  0.009000152 0.1285 0.035 -5 -10 10 1 1 1
+  28 0 0 0 0
+  0.009000152 0.1285 0.035 -5 90 10 1 1 1
+  32 0 0 0 0
+EndBehavior 1
+LockedChannels 24
+PivotPoint 0.009 0.1285 0.035
+ParentObject 18
+ShadowOptions 7
+
+LoadObject OBJECTS\copper\vrt_thir.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  9
+  -0.009 0.1285 0.035 10 0 -5 1 1 1
+  0 0 0 0 0
+  -0.009 0.1285 0.035 10 90 -5 1 1 1
+  4 0 0 0 0
+  -0.009 0.1285 0.035 10 0 -5 1 1 1
+  8 0 0 0 0
+  -0.009 0.1285 0.035 10 90 -5 1 1 1
+  12 0 0 0 0
+  -0.009 0.1285 0.035 10 0 -5 1 1 1
+  16 0 0 0 0
+  -0.009 0.1285 0.035 10 90 -5 1 1 1
+  20 0 0 0 0
+  -0.009 0.1285 0.035 10 0 -5 1 1 1
+  24 0 0 0 0
+  -0.009 0.1285 0.035 10 90 -5 1 1 1
+  28 0 0 0 0
+  -0.009 0.1285 0.035 10 0 -5 1 1 1
+  32 0 0 0 0
+EndBehavior 1
+LockedChannels 832
+PivotPoint -0.009 0.1285 0.035
+ParentObject 18
+ShadowOptions 7
+
+LoadObject OBJECTS\copper\vrt_wrtl.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  9
+  0.022 0.16 0.0344 0 35 -70 1 1 1
+  0 0 0 0 0
+  0.022 0.16 0.0344 0 35 -70 1 1 1
+  4 0 0 0 0
+  0.022 0.16 0.0344 0 35 -70 1 1 1
+  8 0 0 0 0
+  0.022 0.16 0.0344 0 35 -70 1 1 1
+  12 0 0 0 0
+  0.022 0.16 0.0344 0 35 -70 1 1 1
+  16 0 0 0 0
+  0.022 0.16 0.0344 0 35 -70 1 1 1
+  20 0 0 0 0
+  0.022 0.16 0.0344 0 35 -70 1 1 1
+  24 0 0 0 0
+  0.022 0.16 0.0344 0 35 -70 1 1 1
+  28 0 0 0 0
+  0.022 0.16 0.0344 0 35 -70 1 1 1
+  32 0 0 0 0
+EndBehavior 1
+PivotPoint 0.022 0.16 0.0344
+ParentObject 1
+ShadowOptions 7
+
+LoadObject OBJECTS\copper\vrt_wrtr.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  9
+  -0.022 0.16 0.0344 0 50 40 1 1 1
+  0 0 0 0 0
+  -0.022 0.16 0.0344 0 50 40 1 1 1
+  4 0 0 0 0
+  -0.022 0.16 0.0344 0 50 40 1 1 1
+  8 0 0 0 0
+  -0.022 0.16 0.0344 0 50 40 1 1 1
+  12 0 0 0 0
+  -0.022 0.16 0.0344 0 50 40 1 1 1
+  16 0 0 0 0
+  -0.022 0.16 0.0344 0 50 40 1 1 1
+  20 0 0 0 0
+  -0.022 0.16 0.0344 0 50 40 1 1 1
+  24 0 0 0 0
+  -0.022 0.16 0.0344 0 50 40 1 1 1
+  28 0 0 0 0
+  -0.022 0.16 0.0344 0 50 40 1 1 1
+  32 0 0 0 0
+EndBehavior 1
+LockedChannels 3072
+PivotPoint -0.022 0.16 0.0344
+ParentObject 2
+ShadowOptions 7
+
+LoadObject OBJECTS\copper\vrt_wst.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  9
+  0 0.145 0 0 -10 0 1 1 1
+  0 0 0 0 0
+  0 0.145 0 0 -5 0 1 1 1
+  4 0 0 0 0
+  0 0.145 0 0 -10 0 1 1 1
+  8 0 0 0 0
+  0 0.145 0 0 -5 0 1 1 1
+  12 0 0 0 0
+  0 0.145 0 0 -10 0 1 1 1
+  16 0 0 0 0
+  0 0.152 0.02 0 0 0 1 1 1
+  20 0 0 0 0
+  0 0.155 0.02 0 0 0 1 1 1
+  24 0 0 0 0
+  0 0.152 0.02 0 0 0 1 1 1
+  28 0 0 0 0
+  0 0.155 0.02 0 0 0 1 1 1
+  32 0 0 0 0
+EndBehavior 1
+LockedChannels 1536
+PivotPoint 0 0.161 0.033
+ShadowOptions 7
+
+AmbientColor 255 255 255
+AmbIntensity 0.250000
+
+AddLight
+LightName Light
+ShowLight 1 7
+LightMotion (unnamed)
+  9
+  9
+  -2 2 -2 45 35 0 1 1 1
+  0 0 0 0 0
+  -2 2 -2 45 35 0 1 1 1
+  4 0 0 0 0
+  -2 2 -2 45 35 0 1 1 1
+  8 0 0 0 0
+  -2 2 -2 45 35 0 1 1 1
+  12 0 0 0 0
+  -2 2 -2 45 35 0 1 1 1
+  16 0 0 0 0
+  -2 2 -2 45 35 0 1 1 1
+  20 0 0 0 0
+  -2 2 -2 45 35 0 1 1 1
+  24 0 0 0 0
+  -2 2 -2 45 35 0 1 1 1
+  28 0 0 0 0
+  -2 2 -2 45 35 0 1 1 1
+  32 0 0 0 0
+EndBehavior 1
+LightColor 255 255 255
+LgtIntensity 1.000000
+LightType 0
+ShadowType 1
+
+ShowCamera 1 7
+CameraMotion (unnamed)
+  9
+  1
+  0.6827063 0.6969997 -1.103387 -35.59997 35 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 32
+ZoomFactor 3.200000
+Resolution 1
+PixelAspectRatio 2
+SegmentMemory 2200000
+Antialiasing 0
+AdaptiveSampling 1
+AdaptiveThreshold 16
+FilmSize 2
+FieldRendering 0
+MotionBlur 0
+DepthOfField 0
+
+SolidBackdrop 1
+BackdropColor 0 0 0
+ZenithColor 0 40 80
+SkyColor 120 180 240
+GroundColor 50 40 30
+NadirColor 100 80 60
+FogType 0
+DitherIntensity 1
+AnimatedDither 0
+
+RenderMode 2
+RayTraceEffects 0
+ClipRayColors 0
+DataOverlayLabel  
+SaveAnimationName vrt_stns
+AnimationType 0
+FullSceneParamEval 0
+
+ViewMode 5
+ViewAimpoint 0.012000 0.122000 0.021000
+ViewDirection 0.307178 -0.432841 0.000000
+ViewZoomFactor 2.666963
+GridNumber 40
+GridSize 0.200000
+ShowMotionPath 1
+ShowBGImage 0
+ShowFogRadius 0
+ShowRedraw 0
+ShowSafeAreas 0
+ShowFieldChart 0

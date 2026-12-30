@@ -1,0 +1,403 @@
+LWSC
+1
+
+FirstFrame 1
+LastFrame 16
+FrameStep 1
+PreviewFirstFrame 1
+PreviewLastFrame 16
+PreviewFrameStep 1
+FramesPerSecond 30.000000
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_body.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  2
+  0 0.36 -0.0875 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.36 -0.0875 0 0 0 1 1 1
+  1 0 0 0 0
+EndBehavior 1
+LockedChannels 517
+PivotPoint 0 0.36 -0.0875
+ShadowOptions 7
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_hed.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  9
+  0 0.365 -0.0875 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.365 -0.0875 -8.712499 9.100002 0 1 1 1
+  2 0 0 0 0
+  0 0.365 -0.0875 -13 0 0 1 1 1
+  4 0 0 0 0
+  0 0.365 -0.0875 -0.8322927 -9.758332 0 1 1 1
+  6 0 0 0 0
+  0 0.365 -0.0875 5.9 0 0 1 1 1
+  8 0 0 0 0
+  0 0.365 -0.0875 4.583588 10.69466 0 1 1 1
+  9 0 0 0 0
+  0 0.365 -0.0875 3.965506 17.79781 0 1 1 1
+  10 0 0 0 0
+  0 0.365 -0.0875 2.926687 -1.763854 0 1 1 1
+  14 0 0 0 0
+  0 0.365 -0.0875 0 0 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 560
+PivotPoint 0 0.365 -0.0875
+ParentObject 1
+ShadowOptions 7
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_nose_1.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  8
+  0 0.315 -0.2175 0 -70.00002 0 1 1 1
+  0 0 0 0 0
+  0 0.315 -0.2175 0 -59.89999 0 1 1 1
+  2 0 0 0 0
+  0 0.315 -0.2175 0 -60.41139 0 1 1 1
+  10 0 0 0 0
+  0 0.315 -0.2175 0 -72.49384 0 1 1 1
+  11 0 0 0 0
+  0 0.315 -0.2175 0 -71.24255 0 1 1 1
+  12 0 0 0 0
+  0 0.315 -0.2175 0 -73.98365 0 1 1 1
+  13 0 0 0 0
+  0 0.315 -0.2175 0 -75.15862 0 1 1 1
+  14 0 0 0 0
+  0 0.315 -0.2175 0 -70.00002 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 552
+PivotPoint 0 0.315 -0.2175
+ParentObject 2
+ShadowOptions 7
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_nose_2.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  10
+  0 0.315 -0.3225 0 -21.3 0 1 1 0.868
+  0 0 0 0 0
+  0 0.315 -0.3225 7.699998 -21.3 0 1 1 0.868
+  4 0 0 0 0
+  0 0.315 -0.3225 -11.16789 -42.81249 0 1 1 0.868
+  7 0 0 0 0
+  0 0.315 -0.3225 -16.12593 -44.79999 0 1 1 0.868
+  8 0 0 0 0
+  0 0.315 -0.3225 -9.507292 26 0 1 1 0.868
+  10 0 0 0 0
+  0 0.315 -0.3225 -4.347818 21.8125 0 1 1 0.868
+  11 0 0 0 0
+  0 0.315 -0.3225 0.07962853 18.9 0 1 1 0.868
+  12 0 0 0 0
+  0 0.315 -0.3225 0.8420422 6.200002 0 1 1 0.868
+  14 0 0 0 0
+  0 0.315 -0.3225 0.5212996 -8.137497 0 1 1 0.868
+  15 0 0 0 0
+  0 0.315 -0.3225 0 -21.3 0 1 1 0.868
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 744
+PivotPoint 0 0.315 -0.3225
+ParentObject 3
+ShadowOptions 7
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_nose_3.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  10
+  0 0.3149999 -0.4525 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.3149999 -0.4525 8.35463 -22 0 1 1 1
+  2 0 0 0 0
+  0 0.3149999 -0.4525 11.2 0 0 1 1 1
+  4 0 0 0 0
+  0 0.3149999 -0.4525 -15.69299 -34.11562 0 1 1 1
+  7 0 0 0 0
+  0 0.3149999 -0.4525 -21.67408 -32.8 0 1 1 1
+  8 0 0 0 0
+  0 0.3149999 -0.4525 -7.817711 16.89998 0 1 1 1
+  10 0 0 0 0
+  0 0.3149999 -0.4525 9.02037 18.5 0 1 1 1
+  12 0 0 0 0
+  0 0.3149999 -0.4525 6.289207 17.74167 0 1 1 1
+  14 0 0 0 0
+  0 0.3149999 -0.4525 3.366981 -19.8677 0 1 1 1
+  15 0 0 0 0
+  0 0.3149999 -0.4525 0 0 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 552
+PivotPoint 0 0.3149999 -0.4525
+ParentObject 4
+ShadowOptions 7
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_o_1.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  7
+  0 0.325 0.2975 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.325 0.2975 -13.7 0 -4.200003 1 1 1
+  6 0 0 0 0
+  0 0.325 0.2975 -7.706249 -18.2 -26.21125 1 1 1
+  8 0 0 0 0
+  0 0.325 0.2975 0 0 12.9 1 1 1
+  10 0 0 0 0
+  0 0.325 0.2975 0.6421874 0 16.7176 1 1 1
+  12 0 0 0 0
+  0 0.325 0.2975 0 0 -13.7 1 1 1
+  14 0 0 0 0
+  0 0.325 0.2975 0 0 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 552
+PivotPoint 0 0.325 0.2975
+ParentObject 1
+ShadowOptions 7
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_o_2.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  5
+  0 0.245 0.3225 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.245 0.3225 0 0 3.100002 1 1 1
+  4 0 0 0 0
+  0 0.245 0.3225 0 -27.3 -20 1 1 1
+  8 0 0 0 0
+  0 0.245 0.3225 0 12.2 17.8 1 1 1
+  12 0 0 0 0
+  0 0.245 0.3225 0 0 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 552
+PivotPoint 0 0.245 0.3225
+ParentObject 6
+ShadowOptions 7
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_thi_l_b.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  0 0.1575 0.2175 0 0 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 512
+PivotPoint 0 0.1575 0.2175
+ParentObject 1
+ShadowOptions 7
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_thi_l_f.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  0 0.2175 -0.0525 0 0 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 512
+PivotPoint 0 0.2175 -0.0525
+ParentObject 1
+ShadowOptions 7
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_thi_r_b.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  0 0.1575 0.22 0 0 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 512
+PivotPoint 0 0.1575 0.22
+ParentObject 1
+ShadowOptions 7
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_thi_r_f.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  0 0.21 -0.05 0 0 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 512
+PivotPoint 0 0.21 -0.05
+ParentObject 1
+ShadowOptions 7
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_year_l.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  5
+  0.095 0.3475 -0.13 0 0 0 1 1 1
+  0 0 0 0 0
+  0.095 0.3475 -0.13 -7 0 0 1 1 1
+  4 0 0 0 0
+  0.095 0.3475 -0.13 -29.7 0 0 1 1 1
+  8 0 0 0 0
+  0.095 0.3475 -0.13 3.900004 0 0 1 1 1
+  12 0 0 0 0
+  0.095 0.3475 -0.13 0 0 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 1072
+PivotPoint 0.095 0.3475 -0.13
+ParentObject 2
+ShadowOptions 7
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_year_r.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  5
+  -0.0975 0.34 -0.13 0 0 0 1 1 1
+  0 0 0 0 0
+  -0.0975 0.34 -0.13 24.60001 0 0 1 1 1
+  4 0 0 0 0
+  -0.0975 0.34 -0.13 1.200007 0 0 1 1 1
+  8 0 0 0 0
+  -0.0975 0.34 -0.13 14.80001 0 0 1 1 1
+  12 0 0 0 0
+  -0.0975 0.34 -0.13 0 0 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 1072
+PivotPoint -0.0975 0.34 -0.13
+ParentObject 2
+ShadowOptions 7
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_leg_l_b.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  0 0.095 0.185 0 0 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 512
+PivotPoint 0 0.095 0.185
+ParentObject 8
+ShadowOptions 7
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_leg_l_f.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  0 0.115 -0.0775 0 0 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 512
+PivotPoint 0 0.115 -0.0775
+ParentObject 9
+ShadowOptions 7
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_leg_r_b.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  0 0.09500001 0.185 0 0 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 512
+PivotPoint 0 0.09500001 0.185
+ParentObject 10
+ShadowOptions 7
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_leg_r_f.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  0 0.1125 -0.07749999 0 0 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 512
+PivotPoint 0 0.1125 -0.07749999
+ParentObject 11
+ShadowOptions 7
+
+AmbientColor 255 255 255
+AmbIntensity 0.250000
+
+AddLight
+LightName Light
+ShowLight 1 7
+LightMotion (unnamed)
+  9
+  1
+  -2 2 -2 45 35 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1
+LightColor 255 255 255
+LgtIntensity 1.000000
+LightType 0
+ShadowType 1
+
+ShowCamera 1 7
+CameraMotion (unnamed)
+  9
+  1
+  0.007347071 5.323923 -4.407871 0.4000008 50.5 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1
+ZoomFactor 5.823999
+Resolution 1
+PixelAspectRatio 2
+SegmentMemory 2200000
+Antialiasing 0
+AdaptiveSampling 1
+AdaptiveThreshold 16
+FilmSize 2
+FieldRendering 0
+MotionBlur 0
+DepthOfField 0
+
+SolidBackdrop 0
+BackdropColor 0 0 0
+ZenithColor 0 40 80
+SkyColor 120 180 240
+GroundColor 50 40 30
+NadirColor 68 88 14
+FogType 0
+DitherIntensity 1
+AnimatedDither 0
+
+RenderMode 2
+RayTraceEffects 1
+ClipRayColors 0
+RayRecursionLimit 16
+DataOverlayLabel  
+SaveAnimationName C:\çÏã∆íÜ\ÇåÇó\suizou\avi\suizo_danki.avi
+AnimationType 2
+EndPlugin
+FullSceneParamEval 0
+
+ViewMode 3
+ViewAimpoint 0.000000 0.245000 0.000000
+ViewDirection 0.300197 -0.314159 0.000000
+ViewZoomFactor 13.130738
+GridNumber 40
+GridSize 0.500000
+ShowMotionPath 1
+ShowBGImage 0
+ShowFogRadius 0
+ShowRedraw 0
+ShowSafeAreas 0
+ShowFieldChart 0

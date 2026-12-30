@@ -1,0 +1,506 @@
+LWSC
+1
+
+FirstFrame 1
+LastFrame 16
+FrameStep 1
+PreviewFirstFrame 1
+PreviewLastFrame 16
+PreviewFrameStep 1
+FramesPerSecond 30.000000
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_body.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  6
+  0 0.36 -0.0875 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.3525 -0.0875 0 0 0 1 1 1
+  1 0 0 0 0
+  0 0.3175 -0.0875 0 0 0 1 1 1
+  4 0 0 0 0
+  0 0.36 -0.0875 0 0 0 1 1 1
+  8 0 0 0 0
+  0 0.3175 -0.0875 0 0 0 1 1 1
+  12 0 0 0 0
+  0 0.36 -0.0875 0 0 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 517
+PivotPoint 0 0.36 -0.0875
+ShadowOptions 7
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_hed.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  8
+  0 0.365 -0.0875 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.365 -0.0875 -10.1 7.874998 0 1 1 1
+  2 0 0 0 0
+  0 0.365 -0.0875 0 12.6 0 1 1 1
+  4 0 0 0 0
+  0 0.365 -0.0875 5.641666 5.643749 0 1 1 1
+  6 0 0 0 0
+  0 0.365 -0.0875 0 0 0 1 1 1
+  8 0 0 0 0
+  0 0.365 -0.0875 -4.670138 6.879686 0 1 1 1
+  10 0 0 0 0
+  0 0.365 -0.0875 2.8 12.6 0 1 1 1
+  12 0 0 0 0
+  0 0.365 -0.0875 0 0 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 560
+PivotPoint 0 0.365 -0.0875
+ParentObject 1
+ShadowOptions 7
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_nose_1.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  12
+  0 0.315 -0.2175 0 -64.39999 0 1 1 1
+  0 0 0 0 0
+  0 0.315 -0.2175 0 -66.70779 0 1 1 1
+  1 0 0 0 0
+  0 0.315 -0.2175 0 -67.96246 0 1 1 1
+  2 0 0 0 0
+  0 0.315 -0.2175 0 -53.29999 0 1 1 1
+  4 0 0 0 0
+  0 0.315 -0.2175 0 -70.39892 0 1 1 1
+  6 0 0 0 0
+  0 0.315 -0.2175 0 -64.39999 0 1 1 1
+  8 0 0 0 0
+  0 0.315 -0.2175 0 -66.45306 0 1 1 1
+  9 0 0 0 0
+  0 0.315 -0.2175 0 -66.99509 0 1 1 1
+  10 0 0 0 0
+  0 0.315 -0.2175 0 -67.46503 0 1 1 1
+  12 0 0 0 0
+  0 0.315 -0.2175 0 -69.6274 0 1 1 1
+  13 0 0 0 0
+  0 0.315 -0.2175 0 -69.66093 0 1 1 1
+  14 0 0 0 0
+  0 0.315 -0.2175 0 -64.39999 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 552
+PivotPoint 0 0.315 -0.2175
+ParentObject 2
+ShadowOptions 7
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_nose_2.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  9
+  0 0.315 -0.3225 0 -26.2 0 1 1 0.8880002
+  0 0 0 0 0
+  0 0.315 -0.3225 -5.7 -24.8 0 1 1 0.7820002
+  4 0 0 0 0
+  0 0.315 -0.3225 0 7.087502 0 1 1 0.8350002
+  6 0 0 0 0
+  0 0.315 -0.3225 0 -26.2 0 1 1 0.8880002
+  8 0 0 0 0
+  0 0.315 -0.3225 -3.9 -0.2019506 0 1 1 0.8031174
+  11 0 0 0 0
+  0 0.315 -0.3225 0 -4.099997 0 1 1 0.7820002
+  12 0 0 0 0
+  0 0.315 -0.3225 0.325 -8.695666 0 1 1 0.7968029
+  13 0 0 0 0
+  0 0.315 -0.3225 0 -7.074998 0 1 1 0.8217502
+  14 0 0 0 0
+  0 0.315 -0.3225 0 -26.2 0 1 1 0.8880002
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 744
+PivotPoint 0 0.315 -0.3225
+ParentObject 3
+ShadowOptions 7
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_nose_3.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  9
+  0 0.3149999 -0.4525 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.3149999 -0.4525 -2.4375 -24.4875 0 1 1 1
+  2 0 0 0 0
+  0 0.3149999 -0.4525 -6.3 10.1 0 1 1 1
+  4 0 0 0 0
+  0 0.3149999 -0.4525 7.697656 9.386198 0 1 1 1
+  6 0 0 0 0
+  0 0.3149999 -0.4525 0 0 0 1 1 1
+  8 0 0 0 0
+  0 0.3149999 -0.4525 0.3656251 -17.44687 0 1 1 1
+  10 0 0 0 0
+  0 0.3149999 -0.4525 -2.734375 -2.034372 0 1 1 1
+  11 0 0 0 0
+  0 0.3149999 -0.4525 0.2979167 13.18403 0 1 1 1
+  12 0 0 0 0
+  0 0.3149999 -0.4525 0 0 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 560
+PivotPoint 0 0.3149999 -0.4525
+ParentObject 4
+ShadowOptions 7
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_o_1.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  9
+  0 0.325 0.2975 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.325 0.2975 0 0 0 1 1 1
+  1 0 0 0 0
+  0 0.325 0.2975 0 -15.8222 0 1 1 1
+  2 0 0 0 0
+  0 0.325 0.2975 0 0 0 1 1 1
+  3 0 0 0 0
+  0 0.325 0.2975 0 -5.699999 -1.700002 1 1 1
+  4 0 0 0 0
+  0 0.325 0.2975 0 0 0 1 1 1
+  8 0 0 0 0
+  0 0.325 0.2975 0 -3.243752 -5.037504 1 1 1
+  10 0 0 0 0
+  0 0.325 0.2975 0 -6.400003 -3.600005 1 1 1
+  12 0 0 0 0
+  0 0.325 0.2975 0 0 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 536
+PivotPoint 0 0.325 0.2975
+ParentObject 1
+ShadowOptions 7
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_o_2.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  10
+  0 0.245 0.3225 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.245 0.3225 0 0 0 1 1 1
+  1 0 0 0 0
+  0 0.245 0.3225 0 0 -3.8 1 1 1
+  2 0 0 0 0
+  0 0.245 0.3225 0 -17.90833 -9.216671 1 1 1
+  3 0 0 0 0
+  0 0.245 0.3225 0 -30.7 13 1 1 1
+  4 0 0 0 0
+  0 0.245 0.3225 0 0 0 1 1 1
+  8 0 0 0 0
+  0 0.245 0.3225 0 -5.032878 7.350782 1 1 1
+  9 0 0 0 0
+  0 0.245 0.3225 0 -15.64401 10.11172 1 1 1
+  10 0 0 0 0
+  0 0.245 0.3225 0 -31.74167 -15.3 1 1 1
+  12 0 0 0 0
+  0 0.245 0.3225 0 0 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 536
+PivotPoint 0 0.245 0.3225
+ParentObject 6
+ShadowOptions 7
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_thi_l_b.lwo
+ShowObject 8 2
+ObjectMotion (unnamed)
+  9
+  7
+  0 0.1575 0.2175 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.1575 0.2175 0 49.84687 0 1 0.8628438 1
+  3 0 0 0 0
+  0 0.1575 0.2175 0 39.8 0 1 0.846 1
+  4 0 0 0 0
+  0 0.1575 0.2175 0 0 0 1 1 1
+  8 0 0 0 0
+  0 0.1575 0.2175 0 2.018753 0 1 0.923 1
+  10 0 0 0 0
+  0 0.1575 0.2175 0 -34.3 0 1 0.846 1
+  12 0 0 0 0
+  0 0.1575 0.2175 0 0 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 872
+PivotPoint 0 0.1575 0.2175
+ParentObject 1
+ShadowOptions 7
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_thi_l_f.lwo
+ShowObject 8 2
+ObjectMotion (unnamed)
+  9
+  7
+  0 0.2175 -0.0525 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.2175 -0.0525 0 8.544209 0 1 0.9311667 1
+  2 0 0 0 0
+  0 0.2175 -0.0525 0 35.59062 0 1 0.9002501 1
+  3 0 0 0 0
+  0 0.2175 -0.0525 0 26.6 0 1 0.8880001 1
+  4 0 0 0 0
+  0 0.2175 -0.0525 0 0 0 1 1 1
+  8 0 0 0 0
+  0 0.2175 -0.0525 0 -23.8 0 1 0.8880001 1
+  12 0 0 0 0
+  0 0.2175 -0.0525 0 0 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 872
+PivotPoint 0 0.2175 -0.0525
+ParentObject 1
+ShadowOptions 7
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_thi_r_b.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  7
+  0 0.1575 0.22 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.1575 0.22 0 1.500001 0 1 0.90375 1
+  2 0 0 0 0
+  0 0.1575 0.22 0 -33.6 0 1 0.846 1
+  4 0 0 0 0
+  0 0.1575 0.22 0 0 0 1 1 1
+  8 0 0 0 0
+  0 0.1575 0.22 0 54.62031 0 1 0.8700625 1
+  11 0 0 0 0
+  0 0.1575 0.22 0 37.39999 0 1 0.846 1
+  12 0 0 0 0
+  0 0.1575 0.22 0 0 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 872
+PivotPoint 0 0.1575 0.22
+ParentObject 1
+ShadowOptions 7
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_thi_r_f.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  7
+  0 0.21 -0.05 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.21 -0.05 0 -28.6 0 1 0.888 1
+  4 0 0 0 0
+  0 0.21 -0.05 0 0 0 1 1 1
+  8 0 0 0 0
+  0 0.21 -0.05 0 7.096387 0 1 0.943 1
+  10 0 0 0 0
+  0 0.21 -0.05 0 35.58437 0 1 0.9055 1
+  11 0 0 0 0
+  0 0.21 -0.05 0 27 0 1 0.888 1
+  12 0 0 0 0
+  0 0.21 -0.05 0 0 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 872
+PivotPoint 0 0.21 -0.05
+ParentObject 1
+ShadowOptions 7
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_year_l.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  0.0975 0.3475 -0.1325 0 0 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 2560
+PivotPoint 0.0975 0.3475 -0.1325
+ParentObject 2
+ShadowOptions 7
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_year_r.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  -0.095 0.34 -0.13 0 0 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 1024
+PivotPoint -0.095 0.34 -0.13
+ParentObject 2
+ShadowOptions 7
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_leg_l_b.lwo
+ShowObject 8 2
+ObjectMotion (unnamed)
+  9
+  7
+  0 0.095 0.185 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.095 0.185 0 -16.16289 0 1 1.092625 0.9946563
+  3 0 0 0 0
+  0 0.095 0.185 0 -43.69999 0 1 1.104 0.994
+  4 0 0 0 0
+  0 0.095 0.185 0 -26.2125 0 1 1 1
+  6 0 0 0 0
+  0 0.095 0.185 0 0 0 1 1 1
+  8 0 0 0 0
+  0 0.095 0.185 0 -18.9 0 1 1 1
+  12 0 0 0 0
+  0 0.095 0.185 0 0 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 872
+PivotPoint 0 0.095 0.185
+ParentObject 8
+ShadowOptions 7
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_leg_l_f.lwo
+ShowObject 8 2
+ObjectMotion (unnamed)
+  9
+  7
+  0 0.115 -0.0775 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.115 -0.0775 0 -14.87383 0 1 1 1
+  3 0 0 0 0
+  0 0.115 -0.0775 0 -29.9 0 1 1 1
+  4 0 0 0 0
+  0 0.115 -0.0775 0 -17.6625 0 1 1 1
+  6 0 0 0 0
+  0 0.115 -0.0775 0 0 0 1 1 1
+  8 0 0 0 0
+  0 0.115 -0.0775 0 -17.5 0 1 1 1
+  12 0 0 0 0
+  0 0.115 -0.0775 0 0 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 552
+PivotPoint 0 0.115 -0.0775
+ParentObject 9
+ShadowOptions 7
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_leg_r_b.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  7
+  0 0.09500001 0.185 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.09500001 0.185 0 -29.7 0 1 1 1
+  4 0 0 0 0
+  0 0.09500001 0.185 0 0 0 1 1 1
+  8 0 0 0 0
+  0 0.09500001 0.185 0 -24.38749 0 1 1.078047 1
+  11 0 0 0 0
+  0 0.09500001 0.185 0 -41.29999 0 1 1.09 1
+  12 0 0 0 0
+  0 0.09500001 0.185 0 -23.8 0 1 1 1
+  14 0 0 0 0
+  0 0.09500001 0.185 0 0 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 872
+PivotPoint 0 0.09500001 0.185
+ParentObject 10
+ShadowOptions 7
+
+LoadObject C:\çÏã∆íÜ\ÇåÇó\suizou\object\sizo_leg_r_f.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  7
+  0 0.1125 -0.07749999 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.1125 -0.07749999 0 -17.5 0 1 1 1
+  4 0 0 0 0
+  0 0.1125 -0.07749999 0 0 0 1 1 1
+  8 0 0 0 0
+  0 0.1125 -0.07749999 0 -15.1066 0 1 1 1
+  11 0 0 0 0
+  0 0.1125 -0.07749999 0 -30.84815 0 1 1 1
+  12 0 0 0 0
+  0 0.1125 -0.07749999 0 -18.5 0 1 1 1
+  14 0 0 0 0
+  0 0.1125 -0.07749999 0 0 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 552
+PivotPoint 0 0.1125 -0.07749999
+ParentObject 11
+ShadowOptions 7
+
+AmbientColor 255 255 255
+AmbIntensity 0.250000
+
+AddLight
+LightName Light
+ShowLight 1 7
+LightMotion (unnamed)
+  9
+  1
+  -2 2 -2 45 35 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1
+LightColor 255 255 255
+LgtIntensity 1.000000
+LightType 0
+ShadowType 1
+
+ShowCamera 1 7
+CameraMotion (unnamed)
+  9
+  1
+  1.357172 1.213923 -2.467964 -29.4 19.59999 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1
+ZoomFactor 5.823999
+Resolution 1
+PixelAspectRatio 2
+SegmentMemory 2200000
+Antialiasing 0
+AdaptiveSampling 1
+AdaptiveThreshold 16
+FilmSize 2
+FieldRendering 0
+MotionBlur 0
+DepthOfField 0
+
+SolidBackdrop 1
+BackdropColor 0 0 0
+ZenithColor 0 40 80
+SkyColor 120 180 240
+GroundColor 50 40 30
+NadirColor 100 80 60
+FogType 0
+DitherIntensity 1
+AnimatedDither 0
+
+RenderMode 2
+RayTraceEffects 0
+ClipRayColors 0
+DataOverlayLabel  
+SaveAnimationName C:\çÏã∆íÜ\ÇåÇó\suizou\avi\suizo_wlk.avi
+AnimationType 2
+EndPlugin
+FullSceneParamEval 0
+
+ViewMode 4
+ViewAimpoint 0.000000 0.245000 0.000000
+ViewDirection 0.300197 -0.314159 0.000000
+ViewZoomFactor 13.130738
+GridNumber 40
+GridSize 0.500000
+ShowMotionPath 1
+ShowBGImage 0
+ShowFogRadius 0
+ShowRedraw 0
+ShowSafeAreas 0
+ShowFieldChart 0

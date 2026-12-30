@@ -1,0 +1,807 @@
+int	CBrain::PosScoringA1(int iNo, int iScore)		// ポジション採点サブ (ＡＩ序盤)
+{
+	// 序盤は足を重視する。
+	// 足が無い場合の減点幅は駒によって変える。
+
+	RFKBASE	cKoma = cBan.GetKoma(iNo);			// 駒情報
+	int		iType = LOWORD(cBan.GetType(iNo));	// 駒種類
+	int		iNo2;
+
+	// ********************** 駒別処理
+	switch (iType) {			// 駒種類別に処理する。
+		// ************* 歩兵
+		// 足があるなら中段の一歩先が高得点
+		// 向かいの敵歩が無いなら加点
+		case _KM_FU :
+		{
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// 足がある場合
+				iNo2 = KP_FU12-iNo+KA_FU1;			// 向かいの敵歩番号
+				if (!cBan.LAD(iNo2)) {					// 向かいの敵歩があるなら
+					iScore += (3 - absolute(cBan.GetY(iNo2) - cKoma.iPosY + 2)) * 100;	// 敵歩の２つ手前が最高
+				} else if (ScrambleAppraise(iNo) >= 100) {		// その位置が有利なら
+					iScore += (9 - cBan.GetY(iNo)) * 30;
+				}
+			} else {
+				iScore -= 100;	// 足が無いなら減点
+			}
+			break;
+		}
+
+		// ************* 仲人
+		// 足があるなら中段の一歩先が高得点
+		// 向かいの敵仲人が無いなら加点
+		case _KM_CHUNIN	:
+		{
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// 足がある場合
+				iNo2 = KP_CHU2-iNo+KA_CHU1;			// 向かいの敵仲人
+				if (!LAD(iNo2)) {					// 向かいの敵仲人があるなら
+					iScore += (4 - absolute(6 - cKoma.iPosY)) * 100;	// ６段目が最高
+				} else if (!cBan.LAD(iNo2)) {		// 向かいの敵仲人が無いなら
+					iScore += 100;					// 加点(取る手を促す)
+				}
+				
+			} else {
+				iScore -= 100;	// 足が無いなら減点
+			}
+			break;
+		}
+
+		// ************* 攻撃用小駒
+		// 敵陣に近いほど高得点
+		case _KM_DOUSHO	:
+		case _KM_GINSHO	:
+		case _KM_MOUHYO	:
+		case _KM_KILIN	:
+		case _KM_HOUOU	:
+		case _KM_NARICHU:
+		{
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// 足がある場合
+				iScore += (13 - cKoma.iPosY)  * 150;	// 前に進むほど高得点
+			} else {
+				iScore -= 800;		// 足が無いなら減点(大幅減点)
+			}
+			break;
+		}
+
+		// ************* 防御用小駒
+		// 玉に近いほど高得点
+		case _KM_KINSHO	:
+		case _KM_TOKIN	:
+		case _KM_MOUKO	:
+		{
+			RFKBASE	cShou = cBan.GetKoma(KP_SHOU);	// 王将
+
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// 足がある場合
+				if (cKoma.iPosX < cShou.iPosX) {
+					iScore += 200 - (absolute(cKoma.iPosX - cShou.iPosX - 1) + absolute(cKoma.iPosY - cShou.iPosY - 1)) * 8
+				} else if (cKoma.iPosX > cShou.iPosX) {
+					iScore += 200 - (absolute(cKoma.iPosX - cShou.iPosX + 1) + absolute(cKoma.iPosY - cShou.iPosY - 1)) * 8
+				} else {
+					iScore += 200 - (absolute(cKoma.iPosX - cShou.iPosX    ) + absolute(cKoma.iPosY - cShou.iPosY - 1)) * 8
+				}
+			} else {
+				iScore -= 200;		// 足が無いなら減点
+			}
+			break;
+		}
+
+		// ************* ヤリ駒
+		// とくに何もせず。
+		case _KM_KYOUSHA:
+		case _KM_HENSHA	:
+		case _KM_SHUGYO	:
+		case _KM_NARIGIN:
+			break;
+
+		// ************* 横行
+		// ３・４段目に近いほど高得点
+		// １・１２筋に居座ったままでは減点
+		case _KM_OUGYO	:
+		case _KM_NARIDO	:
+		{
+			static int	iOugyo_X[12] = { -100, 100, 80, 70, 60, 50, 50, 60, 70, 80, 100, -100 };
+			static int	iOugyo_Y[12] = {  100, 150,200,200,150,100, 50,  0,  0,  0,   0,    0 };
+
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// 足がある場合
+				iScore += iOugyo_X[cKoma.iPosX-1] + iOugyo_Y[cKoma.iPosY-1];
+			} else {
+				iScore -= 200;		// 足が無いなら減点
+			}
+			break;
+		}
+
+		// ************* 攻撃用大駒・走り駒
+		// 序盤・中盤は下段にいるほど高得点
+		// 遠い敵への利きを付けているほど高得点
+		case _KM_KAKU	:
+		case _KM_NARIHYO:
+		case _KM_HISHA	:
+		case _KM_NARIKIN:
+		case _KM_RYUME	:
+		case _KM_NARIKAKU:
+		case _KM_RYUOH	:
+		case _KM_NARIHI	:
+		case _KM_KAKUOH	:
+		case _KM_HIJU 	:
+		case _KM_HONOH	:
+		case _KM_NARIHO	:
+		case _KM_HIROKU	:
+		case _KM_HAKUKU	:
+		case _KM_KEIGEI	:
+		case _KM_HIGYU	:
+		case _KM_HONCHO	:
+		{
+			static int	iOgoma_Y[12] = { 200, 200, 200, 150, 100, 50, 40, 30, 20, 10, 0, 0  };
+			int			i, iKKCount, iKK[96];
+			RFKBASE		cTeki;
+
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// 足がある場合
+				iScore += iOgoma_Y[cKoma.iPosY-1];
+				iKKCount = cBan.EnumKiki(KEN_AI2, iNo, iKK);
+				for (i = 0; i < iKKCount; i++) {
+					cTeki = cBan.GetKoma(iKK[i]);
+					iScore += (absolute(cKoma.iPosX - cTeki.iPosX) + absolute(cKoma.iPosY - cTeki.iPosY)) * 10;
+				}
+			} else {
+				iScore -= 800;		// 足が無いなら減点(大幅減点)
+			}
+
+			break;
+		}
+
+		// ************* 獅子
+		// 陣頭を検出して、そこに寄るほど高得点
+		// 足が無い場合は大幅減点
+		// 獅子以外の足のある敵の直接利きがある場合は大幅減点
+		case _KM_SHISHI	:
+		case _KM_NARIKI	:
+		{
+			int		i, j;
+			int		iX, iY;
+			int		iKKCount, iKK[96];
+			RFKBASE	cTeki;				// 敵駒情報
+
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {			// 足がある場合
+				iKKCount = cBan.EnumKiki(KEN_AI1, iNo, iKK);
+				if (iKKCount) {		// 敵駒が利いている
+					for (i = 0; i < iKKCount; i++) {
+						if (iKK[i] == KA_SHI)				continue;	// 敵獅子
+						if (!cBan.CheckKiki(KEN_AI1, i))	continue;	// 利き駒に足が無い
+						iScore -= 1000;		// 取れない敵に利き付けられているなら減点(大幅減点)
+					}
+				} else {			// 敵駒が利いていないなら
+					iScore += (-absolute(7 - cKoma.iPosY) + 10) * 100;	// ７段目が一番良い
+				}
+			} else {
+				iScore -= 2000;		// 足が無いなら減点(大幅減点)
+			}
+			break;
+		}
+
+		// ************* 酔象
+		// 自陣内で王から遠いほど高得点（二王狙い準備）
+		case _KM_SUIZO	:
+		{
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {			// 足がある場合
+				if (cKoma.iPosY < 8) {
+					iScore -= 200;		// 自陣外は減点
+				} else {
+					if (cKoma.iPosX != 1 && cKoma.iPosX != 12) {						// １・１２筋でないなら
+						iScore += absolute(cBan.GetX(KP_SHOU) - cKoma.iPosX) * 100;		// 玉から遠いほど加点
+					} else {
+						iScore -= 200;		// １・１２筋は減点
+					}
+				}
+			} else {
+				iScore -= 500;		// 足が無いなら減点(大幅減点)
+			}
+
+			break;
+		}
+
+		// ************* 王将
+		// 玉の堅さを採点
+		case _KM_OUSHO	:
+		{
+			int		iKKCount, iKK[96];
+			int		iDef;
+
+			if (!cBan.CheckNioh(0) && cBan.CheckKiki(KEN_AI1, iNo)) {		// 玉が一人の時の敵利き(王手)
+				iScore = -MAX_VALUE;		// 王手されとるで。
+				break;
+			}
+			// 玉の堅さを採点
+			if (cKoma.iPosX >= 2) {		// 右
+				iDef = cBan.GetNo(cKoma.iPosX - 1, cKoma.iPosY);
+				if (idef && !(cBan.GetType(iDef) & KM_PLAY)) {
+					iKKCount = cBan.EnumKiki(KEN_PLAY1, iDef, iKK);
+					for (i = 0; i < iKKCount; i++)
+						if (iKK[i] != KP_SHOU)	iScore += 50;
+				}
+			}
+			if (cKoma.iPosX <= 11) {	// 左
+				iDef = cBan.GetNo(cKoma.iPosX + 1, cKoma.iPosY);
+				if (idef && !(cBan.GetType(iDef) & KM_PLAY)) {
+					iKKCount = cBan.EnumKiki(KEN_PLAY1, iDef, iKK);
+					for (i = 0; i < iKKCount; i++)
+						if (iKK[i] != KP_SHOU)	iScore += 50;
+				}
+			}
+			if (cKoma.iPosY <= 11) {	// 上
+				iDef = cBan.GetNo(cKoma.iPosX    , cKoma.iPosY - 1);
+				if (idef && !(cBan.GetType(iDef) & KM_PLAY)) {
+					iKKCount = cBan.EnumKiki(KEN_PLAY1, iDef, iKK);
+					for (i = 0; i < iKKCount; i++)
+						if (iKK[i] != KP_SHOU)	iScore += 50;
+				}
+				if (cKoma.iPosX >= 2) {		// 右上
+					iDef = cBan.GetNo(cKoma.iPosX - 1, cKoma.iPosY - 1);
+					if (idef && !(cBan.GetType(iDef) & KM_PLAY)) {
+						iKKCount = cBan.EnumKiki(KEN_PLAY1, iDef, iKK);
+						for (i = 0; i < iKKCount; i++)
+							if (iKK[i] != KP_SHOU)	iScore += 50;
+					}
+				}
+				if (cKoma.iPosX <= 11) {	// 左上
+					iDef = cBan.GetNo(cKoma.iPosX + 1, cKoma.iPosY - 1);
+					if (idef && !(cBan.GetType(iDef) & KM_PLAY)) {
+						iKKCount = cBan.EnumKiki(KEN_PLAY1, iDef, iKK);
+						for (i = 0; i < iKKCount; i++)
+							if (iKK[i] != KP_SHOU)	iScore += 50;
+					}
+				}
+			}
+
+			break;
+		}
+
+		// ************* 太子
+		// 序盤は計算外
+		case _KM_TAISHI	:
+			break;
+
+		default	:
+			break;
+	}
+
+	return iScore;
+}
+
+int	CBrain::PosScoringA2(int iNo, int iScore)		// ポジション採点サブ (ＡＩ中盤)
+{
+	// 中盤も足を重視する。
+
+	RFKBASE	cKoma = cBan.GetKoma(iNo);			// 駒情報
+	int		iType = LOWORD(cBan.GetType(iNo));	// 駒種類
+	int		iNo2;
+
+	// ********************** 駒別処理
+	switch (iType) {			// 駒種類別に処理する。
+		// ************* 歩兵
+		// 足があるなら中段の一歩先が高得点
+		// 向かいの敵歩が無いなら加点
+		case _KM_FU :
+		{
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// 足がある場合
+				iNo2 = KP_FU12-iNo+KA_FU1;			// 向かいの敵歩番号
+				if (!cBan.LAD(iNo2)) {					// 向かいの敵歩があるなら
+					iScore += (3 - absolute(cBan.GetY(iNo2) - cKoma.iPosY + 2)) * 100;	// 敵歩の２つ手前が最高
+				} else if (ScrambleAppraise(iNo) >= 100) {		// その位置が有利なら
+					iScore += (9 - cBan.GetY(iNo)) * 30;
+				}
+			} else {
+				iScore -= 100;	// 足が無いなら減点
+			}
+			break;
+		}
+
+		// ************* 仲人
+		// 足があるなら中段の一歩先が高得点
+		// 向かいの敵仲人が無いなら加点
+		case _KM_CHUNIN	:
+		{
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// 足がある場合
+				iNo2 = KP_CHU2-iNo+KA_CHU1;			// 向かいの敵仲人
+				if (!LAD(iNo2)) {					// 向かいの敵仲人があるなら
+					iScore += (4 - absolute(6 - cKoma.iPosY)) * 100;	// ６段目が最高
+				} else if (!cBan.LAD(iNo2)) {		// 向かいの敵仲人が無いなら
+					iScore += 100;					// 加点(取る手を促す)
+				}
+				
+			} else {
+				iScore -= 100;	// 足が無いなら減点
+			}
+			break;
+		}
+
+		// ************* 攻撃用小駒
+		// 敵陣に近いほど高得点
+		// 足があるほど高得点
+		case _KM_DOUSHO	:
+		case _KM_GINSHO	:
+		case _KM_MOUHYO	:
+		case _KM_KILIN	:
+		case _KM_HOUOU	:
+		case _KM_NARICHU:
+		{
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// 足がある場合
+				iScore += (13 - cKoma.iPosY) * 100;		// 前に進むほど高得点
+				iScore += (cBan.CountKiki(KEN_PLAY1, iNo) + cBan.CountKiki(KEN_PLAY3, iNo)) * 50;	// 足の数だけ加点
+			} else {
+				iScore -= 200;		// 足が無いなら減点
+			}
+			break;
+		}
+
+		// ************* 防御用小駒
+		// 玉に近いほど高得点
+		case _KM_KINSHO	:
+		case _KM_TOKIN	:
+		case _KM_MOUKO	:
+		{
+			RFKBASE	cShou = cBan.GetKoma(KP_SHOU);	// 王将
+
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// 足がある場合
+				if (cKoma.iPosX < cShou.iPosX) {
+					iScore += 200 - (absolute(cKoma.iPosX - cShou.iPosX - 1) + absolute(cKoma.iPosY - cShou.iPosY - 1)) * 8
+				} else if (cKoma.iPosX > cShou.iPosX) {
+					iScore += 200 - (absolute(cKoma.iPosX - cShou.iPosX + 1) + absolute(cKoma.iPosY - cShou.iPosY - 1)) * 8
+				} else {
+					iScore += 200 - (absolute(cKoma.iPosX - cShou.iPosX    ) + absolute(cKoma.iPosY - cShou.iPosY - 1)) * 8
+				}
+			} else {
+				iScore -= 200;		// 足が無いなら減点
+			}
+			break;
+		}
+
+		// ************* ヤリ駒
+		// 今のところ何もせず
+		case _KM_KYOUSHA:
+		case _KM_HENSHA	:
+		case _KM_SHUGYO	:
+		case _KM_NARIGIN:
+			break;
+
+		// ************* 横行
+		// ３・４段目に近いほど高得点
+		// １・１２筋に居座ったままでは減点
+		case _KM_OUGYO	:
+		case _KM_NARIDO	:
+		{
+			static int	iOugyo_X[12] = { -100, 100, 80, 70, 60, 50, 50, 60, 70, 80, 100, -100 };
+			static int	iOugyo_Y[12] = {  100, 150,200,200,150,100, 50,  0,  0,  0,   0,    0 };
+
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// 足がある場合
+				iScore += iOugyo_X[cKoma.iPosX-1] + iOugyo_Y[cKoma.iPosY-1];
+			} else {
+				iScore -= 200;		// 足が無いなら減点
+			}
+			break;
+		}
+
+		// ************* 攻撃用大駒・走り駒
+		// 序盤・中盤は下段にいるほど高得点
+		// 遠い敵への利きを付けているほど高得点
+		case _KM_KAKU	:
+		case _KM_NARIHYO:
+		case _KM_HISHA	:
+		case _KM_NARIKIN:
+		case _KM_RYUME	:
+		case _KM_NARIKAKU:
+		case _KM_RYUOH	:
+		case _KM_NARIHI	:
+		case _KM_KAKUOH	:
+		case _KM_HIJU 	:
+		case _KM_HONOH	:
+		case _KM_NARIHO	:
+		case _KM_HIROKU	:
+		case _KM_HAKUKU	:
+		case _KM_KEIGEI	:
+		case _KM_HIGYU	:
+		case _KM_HONCHO	:
+		{
+			static int	iOgoma_Y[12] = { 200, 200, 200, 150, 100, 50, 40, 30, 20, 10, 0, 0  };
+			int			i, iKKCount, iKK[96];
+			RFKBASE		cTeki;
+
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// 足がある場合
+				iScore += iOgoma_Y[cKoma.iPosY-1];
+				iKKCount = cBan.EnumKiki(KEN_AI2, iNo, iKK);
+				for (i = 0; i < iKKCount; i++) {
+					cTeki = cBan.GetKoma(iKK[i]);
+					iScore += (absolute(cKoma.iPosX - cTeki.iPosX) + absolute(cKoma.iPosY - cTeki.iPosY)) * 10;
+				}
+			} else {
+				iScore -= 800;		// 足が無いなら減点(大幅減点)
+			}
+
+			break;
+		}
+
+		// ************* 獅子
+		// 足が無い場合は大幅減点
+		// 獅子以外の足のある敵の直接利きがある場合は大幅減点
+		case _KM_SHISHI	:
+		case _KM_NARIKI	:
+		{
+			int		i, j;
+			int		iX, iY;
+			int		iKKCount, iKK[96];
+			RFKBASE	cTeki;				// 敵駒情報
+
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {			// 足がある場合
+				iKKCount = cBan.EnumKiki(KEN_AI1, iNo, iKK);
+				if (iKKCount) {		// 敵駒が利いている
+					for (i = 0; i < iKKCount; i++) {
+						if (iKK[i] == KA_SHI)				continue;	// 敵獅子
+						if (!cBan.CheckKiki(KEN_AI1, i))	continue;	// 利き駒に足が無い
+						iScore -= 1000;		// 取れない敵に利き付けられているなら減点(大幅減点)
+					}
+				} else {			// 敵駒が利いていないなら
+					iScore += (-absolute(7 - cKoma.iPosY) + 10) * 100;	// ７段目が一番良い
+				}
+			} else {
+				iScore -= 2000;		// 足が無いなら減点(大幅減点)
+			}
+			break;
+		}
+
+		// ************* 酔象
+		// 
+		case _KM_SUIZO	:
+		{
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// 足がある場合
+				iScore += (13 - cKoma.iPosY) * 100;		// 前に進むほど高得点
+				iScore += (cBan.CountKiki(KEN_PLAY1, iNo) + cBan.CountKiki(KEN_PLAY3, iNo)) * 150;	// 足の数だけ加点
+			} else {
+				iScore -= 1000;		// 足が無いなら減点(大幅減点)
+			}
+			break;
+		}
+
+		// ************* 王将
+		// 玉の堅さを採点
+		// 敵の間接利きの数だけ減点
+		case _KM_OUSHO	:
+		{
+			int		iKKCount, iKK[96];
+			int		iDef;
+
+			if (!cBan.CheckNioh(0) && cBan.CheckKiki(KEN_AI1, iNo)) {		// 玉が一人の時の敵利き(王手)
+				iScore = -MAX_VALUE;		// 王手されとるで。
+				break;
+			}
+
+			iScore -= cBan.CheckKiki(KEN_AI3, iNo) * 100;		// 敵の間接利きの数だけ減点
+
+			// 玉の堅さを採点
+			if (cKoma.iPosX >= 2) {		// 右
+				iDef = cBan.GetNo(cKoma.iPosX - 1, cKoma.iPosY);
+				if (idef && !(cBan.GetType(iDef) & KM_PLAY)) {
+					iKKCount = cBan.EnumKiki(KEN_PLAY1, iDef, iKK);
+					for (i = 0; i < iKKCount; i++)
+						if (iKK[i] != KP_SHOU)	iScore += 50;
+				}
+			}
+			if (cKoma.iPosX <= 11) {	// 左
+				iDef = cBan.GetNo(cKoma.iPosX + 1, cKoma.iPosY);
+				if (idef && !(cBan.GetType(iDef) & KM_PLAY)) {
+					iKKCount = cBan.EnumKiki(KEN_PLAY1, iDef, iKK);
+					for (i = 0; i < iKKCount; i++)
+						if (iKK[i] != KP_SHOU)	iScore += 50;
+				}
+			}
+			if (cKoma.iPosY <= 11) {	// 上
+				iDef = cBan.GetNo(cKoma.iPosX    , cKoma.iPosY - 1);
+				if (idef && !(cBan.GetType(iDef) & KM_PLAY)) {
+					iKKCount = cBan.EnumKiki(KEN_PLAY1, iDef, iKK);
+					for (i = 0; i < iKKCount; i++)
+						if (iKK[i] != KP_SHOU)	iScore += 50;
+				}
+				if (cKoma.iPosX >= 2) {		// 右上
+					iDef = cBan.GetNo(cKoma.iPosX - 1, cKoma.iPosY - 1);
+					if (idef && !(cBan.GetType(iDef) & KM_PLAY)) {
+						iKKCount = cBan.EnumKiki(KEN_PLAY1, iDef, iKK);
+						for (i = 0; i < iKKCount; i++)
+							if (iKK[i] != KP_SHOU)	iScore += 50;
+					}
+				}
+				if (cKoma.iPosX <= 11) {	// 左上
+					iDef = cBan.GetNo(cKoma.iPosX + 1, cKoma.iPosY - 1);
+					if (idef && !(cBan.GetType(iDef) & KM_PLAY)) {
+						iKKCount = cBan.EnumKiki(KEN_PLAY1, iDef, iKK);
+						for (i = 0; i < iKKCount; i++)
+							if (iKK[i] != KP_SHOU)	iScore += 50;
+					}
+				}
+			}
+			break;
+		}
+
+		// ************* 太子
+		// 安全な場所へとどまる
+		case _KM_TAISHI	:
+		{
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// 足がある場合
+				iScore += cBan.CountKiki(KEN_PLAY1, iNo) * 200;	// 足の数だけ加点
+				iScore += cBan.CountKiki(KEN_PLAY3, iNo) *  50;	// 足の数だけ加点
+			} else {
+				iScore -= 1500;			// 足が無いなら減点(大幅減点)
+			}
+			break;
+		}
+
+		default	:
+			break;
+	}
+
+
+	return iScore;
+}
+
+int	CBrain::PosScoringA3(int iNo, int iScore)		// ポジション採点サブ (ＡＩ終盤)
+{
+	// 終盤は攻撃駒の足は重視しない
+	// 玉を自陣内の駒でできるだけ固める
+
+	RFKBASE	cKoma = cBan.GetKoma(iNo);			// 駒情報
+	int		iType = LOWORD(cBan.GetType(iNo));	// 駒種類
+	int		iNo2;
+
+	// ********************** 駒別処理
+	switch (iType) {			// 駒種類別に処理する。
+		// ************* 歩兵・仲人
+		// 防御と関係無いなら前進させる
+		case _KM_FU :
+		case _KM_CHUNIN	:
+		{
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// 足がある場合
+				if (!cBan.CheckKiki(KEN_AI1, iNo) && !cBan.CheckKiki(KEN_AI1, cKoma.iPosX, cKoma.iPosY + 1)) {	// 元の位置にも現在位置にも敵利きが無い場合
+					iScore += (13 - cKoma.iPosY) * 50;		// 前に進むほど高得点
+				}
+			}
+			break;
+		}
+
+		// ************* 攻撃用小駒
+		// 敵玉に近づくほど高得点
+		// 足があるほど高得点
+		case _KM_DOUSHO	:
+		case _KM_GINSHO	:
+		case _KM_MOUHYO	:
+		case _KM_KILIN	:
+		case _KM_HOUOU	:
+		case _KM_NARICHU:
+		{
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// 足がある場合
+				iScore += (13 - cKoma.iPosY) * 100;		// 前に進むほど高得点
+				iScore += (cBan.CountKiki(KEN_PLAY1, iNo) + cBan.CountKiki(KEN_PLAY3, iNo)) * 50;	// 足の数だけ加点
+			} else {
+				iScore -= 200;		// 足が無いなら減点
+			}
+			break;
+		}
+
+		// ************* 防御用小駒
+		// 玉に近いほど高得点
+		case _KM_KINSHO	:
+		case _KM_TOKIN	:
+		case _KM_MOUKO	:
+		{
+			RFKBASE	cShou = cBan.GetKoma(KP_SHOU);	// 王将
+
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// 足がある場合
+				if (cKoma.iPosX < cShou.iPosX) {
+					iScore += 200 - (absolute(cKoma.iPosX - cShou.iPosX - 1) + absolute(cKoma.iPosY - cShou.iPosY - 1)) * 8
+				} else if (cKoma.iPosX > cShou.iPosX) {
+					iScore += 200 - (absolute(cKoma.iPosX - cShou.iPosX + 1) + absolute(cKoma.iPosY - cShou.iPosY - 1)) * 8
+				} else {
+					iScore += 200 - (absolute(cKoma.iPosX - cShou.iPosX    ) + absolute(cKoma.iPosY - cShou.iPosY - 1)) * 8
+				}
+			} else {
+				iScore -= 200;		// 足が無いなら減点
+			}
+			break;
+		}
+
+		// ************* ヤリ駒
+		// 今のところ何もせず
+		case _KM_KYOUSHA:
+		case _KM_HENSHA	:
+		case _KM_SHUGYO	:
+		case _KM_NARIGIN:
+			break;
+
+		// ************* 横行
+		// ３・４段目に近いほど高得点
+		// １・１２筋に居座ったままでは減点
+		case _KM_OUGYO	:
+		case _KM_NARIDO	:
+		{
+			static int	iOugyo_X[12] = { -100, 100, 80, 70, 60, 50, 50, 60, 70, 80, 100, -100 };
+			static int	iOugyo_Y[12] = {  100, 150,200,200,150,100, 50,  0,  0,  0,   0,    0 };
+
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// 足がある場合
+				iScore += iOugyo_X[cKoma.iPosX-1] + iOugyo_Y[cKoma.iPosY-1];
+			} else {
+				iScore -= 200;		// 足が無いなら減点
+			}
+			break;
+		}
+
+		// ************* 防御用大駒・走り駒
+		// 自陣に防衛線を張る
+		case _KM_HISHA	:
+		case _KM_KAKU	:
+		case _KM_NARIHYO:
+		case _KM_NARIKIN:
+		{
+			RFKBASE	cShou = cBan.GetKoma(KP_SHOU);	// 王将
+
+			// 自陣に近く、足を多くつけている場所へ
+			if (cBan.CheckKiki(KEN_PLAY1, iNo) && cKoma.iPosY >= 9) {
+				iScore += (5 - absolute(cKoma.iPosY - cShou.iPosY)) * 50;						// 玉に寄る (Ｙのみ)
+				iScore += (cBan.CountKiki(KEN_PLAY2, iNo) + cBan.CountKiki(KEN_PLAY4, iNo)) * 100;	// 足をつけている数に加点
+			} else {
+				iScore -= 1000;		// 足が無い場合は減点
+			}
+
+			break;
+		}
+
+		// ************* 攻撃用大駒・走り駒
+		// 終盤は前線へ出る
+		// 可能なら王手する
+		// 敵玉へ間接利きをつける
+		case _KM_RYUME	:
+		case _KM_NARIKAKU:
+		case _KM_RYUOH	:
+		case _KM_NARIHI	:
+		case _KM_KAKUOH	:
+		case _KM_HIJU 	:
+		case _KM_HONOH	:
+		case _KM_NARIHO	:
+		case _KM_HIROKU	:
+		case _KM_HAKUKU	:
+		case _KM_KEIGEI	:
+		case _KM_HIGYU	:
+		case _KM_HONCHO	:
+		{
+			static int	iOgoma_Y[12] = { 200, 200, 200, 150, 100, 50, 40, 30, 20, 10, 0, 0  };
+			int			i, iKKCount, iKK[96];
+			RFKBASE		cTeki;
+
+			RFKBASE	cShou = cBan.GetKoma(KA_SHOU);	// 敵王将
+
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// 足がある場合
+				iScore += (25 - absolute(cKoma.iPosX - cShou.iPosX) + absolute(cKoma.iPosY - cShou.iPosY)) * 50;	// 敵王に寄る
+				iScore += cBan.CountKiki(KEN_PLAY1, KA_SHOU) * 1000;	// 王手すれば高得点
+				iScore += cBan.CountKiki(KEN_PLAY3, KA_SHOU) * 300;	// 間接利きに加点
+			} else {
+				iScore -= 800;		// 足が無いなら減点(大幅減点)
+			}
+
+			break;
+		}
+
+		// ************* 獅子
+		// 足が無い場合は大幅減点
+		// 獅子以外の足のある敵の直接利きがある場合は大幅減点
+		case _KM_SHISHI	:
+		case _KM_NARIKI	:
+		{
+			int		i, j;
+			int		iX, iY;
+			int		iKKCount, iKK[96];
+			RFKBASE	cTeki;				// 敵駒情報
+
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {			// 足がある場合
+				iKKCount = cBan.EnumKiki(KEN_AI1, iNo, iKK);
+				if (iKKCount) {		// 敵駒が利いている
+					for (i = 0; i < iKKCount; i++) {
+						if (iKK[i] == KA_SHI)				continue;	// 敵獅子
+						if (!cBan.CheckKiki(KEN_AI1, i))	continue;	// 利き駒に足が無い
+						iScore -= 1000;		// 取れない敵に利き付けられているなら減点(大幅減点)
+					}
+				} else {			// 敵駒が利いていないなら
+					iScore += (-absolute(7 - cKoma.iPosY) + 10) * 100;	// ７段目が一番良い
+				}
+			} else {
+				iScore -= 2000;		// 足が無いなら減点(大幅減点)
+			}
+			break;
+		}
+
+		// ************* 酔象
+		// 
+		case _KM_SUIZO	:
+		{
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// 足がある場合
+				iScore += (13 - cKoma.iPosY) * 100;		// 前に進むほど高得点
+				iScore += (cBan.CountKiki(KEN_PLAY1, iNo) + cBan.CountKiki(KEN_PLAY3, iNo)) * 150;	// 足の数だけ加点
+			} else {
+				iScore -= 1000;		// 足が無いなら減点(大幅減点)
+			}
+			break;
+		}
+
+		// ************* 王将
+		// 玉の堅さを採点
+		// 敵の間接利きの数だけ減点
+		case _KM_OUSHO	:
+		{
+			int		iKKCount, iKK[96];
+			int		iDef;
+
+			if (!cBan.CheckNioh(0) && cBan.CheckKiki(KEN_AI1, iNo)) {		// 玉が一人の時の敵利き(王手)
+				iScore = -MAX_VALUE;		// 王手されとるで。
+				break;
+			}
+
+			iScore -= cBan.CheckKiki(KEN_AI3, iNo) * 100;		// 敵の間接利きの数だけ減点
+
+			// 玉の堅さを採点
+			if (cKoma.iPosX >= 2) {		// 右
+				iDef = cBan.GetNo(cKoma.iPosX - 1, cKoma.iPosY);
+				if (idef && !(cBan.GetType(iDef) & KM_PLAY)) {
+					iKKCount = cBan.EnumKiki(KEN_PLAY1, iDef, iKK);
+					for (i = 0; i < iKKCount; i++)
+						if (iKK[i] != KP_SHOU)	iScore += 50;
+				}
+			}
+			if (cKoma.iPosX <= 11) {	// 左
+				iDef = cBan.GetNo(cKoma.iPosX + 1, cKoma.iPosY);
+				if (idef && !(cBan.GetType(iDef) & KM_PLAY)) {
+					iKKCount = cBan.EnumKiki(KEN_PLAY1, iDef, iKK);
+					for (i = 0; i < iKKCount; i++)
+						if (iKK[i] != KP_SHOU)	iScore += 50;
+				}
+			}
+			if (cKoma.iPosY <= 11) {	// 上
+				iDef = cBan.GetNo(cKoma.iPosX    , cKoma.iPosY - 1);
+				if (idef && !(cBan.GetType(iDef) & KM_PLAY)) {
+					iKKCount = cBan.EnumKiki(KEN_PLAY1, iDef, iKK);
+					for (i = 0; i < iKKCount; i++)
+						if (iKK[i] != KP_SHOU)	iScore += 50;
+				}
+				if (cKoma.iPosX >= 2) {		// 右上
+					iDef = cBan.GetNo(cKoma.iPosX - 1, cKoma.iPosY - 1);
+					if (idef && !(cBan.GetType(iDef) & KM_PLAY)) {
+						iKKCount = cBan.EnumKiki(KEN_PLAY1, iDef, iKK);
+						for (i = 0; i < iKKCount; i++)
+							if (iKK[i] != KP_SHOU)	iScore += 50;
+					}
+				}
+				if (cKoma.iPosX <= 11) {	// 左上
+					iDef = cBan.GetNo(cKoma.iPosX + 1, cKoma.iPosY - 1);
+					if (idef && !(cBan.GetType(iDef) & KM_PLAY)) {
+						iKKCount = cBan.EnumKiki(KEN_PLAY1, iDef, iKK);
+						for (i = 0; i < iKKCount; i++)
+							if (iKK[i] != KP_SHOU)	iScore += 50;
+					}
+				}
+			}
+			break;
+		}
+
+		// ************* 太子
+		// 安全な場所へとどまる
+		case _KM_TAISHI	:
+		{
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// 足がある場合
+				iScore += cBan.CountKiki(KEN_PLAY1, iNo) * 200;	// 足の数だけ加点
+				iScore += cBan.CountKiki(KEN_PLAY3, iNo) *  50;	// 足の数だけ加点
+			} else {
+				iScore -= 1500;			// 足が無いなら減点(大幅減点)
+			}
+			break;
+		}
+
+		default	:
+			break;
+	}
+
+	return iScore;
+}
+

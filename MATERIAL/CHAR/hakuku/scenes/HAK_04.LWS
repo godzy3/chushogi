@@ -1,0 +1,562 @@
+LWSC
+1
+
+FirstFrame 1
+LastFrame 60
+FrameStep 1
+PreviewFirstFrame 1
+PreviewLastFrame 16
+PreviewFrameStep 1
+FramesPerSecond 30.000000
+
+LoadObject ..\object\haakuku_atama.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  12
+  0 0.279 -0.138 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.279 -0.138 0 -3.899994 0 1 1 1
+  2 0 0 0 0
+  0 0.279 -0.138 0 -3.899994 0 1 1 1
+  4 0 0 0 0
+  0 0.279 -0.138 0 -23.69999 0 1 1 1
+  8 0 0 0 0
+  0 0.279 -0.138 -2.512236 -16.57752 0 1 1 1
+  9 0 0 0 0
+  0 0.279 -0.138 -13.70663 -10.01481 0 1 1 1
+  10 0 0 0 0
+  0 0.279 -0.138 23.85375 8.883999 0 1 1 1
+  11 0 0 0 0
+  0 0.279 -0.138 18.89999 20.01251 0 1 1 1
+  12 0 0 0 0
+  0 0.279 -0.138 21.90001 19.49005 0 1 1 1
+  13 0 0 0 0
+  0 0.279 -0.138 22.2 23.55716 0 1 1 1
+  14 0 0 0 0
+  0 0.279 -0.138 11.325 32.11156 0 1 1 1
+  15 0 0 0 0
+  0 0.279 -0.138 0 31.80001 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 48
+PivotPoint 0 0.279 -0.138
+ParentObject 2
+ShadowOptions 7
+
+LoadObject ..\object\hakuku_kubi.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  12
+  0 0.2099999 -0.06300002 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.2099999 -0.06300002 0 -59.70001 0 1 1 1
+  2 0 0 0 0
+  0 0.2099999 -0.06300002 0 -59.70001 0 1 1 1
+  4 0 0 0 0
+  0 0.2099999 -0.06300002 0 -74.70002 0 1 1 1
+  8 0 0 0 0
+  0 0.2099999 -0.06300002 -12 -69.92895 0 1 1 1
+  9 0 0 0 0
+  0 0.2099999 -0.06300002 13.84444 -61.24968 0 1 1 1
+  10 0 0 0 0
+  0 0.2099999 -0.06300002 25.57593 -34.25852 0 1 1 1
+  11 0 0 0 0
+  0 0.2099999 -0.06300002 19.5 -27.61251 0 1 1 1
+  12 0 0 0 0
+  0 0.2099999 -0.06300002 11.4 -35.10411 0 1 1 1
+  13 0 0 0 0
+  0 0.2099999 -0.06300002 24.89999 -24.54641 0 1 1 1
+  14 0 0 0 0
+  0 0.2099999 -0.06300002 17.4 -44.26612 0 1 1 1
+  15 0 0 0 0
+  0 0.2099999 -0.06300002 -9.6 -49.20002 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 48
+PivotPoint 0 0.2099999 -0.06300002
+ParentObject 10
+ShadowOptions 7
+
+LoadObject ..\object\hakuku_kura.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  9
+  0 0.225 0.036 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.219 0.036 0 -36.6 0 1 1 1
+  2 0 0 0 0
+  0 0.225 0.036 0 -36.6 0 1 1 1
+  4 0 0 0 0
+  0 0.186 0.036 0 -36.6 0 1 1 1
+  8 0 0 0 0
+  0.084 0.194625 0.036 0 -19.825 -34.20001 1 1 1
+  12 0 0 0 0
+  0.1075312 0.1626503 0.036 0 -15.08321 -46.41563 1 1 1
+  13 0 0 0 0
+  0.1323958 0.1197938 0.036 0 -10.08724 -60.33126 1 1 1
+  14 0 0 0 0
+  0.1552865 0.0750669 0.036 0 -5.047596 -74.53907 1 1 1
+  15 0 0 0 0
+  0.156 0.02999996 0.036 0 -6.563385e-006 -88.80001 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 30
+PivotPoint 0 0.225 0.036
+ShadowOptions 7
+
+LoadObject ..\object\hakuku_maeasi1_l.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  8
+  0 0.117 -0.042 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.117 -0.042 0 -16.5 7.500003 1 1 1
+  1 0 0 0 0
+  0 0.117 -0.042 0 0 12 1 1 1
+  2 0 0 0 0
+  0 0.117 -0.042 0 0 0 1 1 1
+  4 0 0 0 0
+  0 0.117 -0.042 0 11.1 0 1 1 1
+  12 0 0 0 0
+  0 0.117 -0.042 -27.90001 9.7125 -0.5000002 1 1 1
+  14 0 0 0 0
+  0 0.117 -0.042 -38.73751 8.290313 -0.8375003 1 1 1
+  15 0 0 0 0
+  0 0.117 -0.042 -34.8 6.66 -1.200001 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 48
+PivotPoint 0 0.117 -0.042
+ParentObject 10
+ShadowOptions 7
+
+LoadObject ..\object\hakuku_maeasi1_r.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  6
+  0 0.117 -0.042 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.117 -0.042 0 37.79999 -12.9 1 1 1
+  2 0 0 0 0
+  0 0.117 -0.042 0 37.79999 0 1 1 1
+  4 0 0 0 0
+  0 0.117 -0.042 0 37.79999 0 1 1 1
+  8 0 0 0 0
+  0 0.117 -0.042 0 53.47499 -26.70001 1 1 1
+  12 0 0 0 0
+  0 0.117 -0.042 0 37.79999 24.9 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 24
+PivotPoint 0 0.117 -0.042
+ParentObject 10
+ShadowOptions 7
+
+LoadObject ..\object\hakuku_maeasi2_l.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  7
+  0 0.072 -0.048 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.072 -0.048 0 -56.325 25.5 1 1 1
+  1 0 0 0 0
+  0 0.072 -0.048 0 -22.8 0 1 1 1
+  2 0 0 0 0
+  0 0.072 -0.048 0 -22.8 0 1 1 1
+  4 0 0 0 0
+  0 0.072 -0.048 0 -77.99999 29.4 1 1 1
+  8 0 0 0 0
+  0 0.072 -0.048 0 -63.98439 0 1 1 1
+  10 0 0 0 0
+  0 0.072 -0.048 0 -77.99999 29.4 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 40
+PivotPoint 0 0.072 -0.048
+ParentObject 4
+ShadowOptions 7
+
+LoadObject ..\object\hakuku_maeasi2_r.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  8
+  0 0.072 -0.048 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.072 -0.048 0 -29.3625 -17.1 1 1 1
+  1 0 0 0 0
+  0 0.072 -0.048 0 -52.19999 0 1 1 1
+  2 0 0 0 0
+  0 0.072 -0.048 0 -52.19999 0 1 1 1
+  4 0 0 0 0
+  0 0.072 -0.048 0 -102.3 -21.6 1 1 1
+  8 0 0 0 0
+  0 0.072 -0.048 0 -105.4172 0 1 1 1
+  10 0 0 0 0
+  0 0.072 -0.048 0 -104.8399 -17.2 1 1 1
+  12 0 0 0 0
+  0 0.072 -0.048 0 -102.3 -0.300002 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 24
+PivotPoint 0 0.072 -0.048
+ParentObject 5
+ShadowOptions 7
+
+LoadObject ..\object\hakuku_maehizume_l.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  8
+  0 0.024 -0.03900001 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.024 -0.03900001 0 0 0 1 1 1
+  2 0 0 0 0
+  0 0.024 -0.03900001 0 0 0 1 1 1
+  4 0 0 0 0
+  0 0.024 -0.03900001 0 -21.97851 0 1 1 1
+  10 0 0 0 0
+  0 0.024 -0.03900001 0 -14.90439 0 1 1 1
+  11 0 0 0 0
+  0 0.024 -0.03900001 0 16.2 0 1 1 1
+  12 0 0 0 0
+  0 0.024 -0.03900001 0 12.77813 0 1 1 1
+  13 0 0 0 0
+  0 0.024 -0.03900001 0 23.14688 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 40
+PivotPoint 0 0.024 -0.03900001
+ParentObject 6
+ShadowOptions 7
+
+LoadObject ..\object\hakuku_maehizume_r.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  5
+  0 0.024 -0.039 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.024 -0.039 0 47.1 0 1 1 1
+  2 0 0 0 0
+  0 0.024 -0.039 0 47.1 0 1 1 1
+  4 0 0 0 0
+  0 0.024 -0.039 0 4.500001 0 1 1 1
+  8 0 0 0 0
+  0 0.024 -0.039 0 4.500001 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 40
+PivotPoint 0 0.024 -0.039
+ParentObject 7
+ShadowOptions 7
+
+LoadObject ..\object\hakuku_mune.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  4
+  0 0.225 0.024 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.225 0.024 0 0 0 1 1 1
+  2 0 0 0 0
+  0 0.225 0.024 0 0 0 1 1 1
+  4 0 0 0 0
+  0 0.225 0.024 0 0 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+PivotPoint 0 0.225 0.024
+ParentObject 3
+ShadowOptions 7
+
+LoadObject ..\object\hakuku_o1.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  11
+  0 0.222 0.162 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.222 0.162 0 -111.3 0 1 1 1
+  2 0 0 0 0
+  0 0.222 0.162 0 -39.60001 0 1 1 1
+  4 0 0 0 0
+  0 0.222 0.162 0 -21.9 0 1 1 1
+  8 0 0 0 0
+  0 0.222 0.162 20.09999 -13.12968 0 1 1 1
+  10 0 0 0 0
+  0 0.222 0.162 -58.04999 -11.28535 0 1 1 1
+  11 0 0 0 0
+  0 0.222 0.162 -56.7 -34.5 0 1 1 1
+  12 0 0 0 0
+  0 0.222 0.162 -36.6 -41.09999 0 1 1 1
+  13 0 0 0 0
+  0 0.222 0.162 -6.090246 -64.54375 -29.33333 1 1 1
+  14 0 0 0 0
+  0 0.222 0.162 -21.41195 -44.03906 -15.33333 1 1 1
+  15 0 0 0 0
+  0 0.222 0.162 3.6 -51.3 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 48
+PivotPoint 0 0.222 0.162
+ParentObject 13
+ShadowOptions 7
+
+LoadObject ..\object\hakuku_o2.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  8
+  0 0.1440001 0.18 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.1440001 0.18 0 -40.2 0 1 1 1
+  2 0 0 0 0
+  0 0.1440001 0.18 0 -40.2 0 1 1 1
+  4 0 0 0 0
+  0 0.1440001 0.18 0 -18.6 0 1 1 1
+  8 0 0 0 0
+  0 0.1440001 0.18 0 -6.775001 0 1 1 1
+  12 0 0 0 0
+  0 0.1440001 0.18 2.317969 -32.96836 0 1 1 1
+  13 0 0 0 0
+  0 0.1440001 0.18 -16.49453 -25.11072 0 1 1 1
+  15 0 0 0 0
+  0 0.1440001 0.18 12.9 -18.6 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 48
+PivotPoint 0 0.1440001 0.18
+ParentObject 11
+ShadowOptions 7
+
+LoadObject ..\object\hakuku_siri.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  5
+  0 0.225 0.024 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.225 0.024 0 32.4 0 1 1 1
+  2 0 0 0 0
+  0 0.225 0.024 0 32.4 0 1 1 1
+  4 0 0 0 0
+  0 0.225 0.024 0 32.4 0 1 1 1
+  8 0 0 0 0
+  0 0.225 0.024 0 32.4 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 40
+PivotPoint 0 0.225 0.024
+ParentObject 10
+ShadowOptions 7
+
+LoadObject ..\object\hakuku_usiroasi1_l.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  8
+  0 0.126 0.126 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.126 0.126 0 18 0 1 1 1
+  2 0 0 0 0
+  0 0.126 0.126 0 32.4 0 1 1 1
+  4 0 0 0 0
+  0 0.126 0.126 0 3.060003 0 1 1 1
+  8 0 0 0 0
+  0 0.126 0.126 0 33.6 0 1 1 1
+  12 0 0 0 0
+  0 0.126 0.126 -21.9 22.1475 0 1 1 1
+  14 0 0 0 0
+  0 0.126 0.126 -29.5875 13.08094 0 1 1 1
+  15 0 0 0 0
+  0 0.126 0.126 -21 3.060003 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 48
+PivotPoint 0 0.126 0.126
+ParentObject 13
+ShadowOptions 7
+
+LoadObject ..\object\hakuku_usiroasi1_r.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  7
+  0 0.126 0.126 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.126 0.126 0 -19.33125 0 1 1 1
+  1 0 0 0 0
+  0 0.126 0.126 0 -15.9 0 1 1 1
+  2 0 0 0 0
+  0 0.126 0.126 0 30.3 0 1 1 1
+  4 0 0 0 0
+  0 0.126 0.126 9.900001 14.70499 0 1 1 1
+  8 0 0 0 0
+  0 0.126 0.126 16.5 20.4 -18.3 1 1 1
+  12 0 0 0 0
+  0 0.126 0.126 9.900001 14.70499 23.7 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 24
+PivotPoint 0 0.126 0.126
+ParentObject 13
+ShadowOptions 7
+
+LoadObject ..\object\hakuku_usiroasi2_l.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  9
+  0 0.072 0.138 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.072 0.138 0 -43.62813 14.1 1 1 1
+  2 0 0 0 0
+  0 0.072 0.138 0 -74.10001 22.5 1 1 1
+  8 0 0 0 0
+  0 0.072 0.138 0 -88.70025 12.87969 1 1 1
+  9 0 0 0 0
+  0 0.072 0.138 0 -101.3167 0 1 1 1
+  10 0 0 0 0
+  0 0.072 0.138 0 -101.9432 -2.34375 1 1 1
+  11 0 0 0 0
+  0 0.072 0.138 0 -105.7125 0 1 1 1
+  12 0 0 0 0
+  0 0.072 0.138 0 -114.7226 5.25586 1 1 1
+  13 0 0 0 0
+  0 0.072 0.138 0 -74.10001 22.5 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 40
+PivotPoint 0 0.072 0.138
+ParentObject 14
+ShadowOptions 7
+
+LoadObject ..\object\hakuku_usiroasi2_r.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  8
+  0 0.07199999 0.138 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.07199999 0.138 0 -74.40002 -12.32813 1 1 1
+  1 0 0 0 0
+  0 0.07199999 0.138 0 -85.20001 -21 1 1 1
+  2 0 0 0 0
+  0 0.07199999 0.138 0 -81.60001 -25.5 1 1 1
+  8 0 0 0 0
+  0 0.07199999 0.138 0 -91.07144 -12.09375 1 1 1
+  9 0 0 0 0
+  0 0.07199999 0.138 0 -98.52861 0 1 1 1
+  10 0 0 0 0
+  0 0.07199999 0.138 0 -94.19096 -33.1246 1 1 1
+  12 0 0 0 0
+  0 0.07199999 0.138 0 -81.60001 -7.200001 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+LockedChannels 24
+PivotPoint 0 0.07199999 0.138
+ParentObject 15
+ShadowOptions 7
+
+LoadObject ..\object\hakuku_usirohizume_l.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  3
+  0 0.024 0.147 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.024 0.147 0 0 0 1 1 1
+  2 0 0 0 0
+  0 0.024 0.147 0 0 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+PivotPoint 0 0.024 0.147
+ParentObject 16
+ShadowOptions 7
+
+LoadObject ..\object\hakuku_usirohizume_r.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  3
+  0 0.024 0.147 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.024 0.147 0 0 0 1 1 1
+  2 0 0 0 0
+  0 0.024 0.147 0 0 0 1 1 1
+  16 0 0 0 0
+EndBehavior 1
+PivotPoint 0 0.024 0.147
+ParentObject 17
+ShadowOptions 7
+
+AmbientColor 255 255 255
+AmbIntensity 0.250000
+
+AddLight
+LightName Light
+ShowLight 1 7
+LightMotion (unnamed)
+  9
+  1
+  -2 2 -2 45 35 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1
+LightColor 255 255 255
+LgtIntensity 1.000000
+LightType 0
+ShadowType 1
+
+ShowCamera 1 7
+CameraMotion (unnamed)
+  9
+  1
+  -0.000511786 0.1477873 -0.970787 0 0 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1
+ZoomFactor 3.200000
+Resolution 1
+PixelAspectRatio 2
+SegmentMemory 2200000
+Antialiasing 0
+AdaptiveSampling 1
+AdaptiveThreshold 16
+FilmSize 2
+FieldRendering 0
+MotionBlur 0
+DepthOfField 0
+
+SolidBackdrop 0
+BackdropColor 0 0 0
+ZenithColor 0 40 80
+SkyColor 120 180 240
+GroundColor 29 52 12
+NadirColor 98 125 34
+FogType 0
+DitherIntensity 1
+AnimatedDither 0
+
+RenderMode 2
+RayTraceEffects 0
+ClipRayColors 0
+DataOverlayLabel  
+FullSceneParamEval 0
+
+ViewMode 0
+ViewAimpoint 0.003000 0.144000 0.009000
+ViewDirection 0.300197 -0.314159 0.000000
+ViewZoomFactor 7.066420
+GridNumber 40
+GridSize 0.200000
+ShowMotionPath 1
+ShowBGImage 0
+ShowFogRadius 0
+ShowRedraw 0
+ShowSafeAreas 0
+ShowFieldChart 0

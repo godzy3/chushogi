@@ -1,0 +1,398 @@
+LWSC
+1
+
+FirstFrame 1
+LastFrame 60
+FrameStep 1
+PreviewFirstFrame 1
+PreviewLastFrame 60
+PreviewFrameStep 1
+FramesPerSecond 30.000000
+
+LoadObject ..\object\wood.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  0.1176522 0.09 1.204222 0 0 0 0.3999997 0.5199999 0.4840002
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 325
+ParentObject 2
+ShadowOptions 7
+
+LoadObject ..\object\chihyo.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  0 0 0 0 -7.700009 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 40
+ShadowOptions 7
+
+LoadObject ..\object\wood.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  -0.6731306 0.09 -1.336196 0 0 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 5
+ParentObject 2
+ShadowOptions 7
+
+LoadObject ..\object\wood.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  1.23476 0 0.6039517 0 0 0 1.276 1.612 1.276
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 130
+ParentObject 2
+ShadowOptions 7
+
+LoadObject ..\object\wood.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  1.113693 0 -0.7954952 0 0 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 2
+ParentObject 2
+ShadowOptions 7
+
+LoadObject ..\object\wood.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  -1.384759 0.045 -0.8332158 0 0 0 1 1.396 1
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 322
+ParentObject 2
+ShadowOptions 7
+
+LoadObject ..\object\wood.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  -1.292627 0 0.7987688 0 0 0 1 1.27 1
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 322
+ParentObject 2
+ShadowOptions 7
+
+LoadObject ..\object\wood.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  1.358711 0.05999999 0.8485283 0 0 0 1 1.414 1
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 325
+ParentObject 2
+ShadowOptions 7
+
+LoadObject ..\object\wood.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  -1.269362 0.21 1.393371 0 0 0 0.6520001 1 0.7540001
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 133
+ParentObject 2
+ShadowOptions 7
+
+LoadObject ..\object\wood.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  -1.454999 0 0.105 0 0 0 1 0.9040001 1
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 322
+ParentObject 2
+ShadowOptions 7
+
+LoadObject ..\object\wood.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  1.11 0.045 -0.15 0 0 0 1.192 1.132 1.180001
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 2
+ParentObject 2
+ShadowOptions 7
+
+LoadObject ..\object\wood.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  -0.315 0.105 1.395 0 0 0 1 0.7540001 1
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 325
+ParentObject 2
+ShadowOptions 7
+
+LoadObject ..\object\wood.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  -1.219759 0.045 -0.6682159 0 0 0 1 1.702 1
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 130
+ParentObject 2
+ShadowOptions 7
+
+LoadObject ..\object\wood.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  1.46524 0.045 0.006783829 0 0 0 1 1.03 1
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 322
+ParentObject 2
+ShadowOptions 7
+
+LoadObject ..\object\wood.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  1.005 0 0.405 0 0 0 1 0.88 1
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 322
+ParentObject 2
+ShadowOptions 7
+
+LoadObject ..\object\wood.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  -0.1634925 0 1.197351 0 0 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 2
+ParentObject 2
+ShadowOptions 7
+
+LoadObject ..\object\wood.lwo
+ShowObject 8 2
+ObjectMotion (unnamed)
+  9
+  1
+  -0.1634925 0 1.197351 0 0 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 2
+ParentObject 2
+ShadowOptions 7
+
+LoadObject ..\object\wood.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  -0.03234782 0.21 1.384222 0 0 0 0.3999997 0.5199999 0.4840002
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 322
+ParentObject 2
+ShadowOptions 7
+
+LoadObject ..\object\wood.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  -1.085241 0.09 -0.819333 0 0 0 0.3999997 0.5019999 0.4840002
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 322
+ParentObject 2
+ShadowOptions 7
+
+LoadObject ..\object\wood.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  0.999759 0.09 -0.9393332 0 0 0 0.3999997 0.5019999 0.4840002
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 322
+ParentObject 2
+ShadowOptions 7
+
+LoadObject ..\object\wood.lwo
+ShowObject 8 2
+ObjectMotion (unnamed)
+  9
+  1
+  0.999759 0.09 -0.9393332 0 0 0 0.3999997 0.5019999 0.4840002
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 322
+ParentObject 2
+ShadowOptions 7
+
+LoadObject ..\object\wood.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  1.29476 0 0.3189519 0 0 0 1 0.9999998 1
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 322
+ParentObject 2
+ShadowOptions 7
+
+LoadObject ..\object\wood.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  -1.25524 0 -0.326048 0 0 0 1 1.054 1
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 323
+ParentObject 2
+ShadowOptions 7
+
+LoadObject ..\object\wood.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  0.1847603 0.165 1.503952 0 0 0 1 1.084 1
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 325
+ParentObject 2
+ShadowOptions 7
+
+LoadObject ..\object\wood.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  1.47476 0 0.4989518 0 0 0 1 1.336 1
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 322
+ParentObject 2
+ShadowOptions 7
+
+LoadObject ..\object\wood.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  -1.007627 0 -0.446231 0 0 0 1 1.27 1
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 322
+ParentObject 2
+ShadowOptions 7
+
+LoadObject ..\object\wood.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  1
+  -1.457627 0.045 0.6187688 0 0 0 0.7420001 1.054 0.7480001
+  0 0 0 0 0
+EndBehavior 1
+LockedChannels 133
+ParentObject 2
+ShadowOptions 7
+
+AmbientColor 255 255 255
+AmbIntensity 0.250000
+
+AddLight
+LightName Light
+ShowLight 1 7
+LightMotion (unnamed)
+  9
+  1
+  -2 2 -2 45 35 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1
+LightColor 255 255 255
+LgtIntensity 1.000000
+LightType 0
+ShadowType 1
+
+ShowCamera 1 7
+CameraMotion (unnamed)
+  9
+  1
+  -0.003890457 2.916709 -2.240547 -1.5 53.1 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1
+ZoomFactor 3.200000
+Resolution 1
+PixelAspectRatio 2
+SegmentMemory 2200000
+Antialiasing 0
+AdaptiveSampling 1
+AdaptiveThreshold 16
+FilmSize 2
+FieldRendering 0
+MotionBlur 0
+DepthOfField 0
+
+SolidBackdrop 0
+BackdropColor 0 0 0
+ZenithColor 0 40 80
+SkyColor 120 180 240
+GroundColor 50 40 30
+NadirColor 63 50 37
+FogType 0
+DitherIntensity 1
+AnimatedDither 0
+
+RenderMode 2
+RayTraceEffects 0
+ClipRayColors 0
+DataOverlayLabel  
+FullSceneParamEval 0
+
+ViewMode 5
+ViewAimpoint 0.000000 0.000000 0.000000
+ViewDirection 0.300197 -0.314159 0.000000
+ViewZoomFactor 4.000000
+GridNumber 40
+GridSize 1.000000
+ShowMotionPath 1
+ShowBGImage 0
+ShowFogRadius 0
+ShowRedraw 0
+ShowSafeAreas 0
+ShowFieldChart 0

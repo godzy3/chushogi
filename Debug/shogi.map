@@ -1,0 +1,2083 @@
+ shogi
+
+ Timestamp is 3aa37f5c (Mon Mar 05 20:58:20 2001)
+
+ Preferred load address is 00400000
+
+ Start         Length     Name                   Class
+ 0001:00000000 00036480H .text                   CODE
+ 0001:00036480 000003aaH .text$x                 CODE
+ 0002:00000000 0000330fH .rdata                  DATA
+ 0002:00003310 000005c0H .xdata$x                DATA
+ 0002:000038d0 00000000H .edata                  DATA
+ 0003:00000000 00000004H .CRT$XCA                DATA
+ 0003:00000004 00000018H .CRT$XCU                DATA
+ 0003:0000001c 00000004H .CRT$XCZ                DATA
+ 0003:00000020 00000004H .CRT$XIA                DATA
+ 0003:00000024 00000008H .CRT$XIC                DATA
+ 0003:0000002c 00000004H .CRT$XIY                DATA
+ 0003:00000030 00000004H .CRT$XIZ                DATA
+ 0003:00000034 00000004H .CRT$XPA                DATA
+ 0003:00000038 00000004H .CRT$XPX                DATA
+ 0003:0000003c 00000004H .CRT$XPZ                DATA
+ 0003:00000040 00000004H .CRT$XTA                DATA
+ 0003:00000044 00000004H .CRT$XTB                DATA
+ 0003:00000048 00000004H .CRT$XTZ                DATA
+ 0003:00000050 00008f7cH .data                   DATA
+ 0003:00008fd0 0004278cH .bss                    DATA
+ 0004:00000000 00000064H .idata$2                DATA
+ 0004:00000064 00000014H .idata$3                DATA
+ 0004:00000078 000001e8H .idata$4                DATA
+ 0004:00000260 000001e8H .idata$5                DATA
+ 0004:00000448 00000806H .idata$6                DATA
+ 0005:00000000 00000130H .rsrc$01                DATA
+ 0005:00000130 00000444H .rsrc$02                DATA
+
+  Address         Publics by Value              Rva+Base   Lib:Object
+
+ 0001:00000000       ?D3Z_Initialize@@YAHXZ     00401000 f Direct3z.obj
+ 0001:000000ab       ?D3Z_InitScreenMode@@YAHHHH@Z 004010ab f Direct3z.obj
+ 0001:000000d9       ?D3Z_InitUseHEL@@YAHH@Z    004010d9 f Direct3z.obj
+ 0001:000000eb       ?D3Z_InitUseRGB@@YAHH@Z    004010eb f Direct3z.obj
+ 0001:000000fd       ?D3Z_Cleanup@@YAHXZ        004010fd f Direct3z.obj
+ 0001:000001d0       ?D3Z_CreateDirectDraw@@YAHPAX@Z 004011d0 f Direct3z.obj
+ 0001:000007ac       ?D3Z_CreateDirectDrawWin@@YAHPAX@Z 004017ac f Direct3z.obj
+ 0001:00000c26       ?D3Z_SetupDirect3DRM@@YAHXZ 00401c26 f Direct3z.obj
+ 0001:000014ae       ?D3Z_CreateDirect3DRM@@YAHXZ 004024ae f Direct3z.obj
+ 0001:000014b8       ?D3Z_ChangeDisplayMode@@YAHH@Z 004024b8 f Direct3z.obj
+ 0001:00001ee0       ?D3Z_ResizeWindow@@YAHPAXHH@Z 00402ee0 f Direct3z.obj
+ 0001:000024a9       ?D3Z_Flip3D@@YAHPAUIDirect3DRMFrame3@@@Z 004034a9 f Direct3z.obj
+ 0001:0000271d       ?D3Z_FlipDD@@YAHXZ         0040371d f Direct3z.obj
+ 0001:00002808       ?D3Z_Render3D@@YAHPAUIDirect3DRMFrame3@@@Z 00403808 f Direct3z.obj
+ 0001:000028f6       ?D3Z_CreateViewport@@YAHPAUIDirect3DRMFrame3@@@Z 004038f6 f Direct3z.obj
+ 0001:00002a03       ?D3Z_ReadyToRender@@YAHH@Z 00403a03 f Direct3z.obj
+ 0001:00002a3a       ?D3Z_MoveHandle@@YAHPAX@Z  00403a3a f Direct3z.obj
+ 0001:00002acf       ?D3Z_ActivateHandle@@YAHI@Z 00403acf f Direct3z.obj
+ 0001:00002b87       ?D3Z_SizeHandle@@YAHPAXGJ@Z 00403b87 f Direct3z.obj
+ 0001:00002c6b       ?D3Z_PaintHandle@@YAHPAX@Z 00403c6b f Direct3z.obj
+ 0001:00002d0a       ?D3Z_IfLostThenRestore@@YAHXZ 00403d0a f Direct3z.obj
+ 0001:00002dce       ?D3Z_RegError@@YAXPAD@Z    00403dce f Direct3z.obj
+ 0001:00003eb5       ?D3Z_TraceErrorD3D@@YAXJPADH@Z 00404eb5 f Direct3z.obj
+ 0001:00004354       ?D3Z_TraceErrorD3DRM@@YAXJPADH@Z 00405354 f Direct3z.obj
+ 0001:00004546       ?D3Z_InitIMTextureFormats@@YAHXZ 00405546 f Direct3z.obj
+ 0001:000045a7       ?D3Z_LoadIMTextureFromPPM@@YAHPADPAKPAUIDirectDrawSurface@@PAUIDirect3DTexture@@@Z 004055a7 f Direct3z.obj
+ 0001:00005eb0       ??0CBrain@@QAE@XZ          00406eb0 f sh_ai.obj
+ 0001:00005fa7       ?InitTable@CBrain@@QAEHXZ  00406fa7 f sh_ai.obj
+ 0001:000060dc       ??1CBrain@@QAE@XZ          004070dc f sh_ai.obj
+ 0001:00006196       ?UpdateStage@CBrain@@AAEXXZ 00407196 f sh_ai.obj
+ 0001:000061f7       ?Think@CBrain@@QAEHPAVCBan@@PAPAVCKomaList@@@Z 004071f7 f sh_ai.obj
+ 0001:00006279       ?SearchSub@CBrain@@AAEHHH@Z 00407279 f sh_ai.obj
+ 0001:00006546       ?PlyListUpA@CBrain@@AAEHHH@Z 00407546 f sh_ai.obj
+ 0001:000066ce       ?PLA_Oushu@CBrain@@AAEHHHH@Z 004076ce f sh_ai.obj
+ 0001:00006f94       ?PLA_Ohte@CBrain@@AAEHHHH@Z 00407f94 f sh_ai.obj
+ 0001:000071fc       ?PLA_Kikitsuke@CBrain@@AAEHHHH@Z 004081fc f sh_ai.obj
+ 0001:0000779e       ?PLA_Tadadori@CBrain@@AAEHHHH@Z 0040879e f sh_ai.obj
+ 0001:00007b0a       ?PLA_Narasezu@CBrain@@AAEHHHH@Z 00408b0a f sh_ai.obj
+ 0001:00007d4e       ?PLA_Nari@CBrain@@AAEHHHH@Z 00408d4e f sh_ai.obj
+ 0001:00007edf       ?PLA_Toriai@CBrain@@AAEHHHH@Z 00408edf f sh_ai.obj
+ 0001:00008075       ?PLA_Nokori@CBrain@@AAEHHHH@Z 00409075 f sh_ai.obj
+ 0001:00008628       ?PlyListUpP@CBrain@@AAEHHH@Z 00409628 f sh_ai.obj
+ 0001:000087b0       ?PLP_Oushu@CBrain@@AAEHHHH@Z 004097b0 f sh_ai.obj
+ 0001:00009076       ?PLP_Ohte@CBrain@@AAEHHHH@Z 0040a076 f sh_ai.obj
+ 0001:000092de       ?PLP_Kikitsuke@CBrain@@AAEHHHH@Z 0040a2de f sh_ai.obj
+ 0001:00009880       ?PLP_Tadadori@CBrain@@AAEHHHH@Z 0040a880 f sh_ai.obj
+ 0001:00009bec       ?PLP_Narasezu@CBrain@@AAEHHHH@Z 0040abec f sh_ai.obj
+ 0001:00009e30       ?PLP_Nari@CBrain@@AAEHHHH@Z 0040ae30 f sh_ai.obj
+ 0001:00009fc1       ?PLP_Toriai@CBrain@@AAEHHHH@Z 0040afc1 f sh_ai.obj
+ 0001:0000a157       ?PLP_Nokori@CBrain@@AAEHHHH@Z 0040b157 f sh_ai.obj
+ 0001:0000a6f0       ?PlyScoring@CBrain@@AAEHXZ 0040b6f0 f sh_ai.obj
+ 0001:0000aa8a       ?PosScoringA1@CBrain@@AAEHH@Z 0040ba8a f sh_ai.obj
+ 0001:0000b45f       ?PosScoringA2@CBrain@@AAEHH@Z 0040c45f f sh_ai.obj
+ 0001:0000bece       ?PosScoringA3@CBrain@@AAEHH@Z 0040cece f sh_ai.obj
+ 0001:0000c8c9       ?PosScoringP1@CBrain@@AAEHH@Z 0040d8c9 f sh_ai.obj
+ 0001:0000d2aa       ?PosScoringP2@CBrain@@AAEHH@Z 0040e2aa f sh_ai.obj
+ 0001:0000dd29       ?PosScoringP3@CBrain@@AAEHH@Z 0040ed29 f sh_ai.obj
+ 0001:0000e733       ?UpperSort@CBrain@@AAEXPAUtagPLYBASE@@HH@Z 0040f733 f sh_ai.obj
+ 0001:0000e852       ?DownerSort@CBrain@@AAEXPAUtagPLYBASE@@HH@Z 0040f852 f sh_ai.obj
+ 0001:0000e980       ??_GCKomaList@@QAEPAXI@Z   0040f980 f sh_ai.obj
+ 0001:0000e9b0       ?MoveAndPush@CBan@@QAEHPAVCKomaList@@@Z 0040f9b0 f sh_ai.obj
+ 0001:0000e9d0       ?Pop@CBan@@QAEHXZ          0040f9d0 f sh_ai.obj
+ 0001:0000e9f0       ?GetKoma@CBan@@QAEAAUtagKBASE@@H@Z 0040f9f0 f sh_ai.obj
+ 0001:0000ea10       ?GetNo@CBan@@QAEHHH@Z      0040fa10 f sh_ai.obj
+ 0001:0000ea40       ?GetType@CBan@@QAEHH@Z     0040fa40 f sh_ai.obj
+ 0001:0000ea60       ?GetX@CBan@@QAEHH@Z        0040fa60 f sh_ai.obj
+ 0001:0000ea80       ?GetY@CBan@@QAEHH@Z        0040fa80 f sh_ai.obj
+ 0001:0000eaa0       ?CheckNioh@CBan@@QAEHH@Z   0040faa0 f sh_ai.obj
+ 0001:0000ead0       ?GetNari@CBan@@QAEHH@Z     0040fad0 f sh_ai.obj
+ 0001:0000eb00       ?AddPly@CBan@@QAEXXZ       0040fb00 f sh_ai.obj
+ 0001:0000eb20       ?SubPly@CBan@@QAEXXZ       0040fb20 f sh_ai.obj
+ 0001:0000eb40       ?GetPly@CBan@@QAEHXZ       0040fb40 f sh_ai.obj
+ 0001:0000eb60       ?LAD@CBan@@QAEHH@Z         0040fb60 f sh_ai.obj
+ 0001:0000eb90       ?Kikitsuke@CBan@@QAEHHHPAVCKomaList@@@Z 0040fb90 f sh_ai.obj
+ 0001:0000ebd0       ?Reset@CKomaList@@QAEXXZ   0040fbd0 f sh_ai.obj
+ 0001:0000ebf0       ?GetCount@CKomaList@@QAEHXZ 0040fbf0 f sh_ai.obj
+ 0001:0000ec00       ?GetData@CKomaList@@QAEPAUtagKBASE@@H@Z 0040fc00 f sh_ai.obj
+ 0001:0000ec30       ?GetIndex@CBan@@QAEHH@Z    0040fc30 f sh_ai.obj
+ 0001:0000ec50       ?IndexGen@CBan@@AAEHH@Z    0040fc50 f sh_ai.obj
+ 0001:0000ec90       ?GetMask@CBan@@QAEKH@Z     0040fc90 f sh_ai.obj
+ 0001:0000ecb0       ?GetPrice@CBan@@QAEHH@Z    0040fcb0 f sh_ai.obj
+ 0001:0000ece0       ?absolute@@YAHH@Z          0040fce0 f sh_ai.obj
+ 0001:0000ed10       ?maximum@@YAHHH@Z          0040fd10 f sh_ai.obj
+ 0001:0000ed40       ?sign@@YAHH@Z              0040fd40 f sh_ai.obj
+ 0001:0000ed60       ?InitBG_NORMAL@@YAHXZ      0040fd60 f sh_bg.obj
+ 0001:0000ed6a       ?InitBG_CHARA@@YAHXZ       0040fd6a f sh_bg.obj
+ 0001:0000ed74       ?DrawBG_NORMAL@@YAHXZ      0040fd74 f sh_bg.obj
+ 0001:0000ed7e       ?DrawBG_CHARA@@YAHXZ       0040fd7e f sh_bg.obj
+ 0001:0000ed90       ?PlayInit_CHARA@@YAHXZ     0040fd90 f sh_char.obj
+ 0001:0000efb5       ?PlayMain_CHARA@@YAXXZ     0040ffb5 f sh_char.obj
+ 0001:0000f178       ?TickKoma_CHARA@@YAXXZ     00410178 f sh_char.obj
+ 0001:0000f1b6       ?TickEffect_CHARA@@YAXXZ   004101b6 f sh_char.obj
+ 0001:0000f1f4       ?InitData_CHARA@@YAHXZ     004101f4 f sh_char.obj
+ 0001:0000f6c3       ?InitScene_CHARA@@YAHXZ    004106c3 f sh_char.obj
+ 0001:0000ff01       ?InitKD_CHARA@@YAHXZ       00410f01 f sh_char.obj
+ 0001:0001052a       ?NameAndScale@@YAXPAUIDirect3DRMFrame3@@M@Z 0041152a f sh_char.obj
+ 0001:000106e8       ?DestructData_CHARA@@YAHXZ 004116e8 f sh_char.obj
+ 0001:000108fd       ?SetRev_CHARA@@YAHHH@Z     004118fd f sh_char.obj
+ 0001:00010a02       ?SetPos_CHARA@@YAHH@Z      00411a02 f sh_char.obj
+ 0001:00010af8       ?SetFramePos_CHARA@@YAHHMMM@Z 00411af8 f sh_char.obj
+ 0001:00010b88       ?WndProcSub_CHARA@@YGJPAXIIJ@Z 00411b88 f sh_char.obj
+ 0001:000115e2       ?KomaMove_CHARA@@YAHHHHH@Z 004125e2 f sh_char.obj
+ 0001:0001164d       ?ScopeViewSet_CHARA@@YAHPAVCKomaList@@H@Z 0041264d f sh_char.obj
+ 0001:00011846       ?ScopeViewSet2_CHARA@@YAHPAVCKomaList@@HH@Z 00412846 f sh_char.obj
+ 0001:00011ad8       ?ScopeViewReset_CHARA@@YAHPAVCKomaList@@@Z 00412ad8 f sh_char.obj
+ 0001:00011bb0       ?ScopeCheck_CHARA@@YAHPAVCKomaList@@HH@Z 00412bb0 f sh_char.obj
+ 0001:00011c09       ?ArrowSet_CHARA@@YAHPAVCKomaList@@PAPAUIDirect3DRMFrame3@@PAPAUIDirect3DRMMesh@@HHH@Z 00412c09 f sh_char.obj
+ 0001:00011fb0       ?ArrowReset_CHARA@@YAHPAVCKomaList@@PAPAUIDirect3DRMFrame3@@PAPAUIDirect3DRMMesh@@@Z 00412fb0 f sh_char.obj
+ 0001:00012050       ?GetMesh@CMeshContainer@@QAEPAUIDirect3DRMMesh@@H@Z 00413050 f sh_char.obj
+ 0001:00012070       ?Scale@CMeshContainer@@QAEHHMMM@Z 00413070 f sh_char.obj
+ 0001:000120c0       ?GetFilePath@CMemFile@@QAEPADXZ 004130c0 f sh_char.obj
+ 0001:000120e0       ?GetLM@CMemFile@@QAEPAU_D3DRMLOADMEMORY@@XZ 004130e0 f sh_char.obj
+ 0001:00012100       ?GetFile@CXFileContainer@@QAEPAVCMemFile@@H@Z 00413100 f sh_char.obj
+ 0001:00012120       ?SetTeban@CBan@@QAEXH@Z    00413120 f sh_char.obj
+ 0001:00012140       ?GetTeban@CBan@@QAEHXZ     00413140 f sh_char.obj
+ 0001:00012160       ?GetPlayType@COption@@QAEHXZ 00413160 f sh_char.obj
+ 0001:00012170       ?GetLevel@COption@@QAEHXZ  00413170 f sh_char.obj
+ 0001:00012190       ?SetLevel@CBrain@@QAEXH@Z  00413190 f sh_char.obj
+ 0001:000121c0       ??_GCXFileContainer@@QAEPAXI@Z 004131c0 f sh_char.obj
+ 0001:000121f0       ?GetType@CBan@@QAEHHH@Z    004131f0 f sh_char.obj
+ 0001:00012220       ?GetSide@CBan@@QAEHH@Z     00413220 f sh_char.obj
+ 0001:00012250       ?range@@YAHHHH@Z           00413250 f sh_char.obj
+ 0001:00012280       ?limit@@YAHHHH@Z           00413280 f sh_char.obj
+ 0001:000122b0       ??0CXFileContainer@@QAE@XZ 004132b0 f sh_cmc.obj
+ 0001:000122be       ??0CXFileContainer@@QAE@PAPAD@Z 004132be f sh_cmc.obj
+ 0001:000123e8       ??1CXFileContainer@@QAE@XZ 004133e8 f sh_cmc.obj
+ 0001:00012463       ??0CMeshContainer@@QAE@XZ  00413463 f sh_cmc.obj
+ 0001:00012479       ??0CMeshContainer@@QAE@PAPAD@Z 00413479 f sh_cmc.obj
+ 0001:0001252c       ??1CMeshContainer@@QAE@XZ  0041352c f sh_cmc.obj
+ 0001:000125ef       ?SetScaleAll@CMeshContainer@@QAEHPAM@Z 004135ef f sh_cmc.obj
+ 0001:0001264d       ?RestoreMesh@CMeshContainer@@QAEHH@Z 0041364d f sh_cmc.obj
+ 0001:00012912       ??0CSceneContainer@@QAE@XZ 00413912 f sh_cmc.obj
+ 0001:00012928       ??0CSceneContainer@@QAE@PAPAD@Z 00413928 f sh_cmc.obj
+ 0001:000129db       ??1CSceneContainer@@QAE@XZ 004139db f sh_cmc.obj
+ 0001:00012a9e       ?RestoreScene@CSceneContainer@@QAEHH@Z 00413a9e f sh_cmc.obj
+ 0001:00012c75       ??0CASContainer@@QAE@XZ    00413c75 f sh_cmc.obj
+ 0001:00012c8b       ??0CASContainer@@QAE@PAPAD@Z 00413c8b f sh_cmc.obj
+ 0001:00012d21       ??1CASContainer@@QAE@XZ    00413d21 f sh_cmc.obj
+ 0001:00012df6       ?RestoreAS@CASContainer@@QAEHHPAUIDirect3DRMFrame3@@@Z 00413df6 f sh_cmc.obj
+ 0001:00012fd0       ??_GCMemFile@@QAEPAXI@Z    00413fd0 f sh_cmc.obj
+ 0001:00013000       ?GetData@CMemFile@@QAEPAEXZ 00414000 f sh_cmc.obj
+ 0001:00013020       ?GetMax@CXFileContainer@@QAEHXZ 00414020 f sh_cmc.obj
+ 0001:00013030       ?Demo@@YAXXZ               00414030 f sh_demo.obj
+ 0001:00013040       ??0COption@@QAE@XZ         00414040 f sh_gcl.obj
+ 0001:00013089       ??1COption@@QAE@XZ         00414089 f sh_gcl.obj
+ 0001:00013120       ??1tagAPPTAI@@QAE@XZ       00414120 f sh_gene.obj
+ 0001:00013170       ??0tagAPPTAI@@QAE@XZ       00414170 f sh_gene.obj
+ 0001:000131d0       ?Logo@@YAXXZ               004141d0 f sh_logo.obj
+ 0001:000131e0       ?GameInit@@YAHXZ           004141e0 f sh_main.obj
+ 0001:000131ea       ?TestInit@@YAHXZ           004141ea f sh_main.obj
+ 0001:000132c6       ?InitFont@@YAHXZ           004142c6 f sh_main.obj
+ 0001:00013394       ?GameMain@@YAXXZ           00414394 f sh_main.obj
+ 0001:0001339e       ?InitD3D@@YAHXZ            0041439e f sh_main.obj
+ 0001:0001343a       ?RenderD3D@@YAHXZ          0041443a f sh_main.obj
+ 0001:000134b7       ?TestScene@@YAHXZ          004144b7 f sh_main.obj
+ 0001:000134c1       ?Finish@@YAXXZ             004144c1 f sh_main.obj
+ 0001:00013545       ?OutputDebugString2@@YAXPADZZ 00414545 f sh_main.obj
+ 0001:000135b0       ??0CMemFile@@QAE@PAD@Z     004145b0 f sh_mfile.obj
+ 0001:000137b9       ??1CMemFile@@QAE@XZ        004147b9 f sh_mfile.obj
+ 0001:0001382f       ?CreateMsgPanel@@YAHXZ     0041482f f sh_msg.obj
+ 0001:00013bc4       ?MsgWndProc@@YGJPAXIIJ@Z   00414bc4 f sh_msg.obj
+ 0001:00014d9d       ?DrawMsgPanel@@YAHPAX@Z    00415d9d f sh_msg.obj
+ 0001:00014ddd       ?DrawMsgText@@YAHPAXPAVCMsgText@@H@Z 00415ddd f sh_msg.obj
+ 0001:00015120       ?DrawInputPanel@@YAHPAX@Z  00416120 f sh_msg.obj
+ 0001:00015160       ?DrawInputText@@YAXPAX@Z   00416160 f sh_msg.obj
+ 0001:0001518f       ?CheckStrZen@@YAHPADH@Z    0041618f f sh_msg.obj
+ 0001:000151fa       ?CheckStrZenR@@YAHPADH@Z   004161fa f sh_msg.obj
+ 0001:00015276       ?CheckStrZen2@@YAHPADH@Z   00416276 f sh_msg.obj
+ 0001:000152e1       ??0CMsgText@@QAE@XZ        004162e1 f sh_msg.obj
+ 0001:00015310       ??0CMsgText@@QAE@PAD@Z     00416310 f sh_msg.obj
+ 0001:00015353       ??0CMsgText@@QAE@PADPAV0@@Z 00416353 f sh_msg.obj
+ 0001:00015404       ?InitPtr@CMsgText@@AAEXXZ  00416404 f sh_msg.obj
+ 0001:00015462       ??1CMsgText@@QAE@XZ        00416462 f sh_msg.obj
+ 0001:000154d4       ?NewText@CMsgText@@QAEXPAD@Z 004164d4 f sh_msg.obj
+ 0001:00015589       ?ClearText@CMsgText@@QAEXXZ 00416589 f sh_msg.obj
+ 0001:000155be       ?GetRelative@CMsgText@@QAEPAV1@H@Z 004165be f sh_msg.obj
+ 0001:00015690       ?GetCharMode@COption@@QAEHXZ 00416690 f sh_msg.obj
+ 0001:000156b0       ??_GCMsgText@@QAEPAXI@Z    004166b0 f sh_msg.obj
+ 0001:000156e0       ?GetText@CMsgText@@QAEPADXZ 004166e0 f sh_msg.obj
+ 0001:00015700       ?GetPrev@CMsgText@@QAEPAV1@XZ 00416700 f sh_msg.obj
+ 0001:00015710       ?GetNext@CMsgText@@QAEPAV1@XZ 00416710 f sh_msg.obj
+ 0001:00015730       ?GetBottom@CMsgText@@QAEPAV1@XZ 00416730 f sh_msg.obj
+ 0001:00015740       ?PlayInit_NORMAL@@YAHXZ    00416740 f sh_norm.obj
+ 0001:0001590c       ?PlayEnd_NORMAL@@YAHXZ     0041690c f sh_norm.obj
+ 0001:00015959       ?PlayMain_NORMAL@@YAXXZ    00416959 f sh_norm.obj
+ 0001:00015bb7       ?TickKoma_NORMAL@@YAXXZ    00416bb7 f sh_norm.obj
+ 0001:00015bf5       ?TickEffect_NORMAL@@YAXXZ  00416bf5 f sh_norm.obj
+ 0001:00015c33       ?InitData_NORMAL@@YAHXZ    00416c33 f sh_norm.obj
+ 0001:00016112       ?InitScene_NORMAL@@YAHXZ   00417112 f sh_norm.obj
+ 0001:000169f9       ?InitKD_NORMAL@@YAHXZ      004179f9 f sh_norm.obj
+ 0001:00016eca       ?DestructData_NORMAL@@YAHXZ 00417eca f sh_norm.obj
+ 0001:00017208       ?SetRev_NORMAL@@YAHHH@Z    00418208 f sh_norm.obj
+ 0001:0001730d       ?SetPos_NORMAL@@YAHH@Z     0041830d f sh_norm.obj
+ 0001:00017403       ?SetMeshPos_NORMAL@@YAHHMMM@Z 00418403 f sh_norm.obj
+ 0001:00017493       ?WndProcSub_NORMAL@@YGJPAXIIJ@Z 00418493 f sh_norm.obj
+ 0001:00017f91       ?KomaMove_NORMAL@@YAHHHHH@Z 00418f91 f sh_norm.obj
+ 0001:00017ffc       ?ScopeViewSet_NORMAL@@YAHPAVCKomaList@@H@Z 00418ffc f sh_norm.obj
+ 0001:000181f5       ?ScopeViewSet2_NORMAL@@YAHPAVCKomaList@@HH@Z 004191f5 f sh_norm.obj
+ 0001:00018487       ?ScopeViewReset_NORMAL@@YAHPAVCKomaList@@@Z 00419487 f sh_norm.obj
+ 0001:0001855f       ?ScopeCheck_NORMAL@@YAHPAVCKomaList@@HH@Z 0041955f f sh_norm.obj
+ 0001:000185b8       ?ArrowSet_NORMAL@@YAHPAVCKomaList@@PAPAUIDirect3DRMFrame3@@PAPAUIDirect3DRMMesh@@HHH@Z 004195b8 f sh_norm.obj
+ 0001:0001895f       ?ArrowReset_NORMAL@@YAHPAVCKomaList@@PAPAUIDirect3DRMFrame3@@PAPAUIDirect3DRMMesh@@@Z 0041995f f sh_norm.obj
+ 0001:00018a00       ??_GCMeshContainer@@QAEPAXI@Z 00419a00 f sh_norm.obj
+ 0001:00018a30       ?Option@@YAXXZ             00419a30 f sh_opt.obj
+ 0001:00018a40       ?CreatePanel@@YAHXZ        00419a40 f sh_panel.obj
+ 0001:00018b4a       ?PanelWndProc@@YGJPAXIIJ@Z 00419b4a f sh_panel.obj
+ 0001:00019a12       ?PanelFontSetup@@YAXPAX@Z  0041aa12 f sh_panel.obj
+ 0001:00019a4b       ?DrawButton@@YAHPAXHH@Z    0041aa4b f sh_panel.obj
+ 0001:00019aad       ?DrawTimer@@YAHPAXHH@Z     0041aaad f sh_panel.obj
+ 0001:00019c20       ?GetTimer@CBan@@QAEHH@Z    0041ac20 f sh_panel.obj
+ 0001:00019c50       ?TimerJob@CBan@@QAEXXZ     0041ac50 f sh_panel.obj
+ 0001:00019ca0       ?PlayInit@@YAHXZ           0041aca0 f sh_play.obj
+ 0001:00019d21       ?PlayMain@@YAXXZ           0041ad21 f sh_play.obj
+ 0001:00019d40       ?PlayTimer@@YAXXZ          0041ad40 f sh_play.obj
+ 0001:00019d50       ?GetSente@COption@@QAEHXZ  0041ad50 f sh_play.obj
+ 0001:00019d70       ?GetDefaultTimer@COption@@QAEHXZ 0041ad70 f sh_play.obj
+ 0001:00019d90       ?SetTimer@CBan@@QAEXHH@Z   0041ad90 f sh_play.obj
+ 0001:00019e7d       ??0CKomaList@@QAE@XZ       0041ae7d f sh_tai.obj
+ 0001:00019eb6       ??0CKomaList@@QAE@H@Z      0041aeb6 f sh_tai.obj
+ 0001:00019ef0       ??0CKomaList@@QAE@PAV0@@Z  0041aef0 f sh_tai.obj
+ 0001:00019f80       ??1CKomaList@@QAE@XZ       0041af80 f sh_tai.obj
+ 0001:00019fa2       ?AddData@CKomaList@@QAEHPAUtagKBASE@@@Z 0041afa2 f sh_tai.obj
+ 0001:00019ffb       ?AddData@CKomaList@@QAEHHHHH@Z 0041affb f sh_tai.obj
+ 0001:0001a0a1       ?AddData@CKomaList@@QAEHHH@Z 0041b0a1 f sh_tai.obj
+ 0001:0001a17c       ?ChangeData@CKomaList@@QAEHHPAUtagKBASE@@@Z 0041b17c f sh_tai.obj
+ 0001:0001a1c3       ?ChangeData@CKomaList@@QAEHHHHHH@Z 0041b1c3 f sh_tai.obj
+ 0001:0001a251       ?ChangeData@CKomaList@@QAEHHHH@Z 0041b251 f sh_tai.obj
+ 0001:0001a2ba       ??0CBan@@QAE@XZ            0041b2ba f sh_tai.obj
+ 0001:0001a325       ??0CBan@@QAE@PAV0@@Z       0041b325 f sh_tai.obj
+ 0001:0001a3a1       ?InitBanmen@CBan@@AAEHXZ   0041b3a1 f sh_tai.obj
+ 0001:0001a51b       ??1CBan@@QAE@XZ            0041b51b f sh_tai.obj
+ 0001:0001a580       ?DestBanmen@CBan@@AAEHXZ   0041b580 f sh_tai.obj
+ 0001:0001a590       ?GetAll@CBan@@QAEXPAV1@@Z  0041b590 f sh_tai.obj
+ 0001:0001a728       ?SetKoma@CBan@@QAEHHHHH@Z  0041b728 f sh_tai.obj
+ 0001:0001aa38       ?SetKoma@CBan@@QAEHHHH@Z   0041ba38 f sh_tai.obj
+ 0001:0001ad55       ?SetKoma@CBan@@QAEHAAUtagKBASE@@@Z 0041bd55 f sh_tai.obj
+ 0001:0001b0a2       ?SetKoma0@CBan@@AAEHHHHH@Z 0041c0a2 f sh_tai.obj
+ 0001:0001b125       ?ClearKoma@CBan@@QAEHH@Z   0041c125 f sh_tai.obj
+ 0001:0001b433       ?ClearKoma0@CBan@@AAEHH@Z  0041c433 f sh_tai.obj
+ 0001:0001b4fb       ?SetType@CBan@@QAEHHH@Z    0041c4fb f sh_tai.obj
+ 0001:0001b54a       ?BitSetType@CBan@@QAEHHH@Z 0041c54a f sh_tai.obj
+ 0001:0001b5b2       ?BitResetType@CBan@@QAEHHH@Z 0041c5b2 f sh_tai.obj
+ 0001:0001b61e       ?MoveKoma@CBan@@QAEHHHH@Z  0041c61e f sh_tai.obj
+ 0001:0001bd4b       ?MoveKoma@CBan@@QAEHPAVCKomaList@@@Z 0041cd4b f sh_tai.obj
+ 0001:0001c44a       ?MoveAndPush@CBan@@QAEHPAVCKomaList@@H@Z 0041d44a f sh_tai.obj
+ 0001:0001cd74       ?MoveAndPush2@CBan@@QAEHPAVCKomaList@@@Z 0041dd74 f sh_tai.obj
+ 0001:0001d0ae       ?Pop@CBan@@QAEHH@Z         0041e0ae f sh_tai.obj
+ 0001:0001da5f       ?CheckTerritory@CBan@@QAEHHHH@Z 0041ea5f f sh_tai.obj
+ 0001:0001db58       ?ListUp@CBan@@QAEXHHPAVCKomaList@@@Z 0041eb58 f sh_tai.obj
+ 0001:0001e008       ?ListUpSub@CBan@@QAEXHHHPAVCKomaList@@@Z 0041f008 f sh_tai.obj
+ 0001:0001e756       ?CheckSubS@CBan@@AAEXHHAAUtagKBASE@@AAVCKomaList@@@Z 0041f756 f sh_tai.obj
+ 0001:0001e7ba       ?CheckSubE@CBan@@AAEXHHAAUtagKBASE@@AAVCKomaList@@@Z 0041f7ba f sh_tai.obj
+ 0001:0001e81e       ?CheckSubF@CBan@@AAEXHHAAUtagKBASE@@AAVCKomaList@@@Z 0041f81e f sh_tai.obj
+ 0001:0001e882       ?CheckSubD@CBan@@AAEXHHAAUtagKBASE@@AAVCKomaList@@@Z 0041f882 f sh_tai.obj
+ 0001:0001e8cf       ?CheckSubRS@CBan@@AAEHHHAAUtagKBASE@@AAVCKomaList@@@Z 0041f8cf f sh_tai.obj
+ 0001:0001e95c       ?CheckSubRE@CBan@@AAEHHHAAUtagKBASE@@AAVCKomaList@@@Z 0041f95c f sh_tai.obj
+ 0001:0001e9c9       ?CheckSubRF@CBan@@AAEHHHAAUtagKBASE@@AAVCKomaList@@@Z 0041f9c9 f sh_tai.obj
+ 0001:0001ea36       ?CheckSubRD@CBan@@AAEHHHAAUtagKBASE@@AAVCKomaList@@@Z 0041fa36 f sh_tai.obj
+ 0001:0001ea98       ?CheckMAE@CBan@@AAEXHAAVCKomaList@@@Z 0041fa98 f sh_tai.obj
+ 0001:0001eae0       ?CheckMAE2@CBan@@AAEXHAAVCKomaList@@@Z 0041fae0 f sh_tai.obj
+ 0001:0001eb28       ?CheckMAE3@CBan@@AAEXHAAVCKomaList@@@Z 0041fb28 f sh_tai.obj
+ 0001:0001eb70       ?CheckMAE4@CBan@@AAEXHAAVCKomaList@@@Z 0041fb70 f sh_tai.obj
+ 0001:0001ebb8       ?CheckNMAE@CBan@@AAEXHAAVCKomaList@@@Z 0041fbb8 f sh_tai.obj
+ 0001:0001ec3b       ?CheckNMAE2@CBan@@AAEXHAAVCKomaList@@@Z 0041fc3b f sh_tai.obj
+ 0001:0001ecbe       ?CheckNMAE3@CBan@@AAEXHAAVCKomaList@@@Z 0041fcbe f sh_tai.obj
+ 0001:0001ed41       ?CheckNMAE4@CBan@@AAEXHAAVCKomaList@@@Z 0041fd41 f sh_tai.obj
+ 0001:0001edc4       ?CheckYOKO@CBan@@AAEXHAAVCKomaList@@@Z 0041fdc4 f sh_tai.obj
+ 0001:0001ee36       ?CheckYOKO2@CBan@@AAEXHAAVCKomaList@@@Z 0041fe36 f sh_tai.obj
+ 0001:0001eea8       ?CheckYOKO3@CBan@@AAEXHAAVCKomaList@@@Z 0041fea8 f sh_tai.obj
+ 0001:0001ef1a       ?CheckYOKO4@CBan@@AAEXHAAVCKomaList@@@Z 0041ff1a f sh_tai.obj
+ 0001:0001ef8c       ?CheckATO@CBan@@AAEXHAAVCKomaList@@@Z 0041ff8c f sh_tai.obj
+ 0001:0001efd4       ?CheckATO2@CBan@@AAEXHAAVCKomaList@@@Z 0041ffd4 f sh_tai.obj
+ 0001:0001f01c       ?CheckATO3@CBan@@AAEXHAAVCKomaList@@@Z 0042001c f sh_tai.obj
+ 0001:0001f064       ?CheckATO4@CBan@@AAEXHAAVCKomaList@@@Z 00420064 f sh_tai.obj
+ 0001:0001f0ac       ?CheckNATO@CBan@@AAEXHAAVCKomaList@@@Z 004200ac f sh_tai.obj
+ 0001:0001f12f       ?CheckNATO2@CBan@@AAEXHAAVCKomaList@@@Z 0042012f f sh_tai.obj
+ 0001:0001f1b2       ?CheckNATO3@CBan@@AAEXHAAVCKomaList@@@Z 004201b2 f sh_tai.obj
+ 0001:0001f235       ?CheckNATO4@CBan@@AAEXHAAVCKomaList@@@Z 00420235 f sh_tai.obj
+ 0001:0001f2b8       ?CheckTYT@CBan@@AAEXHAAVCKomaList@@@Z 004202b8 f sh_tai.obj
+ 0001:0001f37e       ?CheckTYT2@CBan@@AAEXHAAVCKomaList@@@Z 0042037e f sh_tai.obj
+ 0001:0001f444       ?CheckTYT3@CBan@@AAEXHAAVCKomaList@@@Z 00420444 f sh_tai.obj
+ 0001:0001f50a       ?CheckTYT4@CBan@@AAEXHAAVCKomaList@@@Z 0042050a f sh_tai.obj
+ 0001:0001f5d0       ?CheckZT@CBan@@AAEXHAAVCKomaList@@@Z 004205d0 f sh_tai.obj
+ 0001:0001f618       ?CheckZT2@CBan@@AAEXHAAVCKomaList@@@Z 00420618 f sh_tai.obj
+ 0001:0001f660       ?CheckZT3@CBan@@AAEXHAAVCKomaList@@@Z 00420660 f sh_tai.obj
+ 0001:0001f6a8       ?CheckZT4@CBan@@AAEXHAAVCKomaList@@@Z 004206a8 f sh_tai.obj
+ 0001:0001f6f0       ?CheckKT@CBan@@AAEXHAAVCKomaList@@@Z 004206f0 f sh_tai.obj
+ 0001:0001f738       ?CheckKT2@CBan@@AAEXHAAVCKomaList@@@Z 00420738 f sh_tai.obj
+ 0001:0001f780       ?CheckKT3@CBan@@AAEXHAAVCKomaList@@@Z 00420780 f sh_tai.obj
+ 0001:0001f7c8       ?CheckKT4@CBan@@AAEXHAAVCKomaList@@@Z 004207c8 f sh_tai.obj
+ 0001:0001f810       ?CheckNZT@CBan@@AAEXHAAVCKomaList@@@Z 00420810 f sh_tai.obj
+ 0001:0001f891       ?CheckNZT2@CBan@@AAEXHAAVCKomaList@@@Z 00420891 f sh_tai.obj
+ 0001:0001f912       ?CheckNZT3@CBan@@AAEXHAAVCKomaList@@@Z 00420912 f sh_tai.obj
+ 0001:0001f993       ?CheckNZT4@CBan@@AAEXHAAVCKomaList@@@Z 00420993 f sh_tai.obj
+ 0001:0001fa14       ?CheckNKT@CBan@@AAEXHAAVCKomaList@@@Z 00420a14 f sh_tai.obj
+ 0001:0001fa95       ?CheckNKT2@CBan@@AAEXHAAVCKomaList@@@Z 00420a95 f sh_tai.obj
+ 0001:0001fb16       ?CheckNKT3@CBan@@AAEXHAAVCKomaList@@@Z 00420b16 f sh_tai.obj
+ 0001:0001fb97       ?CheckNKT4@CBan@@AAEXHAAVCKomaList@@@Z 00420b97 f sh_tai.obj
+ 0001:0001fc18       ?CheckZB@CBan@@AAEXHAAVCKomaList@@@Z 00420c18 f sh_tai.obj
+ 0001:0001fc7f       ?CheckZB2@CBan@@AAEXHAAVCKomaList@@@Z 00420c7f f sh_tai.obj
+ 0001:0001fce6       ?CheckZB3@CBan@@AAEXHAAVCKomaList@@@Z 00420ce6 f sh_tai.obj
+ 0001:0001fd4d       ?CheckZB4@CBan@@AAEXHAAVCKomaList@@@Z 00420d4d f sh_tai.obj
+ 0001:0001fdb4       ?CheckNZB@CBan@@AAEXHAAVCKomaList@@@Z 00420db4 f sh_tai.obj
+ 0001:0001fea1       ?CheckNZB2@CBan@@AAEXHAAVCKomaList@@@Z 00420ea1 f sh_tai.obj
+ 0001:0001ff8e       ?CheckNZB3@CBan@@AAEXHAAVCKomaList@@@Z 00420f8e f sh_tai.obj
+ 0001:0002007b       ?CheckNZB4@CBan@@AAEXHAAVCKomaList@@@Z 0042107b f sh_tai.obj
+ 0001:00020168       ?CheckYB@CBan@@AAEXHAAVCKomaList@@@Z 00421168 f sh_tai.obj
+ 0001:00020218       ?CheckYB2@CBan@@AAEXHAAVCKomaList@@@Z 00421218 f sh_tai.obj
+ 0001:000202c8       ?CheckYB3@CBan@@AAEXHAAVCKomaList@@@Z 004212c8 f sh_tai.obj
+ 0001:00020378       ?CheckYB4@CBan@@AAEXHAAVCKomaList@@@Z 00421378 f sh_tai.obj
+ 0001:00020428       ?CheckKB@CBan@@AAEXHAAVCKomaList@@@Z 00421428 f sh_tai.obj
+ 0001:0002048f       ?CheckKB2@CBan@@AAEXHAAVCKomaList@@@Z 0042148f f sh_tai.obj
+ 0001:000204f6       ?CheckKB3@CBan@@AAEXHAAVCKomaList@@@Z 004214f6 f sh_tai.obj
+ 0001:0002055d       ?CheckKB4@CBan@@AAEXHAAVCKomaList@@@Z 0042155d f sh_tai.obj
+ 0001:000205c4       ?CheckNKB@CBan@@AAEXHAAVCKomaList@@@Z 004215c4 f sh_tai.obj
+ 0001:000206b1       ?CheckNKB2@CBan@@AAEXHAAVCKomaList@@@Z 004216b1 f sh_tai.obj
+ 0001:0002079e       ?CheckNKB3@CBan@@AAEXHAAVCKomaList@@@Z 0042179e f sh_tai.obj
+ 0001:0002088b       ?CheckNKB4@CBan@@AAEXHAAVCKomaList@@@Z 0042188b f sh_tai.obj
+ 0001:00020978       ?CheckSISI@CBan@@AAEXHAAVCKomaList@@@Z 00421978 f sh_tai.obj
+ 0001:00020a2d       ?CheckSISI2@CBan@@AAEXHAAVCKomaList@@@Z 00421a2d f sh_tai.obj
+ 0001:00020ae2       ?CheckSISI3@CBan@@AAEXHAAVCKomaList@@@Z 00421ae2 f sh_tai.obj
+ 0001:00020b97       ?CheckSISI4@CBan@@AAEXHAAVCKomaList@@@Z 00421b97 f sh_tai.obj
+ 0001:00020c4c       ?CheckRS@CBan@@AAEXHAAVCKomaList@@@Z 00421c4c f sh_tai.obj
+ 0001:00020cd6       ?CheckRS2@CBan@@AAEXHAAVCKomaList@@@Z 00421cd6 f sh_tai.obj
+ 0001:00020d60       ?CheckLS@CBan@@AAEXHAAVCKomaList@@@Z 00421d60 f sh_tai.obj
+ 0001:00020dea       ?CheckLS2@CBan@@AAEXHAAVCKomaList@@@Z 00421dea f sh_tai.obj
+ 0001:00020e74       ?CheckIgui@CBan@@QAEHHH@Z  00421e74 f sh_tai.obj
+ 0001:00020ff3       ?LAGSub_A@CBan@@AAEHHHH@Z  00421ff3 f sh_tai.obj
+ 0001:000211ca       ?LAGSub_P@CBan@@AAEHHHH@Z  004221ca f sh_tai.obj
+ 0001:000213a1       ?LAG@CBan@@QAEHH@Z         004223a1 f sh_tai.obj
+ 0001:000215da       ?LAG@CBan@@QAEHHHH@Z       004225da f sh_tai.obj
+ 0001:000216dd       ?CheckIndirectKiki@CBan@@QAEHHH@Z 004226dd f sh_tai.obj
+ 0001:000219ec       ?Kikitsuke@CBan@@QAEHHHHPAVCKomaList@@@Z 004229ec f sh_tai.obj
+ 0001:00021b6d       ?UpdateKikiAll@CBan@@QAEHXZ 00422b6d f sh_tai.obj
+ 0001:00021dab       ?SetKiki@CBan@@QAEHH@Z     00422dab f sh_tai.obj
+ 0001:00022022       ?ClearKiki@CBan@@QAEHH@Z   00423022 f sh_tai.obj
+ 0001:000222c0       ?GetKiki@CBan@@QAEPAKHH@Z  004232c0 f sh_tai.obj
+ 0001:000224bf       ?GetKiki@CBan@@QAEPAKHHH@Z 004234bf f sh_tai.obj
+ 0001:00022604       ?CheckKiki@CBan@@QAEHHH@Z  00423604 f sh_tai.obj
+ 0001:0002264a       ?CheckKiki@CBan@@QAEHHHH@Z 0042364a f sh_tai.obj
+ 0001:00022694       ?EnumKiki@CBan@@QAEHHHPAH@Z 00423694 f sh_tai.obj
+ 0001:000229ac       ?EnumKiki@CBan@@QAEHHHHPAH@Z 004239ac f sh_tai.obj
+ 0001:00022c21       ?CountKiki@CBan@@QAEHHH@Z  00423c21 f sh_tai.obj
+ 0001:00022eaf       ?CountKiki@CBan@@QAEHHHH@Z 00423eaf f sh_tai.obj
+ 0001:00023097       ?SKikiSub@CBan@@AAEXHHAAUtagKBASE@@HK@Z 00424097 f sh_tai.obj
+ 0001:00023134       ?CKikiSub@CBan@@AAEXHHAAUtagKBASE@@HK@Z 00424134 f sh_tai.obj
+ 0001:000231d7       ?SKikiSubR@CBan@@AAEHHHAAUtagKBASE@@HKH@Z 004241d7 f sh_tai.obj
+ 0001:000232f3       ?CKikiSubR@CBan@@AAEHHHAAUtagKBASE@@HKH@Z 004242f3 f sh_tai.obj
+ 0001:0002341b       ?SKikiMAE@CBan@@AAEXHHK@Z  0042441b f sh_tai.obj
+ 0001:00023467       ?SKikiNMAE@CBan@@AAEXHHK@Z 00424467 f sh_tai.obj
+ 0001:000234f2       ?SKikiYOKO@CBan@@AAEXHHK@Z 004244f2 f sh_tai.obj
+ 0001:0002356c       ?SKikiATO@CBan@@AAEXHHK@Z  0042456c f sh_tai.obj
+ 0001:000235b8       ?SKikiNATO@CBan@@AAEXHHK@Z 004245b8 f sh_tai.obj
+ 0001:00023643       ?SKikiTYT@CBan@@AAEXHHK@Z  00424643 f sh_tai.obj
+ 0001:00023719       ?SKikiZT@CBan@@AAEXHHK@Z   00424719 f sh_tai.obj
+ 0001:00023765       ?SKikiKT@CBan@@AAEXHHK@Z   00424765 f sh_tai.obj
+ 0001:000237b1       ?SKikiNZT@CBan@@AAEXHHK@Z  004247b1 f sh_tai.obj
+ 0001:0002383a       ?SKikiNKT@CBan@@AAEXHHK@Z  0042483a f sh_tai.obj
+ 0001:000238c3       ?SKikiZB@CBan@@AAEXHHK@Z   004248c3 f sh_tai.obj
+ 0001:0002393e       ?SKikiNZB@CBan@@AAEXHHK@Z  0042493e f sh_tai.obj
+ 0001:00023a53       ?SKikiYB@CBan@@AAEXHHK@Z   00424a53 f sh_tai.obj
+ 0001:00023b2b       ?SKikiKB@CBan@@AAEXHHK@Z   00424b2b f sh_tai.obj
+ 0001:00023ba6       ?SKikiNKB@CBan@@AAEXHHK@Z  00424ba6 f sh_tai.obj
+ 0001:00023cbb       ?SKikiSISI@CBan@@AAEXHHK@Z 00424cbb f sh_tai.obj
+ 0001:00023d74       ?SKikiRS@CBan@@AAEXHHK@Z   00424d74 f sh_tai.obj
+ 0001:00023e06       ?SKikiLS@CBan@@AAEXHHK@Z   00424e06 f sh_tai.obj
+ 0001:00023e98       ?CKikiMAE@CBan@@AAEXHHK@Z  00424e98 f sh_tai.obj
+ 0001:00023ee4       ?CKikiNMAE@CBan@@AAEXHHK@Z 00424ee4 f sh_tai.obj
+ 0001:00023f6f       ?CKikiYOKO@CBan@@AAEXHHK@Z 00424f6f f sh_tai.obj
+ 0001:00023fe9       ?CKikiATO@CBan@@AAEXHHK@Z  00424fe9 f sh_tai.obj
+ 0001:00024035       ?CKikiNATO@CBan@@AAEXHHK@Z 00425035 f sh_tai.obj
+ 0001:000240c0       ?CKikiTYT@CBan@@AAEXHHK@Z  004250c0 f sh_tai.obj
+ 0001:00024196       ?CKikiZT@CBan@@AAEXHHK@Z   00425196 f sh_tai.obj
+ 0001:000241e2       ?CKikiKT@CBan@@AAEXHHK@Z   004251e2 f sh_tai.obj
+ 0001:0002422e       ?CKikiNZT@CBan@@AAEXHHK@Z  0042522e f sh_tai.obj
+ 0001:000242b7       ?CKikiNKT@CBan@@AAEXHHK@Z  004252b7 f sh_tai.obj
+ 0001:00024340       ?CKikiZB@CBan@@AAEXHHK@Z   00425340 f sh_tai.obj
+ 0001:000243bb       ?CKikiNZB@CBan@@AAEXHHK@Z  004253bb f sh_tai.obj
+ 0001:000244d0       ?CKikiYB@CBan@@AAEXHHK@Z   004254d0 f sh_tai.obj
+ 0001:000245a8       ?CKikiKB@CBan@@AAEXHHK@Z   004255a8 f sh_tai.obj
+ 0001:00024623       ?CKikiNKB@CBan@@AAEXHHK@Z  00425623 f sh_tai.obj
+ 0001:00024738       ?CKikiSISI@CBan@@AAEXHHK@Z 00425738 f sh_tai.obj
+ 0001:000247f1       ?CKikiRS@CBan@@AAEXHHK@Z   004257f1 f sh_tai.obj
+ 0001:00024883       ?CKikiLS@CBan@@AAEXHHK@Z   00425883 f sh_tai.obj
+ 0001:00024915       ?BanOut@CBan@@QAEXXZ       00425915 f sh_tai.obj
+ 0001:00024a5c       ?KikiOut@CBan@@QAEHH@Z     00425a5c f sh_tai.obj
+ 0001:00024cbb       ?KikiDBG@CBan@@QAEHH@Z     00425cbb f sh_tai.obj
+ 0001:00024d6a       ?InfoOut@CBan@@QAEXHH@Z    00425d6a f sh_tai.obj
+ 0001:00024dc0       ?InitDebugCount@CBan@@QAEXH@Z 00425dc0 f sh_tai.obj
+ 0001:00024df0       ?TM2@CBan@@AAEHHH@Z        00425df0 f sh_tai.obj
+ 0001:00024e30       ?GetKoma@CBan@@QAEHHPAUtagKBASE@@@Z 00425e30 f sh_tai.obj
+ 0001:00024e70       ?ListUpSub@CBan@@QAEXHHPAVCKomaList@@@Z 00425e70 f sh_tai.obj
+ 0001:00024eb0       ?TM@CBan@@AAEHHH@Z         00425eb0 f sh_tai.obj
+ 0001:00024ed0       ?MaskGen@CBan@@AAEKH@Z     00425ed0 f sh_tai.obj
+ 0001:00024ef0       ?SKiki@CBan@@AAEXHHHK@Z    00425ef0 f sh_tai.obj
+ 0001:00024f40       ?SKiki2@CBan@@AAEXHHHK@Z   00425f40 f sh_tai.obj
+ 0001:00024f90       ?CKiki@CBan@@AAEXHHHK@Z    00425f90 f sh_tai.obj
+ 0001:00024fe0       ?CKiki2@CBan@@AAEXHHHK@Z   00425fe0 f sh_tai.obj
+ 0001:00025030       ?SKiki3@CBan@@AAEXHHHK@Z   00426030 f sh_tai.obj
+ 0001:00025080       ?SKiki4@CBan@@AAEXHHHK@Z   00426080 f sh_tai.obj
+ 0001:000250d0       ?CKiki3@CBan@@AAEXHHHK@Z   004260d0 f sh_tai.obj
+ 0001:00025120       ?CKiki4@CBan@@AAEXHHHK@Z   00426120 f sh_tai.obj
+ 0001:00025170       ?Title@@YAXXZ              00426170 f sh_title.obj
+ 0001:00025180       _WinMain@16                00426180 f sh_win.obj
+ 0001:000252e2       ?WndProc@@YGJPAXIIJ@Z      004262e2 f sh_win.obj
+ 0001:00025774       _OutputDebugStringA@4      00426774 f kernel32:KERNEL32.dll
+ 0001:0002577a       _wsprintfA                 0042677a f user32:USER32.dll
+ 0001:00025780       _ClientToScreen@8          00426780 f user32:USER32.dll
+ 0001:00025786       _GetClientRect@8           00426786 f user32:USER32.dll
+ 0001:0002578c       _ReleaseDC@8               0042678c f user32:USER32.dll
+ 0001:00025792       _GetDC@4                   00426792 f user32:USER32.dll
+ 0001:00025798       _EndPaint@8                00426798 f user32:USER32.dll
+ 0001:0002579e       _BeginPaint@8              0042679e f user32:USER32.dll
+ 0001:000257a4       _GetUpdateRect@12          004267a4 f user32:USER32.dll
+ 0001:000257aa       _DestroyWindow@4           004267aa f user32:USER32.dll
+ 0001:000257b0       _MessageBoxA@16            004267b0 f user32:USER32.dll
+ 0001:000257b6       _ScreenToClient@8          004267b6 f user32:USER32.dll
+ 0001:000257bc       _GetCursorPos@4            004267bc f user32:USER32.dll
+ 0001:000257c2       _GetWindowTextA@12         004267c2 f user32:USER32.dll
+ 0001:000257c8       _SetWindowTextA@8          004267c8 f user32:USER32.dll
+ 0001:000257ce       _PostMessageA@16           004267ce f user32:USER32.dll
+ 0001:000257d4       _DefWindowProcA@16         004267d4 f user32:USER32.dll
+ 0001:000257da       _UpdateWindow@4            004267da f user32:USER32.dll
+ 0001:000257e0       _ShowWindow@8              004267e0 f user32:USER32.dll
+ 0001:000257e6       _CreateWindowExA@48        004267e6 f user32:USER32.dll
+ 0001:000257ec       _GetWindowRect@8           004267ec f user32:USER32.dll
+ 0001:000257f2       _RegisterClassExA@4        004267f2 f user32:USER32.dll
+ 0001:000257f8       _LoadCursorA@8             004267f8 f user32:USER32.dll
+ 0001:000257fe       _LoadIconA@8               004267fe f user32:USER32.dll
+ 0001:00025804       _DestroyCaret@0            00426804 f user32:USER32.dll
+ 0001:0002580a       _CreateCaret@16            0042680a f user32:USER32.dll
+ 0001:00025810       _GetKeyState@4             00426810 f user32:USER32.dll
+ 0001:00025816       _ShowCaret@4               00426816 f user32:USER32.dll
+ 0001:0002581c       _RedrawWindow@16           0042681c f user32:USER32.dll
+ 0001:00025822       _SetCaretPos@8             00426822 f user32:USER32.dll
+ 0001:00025828       _SendMessageA@16           00426828 f user32:USER32.dll
+ 0001:0002582e       _HideCaret@4               0042682e f user32:USER32.dll
+ 0001:00025834       _SetWindowPos@28           00426834 f user32:USER32.dll
+ 0001:0002583a       _PostQuitMessage@4         0042683a f user32:USER32.dll
+ 0001:00025840       _KillTimer@8               00426840 f user32:USER32.dll
+ 0001:00025846       _GetWindowPlacement@8      00426846 f user32:USER32.dll
+ 0001:0002584c       _SetTimer@16               0042684c f user32:USER32.dll
+ 0001:00025852       _DrawTextA@20              00426852 f user32:USER32.dll
+ 0001:00025858       _DispatchMessageA@4        00426858 f user32:USER32.dll
+ 0001:0002585e       _TranslateMessage@4        0042685e f user32:USER32.dll
+ 0001:00025864       _PeekMessageA@20           00426864 f user32:USER32.dll
+ 0001:0002586a       _GetDeviceCaps@8           0042686a f gdi32:GDI32.dll
+ 0001:00025870       _GetSystemPaletteEntries@16 00426870 f gdi32:GDI32.dll
+ 0001:00025876       _CreateFontIndirectA@4     00426876 f gdi32:GDI32.dll
+ 0001:0002587c       _DeleteObject@4            0042687c f gdi32:GDI32.dll
+ 0001:00025882       _GetStockObject@4          00426882 f gdi32:GDI32.dll
+ 0001:00025888       _SetTextAlign@8            00426888 f gdi32:GDI32.dll
+ 0001:0002588e       _SelectObject@8            0042688e f gdi32:GDI32.dll
+ 0001:00025894       _SetTextColor@8            00426894 f gdi32:GDI32.dll
+ 0001:0002589a       _GetTextColor@4            0042689a f gdi32:GDI32.dll
+ 0001:000258a0       _SetDIBitsToDevice@48      004268a0 f gdi32:GDI32.dll
+ 0001:000258a6       _TextOutA@20               004268a6 f gdi32:GDI32.dll
+ 0001:000258ac       _GetTextExtentPoint32A@16  004268ac f gdi32:GDI32.dll
+ 0001:000258b2       _GetTextMetricsA@8         004268b2 f gdi32:GDI32.dll
+ 0001:000258b8       _SetROP2@8                 004268b8 f gdi32:GDI32.dll
+ 0001:000258be       _SetBkMode@8               004268be f gdi32:GDI32.dll
+ 0001:000258c4       _DirectDrawCreate@12       004268c4 f ddraw:DDRAW.dll
+ 0001:000258ca       _DirectDrawEnumerateA@8    004268ca f ddraw:DDRAW.dll
+ 0001:000258d0       _Direct3DRMCreate@4        004268d0 f d3drm:d3drm.dll
+ 0001:000258e0       _memset                    004268e0 f LIBCD:memset.obj
+ 0001:00025940       _sprintf                   00426940 f LIBCD:sprintf.obj
+ 0001:00025a40       _memcpy                    00426a40 f LIBCD:memcpy.obj
+ 0001:00025d80       _malloc                    00426d80 f LIBCD:dbgheap.obj
+ 0001:00025da0       __malloc_dbg               00426da0 f LIBCD:dbgheap.obj
+ 0001:00025dd0       __nh_malloc                00426dd0 f LIBCD:dbgheap.obj
+ 0001:00025df0       __nh_malloc_dbg            00426df0 f LIBCD:dbgheap.obj
+ 0001:00025e40       __heap_alloc               00426e40 f LIBCD:dbgheap.obj
+ 0001:00025e60       __heap_alloc_dbg           00426e60 f LIBCD:dbgheap.obj
+ 0001:00026180       _calloc                    00427180 f LIBCD:dbgheap.obj
+ 0001:000261a0       __calloc_dbg               004271a0 f LIBCD:dbgheap.obj
+ 0001:00026200       _realloc                   00427200 f LIBCD:dbgheap.obj
+ 0001:00026220       __realloc_dbg              00427220 f LIBCD:dbgheap.obj
+ 0001:00026770       __expand                   00427770 f LIBCD:dbgheap.obj
+ 0001:00026790       __expand_dbg               00427790 f LIBCD:dbgheap.obj
+ 0001:000267c0       _free                      004277c0 f LIBCD:dbgheap.obj
+ 0001:000267e0       __free_dbg                 004277e0 f LIBCD:dbgheap.obj
+ 0001:00026bd0       __msize                    00427bd0 f LIBCD:dbgheap.obj
+ 0001:00026bf0       __msize_dbg                00427bf0 f LIBCD:dbgheap.obj
+ 0001:00026d40       __CrtSetBreakAlloc         00427d40 f LIBCD:dbgheap.obj
+ 0001:00026d60       __CrtSetDbgBlockType       00427d60 f LIBCD:dbgheap.obj
+ 0001:00026df0       __CrtSetAllocHook          00427df0 f LIBCD:dbgheap.obj
+ 0001:00026ea0       __CrtCheckMemory           00427ea0 f LIBCD:dbgheap.obj
+ 0001:00027200       __CrtSetDbgFlag            00428200 f LIBCD:dbgheap.obj
+ 0001:00027230       __CrtDoForAllClientObjects 00428230 f LIBCD:dbgheap.obj
+ 0001:00027290       __CrtIsValidPointer        00428290 f LIBCD:dbgheap.obj
+ 0001:000272e0       __CrtIsValidHeapPointer    004282e0 f LIBCD:dbgheap.obj
+ 0001:00027370       __CrtIsMemoryBlock         00428370 f LIBCD:dbgheap.obj
+ 0001:00027440       __CrtSetDumpClient         00428440 f LIBCD:dbgheap.obj
+ 0001:00027460       __CrtMemCheckpoint         00428460 f LIBCD:dbgheap.obj
+ 0001:000275c0       __CrtMemDifference         004285c0 f LIBCD:dbgheap.obj
+ 0001:000276f0       __CrtMemDumpAllObjectsSince 004286f0 f LIBCD:dbgheap.obj
+ 0001:00027ac0       __CrtDumpMemoryLeaks       00428ac0 f LIBCD:dbgheap.obj
+ 0001:00027b40       __CrtMemDumpStatistics     00428b40 f LIBCD:dbgheap.obj
+ 0001:00027c10       __fpmath                   00428c10 f LIBCD:fpinit.obj
+ 0001:00027c40       __fpclear                  00428c40 f LIBCD:fpinit.obj
+ 0001:00027c50       __cfltcvt_init             00428c50 f LIBCD:fpinit.obj
+ 0001:00027ca0       ___setfflag                00428ca0 f LIBCD:fpinit.obj
+ 0001:00027cc0       __filbuf                   00428cc0 f LIBCD:_filbuf.obj
+ 0001:00027ea0       _fclose                    00428ea0 f LIBCD:fclose.obj
+ 0001:00027f80       __fsopen                   00428f80 f LIBCD:fopen.obj
+ 0001:00028070       _fopen                     00429070 f LIBCD:fopen.obj
+ 0001:00028090       _fseek                     00429090 f LIBCD:fseek.obj
+ 0001:000281c0       _fread                     004291c0 f LIBCD:fread.obj
+ 0001:00028390       _isalpha                   00429390 f LIBCD:_ctype.obj
+ 0001:000283e0       _isupper                   004293e0 f LIBCD:_ctype.obj
+ 0001:00028420       _islower                   00429420 f LIBCD:_ctype.obj
+ 0001:00028460       _isdigit                   00429460 f LIBCD:_ctype.obj
+ 0001:000284a0       _isxdigit                  004294a0 f LIBCD:_ctype.obj
+ 0001:000284f0       _isspace                   004294f0 f LIBCD:_ctype.obj
+ 0001:00028530       _ispunct                   00429530 f LIBCD:_ctype.obj
+ 0001:00028570       _isalnum                   00429570 f LIBCD:_ctype.obj
+ 0001:000285c0       _isprint                   004295c0 f LIBCD:_ctype.obj
+ 0001:00028610       _isgraph                   00429610 f LIBCD:_ctype.obj
+ 0001:00028660       _iscntrl                   00429660 f LIBCD:_ctype.obj
+ 0001:000286a0       ___isascii                 004296a0 f LIBCD:_ctype.obj
+ 0001:000286b0       ___toascii                 004296b0 f LIBCD:_ctype.obj
+ 0001:000286c0       ___iscsymf                 004296c0 f LIBCD:_ctype.obj
+ 0001:00028720       ___iscsym                  00429720 f LIBCD:_ctype.obj
+ 0001:00028780       ??3@YAXPAX@Z               00429780 f LIBCD:dbgdel.obj
+ 0001:00028810       ??2@YAPAXI@Z               00429810 f LIBCD:new.obj
+ 0001:00028830       ?_JumpToContinuation@@YGXPAXPAUEHRegistrationNode@@@Z 00429830 f LIBCD:trnsctrl.obj
+ 0001:00028870       ?_CallMemberFunction0@@YGXPAX0@Z 00429870 f LIBCD:trnsctrl.obj
+ 0001:00028880       ?_CallMemberFunction1@@YGXPAX00@Z 00429880 f LIBCD:trnsctrl.obj
+ 0001:00028890       ?_CallMemberFunction2@@YGXPAX00H@Z 00429890 f LIBCD:trnsctrl.obj
+ 0001:000288a0       ?_UnwindNestedFrames@@YGXPAUEHRegistrationNode@@PAUEHExceptionRecord@@@Z 004298a0 f LIBCD:trnsctrl.obj
+ 0001:00028900       ___CxxFrameHandler         00429900 f LIBCD:trnsctrl.obj
+ 0001:00028940       ___CxxLongjmpUnwind@4      00429940 f LIBCD:trnsctrl.obj
+ 0001:00028970       ?_CallCatchBlock2@@YAPAXPAUEHRegistrationNode@@PBU_s_FuncInfo@@PAXHK@Z 00429970 f LIBCD:trnsctrl.obj
+ 0001:00028a20       ?_CallSETranslator@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAX2PBU_s_FuncInfo@@H1@Z 00429a20 f LIBCD:trnsctrl.obj
+ 0001:00028b80       ?_GetRangeOfTrysToCheck@@YAPBU_s_TryBlockMapEntry@@PBU_s_FuncInfo@@HHPAI1@Z 00429b80 f LIBCD:trnsctrl.obj
+ 0001:00028c10       __global_unwind2           00429c10 f LIBCD:exsup.obj
+ 0001:00028c52       __local_unwind2            00429c52 f LIBCD:exsup.obj
+ 0001:00028caa       __NLG_Return2              00429caa   LIBCD:exsup.obj
+ 0001:00028cba       __abnormal_termination     00429cba f LIBCD:exsup.obj
+ 0001:00028cdd       __NLG_Notify1              00429cdd f LIBCD:exsup.obj
+ 0001:00028ce6       __NLG_Notify               00429ce6 f LIBCD:exsup.obj
+ 0001:00028cf9       __NLG_Dispatch             00429cf9   LIBCD:exsup.obj
+ 0001:00028d00       __chkstk                   00429d00   LIBCD:chkstk.obj
+ 0001:00028d00       __alloca_probe             00429d00   LIBCD:chkstk.obj
+ 0001:00028d30       __chdir                    00429d30 f LIBCD:chdir.obj
+ 0001:00028df0       __getcwd                   00429df0 f LIBCD:getcwd.obj
+ 0001:00028e10       __getdcwd                  00429e10 f LIBCD:getcwd.obj
+ 0001:00028f30       __validdrive               00429f30 f LIBCD:getcwd.obj
+ 0001:00028f80       __ftol                     00429f80 f LIBCD:ftol.obj
+ 0001:00028fb0       _strcmp                    00429fb0 f LIBCD:strcmp.obj
+ 0001:00029040       __onexit                   0042a040 f LIBCD:onexit.obj
+ 0001:000290f0       _atexit                    0042a0f0 f LIBCD:onexit.obj
+ 0001:00029110       ___onexitinit              0042a110 f LIBCD:onexit.obj
+ 0001:00029160       __vsnprintf                0042a160 f LIBCD:vsnprint.obj
+ 0001:00029260       __close                    0042a260 f LIBCD:close.obj
+ 0001:00029350       __read                     0042a350 f LIBCD:read.obj
+ 0001:000297b0       __filelength               0042a7b0 f LIBCD:flength.obj
+ 0001:00029850       __cinit                    0042a850 f LIBCD:crt0dat.obj
+ 0001:00029890       _exit                      0042a890 f LIBCD:crt0dat.obj
+ 0001:000298b0       __exit                     0042a8b0 f LIBCD:crt0dat.obj
+ 0001:000298d0       __cexit                    0042a8d0 f LIBCD:crt0dat.obj
+ 0001:000298f0       __c_exit                   0042a8f0 f LIBCD:crt0dat.obj
+ 0001:00029a20       __open                     0042aa20 f LIBCD:open.obj
+ 0001:00029a60       __sopen                    0042aa60 f LIBCD:open.obj
+ 0001:00029f60       _strcpy                    0042af60 f LIBCD:strcat.obj
+ 0001:00029f70       _strcat                    0042af70 f LIBCD:strcat.obj
+ 0001:0002a050       __splitpath                0042b050 f LIBCD:splitpat.obj
+ 0001:0002a2a0       __fullpath                 0042b2a0 f LIBCD:fullpath.obj
+ 0001:0002a380       __ismbclegal               0042b380 f LIBCD:ismblgl.obj
+ 0001:0002a3e0       _strlen                    0042b3e0 f LIBCD:strlen.obj
+ 0001:0002a460       _WinMainCRTStartup         0042b460 f LIBCD:wincrt0.obj
+ 0001:0002a690       __amsg_exit                0042b690 f LIBCD:wincrt0.obj
+ 0001:0002a6c0       __flsbuf                   0042b6c0 f LIBCD:_flsbuf.obj
+ 0001:0002a940       __output                   0042b940 f LIBCD:output.obj
+ 0001:0002b7e0       __CrtDbgBreak              0042c7e0 f LIBCD:dbgrpt.obj
+ 0001:0002b7f0       __CrtSetReportMode         0042c7f0 f LIBCD:dbgrpt.obj
+ 0001:0002b850       __CrtSetReportFile         0042c850 f LIBCD:dbgrpt.obj
+ 0001:0002b8d0       __CrtSetReportHook         0042c8d0 f LIBCD:dbgrpt.obj
+ 0001:0002b8f0       __CrtDbgReport             0042c8f0 f LIBCD:dbgrpt.obj
+ 0001:0002bf90       ?_set_new_handler@@YAP6AHI@ZP6AHI@Z@Z 0042cf90 f LIBCD:handler.obj
+ 0001:0002bfb0       ?_query_new_handler@@YAP6AHI@ZXZ 0042cfb0 f LIBCD:handler.obj
+ 0001:0002bfc0       __callnewh                 0042cfc0 f LIBCD:handler.obj
+ 0001:0002bff0       __malloc_base              0042cff0 f LIBCD:malloc.obj
+ 0001:0002c010       __nh_malloc_base           0042d010 f LIBCD:malloc.obj
+ 0001:0002c090       __heap_alloc_base          0042d090 f LIBCD:malloc.obj
+ 0001:0002c0e0       __CrtDefaultAllocHook      0042d0e0 f LIBCD:dbghook.obj
+ 0001:0002c0f0       __expand_base              0042d0f0 f LIBCD:expand.obj
+ 0001:0002c190       __realloc_base             0042d190 f LIBCD:realloc.obj
+ 0001:0002c370       __free_base                0042d370 f LIBCD:free.obj
+ 0001:0002c3d0       __heapchk                  0042d3d0 f LIBCD:heapchk.obj
+ 0001:0002c430       __heapset                  0042d430 f LIBCD:heapchk.obj
+ 0001:0002c440       __heap_init                0042d440 f LIBCD:heapinit.obj
+ 0001:0002c490       __heap_term                0042d490 f LIBCD:heapinit.obj
+ 0001:0002c4e0       __get_sbh_threshold        0042d4e0 f LIBCD:sbheap.obj
+ 0001:0002c4f0       __set_sbh_threshold        0042d4f0 f LIBCD:sbheap.obj
+ 0001:0002c520       ___sbh_new_region          0042d520 f LIBCD:sbheap.obj
+ 0001:0002c700       ___sbh_release_region      0042d700 f LIBCD:sbheap.obj
+ 0001:0002c780       ___sbh_decommit_pages      0042d780 f LIBCD:sbheap.obj
+ 0001:0002c8e0       ___sbh_find_block          0042d8e0 f LIBCD:sbheap.obj
+ 0001:0002c970       ___sbh_free_block          0042d970 f LIBCD:sbheap.obj
+ 0001:0002c9e0       ___sbh_alloc_block         0042d9e0 f LIBCD:sbheap.obj
+ 0001:0002cda0       ___sbh_alloc_block_from_page 0042dda0 f LIBCD:sbheap.obj
+ 0001:0002d050       ___sbh_resize_block        0042e050 f LIBCD:sbheap.obj
+ 0001:0002d1c0       ___sbh_heap_check          0042e1c0 f LIBCD:sbheap.obj
+ 0001:0002d400       __isctype                  0042e400 f LIBCD:isctype.obj
+ 0001:0002d4c0       __setdefaultprecision      0042e4c0 f LIBCD:fp8.obj
+ 0001:0002d4e0       __ms_p5_test_fdiv          0042e4e0 f LIBCD:testfdiv.obj
+ 0001:0002d540       __ms_p5_mp_test_fdiv       0042e540 f LIBCD:testfdiv.obj
+ 0001:0002d590       __forcdecpt                0042e590 f LIBCD:cvt.obj
+ 0001:0002d640       __cropzeros                0042e640 f LIBCD:cvt.obj
+ 0001:0002d720       __positive                 0042e720 f LIBCD:cvt.obj
+ 0001:0002d750       __fassign                  0042e750 f LIBCD:cvt.obj
+ 0001:0002d7a0       __cftoe                    0042e7a0 f LIBCD:cvt.obj
+ 0001:0002d960       __cftof                    0042e960 f LIBCD:cvt.obj
+ 0001:0002daf0       __cftog                    0042eaf0 f LIBCD:cvt.obj
+ 0001:0002dc60       __cfltcvt                  0042ec60 f LIBCD:cvt.obj
+ 0001:0002dcf0       __ioinit                   0042ecf0 f LIBCD:ioinit.obj
+ 0001:0002e000       __ioterm                   0042f000 f LIBCD:ioinit.obj
+ 0001:0002e060       __getbuf                   0042f060 f LIBCD:_getbuf.obj
+ 0001:0002e130       __freebuf                  0042f130 f LIBCD:_freebuf.obj
+ 0001:0002e1d0       _fflush                    0042f1d0 f LIBCD:fflush.obj
+ 0001:0002e230       __flush                    0042f230 f LIBCD:fflush.obj
+ 0001:0002e2f0       __flushall                 0042f2f0 f LIBCD:fflush.obj
+ 0001:0002e3e0       __openfile                 0042f3e0 f LIBCD:_open.obj
+ 0001:0002e770       __getstream                0042f770 f LIBCD:stream.obj
+ 0001:0002e860       __lseek                    0042f860 f LIBCD:lseek.obj
+ 0001:0002e950       _ftell                     0042f950 f LIBCD:ftell.obj
+ 0001:0002ebe0       ___InternalCxxFrameHandler 0042fbe0 f LIBCD:frame.obj
+ 0001:0002f140       ___FrameUnwindToState      00430140 f LIBCD:frame.obj
+ 0001:0002f760       ?_DestructExceptionObject@@YAXPAUEHExceptionRecord@@E@Z 00430760 f LIBCD:frame.obj
+ 0001:0002f840       __CallSettingFrame@12      00430840 f LIBCD:lowhelpr.obj
+ 0001:0002f867       __NLG_Return               00430867   LIBCD:lowhelpr.obj
+ 0001:0002f890       ?terminate@@YAXXZ          00430890 f LIBCD:hooks.obj
+ 0001:0002f920       ?unexpected@@YAXXZ         00430920 f LIBCD:hooks.obj
+ 0001:0002f940       ?_inconsistency@@YAXXZ     00430940 f LIBCD:hooks.obj
+ 0001:0002f9d0       __dosmaperr                004309d0 f LIBCD:dosmap.obj
+ 0001:0002fa60       __mbctoupper               00430a60 f LIBCD:mbtoupr.obj
+ 0001:0002fb30       __alloc_osfhnd             00430b30 f LIBCD:osfinfo.obj
+ 0001:0002fc60       __set_osfhnd               00430c60 f LIBCD:osfinfo.obj
+ 0001:0002fd10       __free_osfhnd              00430d10 f LIBCD:osfinfo.obj
+ 0001:0002fde0       __get_osfhandle            00430de0 f LIBCD:osfinfo.obj
+ 0001:0002fe40       __open_osfhandle           00430e40 f LIBCD:osfinfo.obj
+ 0001:0002ff20       __chsize                   00430f20 f LIBCD:chsize.obj
+ 0001:00030190       __setmbcp                  00431190 f LIBCD:mbctype.obj
+ 0001:000305c0       __getmbcp                  004315c0 f LIBCD:mbctype.obj
+ 0001:000305d0       ___initmbctable            004315d0 f LIBCD:mbctype.obj
+ 0001:000305e0       __mbsnbcpy                 004315e0 f LIBCD:mbsnbcpy.obj
+ 0001:00030700       __XcptFilter               00431700 f LIBCD:winxfltr.obj
+ 0001:00030910       __ismbbkalnum              00431910 f LIBCD:ismbbyte.obj
+ 0001:00030930       __ismbbkprint              00431930 f LIBCD:ismbbyte.obj
+ 0001:00030950       __ismbbkpunct              00431950 f LIBCD:ismbbyte.obj
+ 0001:00030970       __ismbbalnum               00431970 f LIBCD:ismbbyte.obj
+ 0001:00030990       __ismbbalpha               00431990 f LIBCD:ismbbyte.obj
+ 0001:000309b0       __ismbbgraph               004319b0 f LIBCD:ismbbyte.obj
+ 0001:000309d0       __ismbbprint               004319d0 f LIBCD:ismbbyte.obj
+ 0001:000309f0       __ismbbpunct               004319f0 f LIBCD:ismbbyte.obj
+ 0001:00030a10       __ismbblead                00431a10 f LIBCD:ismbbyte.obj
+ 0001:00030a30       __ismbbtrail               00431a30 f LIBCD:ismbbyte.obj
+ 0001:00030a50       __ismbbkana                00431a50 f LIBCD:ismbbyte.obj
+ 0001:00030b00       __setenvp                  00431b00 f LIBCD:stdenvp.obj
+ 0001:00030c40       __setargv                  00431c40 f LIBCD:stdargv.obj
+ 0001:00031140       ___crtGetEnvironmentStringsW 00432140 f LIBCD:aw_env.obj
+ 0001:000313c0       ___crtGetEnvironmentStringsA 004323c0 f LIBCD:aw_env.obj
+ 0001:000315e4       __except_handler3          004325e4 f LIBCD:exsup3.obj
+ 0001:000316a1       __seh_longjmp_unwind@4     004326a1 f LIBCD:exsup3.obj
+ 0001:000316c0       __FF_MSGBANNER             004326c0 f LIBCD:crt0msg.obj
+ 0001:00031710       __NMSG_WRITE               00432710 f LIBCD:crt0msg.obj
+ 0001:00031910       __GET_RTERRMSG             00432910 f LIBCD:crt0msg.obj
+ 0001:00031960       __write                    00432960 f LIBCD:write.obj
+ 0001:00031c10       __isatty                   00432c10 f LIBCD:isatty.obj
+ 0001:00031c40       ___initstdio               00432c40 f LIBCD:_file.obj
+ 0001:00031d70       ___endstdio                00432d70 f LIBCD:_file.obj
+ 0001:00031d90       _wctomb                    00432d90 f LIBCD:wctomb.obj
+ 0001:00031e30       __aulldiv                  00432e30 f LIBCD:ulldiv.obj
+ 0001:00031ea0       __aullrem                  00432ea0 f LIBCD:ullrem.obj
+ 0001:00031f20       __itoa                     00432f20 f LIBCD:xtoa.obj
+ 0001:00032040       __ltoa                     00433040 f LIBCD:xtoa.obj
+ 0001:00032080       __ultoa                    00433080 f LIBCD:xtoa.obj
+ 0001:000320a0       __i64toa                   004330a0 f LIBCD:xtoa.obj
+ 0001:000321d0       __ui64toa                  004331d0 f LIBCD:xtoa.obj
+ 0001:000321f0       __snprintf                 004331f0 f LIBCD:snprintf.obj
+ 0001:000322f0       _signal                    004332f0 f LIBCD:winsig.obj
+ 0001:00032500       _raise                     00433500 f LIBCD:winsig.obj
+ 0001:00032720       ___crtMessageBoxA          00433720 f LIBCD:crtmbox.obj
+ 0001:000327e0       _strncpy                   004337e0 f LIBCD:strncpy.obj
+ 0001:000328e0       ___crtGetStringTypeW       004338e0 f LIBCD:aw_str.obj
+ 0001:00032af0       ___crtGetStringTypeA       00433af0 f LIBCD:aw_str.obj
+ 0001:00032c50       __statusfp                 00433c50 f LIBCD:ieee87.obj
+ 0001:00032c70       __clearfp                  00433c70 f LIBCD:ieee87.obj
+ 0001:00032c90       __control87                00433c90 f LIBCD:ieee87.obj
+ 0001:00032ce0       __controlfp                00433ce0 f LIBCD:ieee87.obj
+ 0001:00032d00       __fpreset                  00433d00 f LIBCD:ieee87.obj
+ 0001:000330f0       __tolower                  004340f0 f LIBCD:tolower.obj
+ 0001:00033100       _tolower                   00434100 f LIBCD:tolower.obj
+ 0001:00033230       __ZeroTail                 00434230 f LIBCD:intrncvt.obj
+ 0001:000332c0       __IncMan                   004342c0 f LIBCD:intrncvt.obj
+ 0001:00033370       __RoundMan                 00434370 f LIBCD:intrncvt.obj
+ 0001:00033450       __CopyMan                  00434450 f LIBCD:intrncvt.obj
+ 0001:000334a0       __FillZeroMan              004344a0 f LIBCD:intrncvt.obj
+ 0001:000334d0       __IsZeroMan                004344d0 f LIBCD:intrncvt.obj
+ 0001:00033510       __ShrMan                   00434510 f LIBCD:intrncvt.obj
+ 0001:00033600       __ld12cvt                  00434600 f LIBCD:intrncvt.obj
+ 0001:00033850       __ld12tod                  00434850 f LIBCD:intrncvt.obj
+ 0001:00033870       __ld12tof                  00434870 f LIBCD:intrncvt.obj
+ 0001:00033890       __ld12told                 00434890 f LIBCD:intrncvt.obj
+ 0001:00033950       __atodbl                   00434950 f LIBCD:intrncvt.obj
+ 0001:00033990       __atoldbl                  00434990 f LIBCD:intrncvt.obj
+ 0001:000339d0       __atoflt                   004349d0 f LIBCD:intrncvt.obj
+ 0001:00033a10       __fptostr                  00434a10 f LIBCD:_fptostr.obj
+ 0001:00033b00       __fltout                   00434b00 f LIBCD:cfout.obj
+ 0001:00033b80       ___dtold                   00434b80 f LIBCD:cfout.obj
+ 0001:00033cf0       _memmove                   00434cf0 f LIBCD:memmove.obj
+ 0001:00034030       __fptrap                   00435030 f LIBCD:crt0fp.obj
+ 0001:00034040       __commit                   00435040 f LIBCD:commit.obj
+ 0001:000340f0       ?__CxxUnhandledExceptionFilter@@YGJPAU_EXCEPTION_POINTERS@@@Z 004350f0 f LIBCD:unhandld.obj
+ 0001:00034160       ?__CxxSetUnhandledExceptionFilter@@YAXXZ 00435160 f LIBCD:unhandld.obj
+ 0001:00034180       ?__CxxRestoreUnhandledExceptionFilter@@YAXXZ 00435180 f LIBCD:unhandld.obj
+ 0001:000341a0       ?_ValidateRead@@YAHPBXI@Z  004351a0 f LIBCD:validate.obj
+ 0001:000341d0       ?_ValidateWrite@@YAHPAXI@Z 004351d0 f LIBCD:validate.obj
+ 0001:00034200       ?_ValidateExecute@@YAHP6GHXZ@Z 00435200 f LIBCD:validate.obj
+ 0001:00034230       _abort                     00435230 f LIBCD:abort.obj
+ 0001:00034260       ___crtLCMapStringW         00435260 f LIBCD:aw_map.obj
+ 0001:00034570       ___crtLCMapStringA         00435570 f LIBCD:aw_map.obj
+ 0001:00034880       __setmode                  00435880 f LIBCD:setmode.obj
+ 0001:00034980       _wcslen                    00435980 f LIBCD:wcslen.obj
+ 0001:000349b0       __fcloseall                004359b0 f LIBCD:closeall.obj
+ 0001:00034a60       ___addl                    00435a60 f LIBCD:mantold.obj
+ 0001:00034aa0       ___add_12                  00435aa0 f LIBCD:mantold.obj
+ 0001:00034b50       ___shl_12                  00435b50 f LIBCD:mantold.obj
+ 0001:00034bb0       ___shr_12                  00435bb0 f LIBCD:mantold.obj
+ 0001:00034c20       ___mtold12                 00435c20 f LIBCD:mantold.obj
+ 0001:00034d60       ___strgtold12              00435d60 f LIBCD:strgtold.obj
+ 0001:000358a0       ___STRINGTOLD              004368a0 f LIBCD:strgtold.obj
+ 0001:000358f0       _$I10_OUTPUT               004368f0 f LIBCD:x10fout.obj
+ 0001:00035e10       ___ld12mul                 00436e10 f LIBCD:tenpow.obj
+ 0001:00036260       ___multtenpow12            00437260 f LIBCD:tenpow.obj
+ 0001:00036324       _IsBadWritePtr@8           00437324 f kernel32:KERNEL32.dll
+ 0001:0003632a       _IsBadReadPtr@8            0043732a f kernel32:KERNEL32.dll
+ 0001:00036330       _HeapValidate@12           00437330 f kernel32:KERNEL32.dll
+ 0001:00036336       _RtlUnwind@16              00437336 f kernel32:KERNEL32.dll
+ 0001:0003633c       _GetLastError@0            0043733c f kernel32:KERNEL32.dll
+ 0001:00036342       _SetEnvironmentVariableA@8 00437342 f kernel32:KERNEL32.dll
+ 0001:00036348       _GetCurrentDirectoryA@8    00437348 f kernel32:KERNEL32.dll
+ 0001:0003634e       _SetCurrentDirectoryA@4    0043734e f kernel32:KERNEL32.dll
+ 0001:00036354       _GetFullPathNameA@16       00437354 f kernel32:KERNEL32.dll
+ 0001:0003635a       _GetDriveTypeA@4           0043735a f kernel32:KERNEL32.dll
+ 0001:00036360       _CloseHandle@4             00437360 f kernel32:KERNEL32.dll
+ 0001:00036366       _ReadFile@20               00437366 f kernel32:KERNEL32.dll
+ 0001:0003636c       _ExitProcess@4             0043736c f kernel32:KERNEL32.dll
+ 0001:00036372       _TerminateProcess@8        00437372 f kernel32:KERNEL32.dll
+ 0001:00036378       _GetCurrentProcess@0       00437378 f kernel32:KERNEL32.dll
+ 0001:0003637e       _GetFileType@4             0043737e f kernel32:KERNEL32.dll
+ 0001:00036384       _CreateFileA@28            00437384 f kernel32:KERNEL32.dll
+ 0001:0003638a       _GetModuleHandleA@4        0043738a f kernel32:KERNEL32.dll
+ 0001:00036390       _GetStartupInfoA@4         00437390 f kernel32:KERNEL32.dll
+ 0001:00036396       _GetCommandLineA@0         00437396 f kernel32:KERNEL32.dll
+ 0001:0003639c       _GetVersion@0              0043739c f kernel32:KERNEL32.dll
+ 0001:000363a2       _DebugBreak@0              004373a2 f kernel32:KERNEL32.dll
+ 0001:000363a8       _GetStdHandle@4            004373a8 f kernel32:KERNEL32.dll
+ 0001:000363ae       _WriteFile@20              004373ae f kernel32:KERNEL32.dll
+ 0001:000363b4       _InterlockedDecrement@4    004373b4 f kernel32:KERNEL32.dll
+ 0001:000363ba       _GetProcAddress@8          004373ba f kernel32:KERNEL32.dll
+ 0001:000363c0       _LoadLibraryA@4            004373c0 f kernel32:KERNEL32.dll
+ 0001:000363c6       _InterlockedIncrement@4    004373c6 f kernel32:KERNEL32.dll
+ 0001:000363cc       _GetModuleFileNameA@12     004373cc f kernel32:KERNEL32.dll
+ 0001:000363d2       _HeapAlloc@12              004373d2 f kernel32:KERNEL32.dll
+ 0001:000363d8       _HeapReAlloc@16            004373d8 f kernel32:KERNEL32.dll
+ 0001:000363de       _HeapFree@12               004373de f kernel32:KERNEL32.dll
+ 0001:000363e4       _HeapDestroy@4             004373e4 f kernel32:KERNEL32.dll
+ 0001:000363ea       _HeapCreate@12             004373ea f kernel32:KERNEL32.dll
+ 0001:000363f0       _VirtualFree@12            004373f0 f kernel32:KERNEL32.dll
+ 0001:000363f6       _VirtualAlloc@16           004373f6 f kernel32:KERNEL32.dll
+ 0001:000363fc       _SetHandleCount@4          004373fc f kernel32:KERNEL32.dll
+ 0001:00036402       _SetFilePointer@16         00437402 f kernel32:KERNEL32.dll
+ 0001:00036408       _SetStdHandle@8            00437408 f kernel32:KERNEL32.dll
+ 0001:0003640e       _SetEndOfFile@4            0043740e f kernel32:KERNEL32.dll
+ 0001:00036414       _GetCPInfo@8               00437414 f kernel32:KERNEL32.dll
+ 0001:0003641a       _GetACP@0                  0043741a f kernel32:KERNEL32.dll
+ 0001:00036420       _GetOEMCP@0                00437420 f kernel32:KERNEL32.dll
+ 0001:00036426       _UnhandledExceptionFilter@4 00437426 f kernel32:KERNEL32.dll
+ 0001:0003642c       _FreeEnvironmentStringsA@4 0043742c f kernel32:KERNEL32.dll
+ 0001:00036432       _MultiByteToWideChar@24    00437432 f kernel32:KERNEL32.dll
+ 0001:00036438       _FreeEnvironmentStringsW@4 00437438 f kernel32:KERNEL32.dll
+ 0001:0003643e       _GetEnvironmentStrings@0   0043743e f kernel32:KERNEL32.dll
+ 0001:00036444       _GetEnvironmentStringsW@0  00437444 f kernel32:KERNEL32.dll
+ 0001:0003644a       _WideCharToMultiByte@32    0043744a f kernel32:KERNEL32.dll
+ 0001:00036450       _SetConsoleCtrlHandler@8   00437450 f kernel32:KERNEL32.dll
+ 0001:00036456       _GetStringTypeA@20         00437456 f kernel32:KERNEL32.dll
+ 0001:0003645c       _GetStringTypeW@16         0043745c f kernel32:KERNEL32.dll
+ 0001:00036462       _FlushFileBuffers@4        00437462 f kernel32:KERNEL32.dll
+ 0001:00036468       _SetUnhandledExceptionFilter@4 00437468 f kernel32:KERNEL32.dll
+ 0001:0003646e       _IsBadCodePtr@4            0043746e f kernel32:KERNEL32.dll
+ 0001:00036474       _LCMapStringA@24           00437474 f kernel32:KERNEL32.dll
+ 0001:0003647a       _LCMapStringW@24           0043747a f kernel32:KERNEL32.dll
+ 0002:00000094       _KSDATAFORMAT_SUBTYPE_DIRECTMUSIC 00438094   dxguid:dxguid.obj
+ 0002:000000a4       _KSDATAFORMAT_SUBTYPE_MIDI 004380a4   dxguid:dxguid.obj
+ 0002:000000b4       _IID_IKsControl            004380b4   dxguid:dxguid.obj
+ 0002:000000c4       _IID_IDirectMusicAudioPath 004380c4   dxguid:dxguid.obj
+ 0002:000000d4       _IID_IDirectMusicSong      004380d4   dxguid:dxguid.obj
+ 0002:000000e4       _IID_IDirectMusicContainer 004380e4   dxguid:dxguid.obj
+ 0002:000000f4       _IID_IDirectMusicScript    004380f4   dxguid:dxguid.obj
+ 0002:00000104       _IID_IDirectMusicPatternTrack 00438104   dxguid:dxguid.obj
+ 0002:00000114       _IID_IDirectMusicStyle8    00438114   dxguid:dxguid.obj
+ 0002:00000124       _IID_IDirectMusicSegmentState8 00438124   dxguid:dxguid.obj
+ 0002:00000134       _IID_IDirectMusicSegment8  00438134   dxguid:dxguid.obj
+ 0002:00000144       _IID_IDirectMusicPerformance8 00438144   dxguid:dxguid.obj
+ 0002:00000154       _IID_IDirectMusicLoader8   00438154   dxguid:dxguid.obj
+ 0002:00000164       _IID_IDirectMusicSegment2  00438164   dxguid:dxguid.obj
+ 0002:00000174       _IID_IDirectMusicPerformance2 00438174   dxguid:dxguid.obj
+ 0002:00000184       _IID_IDirectMusicBand      00438184   dxguid:dxguid.obj
+ 0002:00000194       _IID_IDirectMusicComposer  00438194   dxguid:dxguid.obj
+ 0002:000001a4       _IID_IDirectMusicChordMap  004381a4   dxguid:dxguid.obj
+ 0002:000001b4       _IID_IDirectMusicStyle     004381b4   dxguid:dxguid.obj
+ 0002:000001c4       _IID_IDirectMusicGraph     004381c4   dxguid:dxguid.obj
+ 0002:000001d4       _IID_IDirectMusicPerformance 004381d4   dxguid:dxguid.obj
+ 0002:000001e4       _IID_IDirectMusicSegmentState 004381e4   dxguid:dxguid.obj
+ 0002:000001f4       _IID_IDirectMusicSegment   004381f4   dxguid:dxguid.obj
+ 0002:00000204       _IID_IDirectMusicObject    00438204   dxguid:dxguid.obj
+ 0002:00000214       _IID_IDirectMusicGetLoader 00438214   dxguid:dxguid.obj
+ 0002:00000224       _IID_IDirectMusicLoader    00438224   dxguid:dxguid.obj
+ 0002:00000234       _GUID_Buffer_Mono          00438234   dxguid:dxguid.obj
+ 0002:00000244       _GUID_Buffer_3D_Dry        00438244   dxguid:dxguid.obj
+ 0002:00000254       _GUID_Buffer_Stereo        00438254   dxguid:dxguid.obj
+ 0002:00000264       _GUID_Buffer_EnvReverb     00438264   dxguid:dxguid.obj
+ 0002:00000274       _GUID_Buffer_Reverb        00438274   dxguid:dxguid.obj
+ 0002:00000284       _GUID_Synth_Default        00438284   dxguid:dxguid.obj
+ 0002:00000294       _GUID_DefaultGMCollection  00438294   dxguid:dxguid.obj
+ 0002:000002a4       _GUID_PerfAutoDownload     004382a4   dxguid:dxguid.obj
+ 0002:000002b4       _GUID_PerfMasterGrooveLevel 004382b4   dxguid:dxguid.obj
+ 0002:000002c4       _GUID_PerfMasterVolume     004382c4   dxguid:dxguid.obj
+ 0002:000002d4       _GUID_PerfMasterTempo      004382d4   dxguid:dxguid.obj
+ 0002:000002e4       _GUID_UnloadFromAudioPath  004382e4   dxguid:dxguid.obj
+ 0002:000002f4       _GUID_DownloadToAudioPath  004382f4   dxguid:dxguid.obj
+ 0002:00000304       _GUID_Variations           00438304   dxguid:dxguid.obj
+ 0002:00000314       _GUID_Clear_All_MelodyFragments 00438314   dxguid:dxguid.obj
+ 0002:00000324       _GUID_MelodyFragment       00438324   dxguid:dxguid.obj
+ 0002:00000334       _GUID_SeedVariations       00438334   dxguid:dxguid.obj
+ 0002:00000344       _GUID_EnableTempo          00438344   dxguid:dxguid.obj
+ 0002:00000354       _GUID_DisableTempo         00438354   dxguid:dxguid.obj
+ 0002:00000364       _GUID_EnableTimeSig        00438364   dxguid:dxguid.obj
+ 0002:00000374       _GUID_DisableTimeSig       00438374   dxguid:dxguid.obj
+ 0002:00000384       _GUID_StandardMIDIFile     00438384   dxguid:dxguid.obj
+ 0002:00000394       _GUID_Clear_All_Bands      00438394   dxguid:dxguid.obj
+ 0002:000003a4       _GUID_Disable_Auto_Download 004383a4   dxguid:dxguid.obj
+ 0002:000003b4       _GUID_Enable_Auto_Download 004383b4   dxguid:dxguid.obj
+ 0002:000003c4       _GUID_ConnectToDLSCollection 004383c4   dxguid:dxguid.obj
+ 0002:000003d4       _GUID_Unload               004383d4   dxguid:dxguid.obj
+ 0002:000003e4       _GUID_Download             004383e4   dxguid:dxguid.obj
+ 0002:000003f4       _GUID_MuteParam            004383f4   dxguid:dxguid.obj
+ 0002:00000404       _GUID_IDirectMusicChordMap 00438404   dxguid:dxguid.obj
+ 0002:00000414       _GUID_IDirectMusicBand     00438414   dxguid:dxguid.obj
+ 0002:00000424       _GUID_BandParam            00438424   dxguid:dxguid.obj
+ 0002:00000434       _GUID_Play_Marker          00438434   dxguid:dxguid.obj
+ 0002:00000444       _GUID_Valid_Start_Time     00438444   dxguid:dxguid.obj
+ 0002:00000454       _GUID_TempoParam           00438454   dxguid:dxguid.obj
+ 0002:00000464       _GUID_TimeSignature        00438464   dxguid:dxguid.obj
+ 0002:00000474       _GUID_IDirectMusicStyle    00438474   dxguid:dxguid.obj
+ 0002:00000484       _GUID_RhythmParam          00438484   dxguid:dxguid.obj
+ 0002:00000494       _GUID_ChordParam           00438494   dxguid:dxguid.obj
+ 0002:000004a4       _GUID_CommandParamNext     004384a4   dxguid:dxguid.obj
+ 0002:000004b4       _GUID_CommandParam2        004384b4   dxguid:dxguid.obj
+ 0002:000004c4       _GUID_CommandParam         004384c4   dxguid:dxguid.obj
+ 0002:000004d4       _GUID_NOTIFICATION_RECOMPOSE 004384d4   dxguid:dxguid.obj
+ 0002:000004e4       _GUID_NOTIFICATION_COMMAND 004384e4   dxguid:dxguid.obj
+ 0002:000004f4       _GUID_NOTIFICATION_CHORD   004384f4   dxguid:dxguid.obj
+ 0002:00000504       _GUID_NOTIFICATION_MEASUREANDBEAT 00438504   dxguid:dxguid.obj
+ 0002:00000514       _GUID_NOTIFICATION_PERFORMANCE 00438514   dxguid:dxguid.obj
+ 0002:00000524       _GUID_NOTIFICATION_SEGMENT 00438524   dxguid:dxguid.obj
+ 0002:00000534       _GUID_DirectMusicAllTypes  00438534   dxguid:dxguid.obj
+ 0002:00000544       _CLSID_DirectMusicAudioPathConfig 00438544   dxguid:dxguid.obj
+ 0002:00000554       _CLSID_DirectMusicSong     00438554   dxguid:dxguid.obj
+ 0002:00000564       _CLSID_DirectSoundWave     00438564   dxguid:dxguid.obj
+ 0002:00000574       _CLSID_DirectMusicContainer 00438574   dxguid:dxguid.obj
+ 0002:00000584       _CLSID_DirectMusicScript   00438584   dxguid:dxguid.obj
+ 0002:00000594       _CLSID_DirectMusicPatternTrack 00438594   dxguid:dxguid.obj
+ 0002:000005a4       _CLSID_DirectMusicBand     004385a4   dxguid:dxguid.obj
+ 0002:000005b4       _CLSID_DirectMusicLoader   004385b4   dxguid:dxguid.obj
+ 0002:000005c4       _CLSID_DirectMusicComposer 004385c4   dxguid:dxguid.obj
+ 0002:000005d4       _CLSID_DirectMusicChordMap 004385d4   dxguid:dxguid.obj
+ 0002:000005e4       _CLSID_DirectMusicStyle    004385e4   dxguid:dxguid.obj
+ 0002:000005f4       _CLSID_DirectMusicGraph    004385f4   dxguid:dxguid.obj
+ 0002:00000604       _CLSID_DirectMusicSegmentState 00438604   dxguid:dxguid.obj
+ 0002:00000614       _CLSID_DirectMusicSegment  00438614   dxguid:dxguid.obj
+ 0002:00000624       _CLSID_DirectMusicPerformance 00438624   dxguid:dxguid.obj
+ 0002:00000634       _IID_IDirectMusicTrack8    00438634   dxguid:dxguid.obj
+ 0002:00000644       _IID_IDirectMusicTool8     00438644   dxguid:dxguid.obj
+ 0002:00000654       _IID_IDirectMusicTool      00438654   dxguid:dxguid.obj
+ 0002:00000664       _IID_IDirectMusicTrack     00438664   dxguid:dxguid.obj
+ 0002:00000674       _CLSID_DirectMusicWaveTrack 00438674   dxguid:dxguid.obj
+ 0002:00000684       _CLSID_DirectMusicMelodyFormulationTrack 00438684   dxguid:dxguid.obj
+ 0002:00000694       _CLSID_DirectMusicParamControlTrack 00438694   dxguid:dxguid.obj
+ 0002:000006a4       _CLSID_DirectMusicLyricsTrack 004386a4   dxguid:dxguid.obj
+ 0002:000006b4       _CLSID_DirectMusicSegmentTriggerTrack 004386b4   dxguid:dxguid.obj
+ 0002:000006c4       _CLSID_DirectMusicMarkerTrack 004386c4   dxguid:dxguid.obj
+ 0002:000006d4       _CLSID_DirectMusicScriptTrack 004386d4   dxguid:dxguid.obj
+ 0002:000006e4       _CLSID_DirectMusicMuteTrack 004386e4   dxguid:dxguid.obj
+ 0002:000006f4       _CLSID_DirectMusicChordMapTrack 004386f4   dxguid:dxguid.obj
+ 0002:00000704       _CLSID_DirectMusicBandTrack 00438704   dxguid:dxguid.obj
+ 0002:00000714       _CLSID_DirectMusicSignPostTrack 00438714   dxguid:dxguid.obj
+ 0002:00000724       _CLSID_DirectMusicMotifTrack 00438724   dxguid:dxguid.obj
+ 0002:00000734       _CLSID_DirectMusicStyleTrack 00438734   dxguid:dxguid.obj
+ 0002:00000744       _CLSID_DirectMusicCommandTrack 00438744   dxguid:dxguid.obj
+ 0002:00000754       _CLSID_DirectMusicChordTrack 00438754   dxguid:dxguid.obj
+ 0002:00000764       _CLSID_DirectMusicTimeSigTrack 00438764   dxguid:dxguid.obj
+ 0002:00000774       _CLSID_DirectMusicSysExTrack 00438774   dxguid:dxguid.obj
+ 0002:00000784       _CLSID_DirectMusicSeqTrack 00438784   dxguid:dxguid.obj
+ 0002:00000794       _CLSID_DirectMusicTempoTrack 00438794   dxguid:dxguid.obj
+ 0002:000007a4       _GUID_DMUS_PROP_Volume     004387a4   dxguid:dxguid.obj
+ 0002:000007b4       _GUID_DMUS_PROP_LegacyCaps 004387b4   dxguid:dxguid.obj
+ 0002:000007c4       _GUID_DMUS_PROP_Effects    004387c4   dxguid:dxguid.obj
+ 0002:000007d4       _GUID_DMUS_PROP_WavesReverb 004387d4   dxguid:dxguid.obj
+ 0002:000007e4       _GUID_DMUS_PROP_MemorySize 004387e4   dxguid:dxguid.obj
+ 0002:000007f4       _GUID_DMUS_PROP_WritePeriod 004387f4   dxguid:dxguid.obj
+ 0002:00000804       _GUID_DMUS_PROP_WriteLatency 00438804   dxguid:dxguid.obj
+ 0002:00000814       _GUID_DMUS_PROP_SamplePlaybackRate 00438814   dxguid:dxguid.obj
+ 0002:00000824       _GUID_DMUS_PROP_SampleMemorySize 00438824   dxguid:dxguid.obj
+ 0002:00000834       _GUID_DMUS_PROP_SynthSink_WAVE 00438834   dxguid:dxguid.obj
+ 0002:00000844       _GUID_DMUS_PROP_SynthSink_DSOUND 00438844   dxguid:dxguid.obj
+ 0002:00000854       _GUID_DMUS_PROP_INSTRUMENT2 00438854   dxguid:dxguid.obj
+ 0002:00000864       _GUID_DMUS_PROP_DLS2       00438864   dxguid:dxguid.obj
+ 0002:00000874       _GUID_DMUS_PROP_DLS1       00438874   dxguid:dxguid.obj
+ 0002:00000884       _GUID_DMUS_PROP_GS_Capable 00438884   dxguid:dxguid.obj
+ 0002:00000894       _GUID_DMUS_PROP_XG_Capable 00438894   dxguid:dxguid.obj
+ 0002:000008a4       _GUID_DMUS_PROP_XG_Hardware 004388a4   dxguid:dxguid.obj
+ 0002:000008b4       _GUID_DMUS_PROP_GS_Hardware 004388b4   dxguid:dxguid.obj
+ 0002:000008c4       _GUID_DMUS_PROP_GM_Hardware 004388c4   dxguid:dxguid.obj
+ 0002:000008d4       _IID_IDirectMusic8         004388d4   dxguid:dxguid.obj
+ 0002:000008e4       _IID_IDirectMusic2         004388e4   dxguid:dxguid.obj
+ 0002:000008f4       _IID_IDirectMusicDownloadedInstrument 004388f4   dxguid:dxguid.obj
+ 0002:00000904       _IID_IDirectMusicInstrument 00438904   dxguid:dxguid.obj
+ 0002:00000914       _IID_IDirectMusicCollection 00438914   dxguid:dxguid.obj
+ 0002:00000924       _IID_IDirectMusicDownload  00438924   dxguid:dxguid.obj
+ 0002:00000934       _IID_IDirectMusicPortDownload 00438934   dxguid:dxguid.obj
+ 0002:00000944       _IID_IDirectMusicThru      00438944   dxguid:dxguid.obj
+ 0002:00000954       _IID_IDirectMusicPort      00438954   dxguid:dxguid.obj
+ 0002:00000964       _IID_IDirectMusicBuffer    00438964   dxguid:dxguid.obj
+ 0002:00000974       _IID_IDirectMusic          00438974   dxguid:dxguid.obj
+ 0002:00000984       _CLSID_DirectMusicSynth    00438984   dxguid:dxguid.obj
+ 0002:00000994       _CLSID_DirectMusicCollection 00438994   dxguid:dxguid.obj
+ 0002:000009a4       _CLSID_DirectMusic         004389a4   dxguid:dxguid.obj
+ 0002:000009b4       _IID_IDirectPlay8LobbyClient 004389b4   dxguid:dxguid.obj
+ 0002:000009c4       _IID_IDirectPlay8LobbiedApplication 004389c4   dxguid:dxguid.obj
+ 0002:000009d4       _CLSID_DirectPlay8LobbyClient 004389d4   dxguid:dxguid.obj
+ 0002:000009e4       _CLSID_DirectPlay8LobbiedApplication 004389e4   dxguid:dxguid.obj
+ 0002:000009f4       _DPVCTGUID_VR12            004389f4   dxguid:dxguid.obj
+ 0002:00000a04       _DPVCTGUID_TRUESPEECH      00438a04   dxguid:dxguid.obj
+ 0002:00000a14       _DPVCTGUID_SC06            00438a14   dxguid:dxguid.obj
+ 0002:00000a24       _DPVCTGUID_SC03            00438a24   dxguid:dxguid.obj
+ 0002:00000a34       _DPVCTGUID_NONE            00438a34   dxguid:dxguid.obj
+ 0002:00000a44       _DPVCTGUID_GSM             00438a44   dxguid:dxguid.obj
+ 0002:00000a54       _DPVCTGUID_ADPCM           00438a54   dxguid:dxguid.obj
+ 0002:00000a64       _IID_IDirectPlayVoiceTest  00438a64   dxguid:dxguid.obj
+ 0002:00000a74       _IID_IDirectPlayVoiceServer 00438a74   dxguid:dxguid.obj
+ 0002:00000a84       _IID_IDirectPlayVoiceClient 00438a84   dxguid:dxguid.obj
+ 0002:00000a94       _CLSID_DirectPlayVoiceTest 00438a94   dxguid:dxguid.obj
+ 0002:00000aa4       _CLSID_DirectPlayVoiceServer 00438aa4   dxguid:dxguid.obj
+ 0002:00000ab4       _CLSID_DirectPlayVoiceClient 00438ab4   dxguid:dxguid.obj
+ 0002:00000ac4       _GUID_DSCFX_SYSTEM_NS      00438ac4   dxguid:dxguid.obj
+ 0002:00000ad4       _GUID_DSCFX_MS_NS          00438ad4   dxguid:dxguid.obj
+ 0002:00000ae4       _GUID_DSCFX_CLASS_NS       00438ae4   dxguid:dxguid.obj
+ 0002:00000af4       _GUID_DSCFX_SYSTEM_AEC     00438af4   dxguid:dxguid.obj
+ 0002:00000b04       _GUID_DSCFX_MS_AEC         00438b04   dxguid:dxguid.obj
+ 0002:00000b14       _GUID_DSCFX_CLASS_AEC      00438b14   dxguid:dxguid.obj
+ 0002:00000b24       _GUID_DSFX_WAVES_REVERB    00438b24   dxguid:dxguid.obj
+ 0002:00000b34       _GUID_DSFX_STANDARD_I3DL2REVERB 00438b34   dxguid:dxguid.obj
+ 0002:00000b44       _GUID_DSFX_STANDARD_PARAMEQ 00438b44   dxguid:dxguid.obj
+ 0002:00000b54       _GUID_DSFX_STANDARD_COMPRESSOR 00438b54   dxguid:dxguid.obj
+ 0002:00000b64       _GUID_DSFX_STANDARD_DISTORTION 00438b64   dxguid:dxguid.obj
+ 0002:00000b74       _GUID_DSFX_STANDARD_ECHO   00438b74   dxguid:dxguid.obj
+ 0002:00000b84       _GUID_DSFX_STANDARD_FLANGER 00438b84   dxguid:dxguid.obj
+ 0002:00000b94       _GUID_DSFX_STANDARD_CHORUS 00438b94   dxguid:dxguid.obj
+ 0002:00000ba4       _GUID_DSFX_STANDARD_GARGLE 00438ba4   dxguid:dxguid.obj
+ 0002:00000bb4       _DS3DALG_HRTF_LIGHT        00438bb4   dxguid:dxguid.obj
+ 0002:00000bc4       _DS3DALG_HRTF_FULL         00438bc4   dxguid:dxguid.obj
+ 0002:00000bd4       _DS3DALG_NO_VIRTUALIZATION 00438bd4   dxguid:dxguid.obj
+ 0002:00000be4       _IID_IDirectSoundFullDuplex 00438be4   dxguid:dxguid.obj
+ 0002:00000bf4       _IID_IDirectSoundCaptureFXNoiseSuppress 00438bf4   dxguid:dxguid.obj
+ 0002:00000c04       _IID_IDirectSoundCaptureFXAec 00438c04   dxguid:dxguid.obj
+ 0002:00000c14       _IID_IDirectSoundFXWavesReverb 00438c14   dxguid:dxguid.obj
+ 0002:00000c24       _IID_IDirectSoundFXI3DL2Reverb 00438c24   dxguid:dxguid.obj
+ 0002:00000c34       _IID_IDirectSoundFXParamEq 00438c34   dxguid:dxguid.obj
+ 0002:00000c44       _IID_IDirectSoundFXCompressor 00438c44   dxguid:dxguid.obj
+ 0002:00000c54       _IID_IDirectSoundFXDistortion 00438c54   dxguid:dxguid.obj
+ 0002:00000c64       _IID_IDirectSoundFXEcho    00438c64   dxguid:dxguid.obj
+ 0002:00000c74       _IID_IDirectSoundFXFlanger 00438c74   dxguid:dxguid.obj
+ 0002:00000c84       _IID_IDirectSoundFXChorus  00438c84   dxguid:dxguid.obj
+ 0002:00000c94       _IID_IDirectSoundFXGargle  00438c94   dxguid:dxguid.obj
+ 0002:00000ca4       _IID_IKsPropertySet        00438ca4   dxguid:dxguid.obj
+ 0002:00000cb4       _IID_IDirectSoundNotify    00438cb4   dxguid:dxguid.obj
+ 0002:00000cc4       _IID_IDirectSoundCaptureBuffer8 00438cc4   dxguid:dxguid.obj
+ 0002:00000cd4       _IID_IDirectSoundCaptureBuffer 00438cd4   dxguid:dxguid.obj
+ 0002:00000ce4       _IID_IDirectSoundCapture   00438ce4   dxguid:dxguid.obj
+ 0002:00000cf4       _IID_IDirectSound3DBuffer  00438cf4   dxguid:dxguid.obj
+ 0002:00000d04       _IID_IDirectSound3DListener 00438d04   dxguid:dxguid.obj
+ 0002:00000d14       _GUID_All_Objects          00438d14   dxguid:dxguid.obj
+ 0002:00000d24       _IID_IDirectSoundBuffer8   00438d24   dxguid:dxguid.obj
+ 0002:00000d34       _IID_IDirectSoundBuffer    00438d34   dxguid:dxguid.obj
+ 0002:00000d44       _IID_IDirectSound8         00438d44   dxguid:dxguid.obj
+ 0002:00000d54       _IID_IDirectSound          00438d54   dxguid:dxguid.obj
+ 0002:00000d64       _IID_IReferenceClock       00438d64   dxguid:dxguid.obj
+ 0002:00000d74       _DSDEVID_DefaultVoiceCapture 00438d74   dxguid:dxguid.obj
+ 0002:00000d84       _DSDEVID_DefaultVoicePlayback 00438d84   dxguid:dxguid.obj
+ 0002:00000d94       _DSDEVID_DefaultCapture    00438d94   dxguid:dxguid.obj
+ 0002:00000da4       _DSDEVID_DefaultPlayback   00438da4   dxguid:dxguid.obj
+ 0002:00000db4       _CLSID_DirectSoundFullDuplex 00438db4   dxguid:dxguid.obj
+ 0002:00000dc4       _CLSID_DirectSoundCapture8 00438dc4   dxguid:dxguid.obj
+ 0002:00000dd4       _CLSID_DirectSoundCapture  00438dd4   dxguid:dxguid.obj
+ 0002:00000de4       _CLSID_DirectSound8        00438de4   dxguid:dxguid.obj
+ 0002:00000df4       _CLSID_DirectSound         00438df4   dxguid:dxguid.obj
+ 0002:00000e04       _CLSID_DP8SP_TCPIP         00438e04   dxguid:dxguid.obj
+ 0002:00000e14       _CLSID_DP8SP_SERIAL        00438e14   dxguid:dxguid.obj
+ 0002:00000e24       _CLSID_DP8SP_MODEM         00438e24   dxguid:dxguid.obj
+ 0002:00000e34       _CLSID_DP8SP_IPX           00438e34   dxguid:dxguid.obj
+ 0002:00000e44       _IID_IDirectPlay8Server    00438e44   dxguid:dxguid.obj
+ 0002:00000e54       _IID_IDirectPlay8Peer      00438e54   dxguid:dxguid.obj
+ 0002:00000e64       _IID_IDirectPlay8Client    00438e64   dxguid:dxguid.obj
+ 0002:00000e74       _CLSID_DirectPlay8Server   00438e74   dxguid:dxguid.obj
+ 0002:00000e84       _CLSID_DirectPlay8Peer     00438e84   dxguid:dxguid.obj
+ 0002:00000e94       _CLSID_DirectPlay8Client   00438e94   dxguid:dxguid.obj
+ 0002:00000ea4       _IID_IDirectPlay8AddressIP 00438ea4   dxguid:dxguid.obj
+ 0002:00000eb4       _IID_IDirectPlay8Address   00438eb4   dxguid:dxguid.obj
+ 0002:00000ec4       _CLSID_DirectPlay8Address  00438ec4   dxguid:dxguid.obj
+ 0002:00000ed4       _DPAID_ComPort             00438ed4   dxguid:dxguid.obj
+ 0002:00000ee4       _DPAID_INetPort            00438ee4   dxguid:dxguid.obj
+ 0002:00000ef4       _DPAID_INetW               00438ef4   dxguid:dxguid.obj
+ 0002:00000f04       _DPAID_INet                00438f04   dxguid:dxguid.obj
+ 0002:00000f14       _DPAID_ModemW              00438f14   dxguid:dxguid.obj
+ 0002:00000f24       _DPAID_Modem               00438f24   dxguid:dxguid.obj
+ 0002:00000f34       _DPAID_PhoneW              00438f34   dxguid:dxguid.obj
+ 0002:00000f44       _DPAID_Phone               00438f44   dxguid:dxguid.obj
+ 0002:00000f54       _DPAID_LobbyProvider       00438f54   dxguid:dxguid.obj
+ 0002:00000f64       _DPAID_ServiceProvider     00438f64   dxguid:dxguid.obj
+ 0002:00000f74       _DPAID_TotalSize           00438f74   dxguid:dxguid.obj
+ 0002:00000f84       _DPLPROPERTY_PlayerScore   00438f84   dxguid:dxguid.obj
+ 0002:00000f94       _DPLPROPERTY_PlayerGuid    00438f94   dxguid:dxguid.obj
+ 0002:00000fa4       _DPLPROPERTY_LobbyGuid     00438fa4   dxguid:dxguid.obj
+ 0002:00000fb4       _DPLPROPERTY_MessagesSupported 00438fb4   dxguid:dxguid.obj
+ 0002:00000fc4       _CLSID_DirectPlayLobby     00438fc4   dxguid:dxguid.obj
+ 0002:00000fd4       _IID_IDirectPlayLobby3A    00438fd4   dxguid:dxguid.obj
+ 0002:00000fe4       _IID_IDirectPlayLobby3     00438fe4   dxguid:dxguid.obj
+ 0002:00000ff4       _IID_IDirectPlayLobby2A    00438ff4   dxguid:dxguid.obj
+ 0002:00001004       _IID_IDirectPlayLobby2     00439004   dxguid:dxguid.obj
+ 0002:00001014       _IID_IDirectPlayLobbyA     00439014   dxguid:dxguid.obj
+ 0002:00001024       _IID_IDirectPlayLobby      00439024   dxguid:dxguid.obj
+ 0002:00001034       _IID_IDirectPlay           00439034   dxguid:dxguid.obj
+ 0002:00001044       _DPSPGUID_MODEM            00439044   dxguid:dxguid.obj
+ 0002:00001054       _DPSPGUID_SERIAL           00439054   dxguid:dxguid.obj
+ 0002:00001064       _DPSPGUID_TCPIP            00439064   dxguid:dxguid.obj
+ 0002:00001074       _DPSPGUID_IPX              00439074   dxguid:dxguid.obj
+ 0002:00001084       _CLSID_DirectPlay          00439084   dxguid:dxguid.obj
+ 0002:00001094       _IID_IDirectPlay4A         00439094   dxguid:dxguid.obj
+ 0002:000010a4       _IID_IDirectPlay4          004390a4   dxguid:dxguid.obj
+ 0002:000010b4       _IID_IDirectPlay3A         004390b4   dxguid:dxguid.obj
+ 0002:000010c4       _IID_IDirectPlay3          004390c4   dxguid:dxguid.obj
+ 0002:000010d4       _IID_IDirectPlay2A         004390d4   dxguid:dxguid.obj
+ 0002:000010e4       _IID_IDirectPlay2          004390e4   dxguid:dxguid.obj
+ 0002:000010f4       _GUID_HIDClass             004390f4   dxguid:dxguid.obj
+ 0002:00001104       _GUID_MouseClass           00439104   dxguid:dxguid.obj
+ 0002:00001114       _GUID_MediaClass           00439114   dxguid:dxguid.obj
+ 0002:00001124       _GUID_KeyboardClass        00439124   dxguid:dxguid.obj
+ 0002:00001134       _IID_IDirectInputJoyConfig8 00439134   dxguid:dxguid.obj
+ 0002:00001144       _IID_IDirectInputPIDDriver 00439144   dxguid:dxguid.obj
+ 0002:00001154       _IID_IDirectInputJoyConfig 00439154   dxguid:dxguid.obj
+ 0002:00001164       _IID_IDirectInputEffectDriver 00439164   dxguid:dxguid.obj
+ 0002:00001174       _GUID_CustomForce          00439174   dxguid:dxguid.obj
+ 0002:00001184       _GUID_Friction             00439184   dxguid:dxguid.obj
+ 0002:00001194       _GUID_Inertia              00439194   dxguid:dxguid.obj
+ 0002:000011a4       _GUID_Damper               004391a4   dxguid:dxguid.obj
+ 0002:000011b4       _GUID_Spring               004391b4   dxguid:dxguid.obj
+ 0002:000011c4       _GUID_SawtoothDown         004391c4   dxguid:dxguid.obj
+ 0002:000011d4       _GUID_SawtoothUp           004391d4   dxguid:dxguid.obj
+ 0002:000011e4       _GUID_Triangle             004391e4   dxguid:dxguid.obj
+ 0002:000011f4       _GUID_Sine                 004391f4   dxguid:dxguid.obj
+ 0002:00001204       _GUID_Square               00439204   dxguid:dxguid.obj
+ 0002:00001214       _GUID_RampForce            00439214   dxguid:dxguid.obj
+ 0002:00001224       _GUID_ConstantForce        00439224   dxguid:dxguid.obj
+ 0002:00001234       _GUID_SysKeyboardEm2       00439234   dxguid:dxguid.obj
+ 0002:00001244       _GUID_SysKeyboardEm        00439244   dxguid:dxguid.obj
+ 0002:00001254       _GUID_SysMouseEm2          00439254   dxguid:dxguid.obj
+ 0002:00001264       _GUID_SysMouseEm           00439264   dxguid:dxguid.obj
+ 0002:00001274       _GUID_Joystick             00439274   dxguid:dxguid.obj
+ 0002:00001284       _GUID_SysKeyboard          00439284   dxguid:dxguid.obj
+ 0002:00001294       _GUID_SysMouse             00439294   dxguid:dxguid.obj
+ 0002:000012a4       _GUID_Unknown              004392a4   dxguid:dxguid.obj
+ 0002:000012b4       _GUID_POV                  004392b4   dxguid:dxguid.obj
+ 0002:000012c4       _GUID_Key                  004392c4   dxguid:dxguid.obj
+ 0002:000012d4       _GUID_Button               004392d4   dxguid:dxguid.obj
+ 0002:000012e4       _GUID_Slider               004392e4   dxguid:dxguid.obj
+ 0002:000012f4       _GUID_RzAxis               004392f4   dxguid:dxguid.obj
+ 0002:00001304       _GUID_RyAxis               00439304   dxguid:dxguid.obj
+ 0002:00001314       _GUID_RxAxis               00439314   dxguid:dxguid.obj
+ 0002:00001324       _GUID_ZAxis                00439324   dxguid:dxguid.obj
+ 0002:00001334       _GUID_YAxis                00439334   dxguid:dxguid.obj
+ 0002:00001344       _GUID_XAxis                00439344   dxguid:dxguid.obj
+ 0002:00001354       _IID_IDirectInputEffect    00439354   dxguid:dxguid.obj
+ 0002:00001364       _IID_IDirectInputDevice8W  00439364   dxguid:dxguid.obj
+ 0002:00001374       _IID_IDirectInputDevice8A  00439374   dxguid:dxguid.obj
+ 0002:00001384       _IID_IDirectInputDevice7W  00439384   dxguid:dxguid.obj
+ 0002:00001394       _IID_IDirectInputDevice7A  00439394   dxguid:dxguid.obj
+ 0002:000013a4       _IID_IDirectInputDevice2W  004393a4   dxguid:dxguid.obj
+ 0002:000013b4       _IID_IDirectInputDevice2A  004393b4   dxguid:dxguid.obj
+ 0002:000013c4       _IID_IDirectInputDeviceW   004393c4   dxguid:dxguid.obj
+ 0002:000013d4       _IID_IDirectInputDeviceA   004393d4   dxguid:dxguid.obj
+ 0002:000013e4       _IID_IDirectInput8W        004393e4   dxguid:dxguid.obj
+ 0002:000013f4       _IID_IDirectInput8A        004393f4   dxguid:dxguid.obj
+ 0002:00001404       _IID_IDirectInput7W        00439404   dxguid:dxguid.obj
+ 0002:00001414       _IID_IDirectInput7A        00439414   dxguid:dxguid.obj
+ 0002:00001424       _IID_IDirectInput2W        00439424   dxguid:dxguid.obj
+ 0002:00001434       _IID_IDirectInput2A        00439434   dxguid:dxguid.obj
+ 0002:00001444       _IID_IDirectInputW         00439444   dxguid:dxguid.obj
+ 0002:00001454       _IID_IDirectInputA         00439454   dxguid:dxguid.obj
+ 0002:00001464       _CLSID_DirectInputDevice8  00439464   dxguid:dxguid.obj
+ 0002:00001474       _CLSID_DirectInput8        00439474   dxguid:dxguid.obj
+ 0002:00001484       _CLSID_DirectInputDevice   00439484   dxguid:dxguid.obj
+ 0002:00001494       _CLSID_DirectInput         00439494   dxguid:dxguid.obj
+ 0002:000014a4       _TID_DXFILEHeader          004394a4   dxguid:dxguid.obj
+ 0002:000014b4       _IID_IDirectXFileBinary    004394b4   dxguid:dxguid.obj
+ 0002:000014c4       _IID_IDirectXFileDataReference 004394c4   dxguid:dxguid.obj
+ 0002:000014d4       _IID_IDirectXFileData      004394d4   dxguid:dxguid.obj
+ 0002:000014e4       _IID_IDirectXFileObject    004394e4   dxguid:dxguid.obj
+ 0002:000014f4       _IID_IDirectXFileSaveObject 004394f4   dxguid:dxguid.obj
+ 0002:00001504       _IID_IDirectXFileEnumObject 00439504   dxguid:dxguid.obj
+ 0002:00001514       _IID_IDirectXFile          00439514   dxguid:dxguid.obj
+ 0002:00001524       _CLSID_CDirectXFile        00439524   dxguid:dxguid.obj
+ 0002:00001534       _TID_D3DRMRightHanded      00439534   dxguid:dxguid.obj
+ 0002:00001544       _TID_D3DRMPropertyBag      00439544   dxguid:dxguid.obj
+ 0002:00001554       _TID_D3DRMStringProperty   00439554   dxguid:dxguid.obj
+ 0002:00001564       _TID_D3DRMExternalVisual   00439564   dxguid:dxguid.obj
+ 0002:00001574       _TID_D3DRMProgressiveMesh  00439574   dxguid:dxguid.obj
+ 0002:00001584       _TID_D3DRMUrl              00439584   dxguid:dxguid.obj
+ 0002:00001594       _TID_D3DRMInlineData       00439594   dxguid:dxguid.obj
+ 0002:000015a4       _TID_D3DRMLightAttenuation 004395a4   dxguid:dxguid.obj
+ 0002:000015b4       _TID_D3DRMLightPenumbra    004395b4   dxguid:dxguid.obj
+ 0002:000015c4       _TID_D3DRMLightRange       004395c4   dxguid:dxguid.obj
+ 0002:000015d4       _TID_D3DRMLightUmbra       004395d4   dxguid:dxguid.obj
+ 0002:000015e4       _TID_D3DRMAppData          004395e4   dxguid:dxguid.obj
+ 0002:000015f4       _TID_D3DRMCamera           004395f4   dxguid:dxguid.obj
+ 0002:00001604       _TID_D3DRMLight            00439604   dxguid:dxguid.obj
+ 0002:00001614       _TID_D3DRMFrameRotation    00439614   dxguid:dxguid.obj
+ 0002:00001624       _TID_D3DRMFrameVelocity    00439624   dxguid:dxguid.obj
+ 0002:00001634       _TID_D3DRMFramePosition    00439634   dxguid:dxguid.obj
+ 0002:00001644       _TID_D3DRMAnimationOptions 00439644   dxguid:dxguid.obj
+ 0002:00001654       _TID_D3DRMTimedFloatKeys   00439654   dxguid:dxguid.obj
+ 0002:00001664       _TID_D3DRMBoolean2d        00439664   dxguid:dxguid.obj
+ 0002:00001674       _TID_D3DRMMeshFaceWraps    00439674   dxguid:dxguid.obj
+ 0002:00001684       _TID_D3DRMBoolean          00439684   dxguid:dxguid.obj
+ 0002:00001694       _TID_D3DRMMaterialWrap     00439694   dxguid:dxguid.obj
+ 0002:000016a4       _TID_D3DRMMeshVertexColors 004396a4   dxguid:dxguid.obj
+ 0002:000016b4       _TID_D3DRMIndexedColor     004396b4   dxguid:dxguid.obj
+ 0002:000016c4       _TID_D3DRMTextureReference 004396c4   dxguid:dxguid.obj
+ 0002:000016d4       _TID_D3DRMTextureFilename  004396d4   dxguid:dxguid.obj
+ 0002:000016e4       _TID_D3DRMGuid             004396e4   dxguid:dxguid.obj
+ 0002:000016f4       _TID_D3DRMColorRGB         004396f4   dxguid:dxguid.obj
+ 0002:00001704       _TID_D3DRMColorRGBA        00439704   dxguid:dxguid.obj
+ 0002:00001714       _TID_D3DRMMaterialPower    00439714   dxguid:dxguid.obj
+ 0002:00001724       _TID_D3DRMMaterialEmissiveColor 00439724   dxguid:dxguid.obj
+ 0002:00001734       _TID_D3DRMMaterialSpecularColor 00439734   dxguid:dxguid.obj
+ 0002:00001744       _TID_D3DRMMaterialDiffuseColor 00439744   dxguid:dxguid.obj
+ 0002:00001754       _TID_D3DRMMaterialAmbientColor 00439754   dxguid:dxguid.obj
+ 0002:00001764       _TID_D3DRMFloatKeys        00439764   dxguid:dxguid.obj
+ 0002:00001774       _TID_D3DRMAnimationKey     00439774   dxguid:dxguid.obj
+ 0002:00001784       _TID_D3DRMAnimationSet     00439784   dxguid:dxguid.obj
+ 0002:00001794       _TID_D3DRMAnimation        00439794   dxguid:dxguid.obj
+ 0002:000017a4       _TID_D3DRMMatrix4x4        004397a4   dxguid:dxguid.obj
+ 0002:000017b4       _TID_D3DRMCoords2d         004397b4   dxguid:dxguid.obj
+ 0002:000017c4       _TID_D3DRMMeshNormals      004397c4   dxguid:dxguid.obj
+ 0002:000017d4       _TID_D3DRMMeshTextureCoords 004397d4   dxguid:dxguid.obj
+ 0002:000017e4       _TID_D3DRMMeshMaterialList 004397e4   dxguid:dxguid.obj
+ 0002:000017f4       _TID_D3DRMFrameTransformMatrix 004397f4   dxguid:dxguid.obj
+ 0002:00001804       _TID_D3DRMFrame            00439804   dxguid:dxguid.obj
+ 0002:00001814       _TID_D3DRMMaterialArray    00439814   dxguid:dxguid.obj
+ 0002:00001824       _TID_D3DRMMaterial         00439824   dxguid:dxguid.obj
+ 0002:00001834       _TID_D3DRMMeshFace         00439834   dxguid:dxguid.obj
+ 0002:00001844       _TID_D3DRMVector           00439844   dxguid:dxguid.obj
+ 0002:00001854       _TID_D3DRMMesh             00439854   dxguid:dxguid.obj
+ 0002:00001864       _TID_D3DRMInfo             00439864   dxguid:dxguid.obj
+ 0002:00001874       _IID_IDirect3DRMWinDevice  00439874   dxguid:dxguid.obj
+ 0002:00001884       _CLSID_CDirect3DRM         00439884   dxguid:dxguid.obj
+ 0002:00001894       _IID_IDirect3DRM3          00439894   dxguid:dxguid.obj
+ 0002:000018a4       _IID_IDirect3DRM2          004398a4   dxguid:dxguid.obj
+ 0002:000018b4       _IID_IDirect3DRM           004398b4   dxguid:dxguid.obj
+ 0002:000018c4       _IID_IDirect3DRMClippedVisual 004398c4   dxguid:dxguid.obj
+ 0002:000018d4       _IID_IDirect3DRMPicked2Array 004398d4   dxguid:dxguid.obj
+ 0002:000018e4       _IID_IDirect3DRMProgressiveMesh 004398e4   dxguid:dxguid.obj
+ 0002:000018f4       _IID_IDirect3DRMInterpolator 004398f4   dxguid:dxguid.obj
+ 0002:00001904       _IID_IDirect3DRMShadow2    00439904   dxguid:dxguid.obj
+ 0002:00001914       _IID_IDirect3DRMShadow     00439914   dxguid:dxguid.obj
+ 0002:00001924       _IID_IDirect3DRMUserVisual 00439924   dxguid:dxguid.obj
+ 0002:00001934       _IID_IDirect3DRMAnimationArray 00439934   dxguid:dxguid.obj
+ 0002:00001944       _IID_IDirect3DRMFaceArray  00439944   dxguid:dxguid.obj
+ 0002:00001954       _IID_IDirect3DRMPickedArray 00439954   dxguid:dxguid.obj
+ 0002:00001964       _IID_IDirect3DRMLightArray 00439964   dxguid:dxguid.obj
+ 0002:00001974       _IID_IDirect3DRMVisualArray 00439974   dxguid:dxguid.obj
+ 0002:00001984       _IID_IDirect3DRMFrameArray 00439984   dxguid:dxguid.obj
+ 0002:00001994       _IID_IDirect3DRMViewportArray 00439994   dxguid:dxguid.obj
+ 0002:000019a4       _IID_IDirect3DRMDeviceArray 004399a4   dxguid:dxguid.obj
+ 0002:000019b4       _IID_IDirect3DRMObjectArray 004399b4   dxguid:dxguid.obj
+ 0002:000019c4       _IID_IDirect3DRMAnimationSet2 004399c4   dxguid:dxguid.obj
+ 0002:000019d4       _IID_IDirect3DRMAnimationSet 004399d4   dxguid:dxguid.obj
+ 0002:000019e4       _IID_IDirect3DRMAnimation2 004399e4   dxguid:dxguid.obj
+ 0002:000019f4       _IID_IDirect3DRMAnimation  004399f4   dxguid:dxguid.obj
+ 0002:00001a04       _IID_IDirect3DRMMaterial2  00439a04   dxguid:dxguid.obj
+ 0002:00001a14       _IID_IDirect3DRMMaterial   00439a14   dxguid:dxguid.obj
+ 0002:00001a24       _IID_IDirect3DRMWrap       00439a24   dxguid:dxguid.obj
+ 0002:00001a34       _IID_IDirect3DRMTexture3   00439a34   dxguid:dxguid.obj
+ 0002:00001a44       _IID_IDirect3DRMTexture2   00439a44   dxguid:dxguid.obj
+ 0002:00001a54       _IID_IDirect3DRMTexture    00439a54   dxguid:dxguid.obj
+ 0002:00001a64       _IID_IDirect3DRMLight      00439a64   dxguid:dxguid.obj
+ 0002:00001a74       _IID_IDirect3DRMFace2      00439a74   dxguid:dxguid.obj
+ 0002:00001a84       _IID_IDirect3DRMFace       00439a84   dxguid:dxguid.obj
+ 0002:00001a94       _IID_IDirect3DRMMeshBuilder3 00439a94   dxguid:dxguid.obj
+ 0002:00001aa4       _IID_IDirect3DRMMeshBuilder2 00439aa4   dxguid:dxguid.obj
+ 0002:00001ab4       _IID_IDirect3DRMMeshBuilder 00439ab4   dxguid:dxguid.obj
+ 0002:00001ac4       _IID_IDirect3DRMMesh       00439ac4   dxguid:dxguid.obj
+ 0002:00001ad4       _IID_IDirect3DRMVisual     00439ad4   dxguid:dxguid.obj
+ 0002:00001ae4       _IID_IDirect3DRMFrame3     00439ae4   dxguid:dxguid.obj
+ 0002:00001af4       _IID_IDirect3DRMFrame2     00439af4   dxguid:dxguid.obj
+ 0002:00001b04       _IID_IDirect3DRMFrame      00439b04   dxguid:dxguid.obj
+ 0002:00001b14       _IID_IDirect3DRMViewport2  00439b14   dxguid:dxguid.obj
+ 0002:00001b24       _IID_IDirect3DRMViewport   00439b24   dxguid:dxguid.obj
+ 0002:00001b34       _IID_IDirect3DRMDevice3    00439b34   dxguid:dxguid.obj
+ 0002:00001b44       _IID_IDirect3DRMDevice2    00439b44   dxguid:dxguid.obj
+ 0002:00001b54       _IID_IDirect3DRMDevice     00439b54   dxguid:dxguid.obj
+ 0002:00001b64       _IID_IDirect3DRMObject2    00439b64   dxguid:dxguid.obj
+ 0002:00001b74       _IID_IDirect3DRMObject     00439b74   dxguid:dxguid.obj
+ 0002:00001b84       _CLSID_CDirect3DRMClippedVisual 00439b84   dxguid:dxguid.obj
+ 0002:00001b94       _CLSID_CDirect3DRMProgressiveMesh 00439b94   dxguid:dxguid.obj
+ 0002:00001ba4       _CLSID_CDirect3DRMTextureInterpolator 00439ba4   dxguid:dxguid.obj
+ 0002:00001bb4       _CLSID_CDirect3DRMMaterialInterpolator 00439bb4   dxguid:dxguid.obj
+ 0002:00001bc4       _CLSID_CDirect3DRMLightInterpolator 00439bc4   dxguid:dxguid.obj
+ 0002:00001bd4       _CLSID_CDirect3DRMMeshInterpolator 00439bd4   dxguid:dxguid.obj
+ 0002:00001be4       _CLSID_CDirect3DRMFrameInterpolator 00439be4   dxguid:dxguid.obj
+ 0002:00001bf4       _CLSID_CDirect3DRMViewportInterpolator 00439bf4   dxguid:dxguid.obj
+ 0002:00001c04       _CLSID_CDirect3DRMShadow   00439c04   dxguid:dxguid.obj
+ 0002:00001c14       _CLSID_CDirect3DRMUserVisual 00439c14   dxguid:dxguid.obj
+ 0002:00001c24       _CLSID_CDirect3DRMAnimationSet 00439c24   dxguid:dxguid.obj
+ 0002:00001c34       _CLSID_CDirect3DRMAnimation 00439c34   dxguid:dxguid.obj
+ 0002:00001c44       _CLSID_CDirect3DRMMaterial 00439c44   dxguid:dxguid.obj
+ 0002:00001c54       _CLSID_CDirect3DRMWrap     00439c54   dxguid:dxguid.obj
+ 0002:00001c64       _CLSID_CDirect3DRMTexture  00439c64   dxguid:dxguid.obj
+ 0002:00001c74       _CLSID_CDirect3DRMLight    00439c74   dxguid:dxguid.obj
+ 0002:00001c84       _CLSID_CDirect3DRMFace     00439c84   dxguid:dxguid.obj
+ 0002:00001c94       _CLSID_CDirect3DRMMeshBuilder 00439c94   dxguid:dxguid.obj
+ 0002:00001ca4       _CLSID_CDirect3DRMMesh     00439ca4   dxguid:dxguid.obj
+ 0002:00001cb4       _CLSID_CDirect3DRMFrame    00439cb4   dxguid:dxguid.obj
+ 0002:00001cc4       _CLSID_CDirect3DRMViewport 00439cc4   dxguid:dxguid.obj
+ 0002:00001cd4       _CLSID_CDirect3DRMDevice   00439cd4   dxguid:dxguid.obj
+ 0002:00001ce4       _IID_ID3DXBuffer           00439ce4   dxguid:dxguid.obj
+ 0002:00001cf4       _IID_ID3DXEffect           00439cf4   dxguid:dxguid.obj
+ 0002:00001d04       _IID_ID3DXTechnique        00439d04   dxguid:dxguid.obj
+ 0002:00001d14       _IID_ID3DXMatrixStack      00439d14   dxguid:dxguid.obj
+ 0002:00001d24       _IID_ID3DXSkinMesh         00439d24   dxguid:dxguid.obj
+ 0002:00001d34       _IID_ID3DXSPMesh           00439d34   dxguid:dxguid.obj
+ 0002:00001d44       _IID_ID3DXPMesh            00439d44   dxguid:dxguid.obj
+ 0002:00001d54       _IID_ID3DXMesh             00439d54   dxguid:dxguid.obj
+ 0002:00001d64       _IID_ID3DXBaseMesh         00439d64   dxguid:dxguid.obj
+ 0002:00001d74       _IID_IDirect3DSwapChain8   00439d74   dxguid:dxguid.obj
+ 0002:00001d84       _IID_IDirect3DVolume8      00439d84   dxguid:dxguid.obj
+ 0002:00001d94       _IID_IDirect3DSurface8     00439d94   dxguid:dxguid.obj
+ 0002:00001da4       _IID_IDirect3DIndexBuffer8 00439da4   dxguid:dxguid.obj
+ 0002:00001db4       _IID_IDirect3DVertexBuffer8 00439db4   dxguid:dxguid.obj
+ 0002:00001dc4       _IID_IDirect3DVolumeTexture8 00439dc4   dxguid:dxguid.obj
+ 0002:00001dd4       _IID_IDirect3DCubeTexture8 00439dd4   dxguid:dxguid.obj
+ 0002:00001de4       _IID_IDirect3DTexture8     00439de4   dxguid:dxguid.obj
+ 0002:00001df4       _IID_IDirect3DBaseTexture8 00439df4   dxguid:dxguid.obj
+ 0002:00001e04       _IID_IDirect3DResource8    00439e04   dxguid:dxguid.obj
+ 0002:00001e14       _IID_IDirect3DDevice8      00439e14   dxguid:dxguid.obj
+ 0002:00001e24       _IID_IDirect3D8            00439e24   dxguid:dxguid.obj
+ 0002:00001e34       _IID_IDirect3DVertexBuffer7 00439e34   dxguid:dxguid.obj
+ 0002:00001e44       _IID_IDirect3DVertexBuffer 00439e44   dxguid:dxguid.obj
+ 0002:00001e54       _IID_IDirect3DViewport3    00439e54   dxguid:dxguid.obj
+ 0002:00001e64       _IID_IDirect3DViewport2    00439e64   dxguid:dxguid.obj
+ 0002:00001e74       _IID_IDirect3DViewport     00439e74   dxguid:dxguid.obj
+ 0002:00001e84       _IID_IDirect3DExecuteBuffer 00439e84   dxguid:dxguid.obj
+ 0002:00001e94       _IID_IDirect3DMaterial3    00439e94   dxguid:dxguid.obj
+ 0002:00001ea4       _IID_IDirect3DMaterial2    00439ea4   dxguid:dxguid.obj
+ 0002:00001eb4       _IID_IDirect3DMaterial     00439eb4   dxguid:dxguid.obj
+ 0002:00001ec4       _IID_IDirect3DLight        00439ec4   dxguid:dxguid.obj
+ 0002:00001ed4       _IID_IDirect3DTexture2     00439ed4   dxguid:dxguid.obj
+ 0002:00001ee4       _IID_IDirect3DTexture      00439ee4   dxguid:dxguid.obj
+ 0002:00001ef4       _IID_IDirect3DDevice7      00439ef4   dxguid:dxguid.obj
+ 0002:00001f04       _IID_IDirect3DDevice3      00439f04   dxguid:dxguid.obj
+ 0002:00001f14       _IID_IDirect3DDevice2      00439f14   dxguid:dxguid.obj
+ 0002:00001f24       _IID_IDirect3DDevice       00439f24   dxguid:dxguid.obj
+ 0002:00001f34       _IID_IDirect3DTnLHalDevice 00439f34   dxguid:dxguid.obj
+ 0002:00001f44       _IID_IDirect3DNullDevice   00439f44   dxguid:dxguid.obj
+ 0002:00001f54       _IID_IDirect3DRefDevice    00439f54   dxguid:dxguid.obj
+ 0002:00001f64       _IID_IDirect3DMMXDevice    00439f64   dxguid:dxguid.obj
+ 0002:00001f74       _IID_IDirect3DHALDevice    00439f74   dxguid:dxguid.obj
+ 0002:00001f84       _IID_IDirect3DRGBDevice    00439f84   dxguid:dxguid.obj
+ 0002:00001f94       _IID_IDirect3DRampDevice   00439f94   dxguid:dxguid.obj
+ 0002:00001fa4       _IID_IDirect3D7            00439fa4   dxguid:dxguid.obj
+ 0002:00001fb4       _IID_IDirect3D3            00439fb4   dxguid:dxguid.obj
+ 0002:00001fc4       _IID_IDirect3D2            00439fc4   dxguid:dxguid.obj
+ 0002:00001fd4       _IID_IDirect3D             00439fd4   dxguid:dxguid.obj
+ 0002:00001fe4       _DDVPTYPE_PHILIPS          00439fe4   dxguid:dxguid.obj
+ 0002:00001ff4       _DDVPTYPE_BROOKTREE        00439ff4   dxguid:dxguid.obj
+ 0002:00002004       _DDVPTYPE_CCIR656          0043a004   dxguid:dxguid.obj
+ 0002:00002014       _DDVPTYPE_E_HREFL_VREFL    0043a014   dxguid:dxguid.obj
+ 0002:00002024       _DDVPTYPE_E_HREFL_VREFH    0043a024   dxguid:dxguid.obj
+ 0002:00002034       _DDVPTYPE_E_HREFH_VREFL    0043a034   dxguid:dxguid.obj
+ 0002:00002044       _DDVPTYPE_E_HREFH_VREFH    0043a044   dxguid:dxguid.obj
+ 0002:00002054       _IID_IDirectDrawVideoPort  0043a054   dxguid:dxguid.obj
+ 0002:00002064       _IID_IDDVideoPortContainer 0043a064   dxguid:dxguid.obj
+ 0002:00002074       _GUID_DDMoreCaps           0043a074   dxguid:dxguid.obj
+ 0002:00002084       _GUID_Miscellaneous2Callbacks 0043a084   dxguid:dxguid.obj
+ 0002:00002094       _GUID_NTCallbacks          0043a094   dxguid:dxguid.obj
+ 0002:000020a4       _GUID_MotionCompCallbacks  0043a0a4   dxguid:dxguid.obj
+ 0002:000020b4       _GUID_D3DParseUnknownCommandCallback 0043a0b4   dxguid:dxguid.obj
+ 0002:000020c4       _GUID_UserModeDriverPassword 0043a0c4   dxguid:dxguid.obj
+ 0002:000020d4       _GUID_UserModeDriverInfo   0043a0d4   dxguid:dxguid.obj
+ 0002:000020e4       _GUID_OptSurfaceUmodeInfo  0043a0e4   dxguid:dxguid.obj
+ 0002:000020f4       _GUID_OptSurfaceKmodeInfo  0043a0f4   dxguid:dxguid.obj
+ 0002:00002104       _GUID_DDStereoMode         0043a104   dxguid:dxguid.obj
+ 0002:00002114       _GUID_DDMoreSurfaceCaps    0043a114   dxguid:dxguid.obj
+ 0002:00002124       _GUID_ZPixelFormats        0043a124   dxguid:dxguid.obj
+ 0002:00002134       _GUID_D3DExtendedCaps      0043a134   dxguid:dxguid.obj
+ 0002:00002144       _GUID_KernelCaps           0043a144   dxguid:dxguid.obj
+ 0002:00002154       _GUID_KernelCallbacks      0043a154   dxguid:dxguid.obj
+ 0002:00002164       _GUID_NonLocalVidMemCaps   0043a164   dxguid:dxguid.obj
+ 0002:00002174       _GUID_D3DCallbacks3        0043a174   dxguid:dxguid.obj
+ 0002:00002184       _GUID_D3DCallbacks2        0043a184   dxguid:dxguid.obj
+ 0002:00002194       _GUID_VideoPortCaps        0043a194   dxguid:dxguid.obj
+ 0002:000021a4       _GUID_ColorControlCallbacks 0043a1a4   dxguid:dxguid.obj
+ 0002:000021b4       _GUID_VideoPortCallbacks   0043a1b4   dxguid:dxguid.obj
+ 0002:000021c4       _GUID_MiscellaneousCallbacks 0043a1c4   dxguid:dxguid.obj
+ 0002:000021d4       _IID_IDirectDrawGammaControl 0043a1d4   dxguid:dxguid.obj
+ 0002:000021e4       _IID_IDirectDrawColorControl 0043a1e4   dxguid:dxguid.obj
+ 0002:000021f4       _IID_IDirectDrawClipper    0043a1f4   dxguid:dxguid.obj
+ 0002:00002204       _IID_IDirectDrawPalette    0043a204   dxguid:dxguid.obj
+ 0002:00002214       _IID_IDirectDrawPalette2   0043a214   dxguid:dxguid.obj
+ 0002:00002224       _IID_IDirectDrawOptSurface 0043a224   dxguid:dxguid.obj
+ 0002:00002234       _GUID_DirectDrawPaletteStream 0043a234   dxguid:dxguid.obj
+ 0002:00002244       _GUID_DirectDrawSurfaceStream 0043a244   dxguid:dxguid.obj
+ 0002:00002254       _IID_IDirectDrawFactory2   0043a254   dxguid:dxguid.obj
+ 0002:00002264       _CLSID_DirectDrawFactory2  0043a264   dxguid:dxguid.obj
+ 0002:00002274       _IID_IDirectDrawSurfaceNew 0043a274   dxguid:dxguid.obj
+ 0002:00002284       _IID_IDirectDrawSurface7   0043a284   dxguid:dxguid.obj
+ 0002:00002294       _IID_IDirectDrawSurface4   0043a294   dxguid:dxguid.obj
+ 0002:000022a4       _IID_IDirectDrawSurface3   0043a2a4   dxguid:dxguid.obj
+ 0002:000022b4       _IID_IDirectDrawSurface2   0043a2b4   dxguid:dxguid.obj
+ 0002:000022c4       _IID_IDirectDrawSurface    0043a2c4   dxguid:dxguid.obj
+ 0002:000022d4       _IID_IDirectDraw7          0043a2d4   dxguid:dxguid.obj
+ 0002:000022e4       _IID_IDirectDraw4          0043a2e4   dxguid:dxguid.obj
+ 0002:000022f4       _IID_IDirectDraw2          0043a2f4   dxguid:dxguid.obj
+ 0002:00002304       _IID_IDirectDraw           0043a304   dxguid:dxguid.obj
+ 0002:00002314       _CLSID_DirectDrawClipper   0043a314   dxguid:dxguid.obj
+ 0002:00002324       _CLSID_DirectDraw7         0043a324   dxguid:dxguid.obj
+ 0002:00002334       _CLSID_DirectDraw          0043a334   dxguid:dxguid.obj
+ 0002:00002344       ??_C@_0P@LNLA@format?5?$CB?$DN?5NULL?$AA@ 0043a344   LIBCD:sprintf.obj
+ 0002:00002354       ??_C@_09NEAG@sprintf?4c?$AA@ 0043a354   LIBCD:sprintf.obj
+ 0002:00002360       ??_C@_0P@OOIN@string?5?$CB?$DN?5NULL?$AA@ 0043a360   LIBCD:sprintf.obj
+ 0002:00002370       ??_C@_06DPMO@Client?$AA@   0043a370   LIBCD:dbgheap.obj
+ 0002:00002378       ??_C@_06BAFM@Ignore?$AA@   0043a378   LIBCD:dbgheap.obj
+ 0002:00002380       ??_C@_03DICE@CRT?$AA@      0043a380   LIBCD:dbgheap.obj
+ 0002:00002384       ??_C@_06BILL@Normal?$AA@   0043a384   LIBCD:dbgheap.obj
+ 0002:0000238c       ??_C@_04NEN@Free?$AA@      0043a38c   LIBCD:dbgheap.obj
+ 0002:00002394       ??_C@_0DC@CGID@Error?3?5memory?5allocation?3?5bad?5me@ 0043a394   LIBCD:dbgheap.obj
+ 0002:000023c8       ??_C@_0CE@FMIA@Invalid?5allocation?5size?3?5?$CFu?5byte@ 0043a3c8   LIBCD:dbgheap.obj
+ 0002:000023ec       ??_C@_02DILL@?$CFs?$AA@    0043a3ec   LIBCD:dbgheap.obj
+ 0002:000023f0       ??_C@_0CB@CPBI@Client?5hook?5allocation?5failure?4?6@ 0043a3f0   LIBCD:dbgheap.obj
+ 0002:00002414       ??_C@_0DF@DKHF@Client?5hook?5allocation?5failure?5a@ 0043a414   LIBCD:dbgheap.obj
+ 0002:0000244c       ??_C@_09IMJC@dbgheap?4c?$AA@ 0043a44c   LIBCD:dbgheap.obj
+ 0002:00002458       ??_C@_0BC@EPKL@_CrtCheckMemory?$CI?$CJ?$AA@ 0043a458   LIBCD:dbgheap.obj
+ 0002:0000246c       ??_C@_0BK@JDHA@_pFirstBlock?5?$DN?$DN?5pOldBlock?$AA@ 0043a46c   LIBCD:dbgheap.obj
+ 0002:00002488       ??_C@_0BJ@NMEF@_pLastBlock?5?$DN?$DN?5pOldBlock?$AA@ 0043a488   LIBCD:dbgheap.obj
+ 0002:000024a4       ??_C@_0DC@BOCN@fRealloc?5?$HM?$HM?5?$CI?$CBfRealloc?5?$CG?$CG?5pNewBl@ 0043a4a4   LIBCD:dbgheap.obj
+ 0002:000024d8       ??_C@_0DK@DKOM@_BLOCK_TYPE?$CIpOldBlock?9?$DOnBlockUse@ 0043a4d8   LIBCD:dbgheap.obj
+ 0002:00002514       ??_C@_0EF@EDKM@pOldBlock?9?$DOnLine?5?$DN?$DN?5IGNORE_LINE?5@ 0043a514   LIBCD:dbgheap.obj
+ 0002:0000255c       ??_C@_0CC@GPMO@_CrtIsValidHeapPointer?$CIpUserData@ 0043a55c   LIBCD:dbgheap.obj
+ 0002:00002580       ??_C@_0CN@FHGE@Allocation?5too?5large?5or?5negative@ 0043a580   LIBCD:dbgheap.obj
+ 0002:000025b0       ??_C@_0CE@EAMN@Client?5hook?5re?9allocation?5failur@ 0043a5b0   LIBCD:dbgheap.obj
+ 0002:000025d4       ??_C@_0DI@KKMM@Client?5hook?5re?9allocation?5failur@ 0043a5d4   LIBCD:dbgheap.obj
+ 0002:0000260c       ??_C@_0BG@JCEC@_pFirstBlock?5?$DN?$DN?5pHead?$AA@ 0043a60c   LIBCD:dbgheap.obj
+ 0002:00002624       ??_C@_0BF@NLNN@_pLastBlock?5?$DN?$DN?5pHead?$AA@ 0043a624   LIBCD:dbgheap.obj
+ 0002:0000263c       ??_C@_0BO@PLHH@pHead?9?$DOnBlockUse?5?$DN?$DN?5nBlockUse?$AA@ 0043a63c   LIBCD:dbgheap.obj
+ 0002:0000265c       ??_C@_0DN@KKIO@pHead?9?$DOnLine?5?$DN?$DN?5IGNORE_LINE?5?$CG?$CG?5p@ 0043a65c   LIBCD:dbgheap.obj
+ 0002:0000269c       ??_C@_0CK@OJNB@DAMAGE?3?5after?5?$CFhs?5block?5?$CI?$CD?$CFd?$CJ?5at@ 0043a69c   LIBCD:dbgheap.obj
+ 0002:000026c8       ??_C@_0CL@IJIL@DAMAGE?3?5before?5?$CFhs?5block?5?$CI?$CD?$CFd?$CJ?5a@ 0043a6c8   LIBCD:dbgheap.obj
+ 0002:000026f4       ??_C@_0CH@PHOC@_BLOCK_TYPE_IS_VALID?$CIpHead?9?$DOnBlo@ 0043a6f4   LIBCD:dbgheap.obj
+ 0002:0000271c       ??_C@_0BL@MBNA@Client?5hook?5free?5failure?4?6?$AA@ 0043a71c   LIBCD:dbgheap.obj
+ 0002:00002738       ??_C@_0DK@EKKL@memory?5check?5error?5at?50x?$CF08X?5?$DN?50@ 0043a738   LIBCD:dbgheap.obj
+ 0002:00002774       ??_C@_0CJ@GCII@?$CFhs?5located?5at?50x?$CF08X?5is?5?$CFu?5byte@ 0043a774   LIBCD:dbgheap.obj
+ 0002:000027a0       ??_C@_0CA@EJPI@?$CFhs?5allocated?5at?5file?5?$CFhs?$CI?$CFd?$CJ?4?6?$AA@ 0043a7a0   LIBCD:dbgheap.obj
+ 0002:000027c0       ??_C@_0CJ@LHHG@DAMAGE?3?5on?5top?5of?5Free?5block?5at?5@ 0043a7c0   LIBCD:dbgheap.obj
+ 0002:000027ec       ??_C@_07GJHM@DAMAGED?$AA@  0043a7ec   LIBCD:dbgheap.obj
+ 0002:000027f4       ??_C@_0CL@ODIE@_heapchk?5fails?5with?5unknown?5retu@ 0043a7f4   LIBCD:dbgheap.obj
+ 0002:00002820       ??_C@_0CC@EHNC@_heapchk?5fails?5with?5_HEAPBADPTR?4@ 0043a820   LIBCD:dbgheap.obj
+ 0002:00002844       ??_C@_0CC@JNDP@_heapchk?5fails?5with?5_HEAPBADEND?4@ 0043a844   LIBCD:dbgheap.obj
+ 0002:00002868       ??_C@_0CD@DNMG@_heapchk?5fails?5with?5_HEAPBADNODE@ 0043a868   LIBCD:dbgheap.obj
+ 0002:0000288c       ??_C@_0CE@JMCB@_heapchk?5fails?5with?5_HEAPBADBEGI@ 0043a88c   LIBCD:dbgheap.obj
+ 0002:000028b0       ??_C@_0CD@MEMI@Bad?5memory?5block?5found?5at?50x?$CF08X@ 0043a8b0   LIBCD:dbgheap.obj
+ 0002:000028d4       ??_C@_0CI@GMAO@_CrtMemCheckPoint?3?5NULL?5state?5po@ 0043a8d4   LIBCD:dbgheap.obj
+ 0002:000028fc       ??_C@_0CI@MNAE@_CrtMemDifference?3?5NULL?5state?5po@ 0043a8fc   LIBCD:dbgheap.obj
+ 0002:00002924       ??_C@_0BH@PKIJ@Object?5dump?5complete?4?6?$AA@ 0043a924   LIBCD:dbgheap.obj
+ 0002:0000293c       ??_C@_0DB@DBPF@crt?5block?5at?50x?$CF08X?0?5subtype?5?$CFx?0@ 0043a93c   LIBCD:dbgheap.obj
+ 0002:00002970       ??_C@_0CI@JLM@normal?5block?5at?50x?$CF08X?0?5?$CFu?5bytes@ 0043a970   LIBCD:dbgheap.obj
+ 0002:00002998       ??_C@_0DE@PFEA@client?5block?5at?50x?$CF08X?0?5subtype?5@ 0043a998   LIBCD:dbgheap.obj
+ 0002:000029cc       ??_C@_06MBCE@?$HL?$CFld?$HN?5?$AA@ 0043a9cc   LIBCD:dbgheap.obj
+ 0002:000029d4       ??_C@_0L@BLDJ@?$CFhs?$CI?$CFd?$CJ?5?3?5?$AA@ 0043a9d4   LIBCD:dbgheap.obj
+ 0002:000029e0       ??_C@_0BE@FEMA@?$CDFile?5Error?$CD?$CI?$CFd?$CJ?5?3?5?$AA@ 0043a9e0   LIBCD:dbgheap.obj
+ 0002:000029f4       ??_C@_0BE@FPPM@Dumping?5objects?5?9?$DO?6?$AA@ 0043a9f4   LIBCD:dbgheap.obj
+ 0002:00002a08       ??_C@_0BA@POLM@?5Data?3?5?$DM?$CFs?$DO?5?$CFs?6?$AA@ 0043aa08   LIBCD:dbgheap.obj
+ 0002:00002a18       ??_C@_05JLAO@?$CF?42X?5?$AA@ 0043aa18   LIBCD:dbgheap.obj
+ 0002:00002a20       ??_C@_0BI@KONA@Detected?5memory?5leaks?$CB?6?$AA@ 0043aa20   LIBCD:dbgheap.obj
+ 0002:00002a38       ??_C@_0BP@LCCN@Total?5allocations?3?5?$CFld?5bytes?4?6?$AA@ 0043aa38   LIBCD:dbgheap.obj
+ 0002:00002a58       ??_C@_0CB@COID@Largest?5number?5used?3?5?$CFld?5bytes?4?6@ 0043aa58   LIBCD:dbgheap.obj
+ 0002:00002a7c       ??_C@_0BO@MEJD@?$CFld?5bytes?5in?5?$CFld?5?$CFhs?5Blocks?4?6?$AA@ 0043aa7c   LIBCD:dbgheap.obj
+ 0002:00002a9c       ??_C@_09DNOI@_filbuf?4c?$AA@ 0043aa9c   LIBCD:_filbuf.obj
+ 0002:00002aa8       ??_C@_0M@KJPK@str?5?$CB?$DN?5NULL?$AA@ 0043aaa8   LIBCD:_filbuf.obj
+ 0002:00002ab4       ??_C@_08PHBD@fclose?4c?$AA@ 0043aab4   LIBCD:fclose.obj
+ 0002:00002ac0       ??_C@_0BC@IPFL@?$CKmode?5?$CB?$DN?5_T?$CI?8?20?8?$CJ?$AA@ 0043aac0   LIBCD:fopen.obj
+ 0002:00002ad4       ??_C@_0N@BKPP@mode?5?$CB?$DN?5NULL?$AA@ 0043aad4   LIBCD:fopen.obj
+ 0002:00002ae4       ??_C@_0BC@GOED@?$CKfile?5?$CB?$DN?5_T?$CI?8?20?8?$CJ?$AA@ 0043aae4   LIBCD:fopen.obj
+ 0002:00002af8       ??_C@_07OMGG@fopen?4c?$AA@ 0043aaf8   LIBCD:fopen.obj
+ 0002:00002b00       ??_C@_0N@MCKG@file?5?$CB?$DN?5NULL?$AA@ 0043ab00   LIBCD:fopen.obj
+ 0002:00002b10       ??_C@_07HFEM@fseek?4c?$AA@ 0043ab10   LIBCD:fseek.obj
+ 0002:00002b18       ??_C@_0L@OFGA@dbgdel?4cpp?$AA@ 0043ab18   LIBCD:dbgdel.obj
+ 0002:00002b24       ??_C@_08CEA@onexit?4c?$AA@ 0043ab24   LIBCD:onexit.obj
+ 0002:00002b30       ??_C@_0L@HE@vsprintf?4c?$AA@ 0043ab30   LIBCD:vsnprint.obj
+ 0002:00002b4c       ??_C@_0DP@IHIN@?$CI?$CCinconsistent?5IOB?5fields?$CC?0?5stre@ 0043ab4c   LIBCD:_flsbuf.obj
+ 0002:00002b8c       ??_C@_09LGEI@_flsbuf?4c?$AA@ 0043ab8c   LIBCD:_flsbuf.obj
+ 0002:00002b98       ___lookuptable             0043ab98   LIBCD:output.obj
+ 0002:00002bf4       ??_C@_1O@POHA@?$AA?$CI?$AAn?$AAu?$AAl?$AAl?$AA?$CJ?$AA?$AA@ 0043abf4   LIBCD:output.obj
+ 0002:00002c04       ??_C@_06ONKE@?$CInull?$CJ?$AA@ 0043ac04   LIBCD:output.obj
+ 0002:00002c0c       ??_C@_08MIHI@output?4c?$AA@ 0043ac0c   LIBCD:output.obj
+ 0002:00002c18       ??_C@_0P@PIHB@ch?5?$CB?$DN?5_T?$CI?8?20?8?$CJ?$AA@ 0043ac18   LIBCD:output.obj
+ 0002:00002c28       ??_C@_0BB@BLL@Assertion?5Failed?$AA@ 0043ac28   LIBCD:dbgrpt.obj
+ 0002:00002c3c       ??_C@_05CKBG@Error?$AA@    0043ac3c   LIBCD:dbgrpt.obj
+ 0002:00002c44       ??_C@_07JCGI@Warning?$AA@  0043ac44   LIBCD:dbgrpt.obj
+ 0002:00002c4c       ??_C@_0M@ODEP@?$CFs?$CI?$CFd?$CJ?5?3?5?$CFs?$AA@ 0043ac4c   LIBCD:dbgrpt.obj
+ 0002:00002c58       ??_C@_01BJG@?6?$AA@        0043ac58   LIBCD:dbgrpt.obj
+ 0002:00002c5c       ??_C@_01FEHD@?$AN?$AA@     0043ac5c   LIBCD:dbgrpt.obj
+ 0002:00002c60       ??_C@_0BC@OIMC@Assertion?5failed?$CB?$AA@ 0043ac60   LIBCD:dbgrpt.obj
+ 0002:00002c74       ??_C@_0BD@BEAK@Assertion?5failed?3?5?$AA@ 0043ac74   LIBCD:dbgrpt.obj
+ 0002:00002c88       ??_C@_0CL@LCCP@_CrtDbgReport?3?5String?5too?5long?5o@ 0043ac88   LIBCD:dbgrpt.obj
+ 0002:00002cb4       ??_C@_0DC@EMDK@Second?5Chance?5Assertion?5Failed?3?5@ 0043acb4   LIBCD:dbgrpt.obj
+ 0002:00002ce8       ??_C@_09NJAK@wsprintfA?$AA@ 0043ace8   LIBCD:dbgrpt.obj
+ 0002:00002cf4       ??_C@_0L@HKL@user32?4dll?$AA@ 0043acf4   LIBCD:dbgrpt.obj
+ 0002:00002d00       ??_C@_0CD@GCMD@Microsoft?5Visual?5C?$CL?$CL?5Debug?5Libra@ 0043ad00   LIBCD:dbgrpt.obj
+ 0002:00002d24       ??_C@_0FD@EBDD@Debug?5?$CFs?$CB?6?6Program?3?5?$CFs?$CFs?$CFs?$CFs?$CFs?$CFs@ 0043ad24   LIBCD:dbgrpt.obj
+ 0002:00002d78       ??_C@_09DCKN@?6Module?3?5?$AA@ 0043ad78   LIBCD:dbgrpt.obj
+ 0002:00002d84       ??_C@_07HJII@?6File?3?5?$AA@ 0043ad84   LIBCD:dbgrpt.obj
+ 0002:00002d8c       ??_C@_07LFGN@?6Line?3?5?$AA@ 0043ad8c   LIBCD:dbgrpt.obj
+ 0002:00002d94       ??_C@_02JJJH@?6?6?$AA@     0043ad94   LIBCD:dbgrpt.obj
+ 0002:00002d98       ??_C@_0N@NOAB@Expression?3?5?$AA@ 0043ad98   LIBCD:dbgrpt.obj
+ 0002:00002da8       ??_C@_00A@?$AA@            0043ada8   LIBCD:dbgrpt.obj
+ 0002:00002dac       ??_C@_0HD@BHFH@?6?6For?5information?5on?5how?5your?5pr@ 0043adac   LIBCD:dbgrpt.obj
+ 0002:00002e20       ??_C@_03NAME@?4?4?4?$AA@   0043ae20   LIBCD:dbgrpt.obj
+ 0002:00002e24       ??_C@_0BH@NNCD@?$DMprogram?5name?5unknown?$DO?$AA@ 0043ae24   LIBCD:dbgrpt.obj
+ 0002:00002e3c       ??_C@_08GFHP@dbgrpt?4c?$AA@ 0043ae3c   LIBCD:dbgrpt.obj
+ 0002:00002e48       ??_C@_0BG@FBEA@szUserMessage?5?$CB?$DN?5NULL?$AA@ 0043ae48   LIBCD:dbgrpt.obj
+ 0002:00002e68       ??_C@_0BK@JEGK@IsProcessorFeaturePresent?$AA@ 0043ae68   LIBCD:testfdiv.obj
+ 0002:00002e84       ??_C@_08OBID@KERNEL32?$AA@ 0043ae84   LIBCD:testfdiv.obj
+ 0002:00002e98       ??_C@_05OFLO@e?$CL000?$AA@ 0043ae98   LIBCD:cvt.obj
+ 0002:00002ea0       ??_C@_08KFDJ@ioinit?4c?$AA@ 0043aea0   LIBCD:ioinit.obj
+ 0002:00002eac       ??_C@_09EMDO@_getbuf?4c?$AA@ 0043aeac   LIBCD:_getbuf.obj
+ 0002:00002eb8       ??_C@_0L@JIE@_freebuf?4c?$AA@ 0043aeb8   LIBCD:_freebuf.obj
+ 0002:00002ec4       ??_C@_0P@FHEA@stream?5?$CB?$DN?5NULL?$AA@ 0043aec4   LIBCD:_freebuf.obj
+ 0002:00002ed4       ??_C@_07INLA@_open?4c?$AA@ 0043aed4   LIBCD:_open.obj
+ 0002:00002edc       ??_C@_0BB@COCE@filename?5?$CB?$DN?5NULL?$AA@ 0043aedc   LIBCD:_open.obj
+ 0002:00002ef0       ??_C@_08HJEP@stream?4c?$AA@ 0043aef0   LIBCD:stream.obj
+ 0002:00002efc       ??_C@_07CMIP@ftell?4c?$AA@ 0043aefc   LIBCD:ftell.obj
+ 0002:00002f80       ??_C@_09LNLM@osfinfo?4c?$AA@ 0043af80   LIBCD:osfinfo.obj
+ 0002:00002f8c       ??_C@_08EIOK@chsize?4c?$AA@ 0043af8c   LIBCD:chsize.obj
+ 0002:00002f98       ??_C@_09NPGF@size?5?$DO?$DN?50?$AA@ 0043af98   LIBCD:chsize.obj
+ 0002:00002fa4       ??_C@_09IGKD@stdenvp?4c?$AA@ 0043afa4   LIBCD:stdenvp.obj
+ 0002:00002fb0       ??_C@_09MPMN@stdargv?4c?$AA@ 0043afb0   LIBCD:stdargv.obj
+ 0002:00002fbc       ??_C@_08FFKK@aw_env?4c?$AA@ 0043afbc   LIBCD:aw_env.obj
+ 0002:00002fc8       ??_C@_0P@GGKG@runtime?5error?5?$AA@ 0043afc8   LIBCD:crt0msg.obj
+ 0002:00002fd8       ??_C@_02PIMC@?$AN?6?$AA@   0043afd8   LIBCD:crt0msg.obj
+ 0002:00002fdc       ??_C@_0O@DELO@TLOSS?5error?$AN?6?$AA@ 0043afdc   LIBCD:crt0msg.obj
+ 0002:00002fec       ??_C@_0N@OMLL@SING?5error?$AN?6?$AA@ 0043afec   LIBCD:crt0msg.obj
+ 0002:00002ffc       ??_C@_0P@OJAK@DOMAIN?5error?$AN?6?$AA@ 0043affc   LIBCD:crt0msg.obj
+ 0002:0000300c       ??_C@_0CF@EANP@R6028?$AN?6?9?5unable?5to?5initialize?5he@ 0043b00c   LIBCD:crt0msg.obj
+ 0002:00003034       ??_C@_0DF@ECGN@R6027?$AN?6?9?5not?5enough?5space?5for?5lo@ 0043b034   LIBCD:crt0msg.obj
+ 0002:0000306c       ??_C@_0DF@FKAC@R6026?$AN?6?9?5not?5enough?5space?5for?5st@ 0043b06c   LIBCD:crt0msg.obj
+ 0002:000030a4       ??_C@_0CG@DPMN@R6025?$AN?6?9?5pure?5virtual?5function?5c@ 0043b0a4   LIBCD:crt0msg.obj
+ 0002:000030cc       ??_C@_0DF@CKIP@R6024?$AN?6?9?5not?5enough?5space?5for?5_o@ 0043b0cc   LIBCD:crt0msg.obj
+ 0002:00003104       ??_C@_0CJ@GGOE@R6019?$AN?6?9?5unable?5to?5open?5console?5@ 0043b104   LIBCD:crt0msg.obj
+ 0002:00003130       ??_C@_0CB@LBOB@R6018?$AN?6?9?5unexpected?5heap?5error?$AN?6@ 0043b130   LIBCD:crt0msg.obj
+ 0002:00003154       ??_C@_0CN@FPEG@R6017?$AN?6?9?5unexpected?5multithread?5@ 0043b154   LIBCD:crt0msg.obj
+ 0002:00003184       ??_C@_0CM@OBIC@R6016?$AN?6?9?5not?5enough?5space?5for?5th@ 0043b184   LIBCD:crt0msg.obj
+ 0002:000031b0       ??_C@_0CB@HPAL@?$AN?6abnormal?5program?5termination?$AN?6@ 0043b1b0   LIBCD:crt0msg.obj
+ 0002:000031d4       ??_C@_0CM@JOOB@R6009?$AN?6?9?5not?5enough?5space?5for?5en@ 0043b1d4   LIBCD:crt0msg.obj
+ 0002:00003200       ??_C@_0CK@OIBL@R6008?$AN?6?9?5not?5enough?5space?5for?5ar@ 0043b200   LIBCD:crt0msg.obj
+ 0002:0000322c       ??_C@_0CF@LKPB@R6002?$AN?6?9?5floating?5point?5not?5load@ 0043b22c   LIBCD:crt0msg.obj
+ 0002:00003254       ??_C@_0CF@JPDF@Microsoft?5Visual?5C?$CL?$CL?5Runtime?5Lib@ 0043b254   LIBCD:crt0msg.obj
+ 0002:0000327c       ??_C@_0BK@DEOK@Runtime?5Error?$CB?6?6Program?3?5?$AA@ 0043b27c   LIBCD:crt0msg.obj
+ 0002:00003298       ??_C@_07HPAH@_file?4c?$AA@ 0043b298   LIBCD:_file.obj
+ 0002:000032a0       ??_C@_0BD@NJFP@GetLastActivePopup?$AA@ 0043b2a0   LIBCD:crtmbox.obj
+ 0002:000032b4       ??_C@_0BA@GILI@GetActiveWindow?$AA@ 0043b2b4   LIBCD:crtmbox.obj
+ 0002:000032c4       ??_C@_0M@PKCK@MessageBoxA?$AA@ 0043b2c4   LIBCD:crtmbox.obj
+ 0002:000032d0       ??_C@_08OKGP@aw_str?4c?$AA@ 0043b2d0   LIBCD:aw_str.obj
+ 0002:000032dc       ??_C@_01A@?$AA?$AA@        0043b2dc   LIBCD:aw_str.obj
+ 0002:000032e0       ??_C@_13A@?$AA?$AA?$AA?$AA@ 0043b2e0   LIBCD:aw_str.obj
+ 0002:000032e4       ??_C@_08GINJ@aw_map?4c?$AA@ 0043b2e4   LIBCD:aw_map.obj
+ 0002:000032f0       ??_C@_06PAPI@1?$CDQNAN?$AA@ 0043b2f0   LIBCD:x10fout.obj
+ 0002:000032f8       ??_C@_05BGNL@1?$CDINF?$AA@ 0043b2f8   LIBCD:x10fout.obj
+ 0002:00003300       ??_C@_05EDPF@1?$CDIND?$AA@ 0043b300   LIBCD:x10fout.obj
+ 0002:00003308       ??_C@_06LKFM@1?$CDSNAN?$AA@ 0043b308   LIBCD:x10fout.obj
+ 0003:00000000       ___xc_a                    0043c000   LIBCD:crt0init.obj
+ 0003:0000001c       ___xc_z                    0043c01c   LIBCD:crt0init.obj
+ 0003:00000020       ___xi_a                    0043c020   LIBCD:crt0init.obj
+ 0003:00000030       ___xi_z                    0043c030   LIBCD:crt0init.obj
+ 0003:00000034       ___xp_a                    0043c034   LIBCD:crt0init.obj
+ 0003:0000003c       ___xp_z                    0043c03c   LIBCD:crt0init.obj
+ 0003:00000040       ___xt_a                    0043c040   LIBCD:crt0init.obj
+ 0003:00000048       ___xt_z                    0043c048   LIBCD:crt0init.obj
+ 0003:00001d60       ?iJoseki@CBrain@@0PAY0BAA@HA 0043dd60   sh_ai.obj
+ 0003:00005260       ?iCurX@@3HA                00441260   sh_tai.obj
+ 0003:00005264       ?iCurY@@3HA                00441264   sh_tai.obj
+ 0003:00005268       ?iCurX0@@3HA               00441268   sh_tai.obj
+ 0003:0000526c       ?iCurY0@@3HA               0044126c   sh_tai.obj
+ 0003:00005270       ?iOldCurX@@3HA             00441270   sh_tai.obj
+ 0003:00005274       ?iOldCurY@@3HA             00441274   sh_tai.obj
+ 0003:00005278       ?iMask@CBan@@0PAY0EA@KA    00441278   sh_tai.obj
+ 0003:00005478       ?iDefaultKomaNo@CBan@@0PAY0BA@HA 00441478   sh_tai.obj
+ 0003:00005878       ?iDefaultKomaType@CBan@@0PAY0BA@HA 00441878   sh_tai.obj
+ 0003:00005c78       ?iBits@CBan@@0PAKA         00441c78   sh_tai.obj
+ 0003:00005df8       ?iPrice@CBan@@0PAHA        00441df8   sh_tai.obj
+ 0003:000063d0       __crtDbgFlag               004423d0   LIBCD:dbgheap.obj
+ 0003:000063d8       __crtBreakAlloc            004423d8   LIBCD:dbgheap.obj
+ 0003:000063fc       __fltused                  004423fc   LIBCD:fpinit.obj
+ 0003:00006400       __ldused                   00442400   LIBCD:fpinit.obj
+ 0003:00006404       __FPinit                   00442404   LIBCD:fpinit.obj
+ 0003:00006408       __FPmtinit                 00442408   LIBCD:fpinit.obj
+ 0003:0000640c       __FPmtterm                 0044240c   LIBCD:fpinit.obj
+ 0003:00006410       __NLG_Destination          00442410   LIBCD:exsup.obj
+ 0003:00006420       __aexit_rtn                00442420   LIBCD:wincrt0.obj
+ 0003:00006424       ___app_type                00442424   LIBCD:wincrt0.obj
+ 0003:00006428       ___nullstring              00442428   LIBCD:output.obj
+ 0003:0000642c       ___wnullstring             0044242c   LIBCD:output.obj
+ 0003:00006430       __crtAssertBusy            00442430   LIBCD:dbgrpt.obj
+ 0003:00006438       __CrtDbgMode               00442438   LIBCD:dbgrpt.obj
+ 0003:00006448       __CrtDbgFile               00442448   LIBCD:dbgrpt.obj
+ 0003:00006464       __pfnAllocHook             00442464   LIBCD:dbghook.obj
+ 0003:00006468       __amblksiz                 00442468   LIBCD:heapinit.obj
+ 0003:00006470       ___small_block_heap        00442470   LIBCD:sbheap.obj
+ 0003:00008494       ___sbh_threshold           00444494   LIBCD:sbheap.obj
+ 0003:00008498       __pctype                   00444498   LIBCD:ctype.obj
+ 0003:0000849c       __pwctype                  0044449c   LIBCD:ctype.obj
+ 0003:000084a0       __ctype                    004444a0   LIBCD:ctype.obj
+ 0003:000086a4       ___mb_cur_max              004446a4   LIBCD:nlsdata1.obj
+ 0003:000086a8       ___decimal_point           004446a8   LIBCD:nlsdata1.obj
+ 0003:000086ac       ___decimal_point_length    004446ac   LIBCD:nlsdata1.obj
+ 0003:000086b0       __cfltcvt_tab              004446b0   LIBCD:cmiscdat.obj
+ 0003:000086c8       ___badioinfo               004446c8   LIBCD:ioinit.obj
+ 0003:000086e0       ?__pUnexpected@@3P6AXXZA   004446e0   LIBCD:hooks.obj
+ 0003:000086e4       ?__pInconsistency@@3P6AXXZA 004446e4   LIBCD:hooks.obj
+ 0003:00008948       __XcptActTab               00444948   LIBCD:winxfltr.obj
+ 0003:000089c0       __First_FPE_Indx           004449c0   LIBCD:winxfltr.obj
+ 0003:000089c4       __Num_FPE                  004449c4   LIBCD:winxfltr.obj
+ 0003:000089c8       __XcptActTabCount          004449c8   LIBCD:winxfltr.obj
+ 0003:000089cc       __fpecode                  004449cc   LIBCD:winxfltr.obj
+ 0003:00008a60       __iob                      00444a60   LIBCD:_file.obj
+ 0003:00008d10       __pow10pos                 00444d10   LIBCD:constpow.obj
+ 0003:00008e70       __pow10neg                 00444e70   LIBCD:constpow.obj
+ 0003:000091e0       ?D3Z@@3UD3Zvars@@A         004451e0   Direct3z.obj
+ 0003:0000a210       ?lpKDCTable@@3PAPAUtagKDCHAR@@A 00446210   sh_char.obj
+ 0003:0000a38c       ?frMap@@3PAUIDirect3DRMFrame3@@A 0044638c   sh_char.obj
+ 0003:0000a390       ?lpCharaXF@@3PAVCXFileContainer@@A 00446390   sh_char.obj
+ 0003:0000a398       ?gD3D@@3UtagAPPD3D@@A      00446398   sh_gene.obj
+ 0003:0000a3a8       ?cOpt@@3VCOption@@A        004463a8   sh_gene.obj
+ 0003:0000a3c0       ?gTai@@3UtagAPPTAI@@A      004463c0   sh_gene.obj
+ 0003:000493a8       ?gVal@@3UtagAPPVAL@@A      004853a8   sh_gene.obj
+ 0003:000495d4       ?cSound@@3VCSound@@A       004855d4   sh_gene.obj
+ 0003:000495d8       ?cInput@@3VCInput@@A       004855d8   sh_gene.obj
+ 0003:00049a1c       ?lpTop@CMsgText@@0PAV1@A   00485a1c   sh_msg.obj
+ 0003:00049a20       ?lpBottom@CMsgText@@0PAV1@A 00485a20   sh_msg.obj
+ 0003:00049a24       ?iDataCount@CMsgText@@0HA  00485a24   sh_msg.obj
+ 0003:00049a28       ?lpKDNTable@@3PAPAUtagKDNORM@@A 00485a28   sh_norm.obj
+ 0003:00049ba8       ?frTatami@@3PAPAUIDirect3DRMFrame3@@A 00485ba8   sh_norm.obj
+ 0003:00049bc0       ?frBan@@3PAUIDirect3DRMFrame3@@A 00485bc0   sh_norm.obj
+ 0003:00049bc4       ?lpNormalMC@@3PAVCMeshContainer@@A 00485bc4   sh_norm.obj
+ 0003:00049df8       ?frCursor@@3PAUIDirect3DRMFrame3@@A 00485df8   sh_tai.obj
+ 0003:00049e00       ?frHit@@3PAPAUIDirect3DRMFrame3@@A 00485e00   sh_tai.obj
+ 0003:00049e40       ?cHList@@3VCKomaList@@A    00485e40   sh_tai.obj
+ 0003:00049e50       ?frFoot@@3PAPAUIDirect3DRMFrame3@@A 00485e50   sh_tai.obj
+ 0003:00049e90       ?frScope@@3PAPAUIDirect3DRMFrame3@@A 00485e90   sh_tai.obj
+ 0003:0004a0d0       ?lpToolMC@@3PAVCMeshContainer@@A 004860d0   sh_tai.obj
+ 0003:0004a0d8       ?cList@@3VCKomaList@@A     004860d8   sh_tai.obj
+ 0003:0004a0e8       ?lpCaption@@3PADA          004860e8   sh_tai.obj
+ 0003:0004a1e8       ?frCursor2@@3PAUIDirect3DRMFrame3@@A 004861e8   sh_tai.obj
+ 0003:0004a1ec       ?frCursor3@@3PAUIDirect3DRMFrame3@@A 004861ec   sh_tai.obj
+ 0003:0004a1f0       ?cFList@@3VCKomaList@@A    004861f0   sh_tai.obj
+ 0003:0004a200       ?meHitMesh@@3PAPAUIDirect3DRMMesh@@A 00486200   sh_tai.obj
+ 0003:0004a240       ?meFootMesh@@3PAPAUIDirect3DRMMesh@@A 00486240   sh_tai.obj
+ 0003:0004a280       ?frMCursor@@3PAUIDirect3DRMFrame3@@A 00486280   sh_tai.obj
+ 0003:0004a284       ?iPickKoma@@3HA            00486284   sh_tai.obj
+ 0003:0004a288       ?fArrow@@3HA               00486288   sh_tai.obj
+ 0003:0004a28c       ?iIguiKoma@@3HA            0048628c   sh_tai.obj
+ 0003:0004a290       ?iIguiType@@3HA            00486290   sh_tai.obj
+ 0003:0004a294       ?fIgui@@3HA                00486294   sh_tai.obj
+ 0003:0004a298       ?fSceneInitialized@@3HA    00486298   sh_tai.obj
+ 0003:0004a29c       ?d3vCX@@3MA                0048629c   sh_tai.obj
+ 0003:0004a2a0       ?d3vCY@@3MA                004862a0   sh_tai.obj
+ 0003:0004a2b8       ___fastflag                004862b8   LIBCD:fpinit.obj
+ 0003:0004a2bc       __adjust_fdiv              004862bc   LIBCD:fpinit.obj
+ 0003:0004a2c0       _errno                     004862c0   LIBCD:crt0dat.obj
+ 0003:0004a2c4       __doserrno                 004862c4   LIBCD:crt0dat.obj
+ 0003:0004a2c8       __umaskval                 004862c8   LIBCD:crt0dat.obj
+ 0003:0004a2cc       __osver                    004862cc   LIBCD:crt0dat.obj
+ 0003:0004a2d0       __winver                   004862d0   LIBCD:crt0dat.obj
+ 0003:0004a2d4       __winmajor                 004862d4   LIBCD:crt0dat.obj
+ 0003:0004a2d8       __winminor                 004862d8   LIBCD:crt0dat.obj
+ 0003:0004a2dc       ___argc                    004862dc   LIBCD:crt0dat.obj
+ 0003:0004a2e0       ___argv                    004862e0   LIBCD:crt0dat.obj
+ 0003:0004a2e4       ___wargv                   004862e4   LIBCD:crt0dat.obj
+ 0003:0004a2e8       __environ                  004862e8   LIBCD:crt0dat.obj
+ 0003:0004a2ec       ___initenv                 004862ec   LIBCD:crt0dat.obj
+ 0003:0004a2f0       __wenviron                 004862f0   LIBCD:crt0dat.obj
+ 0003:0004a2f4       ___winitenv                004862f4   LIBCD:crt0dat.obj
+ 0003:0004a2f8       __pgmptr                   004862f8   LIBCD:crt0dat.obj
+ 0003:0004a2fc       __wpgmptr                  004862fc   LIBCD:crt0dat.obj
+ 0003:0004a300       __exitflag                 00486300   LIBCD:crt0dat.obj
+ 0003:0004a304       __C_Termination_Done       00486304   LIBCD:crt0dat.obj
+ 0003:0004a308       __C_Exit_Done              00486308   LIBCD:crt0dat.obj
+ 0003:0004a310       __aenvptr                  00486310   LIBCD:wincrt0.obj
+ 0003:0004a314       __wenvptr                  00486314   LIBCD:wincrt0.obj
+ 0003:0004a318       ___error_mode              00486318   LIBCD:wincrt0.obj
+ 0003:0004a320       __newmode                  00486320   LIBCD:_newmode.obj
+ 0003:0004a324       ?_pnhHeap@@3P6AHI@ZA       00486324   LIBCD:handler.obj
+ 0003:0004a33c       ?_pCurrentException@@3PAUEHExceptionRecord@@A 0048633c   LIBCD:frame.obj
+ 0003:0004a340       ?_pCurrentExContext@@3PAU_CONTEXT@@A 00486340   LIBCD:frame.obj
+ 0003:0004a344       ?__pSETranslator@@3P6AXIPAU_EXCEPTION_POINTERS@@@ZA 00486344   LIBCD:hooks.obj
+ 0003:0004a348       ?__pTerminate@@3P6AXXZA    00486348   LIBCD:hooks.obj
+ 0003:0004a34c       __fmode                    0048634c   LIBCD:txtmode.obj
+ 0003:0004a350       __mbctype                  00486350   LIBCD:mbctype.obj
+ 0003:0004a454       ___mbcodepage              00486454   LIBCD:mbctype.obj
+ 0003:0004a458       ___mblcid                  00486458   LIBCD:mbctype.obj
+ 0003:0004a460       ___mbulinfo                00486460   LIBCD:mbctype.obj
+ 0003:0004a470       __pxcptinfoptrs            00486470   LIBCD:winxfltr.obj
+ 0003:0004a584       __adbgmsg                  00486584   LIBCD:crt0msg.obj
+ 0003:0004a588       __cflush                   00486588   LIBCD:_file.obj
+ 0003:0004a5e8       __commode                  004865e8   LIBCD:ncommode.obj
+ 0003:0004a5f8       ___lc_handle               004865f8   LIBCD:nlsdata2.obj
+ 0003:0004a610       ___lc_codepage             00486610   LIBCD:nlsdata2.obj
+ 0003:0004a614       ___piob                    00486614   <common>
+ 0003:0004a620       __bufin                    00486620   <common>
+ 0003:0004b620       __nstream                  00487620   <common>
+ 0003:0004b640       ___pioinfo                 00487640   <common>
+ 0003:0004b740       __nhandle                  00487740   <common>
+ 0003:0004b744       __crtheap                  00487744   <common>
+ 0003:0004b748       __pfnReportHook            00487748   <common>
+ 0003:0004b74c       __acmdln                   0048774c   <common>
+ 0003:0004b750       ___onexitend               00487750   <common>
+ 0003:0004b754       ___onexitbegin             00487754   <common>
+ 0003:0004b758       __pfnDumpClient            00487758   <common>
+ 0004:00000000       __IMPORT_DESCRIPTOR_KERNEL32 00488000   kernel32:KERNEL32.dll
+ 0004:00000014       __IMPORT_DESCRIPTOR_USER32 00488014   user32:USER32.dll
+ 0004:00000028       __IMPORT_DESCRIPTOR_GDI32  00488028   gdi32:GDI32.dll
+ 0004:0000003c       __IMPORT_DESCRIPTOR_DDRAW  0048803c   ddraw:DDRAW.dll
+ 0004:00000050       __IMPORT_DESCRIPTOR_d3drm  00488050   d3drm:d3drm.dll
+ 0004:00000064       __NULL_IMPORT_DESCRIPTOR   00488064   kernel32:KERNEL32.dll
+ 0004:00000260       __imp__DirectDrawEnumerateA@8 00488260   ddraw:DDRAW.dll
+ 0004:00000264       __imp__DirectDrawCreate@12 00488264   ddraw:DDRAW.dll
+ 0004:00000268       \177DDRAW_NULL_THUNK_DATA  00488268   ddraw:DDRAW.dll
+ 0004:0000026c       __imp__SetDIBitsToDevice@48 0048826c   gdi32:GDI32.dll
+ 0004:00000270       __imp__SetBkMode@8         00488270   gdi32:GDI32.dll
+ 0004:00000274       __imp__SetROP2@8           00488274   gdi32:GDI32.dll
+ 0004:00000278       __imp__GetTextMetricsA@8   00488278   gdi32:GDI32.dll
+ 0004:0000027c       __imp__GetTextExtentPoint32A@16 0048827c   gdi32:GDI32.dll
+ 0004:00000280       __imp__TextOutA@20         00488280   gdi32:GDI32.dll
+ 0004:00000284       __imp__GetDeviceCaps@8     00488284   gdi32:GDI32.dll
+ 0004:00000288       __imp__GetTextColor@4      00488288   gdi32:GDI32.dll
+ 0004:0000028c       __imp__SetTextColor@8      0048828c   gdi32:GDI32.dll
+ 0004:00000290       __imp__SelectObject@8      00488290   gdi32:GDI32.dll
+ 0004:00000294       __imp__SetTextAlign@8      00488294   gdi32:GDI32.dll
+ 0004:00000298       __imp__GetStockObject@4    00488298   gdi32:GDI32.dll
+ 0004:0000029c       __imp__DeleteObject@4      0048829c   gdi32:GDI32.dll
+ 0004:000002a0       __imp__CreateFontIndirectA@4 004882a0   gdi32:GDI32.dll
+ 0004:000002a4       __imp__GetSystemPaletteEntries@16 004882a4   gdi32:GDI32.dll
+ 0004:000002a8       \177GDI32_NULL_THUNK_DATA  004882a8   gdi32:GDI32.dll
+ 0004:000002ac       __imp__OutputDebugStringA@4 004882ac   kernel32:KERNEL32.dll
+ 0004:000002b0       __imp__SetCurrentDirectoryA@4 004882b0   kernel32:KERNEL32.dll
+ 0004:000002b4       __imp__GetCurrentDirectoryA@8 004882b4   kernel32:KERNEL32.dll
+ 0004:000002b8       __imp__IsBadCodePtr@4      004882b8   kernel32:KERNEL32.dll
+ 0004:000002bc       __imp__SetUnhandledExceptionFilter@4 004882bc   kernel32:KERNEL32.dll
+ 0004:000002c0       __imp__FlushFileBuffers@4  004882c0   kernel32:KERNEL32.dll
+ 0004:000002c4       __imp__GetStringTypeW@16   004882c4   kernel32:KERNEL32.dll
+ 0004:000002c8       __imp__GetStringTypeA@20   004882c8   kernel32:KERNEL32.dll
+ 0004:000002cc       __imp__SetConsoleCtrlHandler@8 004882cc   kernel32:KERNEL32.dll
+ 0004:000002d0       __imp__WideCharToMultiByte@32 004882d0   kernel32:KERNEL32.dll
+ 0004:000002d4       __imp__GetEnvironmentStringsW@0 004882d4   kernel32:KERNEL32.dll
+ 0004:000002d8       __imp__GetEnvironmentStrings@0 004882d8   kernel32:KERNEL32.dll
+ 0004:000002dc       __imp__FreeEnvironmentStringsW@4 004882dc   kernel32:KERNEL32.dll
+ 0004:000002e0       __imp__MultiByteToWideChar@24 004882e0   kernel32:KERNEL32.dll
+ 0004:000002e4       __imp__FreeEnvironmentStringsA@4 004882e4   kernel32:KERNEL32.dll
+ 0004:000002e8       __imp__UnhandledExceptionFilter@4 004882e8   kernel32:KERNEL32.dll
+ 0004:000002ec       __imp__GetOEMCP@0          004882ec   kernel32:KERNEL32.dll
+ 0004:000002f0       __imp__GetACP@0            004882f0   kernel32:KERNEL32.dll
+ 0004:000002f4       __imp__GetCPInfo@8         004882f4   kernel32:KERNEL32.dll
+ 0004:000002f8       __imp__SetEndOfFile@4      004882f8   kernel32:KERNEL32.dll
+ 0004:000002fc       __imp__SetStdHandle@8      004882fc   kernel32:KERNEL32.dll
+ 0004:00000300       __imp__SetFilePointer@16   00488300   kernel32:KERNEL32.dll
+ 0004:00000304       __imp__SetHandleCount@4    00488304   kernel32:KERNEL32.dll
+ 0004:00000308       __imp__VirtualAlloc@16     00488308   kernel32:KERNEL32.dll
+ 0004:0000030c       __imp__VirtualFree@12      0048830c   kernel32:KERNEL32.dll
+ 0004:00000310       __imp__HeapCreate@12       00488310   kernel32:KERNEL32.dll
+ 0004:00000314       __imp__HeapDestroy@4       00488314   kernel32:KERNEL32.dll
+ 0004:00000318       __imp__HeapFree@12         00488318   kernel32:KERNEL32.dll
+ 0004:0000031c       __imp__HeapReAlloc@16      0048831c   kernel32:KERNEL32.dll
+ 0004:00000320       __imp__HeapAlloc@12        00488320   kernel32:KERNEL32.dll
+ 0004:00000324       __imp__GetModuleFileNameA@12 00488324   kernel32:KERNEL32.dll
+ 0004:00000328       __imp__InterlockedIncrement@4 00488328   kernel32:KERNEL32.dll
+ 0004:0000032c       __imp__LoadLibraryA@4      0048832c   kernel32:KERNEL32.dll
+ 0004:00000330       __imp__GetProcAddress@8    00488330   kernel32:KERNEL32.dll
+ 0004:00000334       __imp__InterlockedDecrement@4 00488334   kernel32:KERNEL32.dll
+ 0004:00000338       __imp__WriteFile@20        00488338   kernel32:KERNEL32.dll
+ 0004:0000033c       __imp__GetStdHandle@4      0048833c   kernel32:KERNEL32.dll
+ 0004:00000340       __imp__DebugBreak@0        00488340   kernel32:KERNEL32.dll
+ 0004:00000344       __imp__GetVersion@0        00488344   kernel32:KERNEL32.dll
+ 0004:00000348       __imp__GetCommandLineA@0   00488348   kernel32:KERNEL32.dll
+ 0004:0000034c       __imp__GetStartupInfoA@4   0048834c   kernel32:KERNEL32.dll
+ 0004:00000350       __imp__GetModuleHandleA@4  00488350   kernel32:KERNEL32.dll
+ 0004:00000354       __imp__LCMapStringW@24     00488354   kernel32:KERNEL32.dll
+ 0004:00000358       __imp__LCMapStringA@24     00488358   kernel32:KERNEL32.dll
+ 0004:0000035c       __imp__IsBadWritePtr@8     0048835c   kernel32:KERNEL32.dll
+ 0004:00000360       __imp__IsBadReadPtr@8      00488360   kernel32:KERNEL32.dll
+ 0004:00000364       __imp__HeapValidate@12     00488364   kernel32:KERNEL32.dll
+ 0004:00000368       __imp__RtlUnwind@16        00488368   kernel32:KERNEL32.dll
+ 0004:0000036c       __imp__GetLastError@0      0048836c   kernel32:KERNEL32.dll
+ 0004:00000370       __imp__SetEnvironmentVariableA@8 00488370   kernel32:KERNEL32.dll
+ 0004:00000374       __imp__ReadFile@20         00488374   kernel32:KERNEL32.dll
+ 0004:00000378       __imp__ExitProcess@4       00488378   kernel32:KERNEL32.dll
+ 0004:0000037c       __imp__GetFullPathNameA@16 0048837c   kernel32:KERNEL32.dll
+ 0004:00000380       __imp__GetDriveTypeA@4     00488380   kernel32:KERNEL32.dll
+ 0004:00000384       __imp__CloseHandle@4       00488384   kernel32:KERNEL32.dll
+ 0004:00000388       __imp__GetFileType@4       00488388   kernel32:KERNEL32.dll
+ 0004:0000038c       __imp__TerminateProcess@8  0048838c   kernel32:KERNEL32.dll
+ 0004:00000390       __imp__GetCurrentProcess@0 00488390   kernel32:KERNEL32.dll
+ 0004:00000394       __imp__CreateFileA@28      00488394   kernel32:KERNEL32.dll
+ 0004:00000398       \177KERNEL32_NULL_THUNK_DATA 00488398   kernel32:KERNEL32.dll
+ 0004:0000039c       __imp__ClientToScreen@8    0048839c   user32:USER32.dll
+ 0004:000003a0       __imp__wsprintfA           004883a0   user32:USER32.dll
+ 0004:000003a4       __imp__GetClientRect@8     004883a4   user32:USER32.dll
+ 0004:000003a8       __imp__ReleaseDC@8         004883a8   user32:USER32.dll
+ 0004:000003ac       __imp__GetDC@4             004883ac   user32:USER32.dll
+ 0004:000003b0       __imp__EndPaint@8          004883b0   user32:USER32.dll
+ 0004:000003b4       __imp__BeginPaint@8        004883b4   user32:USER32.dll
+ 0004:000003b8       __imp__GetUpdateRect@12    004883b8   user32:USER32.dll
+ 0004:000003bc       __imp__DestroyWindow@4     004883bc   user32:USER32.dll
+ 0004:000003c0       __imp__MessageBoxA@16      004883c0   user32:USER32.dll
+ 0004:000003c4       __imp__ScreenToClient@8    004883c4   user32:USER32.dll
+ 0004:000003c8       __imp__GetCursorPos@4      004883c8   user32:USER32.dll
+ 0004:000003cc       __imp__GetWindowTextA@12   004883cc   user32:USER32.dll
+ 0004:000003d0       __imp__SetWindowTextA@8    004883d0   user32:USER32.dll
+ 0004:000003d4       __imp__PostMessageA@16     004883d4   user32:USER32.dll
+ 0004:000003d8       __imp__DefWindowProcA@16   004883d8   user32:USER32.dll
+ 0004:000003dc       __imp__UpdateWindow@4      004883dc   user32:USER32.dll
+ 0004:000003e0       __imp__ShowWindow@8        004883e0   user32:USER32.dll
+ 0004:000003e4       __imp__PeekMessageA@20     004883e4   user32:USER32.dll
+ 0004:000003e8       __imp__TranslateMessage@4  004883e8   user32:USER32.dll
+ 0004:000003ec       __imp__DispatchMessageA@4  004883ec   user32:USER32.dll
+ 0004:000003f0       __imp__DrawTextA@20        004883f0   user32:USER32.dll
+ 0004:000003f4       __imp__SetTimer@16         004883f4   user32:USER32.dll
+ 0004:000003f8       __imp__GetWindowPlacement@8 004883f8   user32:USER32.dll
+ 0004:000003fc       __imp__KillTimer@8         004883fc   user32:USER32.dll
+ 0004:00000400       __imp__PostQuitMessage@4   00488400   user32:USER32.dll
+ 0004:00000404       __imp__SetWindowPos@28     00488404   user32:USER32.dll
+ 0004:00000408       __imp__HideCaret@4         00488408   user32:USER32.dll
+ 0004:0000040c       __imp__SendMessageA@16     0048840c   user32:USER32.dll
+ 0004:00000410       __imp__SetCaretPos@8       00488410   user32:USER32.dll
+ 0004:00000414       __imp__RedrawWindow@16     00488414   user32:USER32.dll
+ 0004:00000418       __imp__ShowCaret@4         00488418   user32:USER32.dll
+ 0004:0000041c       __imp__GetKeyState@4       0048841c   user32:USER32.dll
+ 0004:00000420       __imp__CreateCaret@16      00488420   user32:USER32.dll
+ 0004:00000424       __imp__DestroyCaret@0      00488424   user32:USER32.dll
+ 0004:00000428       __imp__LoadIconA@8         00488428   user32:USER32.dll
+ 0004:0000042c       __imp__LoadCursorA@8       0048842c   user32:USER32.dll
+ 0004:00000430       __imp__RegisterClassExA@4  00488430   user32:USER32.dll
+ 0004:00000434       __imp__GetWindowRect@8     00488434   user32:USER32.dll
+ 0004:00000438       __imp__CreateWindowExA@48  00488438   user32:USER32.dll
+ 0004:0000043c       \177USER32_NULL_THUNK_DATA 0048843c   user32:USER32.dll
+ 0004:00000440       __imp__Direct3DRMCreate@4  00488440   d3drm:d3drm.dll
+ 0004:00000444       \177d3drm_NULL_THUNK_DATA  00488444   d3drm:d3drm.dll
+
+ entry point at        0001:0002a460
+
+ Static symbols
+
+ 0001:00019dc0       _$E10                      0041adc0 f sh_tai.obj
+ 0001:00019dcf       _$E7                       0041adcf f sh_tai.obj
+ 0001:00019dde       _$E9                       0041adde f sh_tai.obj
+ 0001:00019df0       _$E8                       0041adf0 f sh_tai.obj
+ 0001:00019dff       _$E15                      0041adff f sh_tai.obj
+ 0001:00019e0e       _$E12                      0041ae0e f sh_tai.obj
+ 0001:00019e1d       _$E14                      0041ae1d f sh_tai.obj
+ 0001:00019e2f       _$E13                      0041ae2f f sh_tai.obj
+ 0001:00019e3e       _$E20                      0041ae3e f sh_tai.obj
+ 0001:00019e4d       _$E17                      0041ae4d f sh_tai.obj
+ 0001:00019e5c       _$E19                      0041ae5c f sh_tai.obj
+ 0001:00019e6e       _$E18                      0041ae6e f sh_tai.obj
+ 0001:000137f0       _$E13                      004147f0 f sh_msg.obj
+ 0001:000137ff       _$E10                      004147ff f sh_msg.obj
+ 0001:0001380e       _$E12                      0041480e f sh_msg.obj
+ 0001:00013820       _$E11                      00414820 f sh_msg.obj
+ 0001:000130a0       _$E10                      004140a0 f sh_gene.obj
+ 0001:000130af       _$E7                       004140af f sh_gene.obj
+ 0001:000130be       _$E9                       004140be f sh_gene.obj
+ 0001:000130d0       _$E8                       004140d0 f sh_gene.obj
+ 0001:000130df       _$E15                      004140df f sh_gene.obj
+ 0001:000130ee       _$E12                      004140ee f sh_gene.obj
+ 0001:000130fd       _$E14                      004140fd f sh_gene.obj
+ 0001:0001310f       _$E13                      0041410f f sh_gene.obj
+ 0001:000005e9       ?D3Z_DDEnumCallback@@YGHPAU_GUID@@PAD1PAX@Z 004015e9 f Direct3z.obj
+ 0001:00000ff9       ?D3Z_FindD3DDevice@@YAPAU_GUID@@K@Z 00401ff9 f Direct3z.obj
+ 0001:00001287       ?D3Z_D3DEnumDeviceCallBack@@YGJPAU_GUID@@PAD1PAU_D3DDeviceDesc@@2PAX@Z 00402287 f Direct3z.obj
+ 0001:00002dfe       ?D3Z_TraceErrorDD@@YAXJPADH@Z 00403dfe f Direct3z.obj
+ 0001:0000460d       ?EnumTextureFormatsCallback@@YGJPAU_DDSURFACEDESC@@PAX@Z 0040560d f Direct3z.obj
+ 0001:0000484b       ?D3Z_ILoadTextureSurf@@YAHPBDPAH@Z 0040584b f Direct3z.obj
+ 0001:00004bf0       ?D3Z_IGetTextureHandle@@YAHPAK@Z 00405bf0 f Direct3z.obj
+ 0001:00004bfa       ?D3Z_ILoadSurface@@YAPAUIDirectDrawSurface@@PAUIDirectDraw@@PBDPAU_DDSURFACEDESC@@K@Z 00405bfa f Direct3z.obj
+ 0001:00005b8f       ?D3Z_IReleaseTexture@@YAXXZ 00406b8f f Direct3z.obj
+ 0001:00005be6       ?loadPPMHeader@@YAHPAU_iobuf@@PAK1PAH@Z 00406be6 f Direct3z.obj
+ 0001:00005cc5       ?ppm_getbyte@@YAHPAU_iobuf@@PAD@Z 00406cc5 f Direct3z.obj
+ 0001:00005db3       ?ppm_getint@@YAHPAU_iobuf@@PAH@Z 00406db3 f Direct3z.obj
+ 0001:00005e49       ?D3Z_IGetSurfDesc@@YAJPAU_DDSURFACEDESC@@PAUIDirectDrawSurface@@@Z 00406e49 f Direct3z.obj
+ 0001:00005e80       ?D3Z_ICreateSurface@@YAJPAU_DDSURFACEDESC@@PAPAUIDirectDrawSurface@@@Z 00406e80 f Direct3z.obj
+ 0001:00034510       _wcsncnt                   00435510 f LIBCD:aw_map.obj
+ 0001:00034830       _strncnt                   00435830 f LIBCD:aw_map.obj
+ 0001:00032d60       __abstract_cw              00433d60 f LIBCD:ieee87.obj
+ 0001:00032ee0       __hw_cw                    00433ee0 f LIBCD:ieee87.obj
+ 0001:00033040       __abstract_sw              00434040 f LIBCD:ieee87.obj
+ 0001:00032490       _ctrlevent_capture@4       00433490 f LIBCD:winsig.obj
+ 0001:000326c0       _siglookup                 004336c0 f LIBCD:winsig.obj
+ 0001:00031f70       _xtoa                      00432f70 f LIBCD:xtoa.obj
+ 0001:000320f0       _x64toa@20                 004330f0 f LIBCD:xtoa.obj
+ 0001:00030d10       _parse_cmdline             00431d10 f LIBCD:stdargv.obj
+ 0001:00030a90       _x_ismbbtype               00431a90 f LIBCD:ismbbyte.obj
+ 0001:000308b0       _xcptlookup                004318b0 f LIBCD:winxfltr.obj
+ 0001:00030470       _getSystemCP               00431470 f LIBCD:mbctype.obj
+ 0001:000304d0       _CPtoLCID                  004314d0 f LIBCD:mbctype.obj
+ 0001:00030550       _setSBCS                   00431550 f LIBCD:mbctype.obj
+ 0001:0002ecd0       ?FindHandler@@YAXPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAXPBU_s_FuncInfo@@EH1@Z 0042fcd0 f LIBCD:frame.obj
+ 0001:0002ef60       ?FindHandlerForForeignException@@YAXPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAXPBU_s_FuncInfo@@HH1@Z 0042ff60 f LIBCD:frame.obj
+ 0001:0002f080       ?TypeMatch@@YAHPBU_s_HandlerType@@PBU_s_CatchableType@@PBU_s_ThrowInfo@@@Z 00430080 f LIBCD:frame.obj
+ 0001:0002f240       ?FrameUnwindFilter@@YAHPAU_EXCEPTION_POINTERS@@@Z 00430240 f LIBCD:frame.obj
+ 0001:0002f270       ?CatchIt@@YAXPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAXPBU_s_FuncInfo@@PBU_s_HandlerType@@PBU_s_CatchableType@@PBU_s_TryBlockMapEntry@@H1@Z 00430270 f LIBCD:frame.obj
+ 0001:0002f330       ?CallCatchBlock@@YAPAXPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PBU_s_FuncInfo@@PAXHK@Z 00430330 f LIBCD:frame.obj
+ 0001:0002f480       ?ExFilterRethrow@@YAHPAU_EXCEPTION_POINTERS@@@Z 00430480 f LIBCD:frame.obj
+ 0001:0002f4d0       ?BuildCatchObject@@YAXPAUEHExceptionRecord@@PAUEHRegistrationNode@@PBU_s_HandlerType@@PBU_s_CatchableType@@@Z 004304d0 f LIBCD:frame.obj
+ 0001:0002f7f0       ?AdjustPointer@@YAPAXPAXABUPMD@@@Z 004307f0 f LIBCD:frame.obj
+ 0001:0002e300       _flsall                    0042f300 f LIBCD:fflush.obj
+ 0001:0002dbf0       __cftoe_g                  0042ebf0 f LIBCD:cvt.obj
+ 0001:0002dc30       __cftof_g                  0042ec30 f LIBCD:cvt.obj
+ 0001:0002dcc0       __shift                    0042ecc0 f LIBCD:cvt.obj
+ 0001:0002bc80       _CrtMessageWindow          0042cc80 f LIBCD:dbgrpt.obj
+ 0001:0002b670       _write_char                0042c670 f LIBCD:output.obj
+ 0001:0002b6f0       _write_multi_char          0042c6f0 f LIBCD:output.obj
+ 0001:0002b730       _write_string              0042c730 f LIBCD:output.obj
+ 0001:0002b780       _get_int_arg               0042c780 f LIBCD:output.obj
+ 0001:0002b7a0       _get_int64_arg             0042c7a0 f LIBCD:output.obj
+ 0001:0002b7c0       _get_short_arg             0042c7c0 f LIBCD:output.obj
+ 0001:00029910       _doexit                    0042a910 f LIBCD:crt0dat.obj
+ 0001:000299f0       __initterm                 0042a9f0 f LIBCD:crt0dat.obj
+ 0001:00028d00       _$$$00001                  00429d00 f LIBCD:chkstk.obj
+ 0001:00028c30       __unwind_handler           00429c30 f LIBCD:exsup.obj
+ 0001:000289e0       ?CatchGuardHandler@@YA?AW4_EXCEPTION_DISPOSITION@@PAUEHExceptionRecord@@PAUCatchGuardRN@@PAX2@Z 004299e0 f LIBCD:trnsctrl.obj
+ 0001:00028af0       ?TranslatorGuardHandler@@YA?AW4_EXCEPTION_DISPOSITION@@PAUEHExceptionRecord@@PAUTranslatorGuardRN@@PAX2@Z 00429af0 f LIBCD:trnsctrl.obj
+ 0001:00026250       _realloc_help              00427250 f LIBCD:dbgheap.obj
+ 0001:00026e10       _CheckBytes                00427e10 f LIBCD:dbgheap.obj
+ 0001:000279a0       __printMemBlockData        004289a0 f LIBCD:dbgheap.obj
+
+FIXUPS: 28beb ffffdd81 2a 45 4b 16bd 39 20 49 33 144 1f 5e 58 b1 fd 76
+FIXUPS: 28713 a1 20 31 28 4f 3a 31 18 45 18 1f 8c 69 2a 34 39 16 7c 2a
+FIXUPS: 27932 3b 2b 3b 45 2b c 41 6b 56 36 c 2b 1c 2c 1c 18 1f 62 51 60
+FIXUPS: 27dc6 ac 55 51 2b 28 28 28 a0 2b 32 fffff0da 2f 51 29 3c 21 1b
+FIXUPS: 272cf 6b 28 32 4f 18 1f 5b 66 25 25 b3 19 59 5f 54 85 29 1f 2a
+FIXUPS: 27810 50 1d 1f 62 16fa 2e 14 22 22 fffffe6e 27 f f 27 fffffd88
+FIXUPS: 28d62 2a fffffe8b 5 a ffffe16e 26 28 23 20 29 2f 1c 69 28 5f 54
+FIXUPS: 26ffe 128 1e 1b 27fc 63 4f 131 19 52 47 fffffc2a ffffffc3 1f fffffbab
+FIXUPS: 293f4 40 40 43 4d 40 43 50 50 4d 65 60 fffffb26 7a 6a fffffd6e
+FIXUPS: 29117 1b 6c fffffe02 2e 19de 19 fffffe3d 22 1d fffffc89 2a3 fffffb43
+FIXUPS: 2a2cb c 10 29 2a fffffe4c 2a 44 4b fffffe0e 2d 12 6c 2d 18 fffffcc2
+FIXUPS: 29e24 bb 42 fffffe82 3f fffffe42 fffffca4 60 1d7e fffffc19 18 59
+FIXUPS: 2b356 f fffffd04 29 da 73 49 4a fffff7e2 2ab 5a 34 37 60 21 20
+FIXUPS: 2ae82 11 15 15 fffff9b0 12 1d 20 1e 20 8d 12 1a6e 1e 30 75 32 22
+FIXUPS: 2c544 177 55 53 ffffef7d 108 10 3e 54 4b 28 fffffbe0 b f 5 10 1e
+FIXUPS: 2b532 5 5 42 aa c 23 10 36 1646 15 11 1d 21 14 26 19d 18 19 19
+FIXUPS: 2cf72 ffffeac4 34 24 cb 67 133 18 21 34 30 a8 e2 142 ba 31 1e 2a
+FIXUPS: 2c1aa 116 25 ed3 4d 37 1b 40 14 59 14 3b fffffdd7 36 fffffe9e 48
+FIXUPS: 2d06f 43 fffff847 10b 2a 18 38 16 2b 14 2e 18 18 7a 63 34 47 1e
+FIXUPS: 2ccb4 1d40 34 35 6b 12 25 43 5a 3d 33 3c 38 1c 1a 18 17 fffff895
+FIXUPS: 2e4ce ffffffc9 fffff1ea 236 11a 9e a3 102 119 fffff738 ffffff77
+FIXUPS: 2d434 ffffff57 1d fffffdf9 29c3 fffffd4d 59 fffffed5 fffffc37 2a
+FIXUPS: 2f46a 227 fffffb4b e 28 76 6e 7d 41 fffffd99 3a fffffef7 37 fffffc53
+FIXUPS: 2ed1b dd 23f fffff567 28 19f 20 57 14 32 64 144 19ff 20 62 a f3
+FIXUPS: 3055a 24 f 1f 12 1e 26 f 1c 12 21 d a 13 16 13 28 14 15 14 7 17
+FIXUPS: 307b1 20 fffff19f 3e 146 eb7 fffffeb4 22 fffff37a 32 8c 41 62 15
+FIXUPS: 2fda2 51 ba 38 27 36 a 40 25 b0 67 ce 36 12 38 4c 31 16 f 17 37
+FIXUPS: 3031f 92 160e 20 1d 20 20 2d fffffca2 fffffef5 fffffb9b 23 107
+FIXUPS: 313ff 57 180 fffff953 73 1c 1f 49 11 71 5f 1d c 47 fffffa73 2a9
+FIXUPS: 30eb9 2f fffffbe2 fffffe31 38 1d19 11 2f 25 fffffb5e 2e 88 2f 69
+FIXUPS: 32377 16 12a 4a 94 2b fffff6d8 1b 13 22 fffffe50 28 1f 29 26 17
+FIXUPS: 31bf7 1c fffffd09 20 20 23 20 18a7 44 4b fffffc69 18 11b 21 4b
+FIXUPS: 33127 17 a8 fffffa9b 35 18 a6 10 fffffc70 1ae fffffb42 1c 77 6e
+FIXUPS: 3283c 15 17 1d 14 13 14 1a 19 fffffd4c 210a 26 1e 41 93 20 68 82
+FIXUPS: 3497b 30 10 30 10 fffff74a a5 fffffa77 21 21 24 2a 23 fffffcbd
+FIXUPS: 33a2e 98 e e 103 59 fffff7b6 182 35 fffffc71 22bd 13 e eb 9b c9
+FIXUPS: 357ec e 13 e fffffa1b a a fffffed0 1b ffffff6c ffffff95 fffffad9
+FIXUPS: 34b38 ffffffb4 fffff828 41 8b 14 270 19 1c 13 2a 3a 10 13 250e
+FIXUPS: 36c73 43 c 10 c fffff34c 14d eb 1c8 8c 152 6d 248 13 fffff1e7 21
+FIXUPS: 35b0d 35 13a c 10 c 27 6c fffffcd7 2b fffff89c a0 7c 78 62 fffd1299
+FIXUPS: 67d2 6e 146 58 1d 10f 5d 92 35 1b 18 18 3c 52 69 52 15 11 30 15
+FIXUPS: 6e56 30218 70 4f 1e9 fffff70c 43 33 24 bd 2d fffced95 11 5e 39
+FIXUPS: 5a12 31 2e 55 11 141 1c 28 13 d 2d 22 70 6d 1a 57 25d 74 75 13a
+FIXUPS: 630e 75 13b 75 75 90 1f 2d ffffebb1 16 23 f 122 19 19 19 19 19
+FIXUPS: 5435 19 19 16 16 16 16 16 23 f 6e 50 1d b 36 13 1b0 39 8a 36 15
+FIXUPS: 5905 fffff61c 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19
+FIXUPS: 50e3 19 19 19 19 19 19 19 19 19 19 16 16 16 fffff7c9 19 19 19 19
+FIXUPS: 4a65 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 16 16
+FIXUPS: 4c69 16 16 23 f 241 fffff7c0 19 19 19 19 19 19 19 19 19 19 19 19
+FIXUPS: 480d 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 fffff9d9
+FIXUPS: 43c1 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19
+FIXUPS: 45ce 19 19 19 19 19 19 19 19 19 ffffef9f 38 8 34 8 3a 8 a0 8 3b
+FIXUPS: 37f7 6f 8 36 8 31 8 3f 69 8 4a 8 270 189 500 19 19 19 19 19 19
+FIXUPS: 438f ffffeb16 8 1c 2c7 1e 25 8 1a 20 73 8 17 65 8 77 8 47 8 43
+FIXUPS: 342d 41 8 1c a1 8 39 8 34 8 4b 8 3b ffffee6c 208 17 25 8 1a 20
+FIXUPS: 28a2 c1 9 30 9 2d 20 6f 8 128 25 8 1a 20 9f 8 17 65 8 9f 8 47 8
+FIXUPS: 2e5c 8 ffffea6b 8 1a 20 e3 8 17 65 8 a0 8 46 8 43 8 42 8 3f 9 4e
+FIXUPS: 1e28 11 47 47 8 14c 1a3 2d 17d a 19 b3 d54d 13 23 1c 1c6 d d 82
+FIXUPS: fcbf ffff135c 1c7 18 1d 25 8 1a 20 16b c2 9 30 25 20 70 8 bb 1e
+FIXUPS: 169a 75 1a a0 e1 35bf8 b 8 b 8 9 b 8 9 c b 8 b 8 b b b 8 b 8 9
+FIXUPS: 3756f 8 9 c b 8 b 8 b b b fffd7b92 4c 27 36 2b 13 34 34 25 24 73
+FIXUPS: f395 24 73 25 24 76 25 24 76 25 24 5d 15 1f 1a0 22 fd 22 27b1f
+FIXUPS: 3748e c fffd77b0 15 1f c6 12 5a 15 22 30 2b 13 2d 14 2b 1a 3f 1a
+FIXUPS: ef5f 1a 3a 46 14 1f 26 13 2d 14 16 1c 1f 1d 31 fffff447 2b 1a 3a
+FIXUPS: e655 33 39 1b 1a 36 20 5e 27 37 2b 13 34 34 25 24 73 25 24 73 25
+FIXUPS: ea6f 76 25 24 76 25 24 fffff365 25 24 73 25 24 76 25 24 76 25 24
+FIXUPS: e2c5 12 5a 25 13 f 26 14 33 21 15 26 2e 2b 13 2d 14 2b 1a 3f fffff425
+FIXUPS: d9bd 14 33 21 15 26 2e 3d 14 2b 1a 3f 1a 2b 1a 3a 4a 33 39 1b 1a
+FIXUPS: dd1d 20 5e 27 37 3a c 57 25 24 fffff3d0 31 20 4c 27 36 26 13 34
+FIXUPS: d44a 25 24 73 25 24 73 25 24 76 25 24 76 25 24 5d 15 1f ca 12 5a
+FIXUPS: d975 13 fffff3e6 24 5d 15 1f c6 12 5a 15 22 2b 26 13 2d 14 2b 1a
+FIXUPS: d0b5 1a 2b 1a 3a 46 14 1f 26 13 2d 14 16 1c 1f fffff44d 3f 1a 2b
+FIXUPS: c77d 3b 49 33 39 1b 1a 35 20 5e 27 36 26 13 34 34 25 24 73 25 24
+FIXUPS: cbcb 25 24 76 25 24 76 fffff327 24 73 25 24 73 25 24 76 25 24 76
+FIXUPS: c366 24 f0 12 5a 25 13 f 26 14 2f 21 15 26 2e 26 13 2d 14 2b fffff471
+FIXUPS: bb49 f 26 14 2f 21 15 26 2e 38 14 2b 1a 3f 1a 2b 1a 3b 49 33 39
+FIXUPS: be85 1a 35 20 5e 27 36 39 c 57 fffff7b2 12 10 12 e 12 e 14 34 16
+FIXUPS: b8d3 35 12 f 12 16 19 19 19 12 10 12 e 12 e 14 34 16 16 33 12 5a
+FIXUPS: b0ad 25 f 25 6f 11 5a 44 1b 2d 1a 15 2c 1e 1c 21 1e 272 25 75 58
+FIXUPS: b6d6 30 10 18 10 3d 12 f 16 19 19 fffff31b 25 32 4d 2f 3c 4f 1a
+FIXUPS: ac91 30 18 1e 2d 1b 14 22 2f 47 2e 6d 1d 1d 24 36 25 2c 8c 15 14
+FIXUPS: b039 17 20 fffff5df 4d c f 24 15 8 2d 1e 30 32 4d c f 3e c f 42
+FIXUPS: a8da 15 14 20 4a 25 32 4d 40 21 e 17 33 1e fffff6d0 1b 42 2f 44
+FIXUPS: a297 21 f 3f f f c 2b 1c 14 20 46 23 3c 25 16 17 25 4d c f 3b 29
+FIXUPS: a5b3 43 25 f fffff724 28 26 15 1e 21 62 25 16 17 25 4d 3b 25 16
+FIXUPS: 9fa3 25 4d 26 20 3d f e 30 e 8 c 1b 18 2d 1b 1b fffff77e 29 10
+FIXUPS: 9962 1f 25 f 10 25 1c 25 4d 30 f 17 f 53 19 10 9 18 15 16 16 32
+FIXUPS: 9c01 1c 24 52 1d 25 2c fffff441 1b 2d 1a 15 2c 1e 39 21 1e 272
+FIXUPS: 9512 75 55 32 61 16 2d 27 27 27 24 24 24 46 1d 11 4b 1b 5b 1b 23
+FIXUPS: 8b95 1a 30 18 1e 2d 1b 14 22 2f 47 2e 6d 1d 1d 24 36 25 2c 8c 15
+FIXUPS: 8f3e 19 17 20 3d 25 f 25 6f 11 5a fffff545 1e 30 32 4d c f 3e c
+FIXUPS: 8784 42 32 15 14 20 4a 25 32 4d 40 21 e 17 33 1e 17 25 32 4d 2f
+FIXUPS: 8b2c 4f fffff66a 3f f f c 2b 1c 14 20 46 23 3c 25 16 17 25 4d c
+FIXUPS: 844d 3b 29 20 43 25 f 25 4d c f 24 15 8 fffff77f 16 17 25 4d 3b
+FIXUPS: 7e94 16 17 25 4d 26 20 3d f e 30 e 8 c 1b 18 2d 1b 1b 1b 1b 42
+FIXUPS: 8162 44 f 21 fffff70d 25 1c 25 4d 30 f 17 f 53 19 10 9 18 15 16
+FIXUPS: 7ad9 32 14 1c 24 52 1d 25 2c 4d 28 26 15 1e 21 62 fffff6c2 60 8
+FIXUPS: 74a2 19 b 8 3c 83 16 2d 27 27 27 24 24 24 46 1d 11 4b 1b 5b 1b
+FIXUPS: 7824 15 29 10 e 1f 25 f 2fd15 e c fffdbbc9 13 51 ffff3ca3 5b 1a
+FIXUPS: 6f8b 97 143 1f 1d 1e f 34 c c 3c 30 16 26 25 60 8 8 19 b 8 3c 4e
+FIXUPS: 1295e 8 1c 2a 136 22 15 18 2d 45 29 11 36 12 21 19 8 44 40 8 19
+FIXUPS: 12d24 2b 7a 11 18 14 19 1d 17e 3c 4a fffff301 9e 39 17 1a 22 23
+FIXUPS: 124b0 74 17 e 3d 84 15 19 a 15 14 1a 15 41 8 1c 2a 12d 18 33 16
+FIXUPS: 128cd 16 23 15 fffff17d 72 af d9 6 23 8 9c 63 36 19 2f 107 42 17
+FIXUPS: 1201e 46 1d 47 94 c d 35 d 17 f 3d 3d 23 54 15 21 ffffed70 6 4e
+FIXUPS: 110d0 21 7 49 8 4c 4c 8 3e 8 4a 8 2f 4e 17a a2 172 31 3a 46 46
+FIXUPS: 117c9 97 5d 27 2b 4c b9 4d ffffee35 8 52 8 6a 10 7 6 4e 8 1c 7
+FIXUPS: 10a32 8 4c 8 17 a9 46 8 14 ee 8 14 eb 8 bb 8 ee 2d 20 c2 fffff2d1
+FIXUPS: 1037f a 62 1c 1c 1c 1c 1c 1c 1c 1c 1c 1c 1c 1c 1c 1c 1c 1c 1c 1c
+FIXUPS: 105ff 1c 1c dc 8 4a 8 6a 4e 8 26e53 8 b fffdc948 13 ffffbdac 41
+FIXUPS: fe27 a 47 47 47 44 49 b 7 1c 1b 7a 1d 15 1b 7c e 18 c d ba 4d 29
+FIXUPS: 102c8 4d 396b 31 f 9 23 5e 23 65 12 2c ae 12 7 6 4a 8 22 7 4a 8
+FIXUPS: 13fba 2365b c 8 b 8 b 8 b 8 b 8 fffdc12a 38 8 40 8 43 8 51 8 35
+FIXUPS: 1391d 31 f 9 23 21 5a 20 56 12 2c ae 12 7 6 4c 8 1e 7 4d 8 10 23a4c
+FIXUPS: 14190 15 2351f b fffdbc2f 32 2f 25 39 7b 20 16 31 f 9 23 21 5a
+FIXUPS: 13575 56 12 31 2e 2b ab 12 7 6 41 8 1e fff f 33 fffffa25 3e 41
+FIXUPS: 14398 10 b 3e 64 35 8 10 8 95 12 22 23 fffffb0e 5 f f 12 a 5 f
+FIXUPS: 14106 12 35 f 23548 fffded46 d0 4c c c 2b 60 2113c b b b b b e
+FIXUPS: 37738 c c c fffdef5f 13 ffffdf02 31 16 11 4b a f 57 a 1a 4b a d27
+FIXUPS: 154ff c3 66 29 15b 3e c 56 236 10b 7 1a 28 1d 13 206 7 38 16 85
+FIXUPS: 15fa4 3b 8e 157 41 3b 6b 41 2f 1c 40 ffffe6a2 20 29 20 29 20 29
+FIXUPS: 14b1d 2c 29 e4 5d 13 5b f 6b 57 da cd 3d c b8 67 c 56 dd 8d 5e
+FIXUPS: 1538a 1b 87 3c 41ae 44 40 8 19 18 2b 7a 11 18 14 19 1d 17e 3c 4a
+FIXUPS: 37768 e c fffe2289 13 ffffadd6 5 f f 12 115 20 29 20 29 20 4616
+FIXUPS: 1901a 1a 15 41 8 1c 2a 12d 18 33 16 16 16 23 15 43 8 1c 2a 136
+FIXUPS: 194b3 15 18 2d 45 29 11 36 12 21 19 fffff400 1d 47 96 c d 34 d
+FIXUPS: 18b79 f 3e 3e 23 54 16 21 3d 9e 38 17 1b 21 23 23 74 17 f 3d 84
+FIXUPS: 18fce 19 a ffffef2e 46 46 46 46 46 77 18 bc 27 2b 4c b9 4d 37 72
+FIXUPS: 184c4 d9 6 23 8 9c 63 36 19 2f 107 42 1b 16 12 f0 ffffe9e1 8 14
+FIXUPS: 174a3 8 14 4c 8 14 17f 8 14 e5 8 14 e2 8 b3 8 107 d ff 8 59 8 19
+FIXUPS: 17c43 8 14 4e 17a b2 ffffef7d 1c 1c 1c 1c 1c 1c 1c 1c 1c 1c 1c
+FIXUPS: 16fa6 1c 1c 1c 1c 1c 1c 1c 1c d0 8 41 8 6a 45 8 60 8 49 8 fffff4ba
+FIXUPS: 167db 44 44 41 46 b 7 1a 4f 1b 7a 1d 15 1b 1b 12 e9 e 18 c d bb
+FIXUPS: 16ca4 29 40 a 4d 29 41 a 62 3141 5b f 8a 57 254 cc 1d 32 a 11 a
+FIXUPS: 1a4ae 140 99 13e 33 69 45 3d 1b a 62 e 49 66 94 f 8c 8a ffffbb6a
+FIXUPS: 16788 2109e fffee65d 1c ffff4e0a d a d a b a a b a 9 7 f 9 7 ffffeeaf
+FIXUPS: 19c46 13 5b f 6b 57 30 13 5b f 6b 57 68 b7ed 97 22 3d 3a 1b 3d
+FIXUPS: 2590b 184 12 22c f a3 b 15 d 54 e 1198a c 9 c 8 9 9 b b b b b 8
+FIXUPS: 3781b fffed810 1b 3f 31 1b 31 2e 2e 2e 1b 31 1b 31 1b 3d 31 1b
+FIXUPS: 25305 31 1b 53 28 78 75 28 53 5d 28 53 28 78 75 fffff167 31 1b
+FIXUPS: 24927 28 78 75 28 53 5d 28 53 28 78 75 28 97 22 3d 3a 1b 3d 3a
+FIXUPS: 24ea9 31 1b 3f 31 1b 31 2e 1b fffff3a6 17 1c c f 17 27 31 1b 3f
+FIXUPS: 244e8 1b 31 2e 1b 31 1b 3f 31 1b 31 2e 2e 2e 1b 31 1b 31 1b 3d
+FIXUPS: 24830 1b fffff861 21 12 1b c d 17 1f 23 12 1d c f 17 1f 27 1a 15
+FIXUPS: 24263 c d 17 1a c d 17 2b 29 1c 15 23 c ffffebbe 21 20 21 21 20
+FIXUPS: 23013 20 f f 15 1d 2d 1e 1e 1e 1e 1e 1e 21 20 21 21 20 21 21 20
+FIXUPS: 2328a c 1b 368 4a fffff3d3 10 c c 1d 1d 11 c f 1d 11 1d 1f a f
+FIXUPS: 22b56 1f2 15 5f f f 15 1d 2d 1e 1e 1e 1e 1e 1e 21 20 fffff6c3 16
+FIXUPS: 22622 1a 24 15 1b 26 17 2b 11 11 11 191 e 10 e 1f e 10 e 1f f 11
+FIXUPS: 22989 15 f 11 17 39 f 10 fffff640 5e 32 21 21 c 13 12 17 e 1b 47
+FIXUPS: 2221a 24 5e 38 21 21 c 13 12 17 e 1b 31 17 f 15 16 e5 1b 17 fffff37c
+FIXUPS: 21905 61 23 93 22 93 22 93 22 93 22 39 36 1b 39 36 1b 39 36 1b
+FIXUPS: 21e34 36 1c f e 11 e 3f 11 10e 23 fffff049 69 61 23 44 49 23 44
+FIXUPS: 212b6 23 44 49 23 44 49 23 44 23 44 23 44 23 44 23 69 61 23 69
+FIXUPS: 2178c 23 69 61 fffff12b 39 2d 1b 39 2d 1b 39 2d 1b 39 2d 1b 39
+FIXUPS: 20c0e 1b 44 23 44 23 44 23 44 23 69 61 23 69 61 23 69 61 fffff46d
+FIXUPS: 20500 1b 2d 2a 2a 2a 1b 2d 1b 2d 1b 2d 1b 2d 1b 2d 1b 2d 1b 2d
+FIXUPS: 207d9 2d 1b 39 2d 1b 39 2d 1b 39 2d fffff641 1b 2d 1b 2d 1b 2d
+FIXUPS: 200bd 3b 2d 1b 3b 2d 1b 3b 2d 1b 3b 2d 1b 2d 2a 2a 2a 1b 2d 2a
+FIXUPS: 20410 2a 1b 2d 2a fffff62a 1b 2d 1b 2d 1b 2d 1b 3b 2d 1b 3b 2d
+FIXUPS: 1fccf 3b 2d 1b 3b 2d 1b 2d 2a 1b 2d 2a 1b 2d 2a 1b 2d 2a 1b fffff7ce
+FIXUPS: 1f787 20 9 1f 1c 20 9 1f 1c 20 9 1f 21 d 1f 13 21 15 1c 28 1c 20
+FIXUPS: 1f9b6 28 1c 20 9 28 19 21 24 fffff944 1a 1a 1a 1a 1a 1a 1c 1c 1c
+FIXUPS: 1f4f9 1c 1c 1c 1c 1c 1f 1a 1a 1a 1a 1a 1a 1c 1c 1c 1c 1c 1c 1c
+FIXUPS: 1f720 1c fffff943 1a 1a 1a 1a 1a 1a 1c 1c 1c 1c 1c 1c 1c 1c 1c
+FIXUPS: 1f236 1a 1a 1a 1a 1a 1a 1c 1c 1c 1c 1c 1c 1c 1c 1c fffff9ef c 14
+FIXUPS: 1edea 2b 1a 18 8 10 9 8 11 15 10 10 10 10 15 10 15 15 15 10 10
+FIXUPS: 1ef6a 10 12 10 12 12 5f 1d fffff9cc 35 33 1c 3d 9 14 9 28 9 14
+FIXUPS: 1eb3d 45 2c 17 d 55 1a 18 a b 3a 9 c 14 d 55 1a 18 a b 3a ffffefe3
+FIXUPS: 1dda3 60 1f 4c 24 1f 15 b3 13e 6d 3e 9d 24 26 1e 1b 38 75 31 75
+FIXUPS: 1e406 75 31 75 1d6 158 21 26 64 5a 5a ffffea2b 5a 35 f c 66 28
+FIXUPS: 1d578 24 24 23 1b 18 38 75 31 75 31 75 31 75 2a 1b 57 c7 12 194
+FIXUPS: 1dbe1 64 5a 5a 5a ffffee92 44 44 44 44 44 1b f c 14 19 2b 1e f
+FIXUPS: 1ce0c 38 75 31 75 31 75 31 75 2a 1b 53 1d 12 13d 1e 58 5a ffffef24
+FIXUPS: 1c2f4 11 f 42 44 44 44 20 228 18 51 1a 48 1a 51 1a 51 1e 51 1e
+FIXUPS: 1c8e9 1e 51 1e 51 40 1d 12 e8 42 41 ffffef7e 1e 51 1e 51 11 28
+FIXUPS: 1bc78 44 44 44 56 51 24 51 24 51 24 51 13 26 42 44 44 44 ae 23
+FIXUPS: 1c1b3 1a 51 1a 51 ffffed0e 339 3a a 27 3a a 12 17d 23 3a a 196
+FIXUPS: 1b715 8 32 51 1e 51 1e 51 1e 51 11 1b 42 44 44 44 38 51 1e a787
+FIXUPS: 26269 65 5 2a3 8 e 1a 35 19 17 3a ffff477f 5 f f 12 a 5 f f 12
+FIXUPS: 1ae42 5 f f 12 2b 38 23 1f 31

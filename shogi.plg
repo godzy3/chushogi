@@ -1,0 +1,46 @@
+--------------------ç\ê¨: shogi - Win32 Debug--------------------
+Begining build with project "D:\DEV\shogi\shogi.dsp", at root.
+Active configuration is Win32 (x86) Application (based on Win32 (x86) Application)
+
+Project's tools are:
+			"32-bit C/C++ Compiler for 80x86" with flags "/nologo /MLd /W3 /Gm /GX /Zi /Od /D "WIN32" /D "_DEBUG" /D "_WINDOWS" /FR"Debug/" /Fp"Debug/shogi.pch" /YX /Fo"Debug/" /Fd"Debug/" /FD /c "
+			"OLE Type Library Maker" with flags "/nologo /D "_DEBUG" /mktyplib203 /o NUL /win32 "
+			"Win32 Resource Compiler" with flags "/l 0x411 /fo"Debug/Script1.res" /d "_DEBUG" "
+			"Browser Database Maker" with flags "/nologo /o"Debug/shogi.bsc" "
+			"COFF Linker for 80x86" with flags "kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib dxguid.lib ddraw.lib d3drm.lib /nologo /subsystem:windows /incremental:no /pdb:"Debug/shogi.pdb" /map:"Debug/shogi.map" /debug /machine:I386 /nodefaultlib:"libc.lib" /out:"Debug/shogi.exe" /pdbtype:sept "
+			"∂Ω¿— ÀﬁŸƒﬁ" with flags ""
+			"<Component 0xa>" with flags ""
+
+Creating temp file "C:\WINDOWS\TEMP\RSPA124.TMP" with contents </nologo /MLd /W3 /Gm /GX /Zi /Od /D "WIN32" /D "_DEBUG" /D "_WINDOWS" /FR"Debug/" /Fp"Debug/shogi.pch" /YX /Fo"Debug/" /Fd"Debug/" /FD /c 
+"D:\DEV\shogi\sh_char.cpp"
+>
+Creating command line "cl.exe @C:\WINDOWS\TEMP\RSPA124.TMP" 
+Creating temp file "C:\WINDOWS\TEMP\RSPA125.TMP" with contents <kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib dxguid.lib ddraw.lib d3drm.lib /nologo /subsystem:windows /incremental:no /pdb:"Debug/shogi.pdb" /map:"Debug/shogi.map" /debug /machine:I386 /nodefaultlib:"libc.lib" /out:"Debug/shogi.exe" /pdbtype:sept 
+.\Debug\Direct3z.obj
+.\Debug\sh_ai.obj
+.\Debug\sh_bg.obj
+.\Debug\sh_char.obj
+.\Debug\sh_cmc.obj
+.\Debug\sh_demo.obj
+.\Debug\sh_gcl.obj
+.\Debug\sh_gene.obj
+.\Debug\sh_logo.obj
+.\Debug\sh_main.obj
+.\Debug\sh_mfile.obj
+.\Debug\sh_msg.obj
+.\Debug\sh_norm.obj
+.\Debug\sh_opt.obj
+.\Debug\sh_panel.obj
+.\Debug\sh_play.obj
+.\Debug\sh_tai.obj
+.\Debug\sh_title.obj
+.\Debug\sh_win.obj
+.\Debug\Script1.res>
+Creating command line "link.exe @C:\WINDOWS\TEMP\RSPA125.TMP" 
+∫› ﬂ≤ŸíÜ...
+sh_char.cpp
+ÿ›∏íÜ...
+
+
+
+shogi.exe - ¥◊∞ 0ÅAåxçê 0

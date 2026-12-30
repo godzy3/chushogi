@@ -1,0 +1,1747 @@
+///////////////////////////////////// チェック：前方	注：チェックはＡＩ側(向かい)が基準です。つまり前方は１段下になります。
+void	CTaikyoku::CheckMAE(RFCKI cK, RFCKOMALIST cL)	// 移動範囲
+{
+	int	iNo,iType;
+
+	// ******** 前方チェック
+	if (cK.iPosY < 12) {
+		iNo   = iKomaNo  [cK.iPosY+1][cK.iPosX];
+		iType = iKomaType[cK.iPosY+1][cK.iPosX];
+
+		if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX, cK.iPosY+1);		// リストに追加
+		}
+	}
+}
+
+void	CTaikyoku::CheckMAE2(RFCKI cK, RFCKOMALIST cL)	// 取れる駒
+{
+	int	iNo,iType;
+
+	// ******** 前方チェック
+	if (cK.iPosY < 12) {
+		iNo   = iKomaNo  [cK.iPosY+1][cK.iPosX];
+		iType = iKomaType[cK.iPosY+1][cK.iPosX];
+
+		if (iType != KM_NULL && TM(cKoma.iType, iType)) {		// 敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX, cK.iPosY+1);		// リストに追加
+		}
+	}
+}
+
+void	CTaikyoku::CheckMAE3(RFCKI cK, RFCKOMALIST cL)	// サポート駒
+{
+	int	iNo,iType;
+
+	// ******** 前方チェック
+	if (cK.iPosY < 12) {
+		iNo   = iKomaNo  [cK.iPosY+1][cK.iPosX];
+		iType = iKomaType[cK.iPosY+1][cK.iPosX];
+
+		if (iType != KM_NULL && !TM(cKoma.iType, iType)) {		// 味方駒なら
+			cL.AddData(iNo, iType, cK.iPosX, cK.iPosY+1);		// リストに追加
+		}
+	}
+}
+
+void	CTaikyoku::CheckMAE4(RFCKI cK, RFCKOMALIST cL)	// 取ってくる駒
+{
+	int	iNo,iType;
+
+	// ******** 前方チェック
+	if (cK.iPosY < 12) {
+		iNo   = iKomaNo  [cK.iPosY+1][cK.iPosX];
+		iType = iKomaType[cK.iPosY+1][cK.iPosX];
+
+		if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX, cK.iPosY+1);		// リストに追加
+		}
+	}
+}
+
+
+///////////////////////////////////// チェック：斜め前方
+void	CTaikyoku::CheckNMAE(RFCKI cK, RFCKOMALIST cL)
+{
+	int	iNo,iType;
+
+	if (cK.iPosY == 12)			return;		// 最下段まで来た。
+
+	// ******** 右前方チェック		※ 進行方向↓に向かって右のこと
+	if (cK.iPosX > 1) {
+		iNo   = iKomaNo  [cK.iPosY+1][cK.iPosX-1];
+		iType = iKomaType[cK.iPosY+1][cK.iPosX-1];
+
+		if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX-1, cK.iPosY+1);		// リストに追加
+		}
+	}
+
+	// ******** 左前方チェック
+	if (cK.iPosX < 12) {
+		iNo   = iKomaNo  [cK.iPosY+1][cK.iPosX+1];
+		iType = iKomaType[cK.iPosY+1][cK.iPosX+1];
+
+		if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX+1, cK.iPosY+1);		// リストに追加
+		}
+	}
+}
+
+void	CTaikyoku::CheckNMAE2(RFCKI cK, RFCKOMALIST cL)	// 取れる駒
+{
+	int	iNo,iType;
+
+	if (cK.iPosY == 12)			return;		// 最下段まで来た。
+
+	// ******** 右前方チェック		※ 進行方向↓に向かって右のこと
+	if (cK.iPosX > 1) {
+		iNo   = iKomaNo  [cK.iPosY+1][cK.iPosX-1];
+		iType = iKomaType[cK.iPosY+1][cK.iPosX-1];
+
+		if (iType != KM_NULL && TM(cKoma.iType, iType)) {		// 敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX-1, cK.iPosY+1);		// リストに追加
+		}
+	}
+
+	// ******** 左前方チェック
+	if (cK.iPosX < 12) {
+		iNo   = iKomaNo  [cK.iPosY+1][cK.iPosX+1];
+		iType = iKomaType[cK.iPosY+1][cK.iPosX+1];
+
+		if (iType != KM_NULL && TM(cKoma.iType, iType)) {		// 敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX+1, cK.iPosY+1);		// リストに追加
+		}
+	}
+}
+
+void	CTaikyoku::CheckNMAE3(RFCKI cK, RFCKOMALIST cL)	// サポート駒
+{
+	int	iNo,iType;
+
+	if (cK.iPosY == 12)			return;		// 最下段まで来た。
+
+	// ******** 右前方チェック		※ 進行方向↓に向かって右のこと
+	if (cK.iPosX > 1) {
+		iNo   = iKomaNo  [cK.iPosY+1][cK.iPosX-1];
+		iType = iKomaType[cK.iPosY+1][cK.iPosX-1];
+
+		if (iType != KM_NULL && !TM(cKoma.iType, iType)) {		// 味方駒なら
+			cL.AddData(iNo, iType, cK.iPosX-1, cK.iPosY+1);		// リストに追加
+		}
+	}
+
+	// ******** 左前方チェック
+	if (cK.iPosX < 12) {
+		iNo   = iKomaNo  [cK.iPosY+1][cK.iPosX+1];
+		iType = iKomaType[cK.iPosY+1][cK.iPosX+1];
+
+		if (iType != KM_NULL && !TM(cKoma.iType, iType)) {		// 味方駒なら
+			cL.AddData(iNo, iType, cK.iPosX+1, cK.iPosY+1);		// リストに追加
+		}
+	}
+}
+
+void	CTaikyoku::CheckNMAE4(RFCKI cK, RFCKOMALIST cL)	// 取ってくる駒
+{
+	int	iNo,iType;
+
+	if (cK.iPosY == 12)			return;		// 最下段まで来た。
+
+	// ******** 右前方チェック		※ 進行方向↓に向かって右のこと
+	if (cK.iPosX > 1) {
+		iNo   = iKomaNo  [cK.iPosY+1][cK.iPosX-1];
+		iType = iKomaType[cK.iPosY+1][cK.iPosX-1];
+
+		if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX-1, cK.iPosY+1);		// リストに追加
+		}
+	}
+
+	// ******** 左前方チェック
+	if (cK.iPosX < 12) {
+		iNo   = iKomaNo  [cK.iPosY+1][cK.iPosX+1];
+		iType = iKomaType[cK.iPosY+1][cK.iPosX+1];
+
+		if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX+1, cK.iPosY+1);		// リストに追加
+		}
+	}
+}
+
+
+///////////////////////////////////// チェック：横
+void	CTaikyoku::CheckYOKO(RFCKI cK, RFCKOMALIST cL)
+{
+	int	iNo,iType;
+
+	// ******** 右チェック		※ 進行方向↓に向かって右のこと
+	if (cK.iPosX > 1) {
+		iNo   = iKomaNo  [cK.iPosY][cK.iPosX-1];
+		iType = iKomaType[cK.iPosY][cK.iPosX-1];
+
+		if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX-1, cK.iPosY);		// リストに追加
+		}
+	}
+
+	// ******** 左チェック
+	if (cK.iPosX < 12) {
+		iNo   = iKomaNo  [cK.iPosY][cK.iPosX+1];
+		iType = iKomaType[cK.iPosY][cK.iPosX+1];
+
+		if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX+1, cK.iPosY);		// リストに追加
+		}
+	}
+}
+
+void	CTaikyoku::CheckYOKO2(RFCKI cK, RFCKOMALIST cL)	// 取れる駒
+{
+	int	iNo,iType;
+
+	// ******** 右チェック		※ 進行方向↓に向かって右のこと
+	if (cK.iPosX > 1) {
+		iNo   = iKomaNo  [cK.iPosY][cK.iPosX-1];
+		iType = iKomaType[cK.iPosY][cK.iPosX-1];
+
+		if (iType != KM_NULL && TM(cKoma.iType, iType)) {		// 敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX-1, cK.iPosY);		// リストに追加
+		}
+	}
+
+	// ******** 左チェック
+	if (cK.iPosX < 12) {
+		iNo   = iKomaNo  [cK.iPosY][cK.iPosX+1];
+		iType = iKomaType[cK.iPosY][cK.iPosX+1];
+
+		if (iType != KM_NULL && TM(cKoma.iType, iType)) {		// 敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX+1, cK.iPosY);		// リストに追加
+		}
+	}
+}
+
+void	CTaikyoku::CheckYOKO3(RFCKI cK, RFCKOMALIST cL)	// サポート駒
+{
+	int	iNo,iType;
+
+	// ******** 右チェック		※ 進行方向↓に向かって右のこと
+	if (cK.iPosX > 1) {
+		iNo   = iKomaNo  [cK.iPosY][cK.iPosX-1];
+		iType = iKomaType[cK.iPosY][cK.iPosX-1];
+
+		if (iType != KM_NULL && !TM(cKoma.iType, iType)) {		// 味方駒なら
+			cL.AddData(iNo, iType, cK.iPosX-1, cK.iPosY);		// リストに追加
+		}
+	}
+
+	// ******** 左チェック
+	if (cK.iPosX < 12) {
+		iNo   = iKomaNo  [cK.iPosY][cK.iPosX+1];
+		iType = iKomaType[cK.iPosY][cK.iPosX+1];
+
+		if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX+1, cK.iPosY);		// リストに追加
+		}
+	}
+}
+
+void	CTaikyoku::CheckYOKO4(RFCKI cK, RFCKOMALIST cL)	// 取ってくる駒
+{
+	int	iNo,iType;
+
+	// ******** 右チェック		※ 進行方向↓に向かって右のこと
+	if (cK.iPosX > 1) {
+		iNo   = iKomaNo  [cK.iPosY][cK.iPosX-1];
+		iType = iKomaType[cK.iPosY][cK.iPosX-1];
+
+		if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX-1, cK.iPosY);		// リストに追加
+		}
+	}
+
+	// ******** 左チェック
+	if (cK.iPosX < 12) {
+		iNo   = iKomaNo  [cK.iPosY][cK.iPosX+1];
+		iType = iKomaType[cK.iPosY][cK.iPosX+1];
+
+		if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX+1, cK.iPosY);		// リストに追加
+		}
+	}
+}
+
+
+///////////////////////////////////// チェック：後方
+void	CTaikyoku::CheckATO(RFCKI cK, RFCKOMALIST cL)
+{
+	int	iNo,iType;
+
+	// ******** 後方チェック
+	if (cK.iPosY > 1) {
+		iNo   = iKomaNo  [cK.iPosY-1][cK.iPosX];
+		iType = iKomaType[cK.iPosY-1][cK.iPosX];
+
+		if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX, cK.iPosY-1);		// リストに追加
+		}
+	}
+}
+
+void	CTaikyoku::CheckATO2(RFCKI cK, RFCKOMALIST cL)	// 取れる駒
+{
+	int	iNo,iType;
+
+	// ******** 後方チェック
+	if (cK.iPosY > 1) {
+		iNo   = iKomaNo  [cK.iPosY-1][cK.iPosX];
+		iType = iKomaType[cK.iPosY-1][cK.iPosX];
+
+		if (iType != KM_NULL && TM(cKoma.iType, iType)) {		// 敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX, cK.iPosY-1);		// リストに追加
+		}
+	}
+}
+
+void	CTaikyoku::CheckATO3(RFCKI cK, RFCKOMALIST cL)	// サポート駒
+{
+	int	iNo,iType;
+
+	// ******** 後方チェック
+	if (cK.iPosY > 1) {
+		iNo   = iKomaNo  [cK.iPosY-1][cK.iPosX];
+		iType = iKomaType[cK.iPosY-1][cK.iPosX];
+
+		if (iType != KM_NULL && !TM(cKoma.iType, iType)) {		// 味方駒なら
+			cL.AddData(iNo, iType, cK.iPosX, cK.iPosY-1);		// リストに追加
+		}
+	}
+}
+
+void	CTaikyoku::CheckATO4(RFCKI cK, RFCKOMALIST cL)	// 取ってくる駒
+{
+	int	iNo,iType;
+
+	// ******** 後方チェック
+	if (cK.iPosY > 1) {
+		iNo   = iKomaNo  [cK.iPosY-1][cK.iPosX];
+		iType = iKomaType[cK.iPosY-1][cK.iPosX];
+
+		if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX, cK.iPosY-1);		// リストに追加
+		}
+	}
+}
+
+
+///////////////////////////////////// チェック：斜め後方
+void	CTaikyoku::CheckNATO(RFCKI cK, RFCKOMALIST cL)
+{
+	int	iNo,iType;
+
+	if (cK.iPosY == 1)		return;		// 最上段まで来た。
+
+	// ******** 右後方チェック		※ 進行方向↓に向かって右のこと
+	if (cK.iPosX > 1) {
+		iNo   = iKomaNo  [cK.iPosY-1][cK.iPosX-1];
+		iType = iKomaType[cK.iPosY-1][cK.iPosX-1];
+
+		if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX-1, cK.iPosY-1);		// リストに追加
+		}
+	}
+
+	// ******** 左後方チェック
+	if (cK.iPosX < 12) {
+		iNo   = iKomaNo  [cK.iPosY-1][cK.iPosX+1];
+		iType = iKomaType[cK.iPosY-1][cK.iPosX+1];
+
+		if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX+1, cK.iPosY-1);		// リストに追加
+		}
+	}
+}
+
+void	CTaikyoku::CheckNATO2(RFCKI cK, RFCKOMALIST cL)	// 取れる駒
+{
+	int	iNo,iType;
+
+	if (cK.iPosY == 1)		return;		// 最上段まで来た。
+
+	// ******** 右後方チェック		※ 進行方向↓に向かって右のこと
+	if (cK.iPosX > 1) {
+		iNo   = iKomaNo  [cK.iPosY-1][cK.iPosX-1];
+		iType = iKomaType[cK.iPosY-1][cK.iPosX-1];
+
+		if (iType != KM_NULL && TM(cKoma.iType, iType)) {		// 敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX-1, cK.iPosY-1);		// リストに追加
+		}
+	}
+
+	// ******** 左後方チェック
+	if (cK.iPosX < 12) {
+		iNo   = iKomaNo  [cK.iPosY-1][cK.iPosX+1];
+		iType = iKomaType[cK.iPosY-1][cK.iPosX+1];
+
+		if (iType != KM_NULL && TM(cKoma.iType, iType)) {		// 敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX+1, cK.iPosY-1);		// リストに追加
+		}
+	}
+}
+
+void	CTaikyoku::CheckNATO3(RFCKI cK, RFCKOMALIST cL)	// サポート駒
+{
+	int	iNo,iType;
+
+	if (cK.iPosY == 1)		return;		// 最上段まで来た。
+
+	// ******** 右後方チェック		※ 進行方向↓に向かって右のこと
+	if (cK.iPosX > 1) {
+		iNo   = iKomaNo  [cK.iPosY-1][cK.iPosX-1];
+		iType = iKomaType[cK.iPosY-1][cK.iPosX-1];
+
+		if (iType != KM_NULL && !TM(cKoma.iType, iType)) {		// 味方駒なら
+			cL.AddData(iNo, iType, cK.iPosX-1, cK.iPosY-1);		// リストに追加
+		}
+	}
+
+	// ******** 左後方チェック
+	if (cK.iPosX < 12) {
+		iNo   = iKomaNo  [cK.iPosY-1][cK.iPosX+1];
+		iType = iKomaType[cK.iPosY-1][cK.iPosX+1];
+
+		if (iType != KM_NULL && !TM(cKoma.iType, iType)) {		// 味方駒なら
+			cL.AddData(iNo, iType, cK.iPosX+1, cK.iPosY-1);		// リストに追加
+		}
+	}
+}
+
+void	CTaikyoku::CheckNATO4(RFCKI cK, RFCKOMALIST cL)	// 取ってくる駒
+{
+	int	iNo,iType;
+
+	if (cK.iPosY == 1)		return;		// 最上段まで来た。
+
+	// ******** 右後方チェック		※ 進行方向↓に向かって右のこと
+	if (cK.iPosX > 1) {
+		iNo   = iKomaNo  [cK.iPosY-1][cK.iPosX-1];
+		iType = iKomaType[cK.iPosY-1][cK.iPosX-1];
+
+		if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX-1, cK.iPosY-1);		// リストに追加
+		}
+	}
+
+	// ******** 左後方チェック
+	if (cK.iPosX < 12) {
+		iNo   = iKomaNo  [cK.iPosY-1][cK.iPosX+1];
+		iType = iKomaType[cK.iPosY-1][cK.iPosX+1];
+
+		if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX+1, cK.iPosY-1);		// リストに追加
+		}
+	}
+}
+
+
+///////////////////////////////////// チェック：縦横飛び
+void	CTaikyoku::CheckTYT(RFCKI cK, RFCKOMALIST cL)
+{
+	int	iNo,iType;
+
+	// ******** 前方チェック
+	if (cK.iPosY < 11) {
+		iNo   = iKomaNo  [cK.iPosY+2][cK.iPosX];
+		iType = iKomaType[cK.iPosY+2][cK.iPosX];
+
+		if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX, cK.iPosY+2);		// リストに追加
+		}
+	}
+
+	// ******** 後方チェック
+	if (cK.iPosY > 2) {
+		iNo   = iKomaNo  [cK.iPosY-2][cK.iPosX];
+		iType = iKomaType[cK.iPosY-2][cK.iPosX];
+
+		if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX, cK.iPosY-2);		// リストに追加
+		}
+	}
+
+	// ******** 左チェック
+	if (cK.iPosX < 11) {
+		iNo   = iKomaNo  [cK.iPosY][cK.iPosX+2];
+		iType = iKomaType[cK.iPosY][cK.iPosX+2];
+
+		if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX+2, cK.iPosY);		// リストに追加
+		}
+	}
+
+	// ******** 右チェック		※ 進行方向↓に向かって右のこと
+	if (cK.iPosX > 2) {
+		iNo   = iKomaNo  [cK.iPosY][cK.iPosX-2];
+		iType = iKomaType[cK.iPosY][cK.iPosX-2];
+
+		if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX-2, cK.iPosY);		// リストに追加
+		}
+	}
+}
+
+void	CTaikyoku::CheckTYT2(RFCKI cK, RFCKOMALIST cL)	// 取れる駒
+{
+	int	iNo,iType;
+
+	// ******** 前方チェック
+	if (cK.iPosY < 11) {
+		iNo   = iKomaNo  [cK.iPosY+2][cK.iPosX];
+		iType = iKomaType[cK.iPosY+2][cK.iPosX];
+
+		if (iType != KM_NULL && TM(cKoma.iType, iType)) {		// 敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX, cK.iPosY+2);		// リストに追加
+		}
+	}
+
+	// ******** 後方チェック
+	if (cK.iPosY > 2) {
+		iNo   = iKomaNo  [cK.iPosY-2][cK.iPosX];
+		iType = iKomaType[cK.iPosY-2][cK.iPosX];
+
+		if (iType != KM_NULL && TM(cKoma.iType, iType)) {		// 敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX, cK.iPosY-2);		// リストに追加
+		}
+	}
+
+	// ******** 左チェック
+	if (cK.iPosX < 11) {
+		iNo   = iKomaNo  [cK.iPosY][cK.iPosX+2];
+		iType = iKomaType[cK.iPosY][cK.iPosX+2];
+
+		if (iType != KM_NULL && TM(cKoma.iType, iType)) {		// 敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX+2, cK.iPosY);		// リストに追加
+		}
+	}
+
+	// ******** 右チェック		※ 進行方向↓に向かって右のこと
+	if (cK.iPosX > 2) {
+		iNo   = iKomaNo  [cK.iPosY][cK.iPosX-2];
+		iType = iKomaType[cK.iPosY][cK.iPosX-2];
+
+		if (iType != KM_NULL && TM(cKoma.iType, iType)) {		// 敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX-2, cK.iPosY);		// リストに追加
+		}
+	}
+}
+
+void	CTaikyoku::CheckTYT3(RFCKI cK, RFCKOMALIST cL)	// サポート駒
+{
+	int	iNo,iType;
+
+	// ******** 前方チェック
+	if (cK.iPosY < 11) {
+		iNo   = iKomaNo  [cK.iPosY+2][cK.iPosX];
+		iType = iKomaType[cK.iPosY+2][cK.iPosX];
+
+		if (iType != KM_NULL && !TM(cKoma.iType, iType)) {		// 味方駒なら
+			cL.AddData(iNo, iType, cK.iPosX, cK.iPosY+2);		// リストに追加
+		}
+	}
+
+	// ******** 後方チェック
+	if (cK.iPosY > 2) {
+		iNo   = iKomaNo  [cK.iPosY-2][cK.iPosX];
+		iType = iKomaType[cK.iPosY-2][cK.iPosX];
+
+		if (iType != KM_NULL && !TM(cKoma.iType, iType)) {		// 味方駒なら
+			cL.AddData(iNo, iType, cK.iPosX, cK.iPosY-2);		// リストに追加
+		}
+	}
+
+	// ******** 左チェック
+	if (cK.iPosX < 11) {
+		iNo   = iKomaNo  [cK.iPosY][cK.iPosX+2];
+		iType = iKomaType[cK.iPosY][cK.iPosX+2];
+
+		if (iType != KM_NULL && !TM(cKoma.iType, iType)) {		// 味方駒なら
+			cL.AddData(iNo, iType, cK.iPosX+2, cK.iPosY);		// リストに追加
+		}
+	}
+
+	// ******** 右チェック		※ 進行方向↓に向かって右のこと
+	if (cK.iPosX > 2) {
+		iNo   = iKomaNo  [cK.iPosY][cK.iPosX-2];
+		iType = iKomaType[cK.iPosY][cK.iPosX-2];
+
+		if (iType != KM_NULL && !TM(cKoma.iType, iType)) {		// 味方駒なら
+			cL.AddData(iNo, iType, cK.iPosX-2, cK.iPosY);		// リストに追加
+		}
+	}
+}
+
+void	CTaikyoku::CheckTYT4(RFCKI cK, RFCKOMALIST cL)	// 取ってくる駒
+{
+	int	iNo,iType;
+
+	// ******** 前方チェック
+	if (cK.iPosY < 11) {
+		iNo   = iKomaNo  [cK.iPosY+2][cK.iPosX];
+		iType = iKomaType[cK.iPosY+2][cK.iPosX];
+
+		if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX, cK.iPosY+2);		// リストに追加
+		}
+	}
+
+	// ******** 後方チェック
+	if (cK.iPosY > 2) {
+		iNo   = iKomaNo  [cK.iPosY-2][cK.iPosX];
+		iType = iKomaType[cK.iPosY-2][cK.iPosX];
+
+		if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX, cK.iPosY-2);		// リストに追加
+		}
+	}
+
+	// ******** 左チェック
+	if (cK.iPosX < 11) {
+		iNo   = iKomaNo  [cK.iPosY][cK.iPosX+2];
+		iType = iKomaType[cK.iPosY][cK.iPosX+2];
+
+		if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX+2, cK.iPosY);		// リストに追加
+		}
+	}
+
+	// ******** 右チェック		※ 進行方向↓に向かって右のこと
+	if (cK.iPosX > 2) {
+		iNo   = iKomaNo  [cK.iPosY][cK.iPosX-2];
+		iType = iKomaType[cK.iPosY][cK.iPosX-2];
+
+		if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX-2, cK.iPosY);		// リストに追加
+		}
+	}
+}
+
+
+///////////////////////////////////// チェック：前方飛び
+void	CTaikyoku::CheckZT(RFCKI cK, RFCKOMALIST cL)
+{
+	int	iNo,iType;
+
+	// ******** 前方チェック
+	if (cK.iPosY < 11) {
+		iNo   = iKomaNo  [cK.iPosY+2][cK.iPosX];
+		iType = iKomaType[cK.iPosY+2][cK.iPosX];
+
+		if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX, cK.iPosY+2);		// リストに追加
+		}
+	}
+}
+
+void	CTaikyoku::CheckZT2(RFCKI cK, RFCKOMALIST cL)	// 取れる駒
+{
+	int	iNo,iType;
+
+	// ******** 前方チェック
+	if (cK.iPosY < 11) {
+		iNo   = iKomaNo  [cK.iPosY+2][cK.iPosX];
+		iType = iKomaType[cK.iPosY+2][cK.iPosX];
+
+		if (iType != KM_NULL && TM(cKoma.iType, iType)) {		// 敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX, cK.iPosY+2);		// リストに追加
+		}
+	}
+}
+
+void	CTaikyoku::CheckZT3(RFCKI cK, RFCKOMALIST cL)	// サポート駒
+{
+	int	iNo,iType;
+
+	// ******** 前方チェック
+	if (cK.iPosY < 11) {
+		iNo   = iKomaNo  [cK.iPosY+2][cK.iPosX];
+		iType = iKomaType[cK.iPosY+2][cK.iPosX];
+
+		if (iType != KM_NULL && !TM(cKoma.iType, iType)) {		// 味方駒なら
+			cL.AddData(iNo, iType, cK.iPosX, cK.iPosY+2);		// リストに追加
+		}
+	}
+}
+
+void	CTaikyoku::CheckZT4(RFCKI cK, RFCKOMALIST cL)	// 取ってくる駒
+{
+	int	iNo,iType;
+
+	// ******** 前方チェック
+	if (cK.iPosY < 11) {
+		iNo   = iKomaNo  [cK.iPosY+2][cK.iPosX];
+		iType = iKomaType[cK.iPosY+2][cK.iPosX];
+
+		if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX, cK.iPosY+2);		// リストに追加
+		}
+	}
+}
+
+
+///////////////////////////////////// チェック：後方飛び
+void	CTaikyoku::CheckKT(RFCKI cK, RFCKOMALIST cL)
+{
+	int	iNo,iType;
+
+	// ******** 後方チェック
+	if (cK.iPosY > 2) {
+		iNo   = iKomaNo  [cK.iPosY-2][cK.iPosX];
+		iType = iKomaType[cK.iPosY-2][cK.iPosX];
+
+		if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX, cK.iPosY-2);		// リストに追加
+		}
+	}
+}
+
+void	CTaikyoku::CheckKT2(RFCKI cK, RFCKOMALIST cL)	// 取れる駒
+{
+	int	iNo,iType;
+
+	// ******** 後方チェック
+	if (cK.iPosY > 2) {
+		iNo   = iKomaNo  [cK.iPosY-2][cK.iPosX];
+		iType = iKomaType[cK.iPosY-2][cK.iPosX];
+
+		if (iType != KM_NULL && TM(cKoma.iType, iType)) {		// 敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX, cK.iPosY-2);		// リストに追加
+		}
+	}
+}
+
+void	CTaikyoku::CheckKT3(RFCKI cK, RFCKOMALIST cL)	// サポート駒
+{
+	int	iNo,iType;
+
+	// ******** 後方チェック
+	if (cK.iPosY > 2) {
+		iNo   = iKomaNo  [cK.iPosY-2][cK.iPosX];
+		iType = iKomaType[cK.iPosY-2][cK.iPosX];
+
+		if (iType != KM_NULL && !TM(cKoma.iType, iType)) {		// 味方駒なら
+			cL.AddData(iNo, iType, cK.iPosX, cK.iPosY-2);		// リストに追加
+		}
+	}
+}
+
+void	CTaikyoku::CheckKT4(RFCKI cK, RFCKOMALIST cL)	// 取ってくる駒
+{
+	int	iNo,iType;
+
+	// ******** 後方チェック
+	if (cK.iPosY > 2) {
+		iNo   = iKomaNo  [cK.iPosY-2][cK.iPosX];
+		iType = iKomaType[cK.iPosY-2][cK.iPosX];
+
+		if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+			cL.AddData(iNo, iType, cK.iPosX, cK.iPosY-2);		// リストに追加
+		}
+	}
+}
+
+
+///////////////////////////////////// チェック：斜め前方飛び
+void	CTaikyoku::CheckNZT(RFCKI cK, RFCKOMALIST cL)
+{
+	int	iNo,iType;
+
+	if (cK.iPosY < 11) {
+
+		// ******** 左チェック
+		if (cK.iPosX < 11) {
+			iNo   = iKomaNo  [cK.iPosY+2][cK.iPosX+2];
+			iType = iKomaType[cK.iPosY+2][cK.iPosX+2];
+
+			if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+				cL.AddData(iNo, iType, cK.iPosX+2, cK.iPosY+2);		// リストに追加
+			}
+		}
+
+		// ******** 右チェック		※ 進行方向↓に向かって右のこと
+		if (cK.iPosX > 2) {
+			iNo   = iKomaNo  [cK.iPosY+2][cK.iPosX-2];
+			iType = iKomaType[cK.iPosY+2][cK.iPosX-2];
+
+			if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+				cL.AddData(iNo, iType, cK.iPosX-2, cK.iPosY+2);		// リストに追加
+			}
+		}
+	}
+}
+
+void	CTaikyoku::CheckNZT2(RFCKI cK, RFCKOMALIST cL)	// 取れる駒
+{
+	int	iNo,iType;
+
+	if (cK.iPosY < 11) {
+
+		// ******** 左チェック
+		if (cK.iPosX < 11) {
+			iNo   = iKomaNo  [cK.iPosY+2][cK.iPosX+2];
+			iType = iKomaType[cK.iPosY+2][cK.iPosX+2];
+
+			if (iType != KM_NULL && TM(cKoma.iType, iType)) {		// 敵駒なら
+				cL.AddData(iNo, iType, cK.iPosX+2, cK.iPosY+2);		// リストに追加
+			}
+		}
+
+		// ******** 右チェック		※ 進行方向↓に向かって右のこと
+		if (cK.iPosX > 2) {
+			iNo   = iKomaNo  [cK.iPosY+2][cK.iPosX-2];
+			iType = iKomaType[cK.iPosY+2][cK.iPosX-2];
+
+			if (iType != KM_NULL && TM(cKoma.iType, iType)) {		// 敵駒なら
+				cL.AddData(iNo, iType, cK.iPosX-2, cK.iPosY+2);		// リストに追加
+			}
+		}
+	}
+}
+
+void	CTaikyoku::CheckNZT3(RFCKI cK, RFCKOMALIST cL)	// サポート駒
+{
+	int	iNo,iType;
+
+	if (cK.iPosY < 11) {
+
+		// ******** 左チェック
+		if (cK.iPosX < 11) {
+			iNo   = iKomaNo  [cK.iPosY+2][cK.iPosX+2];
+			iType = iKomaType[cK.iPosY+2][cK.iPosX+2];
+
+			if (iType != KM_NULL && !TM(cKoma.iType, iType)) {		// 味方駒なら
+				cL.AddData(iNo, iType, cK.iPosX+2, cK.iPosY+2);		// リストに追加
+			}
+		}
+
+		// ******** 右チェック		※ 進行方向↓に向かって右のこと
+		if (cK.iPosX > 2) {
+			iNo   = iKomaNo  [cK.iPosY+2][cK.iPosX-2];
+			iType = iKomaType[cK.iPosY+2][cK.iPosX-2];
+
+			if (iType != KM_NULL && !TM(cKoma.iType, iType)) {		// 味方駒なら
+				cL.AddData(iNo, iType, cK.iPosX-2, cK.iPosY+2);		// リストに追加
+			}
+		}
+	}
+}
+
+void	CTaikyoku::CheckNZT4(RFCKI cK, RFCKOMALIST cL)	// 取ってくる駒
+{
+	int	iNo,iType;
+
+	if (cK.iPosY < 11) {
+
+		// ******** 左チェック
+		if (cK.iPosX < 11) {
+			iNo   = iKomaNo  [cK.iPosY+2][cK.iPosX+2];
+			iType = iKomaType[cK.iPosY+2][cK.iPosX+2];
+
+			if (iType != KM_NULL && !TM(cKoma.iType, iType)) {		// 味方駒なら
+				cL.AddData(iNo, iType, cK.iPosX+2, cK.iPosY+2);		// リストに追加
+			}
+		}
+
+		// ******** 右チェック		※ 進行方向↓に向かって右のこと
+		if (cK.iPosX > 2) {
+			iNo   = iKomaNo  [cK.iPosY+2][cK.iPosX-2];
+			iType = iKomaType[cK.iPosY+2][cK.iPosX-2];
+
+			if (iType != KM_NULL && !TM(cKoma.iType, iType)) {		// 味方駒なら
+				cL.AddData(iNo, iType, cK.iPosX-2, cK.iPosY+2);		// リストに追加
+			}
+		}
+	}
+}
+
+
+///////////////////////////////////// チェック：斜め後方飛び
+void	CTaikyoku::CheckNKT(RFCKI cK, RFCKOMALIST cL)
+{
+	int	iNo,iType;
+
+	if (cK.iPosY > 2) {
+		// ******** 左チェック
+		if (cK.iPosX < 11) {
+			iNo   = iKomaNo  [cK.iPosY-2][cK.iPosX+2];
+			iType = iKomaType[cK.iPosY-2][cK.iPosX+2];
+
+			if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+				cL.AddData(iNo, iType, cK.iPosX+2, cK.iPosY-2);		// リストに追加
+			}
+		}
+
+		// ******** 右チェック		※ 進行方向↓に向かって右のこと
+		if (cK.iPosX > 2) {
+			iNo   = iKomaNo  [cK.iPosY-2][cK.iPosX-2];
+			iType = iKomaType[cK.iPosY-2][cK.iPosX-2];
+
+			if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+				cL.AddData(iNo, iType, cK.iPosX-2, cK.iPosY-2);		// リストに追加
+			}
+		}
+	}
+}
+
+void	CTaikyoku::CheckNKT2(RFCKI cK, RFCKOMALIST cL)	// 取れる駒
+{
+	int	iNo,iType;
+
+	if (cK.iPosY > 2) {
+		// ******** 左チェック
+		if (cK.iPosX < 11) {
+			iNo   = iKomaNo  [cK.iPosY-2][cK.iPosX+2];
+			iType = iKomaType[cK.iPosY-2][cK.iPosX+2];
+
+			if (iType != KM_NULL && TM(cKoma.iType, iType)) {		// 敵駒なら
+				cL.AddData(iNo, iType, cK.iPosX+2, cK.iPosY-2);		// リストに追加
+			}
+		}
+
+		// ******** 右チェック		※ 進行方向↓に向かって右のこと
+		if (cK.iPosX > 2) {
+			iNo   = iKomaNo  [cK.iPosY-2][cK.iPosX-2];
+			iType = iKomaType[cK.iPosY-2][cK.iPosX-2];
+
+			if (iType != KM_NULL && TM(cKoma.iType, iType)) {		// 敵駒なら
+				cL.AddData(iNo, iType, cK.iPosX-2, cK.iPosY-2);		// リストに追加
+			}
+		}
+	}
+}
+
+void	CTaikyoku::CheckNKT3(RFCKI cK, RFCKOMALIST cL)	// サポート駒
+{
+	int	iNo,iType;
+
+	if (cK.iPosY > 2) {
+		// ******** 左チェック
+		if (cK.iPosX < 11) {
+			iNo   = iKomaNo  [cK.iPosY-2][cK.iPosX+2];
+			iType = iKomaType[cK.iPosY-2][cK.iPosX+2];
+
+			if (iType != KM_NULL && !TM(cKoma.iType, iType)) {		// 味方駒なら
+				cL.AddData(iNo, iType, cK.iPosX+2, cK.iPosY-2);		// リストに追加
+			}
+		}
+
+		// ******** 右チェック		※ 進行方向↓に向かって右のこと
+		if (cK.iPosX > 2) {
+			iNo   = iKomaNo  [cK.iPosY-2][cK.iPosX-2];
+			iType = iKomaType[cK.iPosY-2][cK.iPosX-2];
+
+			if (iType != KM_NULL && !TM(cKoma.iType, iType)) {		// 味方駒なら
+				cL.AddData(iNo, iType, cK.iPosX-2, cK.iPosY-2);		// リストに追加
+			}
+		}
+	}
+}
+
+void	CTaikyoku::CheckNKT4(RFCKI cK, RFCKOMALIST cL)	// 取ってくる駒
+{
+	int	iNo,iType;
+
+	if (cK.iPosY > 2) {
+		// ******** 左チェック
+		if (cK.iPosX < 11) {
+			iNo   = iKomaNo  [cK.iPosY-2][cK.iPosX+2];
+			iType = iKomaType[cK.iPosY-2][cK.iPosX+2];
+
+			if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+				cL.AddData(iNo, iType, cK.iPosX+2, cK.iPosY-2);		// リストに追加
+			}
+		}
+
+		// ******** 右チェック		※ 進行方向↓に向かって右のこと
+		if (cK.iPosX > 2) {
+			iNo   = iKomaNo  [cK.iPosY-2][cK.iPosX-2];
+			iType = iKomaType[cK.iPosY-2][cK.iPosX-2];
+
+			if (iType == KM_NULL || TM(cKoma.iType, iType)) {		// 空きか敵駒なら
+				cL.AddData(iNo, iType, cK.iPosX-2, cK.iPosY-2);		// リストに追加
+			}
+		}
+	}
+}
+
+
+///////////////////////////////////// チェック：前方走り
+void	CTaikyoku::CheckZB(RFCKI cK, RFCKOMALIST cL)
+{
+	int		iNo,iType;
+	int		i;
+
+	// ******** 前方チェック
+	if (cK.iPosY < 12) {
+		for (i = cK.iPosY + 1; i <= 12; i++) {
+			iNo   = iKomaNo  [i][cK.iPosX];
+			iType = iKomaType[i][cK.iPosX];
+
+			if (iType == KM_NULL) {								// 空きか
+				cL.AddData(iNo, iType, cK.iPosX, i);			// リストに追加
+			} else {
+				if (TM(cKoma.iType, iType)) {					// 敵駒なら
+					cL.AddData(iNo, iType, cK.iPosX, i);		// リストに追加
+				}
+				break;			// 空きじゃない場合なら終了
+			}
+		}
+	}
+}
+
+void	CTaikyoku::CheckZB2(RFCKI cK, RFCKOMALIST cL)	// 取れる駒
+{
+	int		iNo,iType;
+	int		i;
+
+	// ******** 前方チェック
+	if (cK.iPosY < 12) {
+		for (i = cK.iPosY + 1; i <= 12; i++) {
+			iNo   = iKomaNo  [i][cK.iPosX];
+			iType = iKomaType[i][cK.iPosX];
+
+			if (iType == KM_NULL) {								// 空きか
+				continue;
+			} else {
+				if (TM(cKoma.iType, iType)) {					// 敵駒なら
+					cL.AddData(iNo, iType, cK.iPosX, i);		// リストに追加
+				}
+				break;			// 空きじゃない場合なら終了
+			}
+		}
+	}
+}
+
+void	CTaikyoku::CheckZB3(RFCKI cK, RFCKOMALIST cL)	// サポート駒
+{
+	int		iNo,iType;
+	int		i;
+
+	// ******** 前方チェック
+	if (cK.iPosY < 12) {
+		for (i = cK.iPosY + 1; i <= 12; i++) {
+			iNo   = iKomaNo  [i][cK.iPosX];
+			iType = iKomaType[i][cK.iPosX];
+
+			if (iType == KM_NULL) {								// 空きか
+				cL.AddData(iNo, iType, cK.iPosX, i);			// リストに追加
+			} else {ここさ
+				if (TM(cKoma.iType, iType)) {					// 敵駒なら
+					cL.AddData(iNo, iType, cK.iPosX, i);		// リストに追加
+				}
+				break;			// 空きじゃない場合なら終了
+			}
+		}
+	}
+}
+
+void	CTaikyoku::CheckZB4(RFCKI cK, RFCKOMALIST cL)	// 取ってくる駒
+{
+	int		iNo,iType;
+	int		i;
+
+	// ******** 前方チェック
+	if (cK.iPosY < 12) {
+		for (i = cK.iPosY + 1; i <= 12; i++) {
+			iNo   = iKomaNo  [i][cK.iPosX];
+			iType = iKomaType[i][cK.iPosX];
+
+			if (iType == KM_NULL) {								// 空きか
+				cL.AddData(iNo, iType, cK.iPosX, i);			// リストに追加
+			} else {
+				if (TM(cKoma.iType, iType)) {					// 敵駒なら
+					cL.AddData(iNo, iType, cK.iPosX, i);		// リストに追加
+				}
+				break;			// 空きじゃない場合なら終了
+			}
+		}
+	}
+}
+
+
+///////////////////////////////////// チェック：斜め前方走り
+void	CTaikyoku::CheckNZB(RFCKI cK, RFCKOMALIST cL)
+{
+	int		iNo,iType;
+	int		i,j;
+
+	if (cK.iPosY < 12) {
+
+		// ******** 左チェック
+		if (cK.iPosX < 12) {
+			for (i = cK.iPosY + 1, j = cK.iPosX + 1; i <= 12 && j <= 12; i++, j++) {
+				iNo   = iKomaNo  [i][j];
+				iType = iKomaType[i][j];
+
+				if (iType == KM_NULL) {							// 空きか
+					cL.AddData(iNo, iType, j, i);				// リストに追加
+				} else {
+					if (TM(cKoma.iType, iType)) {				// 敵駒なら
+						cL.AddData(iNo, iType, j, i);			// リストに追加
+					}
+					break;			// 空きじゃない場合なら終了
+				}
+			}
+		}
+
+		// ******** 右チェック
+		if (cK.iPosX > 1) {
+			for (i = cK.iPosY + 1, j = cK.iPosX - 1; i <= 12 && j >= 1; i++, j--) {
+				iNo   = iKomaNo  [i][j];
+				iType = iKomaType[i][j];
+
+				if (iType == KM_NULL) {						// 空きか
+					cL.AddData(iNo, iType, j, i);			// リストに追加
+				} else {
+					if (TM(cKoma.iType, iType)) {			// 敵駒なら
+						cL.AddData(iNo, iType, j, i);		// リストに追加
+					}
+					break;			// 空きじゃない場合なら終了
+				}
+			}
+		}
+	}
+}
+
+void	CTaikyoku::CheckNZB2(RFCKI cK, RFCKOMALIST cL)	// 取れる駒
+{
+	int		iNo,iType;
+	int		i,j;
+
+	if (cK.iPosY < 12) {
+
+		// ******** 左チェック
+		if (cK.iPosX < 12) {
+			for (i = cK.iPosY + 1, j = cK.iPosX + 1; i <= 12 && j <= 12; i++, j++) {
+				iNo   = iKomaNo  [i][j];
+				iType = iKomaType[i][j];
+
+				if (iType == KM_NULL) {							// 空きならスキップ
+					continue;
+				} else {
+					if (TM(cKoma.iType, iType)) {				// 敵駒なら
+						cL.AddData(iNo, iType, j, i);			// リストに追加
+					}
+					break;			// 空きじゃない場合なら終了
+				}
+			}
+		}
+
+		// ******** 右チェック
+		if (cK.iPosX > 1) {
+			for (i = cK.iPosY + 1, j = cK.iPosX - 1; i <= 12 && j >= 1; i++, j--) {
+				iNo   = iKomaNo  [i][j];
+				iType = iKomaType[i][j];
+
+				if (iType == KM_NULL) {						// 空きならスキップ
+					continue;
+				} else {
+					if (TM(cKoma.iType, iType)) {			// 敵駒なら
+						cL.AddData(iNo, iType, j, i);		// リストに追加
+					}
+					break;			// 空きじゃない場合なら終了
+				}
+			}
+		}
+	}
+}
+
+void	CTaikyoku::CheckNZB3(RFCKI cK, RFCKOMALIST cL)	// サポート駒
+{
+	int		iNo,iType;
+	int		i,j;
+
+	if (cK.iPosY < 12) {
+
+		// ******** 左チェック
+		if (cK.iPosX < 12) {
+			for (i = cK.iPosY + 1, j = cK.iPosX + 1; i <= 12 && j <= 12; i++, j++) {
+				iNo   = iKomaNo  [i][j];
+				iType = iKomaType[i][j];
+
+				if (iType == KM_NULL) {							// 空きか
+					cL.AddData(iNo, iType, j, i);				// リストに追加
+				} else {
+					if (TM(cKoma.iType, iType)) {				// 敵駒なら
+						cL.AddData(iNo, iType, j, i);			// リストに追加
+					}
+					break;			// 空きじゃない場合なら終了
+				}
+			}
+		}
+
+		// ******** 右チェック
+		if (cK.iPosX > 1) {
+			for (i = cK.iPosY + 1, j = cK.iPosX - 1; i <= 12 && j >= 1; i++, j--) {
+				iNo   = iKomaNo  [i][j];
+				iType = iKomaType[i][j];
+
+				if (iType == KM_NULL) {						// 空きか
+					cL.AddData(iNo, iType, j, i);			// リストに追加
+				} else {
+					if (TM(cKoma.iType, iType)) {			// 敵駒なら
+						cL.AddData(iNo, iType, j, i);		// リストに追加
+					}
+					break;			// 空きじゃない場合なら終了
+				}
+			}
+		}
+	}
+}
+
+void	CTaikyoku::CheckNZB4(RFCKI cK, RFCKOMALIST cL)	// 取ってくる駒
+{
+	int		iNo,iType;
+	int		i,j;
+
+	if (cK.iPosY < 12) {
+
+		// ******** 左チェック
+		if (cK.iPosX < 12) {
+			for (i = cK.iPosY + 1, j = cK.iPosX + 1; i <= 12 && j <= 12; i++, j++) {
+				iNo   = iKomaNo  [i][j];
+				iType = iKomaType[i][j];
+
+				if (iType == KM_NULL) {							// 空きか
+					cL.AddData(iNo, iType, j, i);				// リストに追加
+				} else {
+					if (TM(cKoma.iType, iType)) {				// 敵駒なら
+						cL.AddData(iNo, iType, j, i);			// リストに追加
+					}
+					break;			// 空きじゃない場合なら終了
+				}
+			}
+		}
+
+		// ******** 右チェック
+		if (cK.iPosX > 1) {
+			for (i = cK.iPosY + 1, j = cK.iPosX - 1; i <= 12 && j >= 1; i++, j--) {
+				iNo   = iKomaNo  [i][j];
+				iType = iKomaType[i][j];
+
+				if (iType == KM_NULL) {						// 空きか
+					cL.AddData(iNo, iType, j, i);			// リストに追加
+				} else {
+					if (TM(cKoma.iType, iType)) {			// 敵駒なら
+						cL.AddData(iNo, iType, j, i);		// リストに追加
+					}
+					break;			// 空きじゃない場合なら終了
+				}
+			}
+		}
+	}
+}
+
+
+///////////////////////////////////// チェック：横走り
+void	CTaikyoku::CheckYB(RFCKI cK, RFCKOMALIST cL)
+{
+	int		iNo,iType;
+	int		i;
+
+	// ******** 左チェック
+	if (cK.iPosX < 12) {
+		for (i = cK.iPosX + 1; i <= 12; i++) {
+			iNo   = iKomaNo  [cK.iPosY][i];
+			iType = iKomaType[cK.iPosY][i];
+
+			if (iType == KM_NULL) {								// 空きか
+				cL.AddData(iNo, iType, i, cK.iPosY);			// リストに追加
+			} else {
+				if (TM(cKoma.iType, iType)) {					// 敵駒なら
+					cL.AddData(iNo, iType, i, cK.iPosY);		// リストに追加
+				}
+				break;			// 空きじゃない場合なら終了
+			}
+		}
+	}
+
+	// ******** 右チェック
+	if (cK.iPosX > 1) {
+		for (i = cK.iPosX - 1; i >= 1; i--) {
+			iNo   = iKomaNo  [cK.iPosY][i];
+			iType = iKomaType[cK.iPosY][i];
+
+			if (iType == KM_NULL) {								// 空きか
+				cL.AddData(iNo, iType, i, cK.iPosY);			// リストに追加
+			} else {
+				if (TM(cKoma.iType, iType)) {					// 敵駒なら
+					cL.AddData(iNo, iType, i, cK.iPosY);		// リストに追加
+				}
+				break;			// 空きじゃない場合なら終了
+			}
+		}
+	}
+}
+
+void	CTaikyoku::CheckYB2(RFCKI cK, RFCKOMALIST cL)	// 取れる駒
+{
+	int		iNo,iType;
+	int		i;
+
+	// ******** 左チェック
+	if (cK.iPosX < 12) {
+		for (i = cK.iPosX + 1; i <= 12; i++) {
+			iNo   = iKomaNo  [cK.iPosY][i];
+			iType = iKomaType[cK.iPosY][i];
+
+			if (iType == KM_NULL) {								// 空きならスキップ
+				continue;
+			} else {
+				if (TM(cKoma.iType, iType)) {					// 敵駒なら
+					continue;
+				}
+				break;			// 空きじゃない場合なら終了
+			}
+		}
+	}
+
+	// ******** 右チェック
+	if (cK.iPosX > 1) {
+		for (i = cK.iPosX - 1; i >= 1; i--) {
+			iNo   = iKomaNo  [cK.iPosY][i];
+			iType = iKomaType[cK.iPosY][i];
+
+			if (iType == KM_NULL) {								// 空きならスキップ
+				continue;
+			} else {
+				if (TM(cKoma.iType, iType)) {					// 敵駒なら
+					cL.AddData(iNo, iType, i, cK.iPosY);		// リストに追加
+				}
+				break;			// 空きじゃない場合なら終了
+			}
+		}
+	}
+}
+
+void	CTaikyoku::CheckYB3(RFCKI cK, RFCKOMALIST cL)	// サポート駒
+{
+	int		iNo,iType;
+	int		i;
+
+	// ******** 左チェック
+	if (cK.iPosX < 12) {
+		for (i = cK.iPosX + 1; i <= 12; i++) {
+			iNo   = iKomaNo  [cK.iPosY][i];
+			iType = iKomaType[cK.iPosY][i];
+
+			if (iType == KM_NULL) {								// 空きか
+				cL.AddData(iNo, iType, i, cK.iPosY);			// リストに追加
+			} else {
+				if (TM(cKoma.iType, iType)) {					// 敵駒なら
+					cL.AddData(iNo, iType, i, cK.iPosY);		// リストに追加
+				}
+				break;			// 空きじゃない場合なら終了
+			}
+		}
+	}
+
+	// ******** 右チェック
+	if (cK.iPosX > 1) {
+		for (i = cK.iPosX - 1; i >= 1; i--) {
+			iNo   = iKomaNo  [cK.iPosY][i];
+			iType = iKomaType[cK.iPosY][i];
+
+			if (iType == KM_NULL) {								// 空きか
+				cL.AddData(iNo, iType, i, cK.iPosY);			// リストに追加
+			} else {
+				if (TM(cKoma.iType, iType)) {					// 敵駒なら
+					cL.AddData(iNo, iType, i, cK.iPosY);		// リストに追加
+				}
+				break;			// 空きじゃない場合なら終了
+			}
+		}
+	}
+}
+
+void	CTaikyoku::CheckYB4(RFCKI cK, RFCKOMALIST cL)	// 取ってくる駒
+{
+	int		iNo,iType;
+	int		i;
+
+	// ******** 左チェック
+	if (cK.iPosX < 12) {
+		for (i = cK.iPosX + 1; i <= 12; i++) {
+			iNo   = iKomaNo  [cK.iPosY][i];
+			iType = iKomaType[cK.iPosY][i];
+
+			if (iType == KM_NULL) {								// 空きか
+				cL.AddData(iNo, iType, i, cK.iPosY);			// リストに追加
+			} else {
+				if (TM(cKoma.iType, iType)) {					// 敵駒なら
+					cL.AddData(iNo, iType, i, cK.iPosY);		// リストに追加
+				}
+				break;			// 空きじゃない場合なら終了
+			}
+		}
+	}
+
+	// ******** 右チェック
+	if (cK.iPosX > 1) {
+		for (i = cK.iPosX - 1; i >= 1; i--) {
+			iNo   = iKomaNo  [cK.iPosY][i];
+			iType = iKomaType[cK.iPosY][i];
+
+			if (iType == KM_NULL) {								// 空きか
+				cL.AddData(iNo, iType, i, cK.iPosY);			// リストに追加
+			} else {
+				if (TM(cKoma.iType, iType)) {					// 敵駒なら
+					cL.AddData(iNo, iType, i, cK.iPosY);		// リストに追加
+				}
+				break;			// 空きじゃない場合なら終了
+			}
+		}
+	}
+}
+
+
+///////////////////////////////////// チェック：後方走り
+void	CTaikyoku::CheckKB(RFCKI cK, RFCKOMALIST cL)
+{
+	int		iNo,iType;
+	int		i;
+
+	// ******** 後方チェック
+	if (cK.iPosY > 1) {
+		for (i = cK.iPosY - 1; i >= 1; i--) {
+			iNo   = iKomaNo  [i][cK.iPosX];
+			iType = iKomaType[i][cK.iPosX];
+
+			if (iType == KM_NULL) {								// 空きか
+				cL.AddData(iNo, iType, cK.iPosX, i);			// リストに追加
+			} else {
+				if (TM(cKoma.iType, iType)) {					// 敵駒なら
+					cL.AddData(iNo, iType, cK.iPosX, i);		// リストに追加
+				}
+				break;			// 空きじゃない場合なら終了
+			}
+		}
+	}
+}
+
+void	CTaikyoku::CheckKB2(RFCKI cK, RFCKOMALIST cL)	// 取れる駒
+{
+	int		iNo,iType;
+	int		i;
+
+	// ******** 後方チェック
+	if (cK.iPosY > 1) {
+		for (i = cK.iPosY - 1; i >= 1; i--) {
+			iNo   = iKomaNo  [i][cK.iPosX];
+			iType = iKomaType[i][cK.iPosX];
+
+			if (iType == KM_NULL) {								// 空きならスキップ
+				continue;
+			} else {
+				if (TM(cKoma.iType, iType)) {					// 敵駒なら
+					cL.AddData(iNo, iType, cK.iPosX, i);		// リストに追加
+				}
+				break;			// 空きじゃない場合なら終了
+			}
+		}
+	}
+}
+
+void	CTaikyoku::CheckKB3(RFCKI cK, RFCKOMALIST cL)	// サポート駒
+{
+	int		iNo,iType;
+	int		i;
+
+	// ******** 後方チェック
+	if (cK.iPosY > 1) {
+		for (i = cK.iPosY - 1; i >= 1; i--) {
+			iNo   = iKomaNo  [i][cK.iPosX];
+			iType = iKomaType[i][cK.iPosX];
+
+			if (iType == KM_NULL) {								// 空きか
+				cL.AddData(iNo, iType, cK.iPosX, i);			// リストに追加
+			} else {
+				if (TM(cKoma.iType, iType)) {					// 敵駒なら
+					cL.AddData(iNo, iType, cK.iPosX, i);		// リストに追加
+				}
+				break;			// 空きじゃない場合なら終了
+			}
+		}
+	}
+}
+
+void	CTaikyoku::CheckKB4(RFCKI cK, RFCKOMALIST cL)	// 取ってくる駒
+{
+	int		iNo,iType;
+	int		i;
+
+	// ******** 後方チェック
+	if (cK.iPosY > 1) {
+		for (i = cK.iPosY - 1; i >= 1; i--) {
+			iNo   = iKomaNo  [i][cK.iPosX];
+			iType = iKomaType[i][cK.iPosX];
+
+			if (iType == KM_NULL) {								// 空きか
+				cL.AddData(iNo, iType, cK.iPosX, i);			// リストに追加
+			} else {
+				if (TM(cKoma.iType, iType)) {					// 敵駒なら
+					cL.AddData(iNo, iType, cK.iPosX, i);		// リストに追加
+				}
+				break;			// 空きじゃない場合なら終了
+			}
+		}
+	}
+}
+
+
+///////////////////////////////////// チェック：斜め後方走り
+void	CTaikyoku::CheckNKB(RFCKI cK, RFCKOMALIST cL)
+{
+	int		iNo,iType;
+	int		i,j;
+
+	if (cK.iPosY > 1) {
+
+		// ******** 左チェック
+		if (cK.iPosX < 12) {
+			for (i = cK.iPosY - 1, j = cK.iPosX + 1; i >= 1 && j <= 12; i--, j++) {
+				iNo   = iKomaNo  [i][j];
+				iType = iKomaType[i][j];
+
+				if (iType == KM_NULL) {						// 空きか
+					cL.AddData(iNo, iType, j, i);			// リストに追加
+				} else {
+					if (TM(cKoma.iType, iType)) {			// 敵駒なら
+						cL.AddData(iNo, iType, j, i);		// リストに追加
+					}
+					break;			// 空きじゃない場合なら終了
+				}
+			}
+		}
+
+		// ******** 右チェック
+		if (cK.iPosX > 1) {
+			for (i = cK.iPosY - 1, j = cK.iPosX - 1; i >= 1 && j >= 1; i--, j--) {
+				iNo   = iKomaNo  [i][j];
+				iType = iKomaType[i][j];
+
+				if (iType == KM_NULL) {						// 空きか
+					cL.AddData(iNo, iType, j, i);			// リストに追加
+				} else {
+					if (TM(cKoma.iType, iType)) {			// 敵駒なら
+						cL.AddData(iNo, iType, j, i);		// リストに追加
+					}
+					break;			// 空きじゃない場合なら終了
+				}
+			}
+		}
+	}
+}
+
+void	CTaikyoku::CheckNKB2(RFCKI cK, RFCKOMALIST cL)	// 取れる駒
+{
+	int		iNo,iType;
+	int		i,j;
+
+	if (cK.iPosY > 1) {
+
+		// ******** 左チェック
+		if (cK.iPosX < 12) {
+			for (i = cK.iPosY - 1, j = cK.iPosX + 1; i >= 1 && j <= 12; i--, j++) {
+				iNo   = iKomaNo  [i][j];
+				iType = iKomaType[i][j];
+
+				if (iType == KM_NULL) {						// 空きならスキップ
+					continue;
+				} else {
+					if (TM(cKoma.iType, iType)) {			// 敵駒なら
+						cL.AddData(iNo, iType, j, i);		// リストに追加
+					}
+					break;			// 空きじゃない場合なら終了
+				}
+			}
+		}
+
+		// ******** 右チェック
+		if (cK.iPosX > 1) {
+			for (i = cK.iPosY - 1, j = cK.iPosX - 1; i >= 1 && j >= 1; i--, j--) {
+				iNo   = iKomaNo  [i][j];
+				iType = iKomaType[i][j];
+
+				if (iType == KM_NULL) {						// 空きならスキップ
+					continue;
+				} else {
+					if (TM(cKoma.iType, iType)) {			// 敵駒なら
+						cL.AddData(iNo, iType, j, i);		// リストに追加
+					}
+					break;			// 空きじゃない場合なら終了
+				}
+			}
+		}
+	}
+}
+
+void	CTaikyoku::CheckNKB3(RFCKI cK, RFCKOMALIST cL)	// サポート駒
+{
+	int		iNo,iType;
+	int		i,j;
+
+	if (cK.iPosY > 1) {
+
+		// ******** 左チェック
+		if (cK.iPosX < 12) {
+			for (i = cK.iPosY - 1, j = cK.iPosX + 1; i >= 1 && j <= 12; i--, j++) {
+				iNo   = iKomaNo  [i][j];
+				iType = iKomaType[i][j];
+
+				if (iType == KM_NULL) {						// 空きか
+					cL.AddData(iNo, iType, j, i);			// リストに追加
+				} else {
+					if (TM(cKoma.iType, iType)) {			// 敵駒なら
+						cL.AddData(iNo, iType, j, i);		// リストに追加
+					}
+					break;			// 空きじゃない場合なら終了
+				}
+			}
+		}
+
+		// ******** 右チェック
+		if (cK.iPosX > 1) {
+			for (i = cK.iPosY - 1, j = cK.iPosX - 1; i >= 1 && j >= 1; i--, j--) {
+				iNo   = iKomaNo  [i][j];
+				iType = iKomaType[i][j];
+
+				if (iType == KM_NULL) {						// 空きか
+					cL.AddData(iNo, iType, j, i);			// リストに追加
+				} else {
+					if (TM(cKoma.iType, iType)) {			// 敵駒なら
+						cL.AddData(iNo, iType, j, i);		// リストに追加
+					}
+					break;			// 空きじゃない場合なら終了
+				}
+			}
+		}
+	}
+}
+
+void	CTaikyoku::CheckNKB4(RFCKI cK, RFCKOMALIST cL)	// 取ってくる駒
+{
+	int		iNo,iType;
+	int		i,j;
+
+	if (cK.iPosY > 1) {
+
+		// ******** 左チェック
+		if (cK.iPosX < 12) {
+			for (i = cK.iPosY - 1, j = cK.iPosX + 1; i >= 1 && j <= 12; i--, j++) {
+				iNo   = iKomaNo  [i][j];
+				iType = iKomaType[i][j];
+
+				if (iType == KM_NULL) {						// 空きか
+					cL.AddData(iNo, iType, j, i);			// リストに追加
+				} else {
+					if (TM(cKoma.iType, iType)) {			// 敵駒なら
+						cL.AddData(iNo, iType, j, i);		// リストに追加
+					}
+					break;			// 空きじゃない場合なら終了
+				}
+			}
+		}
+
+		// ******** 右チェック
+		if (cK.iPosX > 1) {
+			for (i = cK.iPosY - 1, j = cK.iPosX - 1; i >= 1 && j >= 1; i--, j--) {
+				iNo   = iKomaNo  [i][j];
+				iType = iKomaType[i][j];
+
+				if (iType == KM_NULL) {						// 空きか
+					cL.AddData(iNo, iType, j, i);			// リストに追加
+				} else {
+					if (TM(cKoma.iType, iType)) {			// 敵駒なら
+						cL.AddData(iNo, iType, j, i);		// リストに追加
+					}
+					break;			// 空きじゃない場合なら終了
+				}
+			}
+		}
+	}
+}
+
+
+///////////////////////////////////// チェック：獅子
+void	CTaikyoku::CheckSISI(RFCKI cK, RFCKOMALIST cL)
+{
+	int		iNo,iType;
+	int		i,j;
+
+	for (i = cK.iPosY - 2; i <= cK.iPosY + 2 && i <= 12; i++) {
+		if (i >= 1) {
+			for (j = cK.iPosX - 2; j <= cK.iPosX + 2 && j <= 12; j++) {
+				if (j >= 1 && !(j == cK.iPosX && i == cK.iPosY)) {
+					iNo   = iKomaNo  [i][j];
+					iType = iKomaType[i][j];
+					if (iType == KM_NULL || TM(cKoma.iType, iType)) cL.AddData(iNo, iType, j, i);	// 空きか敵駒ならリストに追加
+				}
+			}
+		}
+	}
+}
+
+void	CTaikyoku::CheckSISI2(RFCKI cK, RFCKOMALIST cL)	// 取れる駒
+{
+	int		iNo,iType;
+	int		i,j;
+
+	for (i = cK.iPosY - 2; i <= cK.iPosY + 2 && i <= 12; i++) {
+		if (i >= 1) {
+			for (j = cK.iPosX - 2; j <= cK.iPosX + 2 && j <= 12; j++) {
+				if (j >= 1 && !(j == cK.iPosX && i == cK.iPosY)) {
+					iNo   = iKomaNo  [i][j];
+					iType = iKomaType[i][j];
+					if (iType != KM_NULL && TM(cKoma.iType, iType)) cL.AddData(iNo, iType, j, i);	// 敵駒ならリストに追加
+				}
+			}
+		}
+	}
+}
+
+void	CTaikyoku::CheckSISI3(RFCKI cK, RFCKOMALIST cL)	// サポート駒
+{
+	int		iNo,iType;
+	int		i,j;
+
+	for (i = cK.iPosY - 2; i <= cK.iPosY + 2 && i <= 12; i++) {
+		if (i >= 1) {
+			for (j = cK.iPosX - 2; j <= cK.iPosX + 2 && j <= 12; j++) {
+				if (j >= 1 && !(j == cK.iPosX && i == cK.iPosY)) {
+					iNo   = iKomaNo  [i][j];
+					iType = iKomaType[i][j];
+					if (iType == KM_NULL || TM(cKoma.iType, iType)) cL.AddData(iNo, iType, j, i);	// 空きか敵駒ならリストに追加
+				}
+			}
+		}
+	}
+}
+
+void	CTaikyoku::CheckSISI4(RFCKI cK, RFCKOMALIST cL)	// 取ってくる駒
+{
+	int		iNo,iType;
+	int		i,j;
+
+	for (i = cK.iPosY - 2; i <= cK.iPosY + 2 && i <= 12; i++) {
+		if (i >= 1) {
+			for (j = cK.iPosX - 2; j <= cK.iPosX + 2 && j <= 12; j++) {
+				if (j >= 1 && !(j == cK.iPosX && i == cK.iPosY)) {
+					iNo   = iKomaNo  [i][j];
+					iType = iKomaType[i][j];
+					if (iType == KM_NULL || TM(cKoma.iType, iType)) cL.AddData(iNo, iType, j, i);	// 空きか敵駒ならリストに追加
+				}
+			}
+		}
+	}
+}
+

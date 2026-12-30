@@ -1,0 +1,417 @@
+LWSC
+1
+
+FirstFrame 1
+LastFrame 64
+FrameStep 1
+PreviewFirstFrame 1
+PreviewLastFrame 32
+PreviewFrameStep 1
+FramesPerSecond 30.000000
+
+LoadObject ..\object\hohei_atama.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  5
+  0 0.21 0 15.8 32.3 10.6 1 1 1
+  0 0 0 0 0
+  0 0.21 0 8.400002 31.5 4.575004 1 1 1
+  8 0 0 0 0
+  0 0.21 0 -6.700001 32.3 10.6 1 1 1
+  16 0 0 0 0
+  0 0.21 0 36.2 32.3 10.6 1 1 1
+  24 0 0 0 0
+  0 0.21 0 15.8 32.3 10.6 1 1 1
+  32 0 0 0 0
+EndBehavior 2
+LockedChannels 48
+PivotPoint 0 0.21 0
+ParentObject 2
+ShadowOptions 7
+
+LoadObject ..\object\hohei_dotai.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  8
+  0 0.162 -0.011 -11.7 -48.7 0.9000025 1 1 1
+  0 0 0 0 0
+  0 0.159 -0.01 -1.000003 -48.7 2.500002 1 1 1
+  8 0 0 0 0
+  0 0.1572344 -0.008848958 15.84583 -48.325 1.841669 1 1 1
+  12 0 0 0 0
+  0 0.159 -0.011 26.4 -48.7 0.9000025 1 1 1
+  16 0 0 0 0
+  0 0.1621875 -0.0140625 -10.175 -53.19999 0.8000026 1 1 1
+  20 0 0 0 0
+  0 0.1592891 -0.01134636 -32.49271 -51.13749 0.8458359 1 1 1
+  22 0 0 0 0
+  0 0.162 -0.014 -45.9 -48.7 0.9000025 1 1 1
+  24 0 0 0 0
+  0 0.162 -0.011 -11.7 -48.7 0.9000025 1 1 1
+  32 0 0 0 0
+EndBehavior 2
+LockedChannels 41
+PivotPoint 0 0.152 0
+ParentObject 5
+ShadowOptions 7
+
+LoadObject ..\object\hohei_kata_l.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  6
+  0.018 0.188 0 0 60.80001 -15.6 1 1 1
+  0 0 0 0 0
+  0.018 0.185 0 0 60.80001 -18.2 1 1 1
+  8 0 0 0 0
+  0.018 0.188 0 0 130.1 -15.6 1 1 1
+  16 0 0 0 0
+  0.018 0.1881875 0 0 56.13124 23.4125 1 1 1
+  20 0 0 0 0
+  0.018 0.188 0 0 -26.49999 16.5 1 1 1
+  24 0 0 0 0
+  0.018 0.188 0 0 60.80001 -15.6 1 1 1
+  32 0 0 0 0
+EndBehavior 2
+LockedChannels 29
+PivotPoint 0.018 0.18 0
+ParentObject 2
+ShadowOptions 7
+
+LoadObject ..\object\hohei_kata_r.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  6
+  -0.018 0.187 0 0 49.69998 9.5 1 1 1
+  0 0 0 0 0
+  -0.018 0.182 0 0 49.69998 11.2 1 1 1
+  8 0 0 0 0
+  -0.018 0.187 0 0 -23.80002 11.6 1 1 1
+  16 0 0 0 0
+  -0.018 0.1873125 0 0 62.95622 -53.625 1 1 1
+  20 0 0 0 0
+  -0.018 0.187 0 0 176.8999 9.5 1 1 1
+  24 0 0 0 0
+  -0.018 0.187 0 0 49.69998 9.5 1 1 1
+  32 0 0 0 0
+EndBehavior 2
+LockedChannels 46
+PivotPoint -0.018 0.18 0
+ParentObject 2
+ShadowOptions 7
+
+LoadObject ..\object\hohei_kosi.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  9
+  0 0.146 0 0 0 0 1 1 1
+  0 0 0 0 0
+  0 0.139 0.003 0 0 0 1 1 1
+  8 0 0 0 0
+  0 0.134 -0.006 0 0 0 1 1 1
+  16 0 0 0 0
+  0 0.1347861 -0.01204688 0 -2.803125 0 1 1 1
+  17 0 0 0 0
+  0 0.1235625 -0.0375 0 -13.8 0 1 1 1
+  20 0 0 0 0
+  0 0.1216064 -0.04618913 0 -7.1291 0 1 1 1
+  22 0 0 0 0
+  0 0.1260731 -0.04724539 0 -2.728041 0 1 1 1
+  23 0 0 0 0
+  0 0.128 -0.045 0 0 0 1 1 1
+  24 0 0 0 0
+  0 0.146 0 0 0 0 1 1 1
+  32 0 0 0 0
+EndBehavior 2
+LockedChannels 45
+PivotPoint 0 0.151 0
+ShadowOptions 7
+
+LoadObject ..\object\hohei_kutu_l.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  11
+  0.018 0.02 0 0 6.7 10 1 1 1
+  0 0 0 0 0
+  0.018 0.02 0 0 14.9 10 1 1 1
+  8 0 0 0 0
+  0.018 0.02 0 0 11.5 10 1 1 1
+  16 0 0 0 0
+  0.018 0.02 0 0 10.01719 10 1 1 1
+  17 0 0 0 0
+  0.018 0.02 0 0 19.00417 10 1 1 1
+  18 0 0 0 0
+  0.018 0.02 0 0 1.985408 10 1 1 1
+  19 0 0 0 0
+  0.018 0.02 0 0 15.3 10 1 1 1
+  20 0 0 0 0
+  0.018 0.02 0 0 25.0871 10 1 1 1
+  21 0 0 0 0
+  0.018 0.02 0 0 25.22487 -3.199999 1 1 1
+  22 0 0 0 0
+  0.018 0.02 0 0 3.7 10 1 1 1
+  24 0 0 0 0
+  0.018 0.02 0 0 6.7 10 1 1 1
+  32 0 0 0 0
+EndBehavior 2
+LockedChannels 40
+PivotPoint 0.018 0.02 0
+ParentObject 10
+ShadowOptions 7
+
+LoadObject ..\object\hohei_kutu_r.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  12
+  -0.018 0.02 0 0 19.2 -10 1 1 1
+  0 0 0 0 0
+  -0.018 0.02 0 6.25 23.925 -10 1 1 1
+  4 0 0 0 0
+  -0.018 0.02 0 10 28.4 -10 1 1 1
+  8 0 0 0 0
+  -0.018 0.02 0 0 23.4 -10 1 1 1
+  16 0 0 0 0
+  -0.018 0.02 0 -0.4394531 -17.72598 -10 1 1 1
+  21 0 0 0 0
+  -0.018 0.02 0 -0.3343987 -30.95512 -10 1 1 1
+  22 0 0 0 0
+  -0.018 0.02 0 -0.1389382 -32.27427 -10 1 1 1
+  23 0 0 0 0
+  -0.018 0.02 0 0 -35.1 -10 1 1 1
+  24 0 0 0 0
+  -0.018 0.02 0 0.0118194 -38.72612 -10 1 1 1
+  25 0 0 0 0
+  -0.018 0.02 0 0.004066147 19.16813 -10 1 1 1
+  30 0 0 0 0
+  -0.018 0.02 0 0.002119221 22.06316 -10 1 1 1
+  31 0 0 0 0
+  -0.018 0.02 0 0 19.2 -10 1 1 1
+  32 0 0 0 0
+EndBehavior 2
+LockedChannels 40
+PivotPoint -0.018 0.02 0
+ParentObject 11
+ShadowOptions 7
+
+LoadObject ..\object\hohei_momo_l.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  7
+  0.013 0.117 0 0 17.2 20.2 1 1 1
+  0 0 0 0 0
+  0.013 0.117 0 0 27.9 20.2 1 1 1
+  8 0 0 0 0
+  0.013 0.117 0 0 42.7 20.2 1 1 1
+  16 0 0 0 0
+  0.013 0.117 0 0 61.71875 20.2 1 1 1
+  20 0 0 0 0
+  0.013 0.117 0 0 52.30001 20.2 1 1 1
+  24 0 0 0 0
+  0.013 0.117 0 0 54.43129 20.2 1 1 1
+  25 0 0 0 0
+  0.013 0.117 0 0 17.2 20.2 1 1 1
+  32 0 0 0 0
+EndBehavior 2
+LockedChannels 45
+PivotPoint 0.013 0.117 0
+ParentObject 5
+ShadowOptions 7
+
+LoadObject ..\object\hohei_momo_r.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  7
+  -0.013 0.12 0 0 -9.500001 -20.2 1 1 1
+  0 0 0 0 0
+  -0.013 0.12 0 0 -10.3 -20.2 1 1 1
+  8 0 0 0 0
+  -0.013 0.12 0 0 -26.8 -20.2 1 1 1
+  16 0 0 0 0
+  -0.013 0.12 0 0 -18.23125 -20.2 1 1 1
+  20 0 0 0 0
+  -0.013 0.12 0 0 -19.6 -20.2 1 1 1
+  24 0 0 0 0
+  -0.013 0.12 0 0 -8.442775 -20.2 1 1 1
+  30 0 0 0 0
+  -0.013 0.12 0 0 -9.500001 -20.2 1 1 1
+  32 0 0 0 0
+EndBehavior 2
+LockedChannels 45
+PivotPoint -0.013 0.117 0
+ParentObject 5
+ShadowOptions 7
+
+LoadObject ..\object\hohei_sune_l.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  11
+  0.015 0.067 0 0 -29.5 -30.2 1 1 1
+  0 0 0 0 0
+  0.015 0.069 0 0 -46.20001 -30.2 1 1 1
+  8 0 0 0 0
+  0.015 0.067 0 0 -55 -30.2 1 1 1
+  16 0 0 0 0
+  0.015 0.06810368 0 13.27235 -18.79041 -30.2 1 1 1
+  18 0 0 0 0
+  0.015 0.0689603 0 21.87308 -42.08587 -30.2 1 1 1
+  19 0 0 0 0
+  0.015 0.069875 0 28.5 -55.45 -30.2 1 1 1
+  20 0 0 0 0
+  0.015 0.07144334 0 25.98184 -77.49011 -30.2 1 1 1
+  22 0 0 0 0
+  0.015 0.07042754 0 22.52635 -63.68598 -30.2 1 1 1
+  23 0 0 0 0
+  0.015 0.07 0 21 -55.89999 -30.2 1 1 1
+  24 0 0 0 0
+  0.015 0.07281657 0 26.38165 -63.16139 -30.2 1 1 1
+  25 0 0 0 0
+  0.015 0.067 0 0 -29.5 -30.2 1 1 1
+  32 0 0 0 0
+EndBehavior 2
+LockedChannels 45
+PivotPoint 0.015 0.067 0
+ParentObject 8
+ShadowOptions 7
+
+LoadObject ..\object\hohei_sune_r.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  6
+  -0.015 0.067 0 0 -23.4 30.2 1 1 1
+  0 0 0 0 0
+  -0.015 0.06900001 0 0 -36.4 30.2 1 1 1
+  8 0 0 0 0
+  -0.015 0.067 0 0 -43.7 30.2 1 1 1
+  16 0 0 0 0
+  -0.015 0.067 0 0 -50.7 21.5 1 1 1
+  24 0 0 0 0
+  -0.015 0.067 0 0 -49.29375 24.7625 1 1 1
+  28 0 0 0 0
+  -0.015 0.067 0 0 -23.4 30.2 1 1 1
+  32 0 0 0 0
+EndBehavior 2
+LockedChannels 45
+PivotPoint -0.015 0.067 0
+ParentObject 9
+ShadowOptions 7
+
+LoadObject ..\object\hohei_ude_l.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  5
+  0.035 0.143 0 0 0 3.699993 1 1 1
+  0 0 0 0 0
+  0.035 0.143 0 0 24.2 7.900002 1 1 1
+  8 0 0 0 0
+  0.035 0.143 0 59.4 51.9 3.699993 1 1 1
+  16 0 0 0 0
+  0.035 0.143 0 0 32.7 3.699993 1 1 1
+  24 0 0 0 0
+  0.035 0.143 0 0 0 3.699993 1 1 1
+  32 0 0 0 0
+EndBehavior 2
+LockedChannels 40
+PivotPoint 0.035 0.143 0
+ParentObject 3
+ShadowOptions 7
+
+LoadObject ..\object\hohei_ude_r.lwo
+ShowObject 8 7
+ObjectMotion (unnamed)
+  9
+  5
+  -0.035 0.143 0 0 18.2 8.599998 1 1 1
+  0 0 0 0 0
+  -0.035 0.143 0 0 18.2 -2.2 1 1 1
+  8 0 0 0 0
+  -0.035 0.143 0 0 36.8 -19.9 1 1 1
+  16 0 0 0 0
+  -0.035 0.143 0 -72.9 18.2 8.599998 1 1 1
+  24 0 0 0 0
+  -0.035 0.143 0 0 18.2 8.599998 1 1 1
+  32 0 0 0 0
+EndBehavior 2
+LockedChannels 48
+PivotPoint -0.035 0.143 0
+ParentObject 4
+ShadowOptions 7
+
+AmbientColor 255 255 255
+AmbIntensity 0.250000
+
+AddLight
+LightName Light
+ShowLight 1 7
+LightMotion (unnamed)
+  9
+  1
+  -2 2 -2 45 35 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1
+LightColor 255 255 255
+LgtIntensity 1.000000
+LightType 0
+ShadowType 1
+
+ShowCamera 1 7
+CameraMotion (unnamed)
+  9
+  1
+  0.009786523 0.1342814 -0.4785903 0 0 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1
+ZoomFactor 3.200000
+Resolution 0
+PixelAspectRatio 2
+SegmentMemory 2200000
+Antialiasing 0
+AdaptiveSampling 1
+AdaptiveThreshold 16
+FilmSize 2
+FieldRendering 0
+MotionBlur 0
+DepthOfField 0
+
+SolidBackdrop 1
+BackdropColor 0 0 0
+ZenithColor 0 40 80
+SkyColor 120 180 240
+GroundColor 50 40 30
+NadirColor 100 80 60
+FogType 0
+DitherIntensity 1
+AnimatedDither 0
+
+RenderMode 2
+RayTraceEffects 1
+ClipRayColors 0
+RayRecursionLimit 16
+DataOverlayLabel  
+SaveAnimationName avi\hohei_kougeki.avi
+AnimationType 6
+EndPlugin
+FullSceneParamEval 0
+
+ViewMode 3
+ViewAimpoint 0.021000 0.106000 0.000000
+ViewDirection 0.300197 -0.314159 0.000000
+ViewZoomFactor 13.500000
+GridNumber 40
+GridSize 0.200000
+ShowMotionPath 1
+ShowBGImage 0
+ShowFogRadius 0
+ShowRedraw 0
+ShowSafeAreas 0
+ShowFieldChart 0
