@@ -1,0 +1,12 @@
+a -L -FL -C -S -G -DE -K -G -S -C -FL -L
+b -RC . -B . -BT -Ph -Kr -BT . -B . -RC
+c -SM -VM -R -DH -DK -Q -Ln -DK -DH -R -VM -SM
+d -P -P -P -P -P -P -P -P -P -P -P -P
+e . . . -GB . . . . -GB . . .
+f . . . . . . . . . . . .
+g . . . . . . . . . . . .
+h . . . +GB . . . . +GB . . .
+i +P +P +P +P +P +P +P +P +P +P +P +P
+j +SM +VM +R +DH +DK +Ln +Q +DK +DH +R +VM +SM
+k +RC . +B . +BT +Kr +Ph +BT . +B . +RC
+l +L +FL +C +S +G +K +DE +G +S +C +FL +L

@@ -1,0 +1,25 @@
+execute_process(COMMAND "${CLI}" --ascii
+    INPUT_FILE "${CMAKE_CURRENT_LIST_DIR}/cli.txt"
+    OUTPUT_VARIABLE output RESULT_VARIABLE status TIMEOUT 10)
+if(NOT status EQUAL 0)
+    message(FATAL_ERROR "CLI failed: ${status}")
+endif()
+# All 144 cells transcribed from CBan::iDefaultKomaNo and iDefaultKomaType.
+file(READ "${CMAKE_CURRENT_LIST_DIR}/initial.txt" initial)
+string(REGEX REPLACE "[ \r\n]+" " " normalized "${output}")
+string(REGEX REPLACE "[ \r\n]+" " " expected_board "${initial}")
+string(FIND "${normalized}" "${expected_board}Ply 0 | Black (+)" pos)
+if(pos LESS 0)
+    message(FATAL_ERROR "Board differs from the original starting position")
+endif()
+foreach(expected IN ITEMS "Moves (1) 4g" "Invalid move." "Ply 1 | White (-)"
+        "Ply 2 | Black (+)" "Ply 3 | White (-)" "Ply 2 | Black (+)"
+        "Ply 0 | Black (+)" "Nothing to undo." "Invalid square." "Invalid square.")
+    string(FIND "${output}" "${expected}" pos)
+    if(pos LESS 0)
+        message(FATAL_ERROR "Missing CLI output: ${expected}")
+    endif()
+    string(LENGTH "${expected}" length)
+    math(EXPR next "${pos} + ${length}")
+    string(SUBSTRING "${output}" ${next} -1 output)
+endforeach()

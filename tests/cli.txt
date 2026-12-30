@@ -1,0 +1,11 @@
+moves 4h
+4h 4f
+4h 4g
+4e 4f
+4g 4f
+undo
+new
+undo
+13a 1a
+1i 1h trailing
+quit
