@@ -72,18 +72,42 @@ std::vector<Game> extra_endings() {
     return games;
 }
 
-// Score the same named tactical objectives at the actual UI time limits.
-void tactics() {
+// Balanced material with open lines, long-range attacks and promotion races.
+std::vector<Game> mixed_positions() {
+    std::vector<Game> games;
+    for (auto attacker : {Lion, Queen, DragonKing, DragonHorse, HornedFalcon, SoaringEagle}) {
+        Board b;
+        auto pair = [&](Kind kind, Square s) {
+            b.place(s, Piece{Black,kind});
+            b.place({board_size+1-s.x,board_size+1-s.y}, Piece{White,kind});
+        };
+        pair(King, {5,11});
+        pair(Gold, {6,10});
+        pair(Elephant, {4,10});
+        pair(attacker, {7,9});
+        pair(Rook, {3,9});
+        pair(Pawn, {3,7});
+        pair(Pawn, {6,8});
+        pair(Kirin, {8,8});
+        games.emplace_back(b);
+    }
+    return games;
+}
+
+// Compare long thinking with the strongest level available in the old AI.
+void tactics(bool long_only) {
     std::cout << "position,level,baseline,current\n";
-    auto test = [](const char* name, const Game& g, auto solves) {
-        for (auto level : {ai::Level::Easy, ai::Level::Normal, ai::Level::Deep}) {
+    auto test = [long_only](const char* name, const Game& g, auto solves) {
+        for (auto level : {ai::Level::Easy, ai::Level::Normal, ai::Level::Deep, ai::Level::Long}) {
+            if ((level == ai::Level::Long) != long_only) continue;
             const auto l = ai::limits(level);
             auto check = [&](std::optional<Move> move) {
                 auto after = g;
                 if (!move || !after.play(*move)) throw std::logic_error("invalid tactical move");
                 return solves(after, *move);
             };
-            const auto old = baseline::search(g, baseline::limits(static_cast<baseline::Level>(level)));
+            const auto previous = long_only ? baseline::Level::Deep : static_cast<baseline::Level>(level);
+            const auto old = baseline::search(g, baseline::limits(previous));
             const auto current = ai::search(g, l);
             std::cout << name << ',' << int(level) << ',' << check(old.move) << ','
                       << check(current.move) << std::endl;
@@ -133,6 +157,53 @@ void tactics() {
     test("avoid-horse-for-go-between", opening, [](const Game&, Move m) {
         return m != parse_move("9j 4e").value();
     });
+    // Either queen would appear to be defended on 6f. A lion can take
+    // the capturing queen without staying on the defended square.
+    Board bait;
+    bait.place({2,6}, Piece{Black, Queen});
+    bait.place({6,11}, Piece{Black, PromotedPhoenix});
+    bait.place({6,6}, Piece{White, Bishop});
+    bait.place({7,5}, Piece{White, Lion});
+    test("lion-igui", Game(bait), [](const Game&, Move m) {
+        return m.to != Square{6,6};
+    });
+
+    Board shadow;
+    shadow.place({1,3}, Piece{Black, Lion});
+    shadow.place({7,7}, Piece{Black, Queen});
+    shadow.place({1,1}, Piece{White, Queen});
+    shadow.place({3,3}, Piece{White, Lion});
+    shadow.place({3,2}, Piece{White, Gold});
+    test("lion-hidden-guard", Game(shadow), [](const Game&, Move m) {
+        return m == parse_move("1c 1a").value();
+    });
+}
+
+// With an unopposed file the last pawn must move immediately.
+void races() {
+    std::cout << "plies,side,old_deep,new_easy,new_deep,new_long,long_depth\n";
+    for (int rank = 8; rank <= 11; ++rank) {
+        for (auto side : {Black, White}) {
+            auto at = [&](int x, int y) {
+                return side == Black ? Square{x,y} : Square{board_size+1-x,board_size+1-y};
+            };
+            Board b;
+            b.place(at(1,12), Piece{side, King});
+            b.place(at(4,rank), Piece{side, Pawn});
+            b.place(at(rank+1,4), Piece{opposite(side), King});
+            Game game(b, side);
+            Move push{at(4,rank), at(4,rank-1)};
+            auto old = baseline::search(game, baseline::limits(baseline::Level::Deep));
+            auto easy = ai::search(game, ai::limits(ai::Level::Easy));
+            auto deep = ai::search(game, ai::limits(ai::Level::Deep));
+            auto longer = ai::search(game, ai::limits(ai::Level::Long));
+            const int plies = 2 * (rank - 4) - 1;
+            std::cout << plies << ',' << (side == Black ? "black" : "white") << ','
+                      << (old.move == push) << ',' << (easy.move == push) << ','
+                      << (deep.move == push) << ',' << (longer.move == push) << ','
+                      << longer.depth << std::endl;
+        }
+    }
 }
 
 struct Stats {
@@ -169,30 +240,41 @@ struct Stats {
 
 int main(int argc, char** argv) {
     const std::string_view mode = argc >= 2 ? argv[1] : "";
-    if (mode == "tactics" && argc == 2) { tactics(); return 0; }
+    if ((mode == "tactics" || mode == "long-tactics") && argc == 2) {
+        tactics(mode == "long-tactics");
+        return 0;
+    }
+    if (mode == "races" && argc == 2) { races(); return 0; }
     const bool opening = mode == "easy" || mode == "short";
+    const bool rapid = mode == "rapid" || mode == "rapid-validation" ||
+                       mode == "rapid-extra" || mode == "rapid-mixed";
     const bool ending = mode == "normal" || mode == "validation" || mode == "deep" ||
                         mode == "deep-validation" || mode == "deep-extra";
-    if (argc > 3 || (!opening && !ending)) {
-        std::cerr << "Usage: ai_arena tactics OR ai_arena "
-                     "easy|short|normal|validation|deep|deep-validation|deep-extra [position]\n";
+    const bool full = mode == "long-mixed";
+    if (argc > 3 || (!opening && !ending && !rapid && !full)) {
+        std::cerr << "Usage: ai_arena tactics|long-tactics|races OR ai_arena "
+                     "easy|short|normal|validation|deep|deep-validation|deep-extra|"
+                     "rapid|rapid-validation|rapid-extra|rapid-mixed|long-mixed [position]\n";
         return 2;
     }
     const auto level = mode == "easy" ? ai::Level::Easy :
-                       mode.starts_with("deep") ? ai::Level::Deep : ai::Level::Normal;
-    const auto limits = mode == "short" ? ai::Limits{2,1,5s} : ai::limits(level);
-    const auto old = mode == "short" ? baseline::Limits{2,1,5s} :
-                     baseline::limits(static_cast<baseline::Level>(level));
+                       mode.starts_with("deep") || rapid || full ? ai::Level::Deep : ai::Level::Normal;
+    auto limits = mode == "short" ? ai::Limits{2,1,5s} : ai::limits(rapid || full ? ai::Level::Long : level);
+    auto old = mode == "short" ? baseline::Limits{2,1,5s} :
+               baseline::limits(static_cast<baseline::Level>(level));
+    if (rapid) limits.time = old.time = 200ms;
     Stats stats;
     std::cout << "position,new_side,result,plies\n";
     int id = 0;
     stats.trace = argc == 3;
-    const auto positions = opening ? openings() : mode == "deep-extra" ? extra_endings() :
+    const auto positions = opening ? openings() : mode.ends_with("mixed") ? mixed_positions() :
+                           mode.ends_with("extra") ? extra_endings() :
                            endings(mode.ends_with("validation"));
     for (const auto& game : positions) {
         ++id;
         if (stats.trace && argv[2] != std::to_string(id)) continue;
-        for (auto side : {Black, White}) stats.game(game, side, limits, old, opening ? 300 : 100, id);
+        const int cap = opening ? 300 : full ? 24 : 100;
+        for (auto side : {Black, White}) stats.game(game, side, limits, old, cap, id);
     }
     if (stats.trace && !stats.win && !stats.loss && !stats.draw && !stats.unfinished) {
         std::cerr << "Invalid position number\n";

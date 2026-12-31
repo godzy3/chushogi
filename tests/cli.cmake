@@ -37,6 +37,7 @@ foreach(expected IN ITEMS "Moves (1) 4g" "Invalid move." "Ply 1 | White (-)"
         "AI plays white (easy)." "AI move " "Ply 2 | Black (+)" "Ply 0 | Black (+)"
         "AI declines the draw." "AI off." "AI plays black (easy)."
         "AI move " "Ply 1 | White (-)" "Nothing to undo." "AI off." "Usage: ai "
+        "AI plays white (long)." "AI off."
         "AI plays black (normal)." "AI accepts the draw." "Draw by agreement." "Ply 7 | White (-)")
     string(FIND "${output}" "${expected}" pos)
     if(pos LESS 0)

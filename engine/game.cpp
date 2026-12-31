@@ -107,6 +107,10 @@ bool attacks(const Board& before, const Board& after, Side side, Move move) {
 }
 } // namespace
 
+bool Game::in_check() const {
+    return checked(board(), turn());
+}
+
 // 総則六。第3周期の最後の手、またはその直前が仕掛けた側の変更期限。
 bool Game::repeats(const Move& move, const Position& next) const {
     const auto n = ply() + 1;
@@ -190,7 +194,7 @@ void Game::adjudicate() {
         return;
     }
     if (!us.royals || !them.royals) return;
-    if (checked(board(), turn()) && !has_defence()) {
+    if (us.royals == 1 && board().controls(opposite(turn()), us.royal_square) && !has_defence()) {
         ending_ = Ending::Checkmate;
         winner_ = opposite(turn());
         return;
@@ -237,7 +241,8 @@ MoveError Game::evaluate(const Move& move, Position& next) const {
         (board().controls(next.turn, move.to) || next.board.controls(next.turn, move.to)))
         return MoveError::ProtectedLion;
     next.counter_lion_ban = takes_lion && !by_lion && has_supported_lion(next.board, turn());
-    if (repeats(move, next)) return MoveError::Repetition;
+    // No drops or demotions: a capture or promotion cannot restore an earlier position.
+    if (!first && !last && !move.promote && repeats(move, next)) return MoveError::Repetition;
     return MoveError::None;
 }
 
@@ -249,10 +254,10 @@ std::vector<Move> Game::moves_from(Square from, Filter filter) const {
     Position next;
     const bool all = filter == Filter::All;
     for (auto move : board().moves_from(from)) {
-        const bool capture = !all && ((move.via && board().at(*move.via)) ||
-                                      (move.to != from && board().at(move.to)));
+        const bool capture = (move.via && board().at(*move.via)) ||
+                             (move.to != from && board().at(move.to));
         if ((all || capture) && evaluate(move, next) == MoveError::None) result.push_back(move);
-        if (all ? promotion_of(piece->kind).has_value() : can_promote(*piece, move, capture)) {
+        if (can_promote(*piece, move, capture)) {
             move.promote = true;
             if (evaluate(move, next) == MoveError::None) result.push_back(move);
         }

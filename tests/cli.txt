@@ -37,6 +37,8 @@ undo
 ai off
 ai white invalid
 new
+ai white long
+ai off
 6j 6h
 7c 6e
 8i 8h

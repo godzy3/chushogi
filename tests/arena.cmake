@@ -2,8 +2,10 @@
 # are shared. No Git operations in normal builds, no checkout in this build.
 find_package(Git REQUIRED)
 set(CHUSHOGI_ARENA_BASE "7.1" CACHE STRING "Local AI comparison version")
-set_property(CACHE CHUSHOGI_ARENA_BASE PROPERTY STRINGS "7.1" "7")
-if(CHUSHOGI_ARENA_BASE STREQUAL "7.1")
+set_property(CACHE CHUSHOGI_ARENA_BASE PROPERTY STRINGS "7.2" "7.1" "7")
+if(CHUSHOGI_ARENA_BASE STREQUAL "7.2")
+    set(reference ce0cd33e5116768732f890e0c2369e0c052c67e1)
+elseif(CHUSHOGI_ARENA_BASE STREQUAL "7.1")
     set(reference 76f9db56a0b0cccafc7082b944fbbee3949b55fc)
 elseif(CHUSHOGI_ARENA_BASE STREQUAL "7")
     set(reference 172570a001526ff5e48ee7e4cae9afb969ed232b)
