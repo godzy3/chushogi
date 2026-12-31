@@ -1,7 +1,7 @@
 //-------------------------------------------------------------------------------
 //                     project ACHOO for DirectX & D3Z
 //-------------------------------------------------------------------------------
-//	sh_main.h:ƒƒCƒ“ƒvƒƒOƒ‰ƒ€ƒwƒbƒ_					Godzy	99/12/16 - 
+//	sh_main.h:ãƒ¡ã‚¤ãƒ³ãƒ—ãƒ­ã‚°ãƒ©ãƒ ãƒ˜ãƒƒãƒ€					Godzy	99/12/16 - 
 //
 
 #ifndef	__SH_MAIN__
@@ -13,11 +13,11 @@ extern	BOOL	InitD3D();
 extern	BOOL	RenderD3D();
 extern	void	Finish();
 
-extern	BOOL	GameInit();		// ‰Šú‰»
+extern	BOOL	GameInit();		// åˆæœŸåŒ–
 
-extern	BOOL	TestInit();		// ‰Šú‰»iƒeƒXƒg—pj
+extern	BOOL	TestInit();		// åˆæœŸåŒ–ï¼ˆãƒ†ã‚¹ãƒˆç”¨ï¼‰
 extern	BOOL	TestScene();
 
-extern	void	OutputDebugString2(char *lpszMsg, ...);		// ƒfƒoƒbƒOo—ÍiŠg’£”Åj
+extern	void	OutputDebugString2(char *lpszMsg, ...);		// ãƒ‡ãƒãƒƒã‚°å‡ºåŠ›ï¼ˆæ‹¡å¼µç‰ˆï¼‰
 
 #endif

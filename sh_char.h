@@ -1,7 +1,7 @@
 //-------------------------------------------------------------------------------
 //                     project ACHOO for DirectX & D3Z
 //-------------------------------------------------------------------------------
-//	sh_char.h:ƒLƒƒƒ‰ƒ‚[ƒhƒƒCƒ“ˆ—ƒwƒbƒ_			Godzy	00/2/2 - 
+//	sh_char.h:ã‚­ãƒ£ãƒ©ãƒ¢ãƒ¼ãƒ‰ãƒ¡ã‚¤ãƒ³å‡¦ç†ãƒ˜ãƒƒãƒ€			Godzy	00/2/2 - 
 //
 
 #ifndef	__SH_CHAR__
@@ -11,74 +11,74 @@
 #include	"sh_tai.h"
 
 ////////////////////////////////////////////////////////////////////////////////
-/////////////////////////////////////////////////////////////////////////// ’è”
+/////////////////////////////////////////////////////////////////////////// å®šæ•°
 
-///////////////////////////////////////////////////////////////// ‹îƒLƒƒƒ‰‚xˆÊ’u
+///////////////////////////////////////////////////////////////// é§’ã‚­ãƒ£ãƒ©ï¼¹ä½ç½®
 #define		CHARA_YPOS	0.50F
 
-///////////////////////////////////////////////////// ƒƒbƒVƒ…ƒRƒ“ƒeƒi—pƒVƒ“ƒ{ƒ‹
+///////////////////////////////////////////////////// ãƒ¡ãƒƒã‚·ãƒ¥ã‚³ãƒ³ãƒ†ãƒŠç”¨ã‚·ãƒ³ãƒœãƒ«
 enum {
-	KMC_MAP = 0,	// "map\map.x" // ƒ}ƒbƒv
-	KMC_HUH,		// "huh\huh.x" // •à•º
-	KMC_CHU,		// "chu\chu.x" // ’‡l
-	KMC_DOU,		// "dou\dou.x" // “º«
-	KMC_GIN,		// "gin\gin.x" // ‹â«
-	KMC_KIN,		// "kin\kin.x" // ‹à«
-	KMC_HYO,		// "hyo\hyo.x" // –Ò•^
-	KMC_MOU,		// "mou\mou.x" // –ÓŒÕ
-	KMC_KIL,		// "kil\kil.x" // êi—Ù
-	KMC_HOU,		// "hou\hou.x" // –P™€
-	KMC_KYO,		// "kyo\kyo.x" // ŽÔ
-	KMC_HEN,		// "hen\hen.x" // ”½ŽÔ
-	KMC_SHU,		// "shu\shu.x" // ’Gs
-	KMC_OUG,		// "oug\oug.x" // ‰¡s
-	KMC_KAK,		// "kak\kak.x" // Šps
-	KMC_HIS,		// "his\his.x" // ”òŽÔ
-	KMC_UMA,		// "uma\uma.x" // —´”n
-	KMC_RYU,		// "ryu\ryu.x" // —´‰¤
-	KMC_HON,		// "hon\hon.x" // –z‰¤
-	KMC_LIO,		// "lio\lio.x" // Ž‚Žq
-	KMC_ZOU,		// "zou\zou.x" // ŒÛ
-	KMC_SHO,		// "sho\sho.x" // ‰¤«
+	KMC_MAP = 0,	// "map\map.x" // ãƒžãƒƒãƒ—
+	KMC_HUH,		// "huh\huh.x" // æ­©å…µ
+	KMC_CHU,		// "chu\chu.x" // ä»²äºº
+	KMC_DOU,		// "dou\dou.x" // éŠ…å°†
+	KMC_GIN,		// "gin\gin.x" // éŠ€å°†
+	KMC_KIN,		// "kin\kin.x" // é‡‘å°†
+	KMC_HYO,		// "hyo\hyo.x" // çŒ›è±¹
+	KMC_MOU,		// "mou\mou.x" // ç›²è™Ž
+	KMC_KIL,		// "kil\kil.x" // éº’éºŸ
+	KMC_HOU,		// "hou\hou.x" // é³³å‡°
+	KMC_KYO,		// "kyo\kyo.x" // é¦™è»Š
+	KMC_HEN,		// "hen\hen.x" // åè»Š
+	KMC_SHU,		// "shu\shu.x" // ç«ªè¡Œ
+	KMC_OUG,		// "oug\oug.x" // æ¨ªè¡Œ
+	KMC_KAK,		// "kak\kak.x" // è§’è¡Œ
+	KMC_HIS,		// "his\his.x" // é£›è»Š
+	KMC_UMA,		// "uma\uma.x" // é¾é¦¬
+	KMC_RYU,		// "ryu\ryu.x" // é¾çŽ‹
+	KMC_HON,		// "hon\hon.x" // å¥”çŽ‹
+	KMC_LIO,		// "lio\lio.x" // ç…å­
+	KMC_ZOU,		// "zou\zou.x" // é…”è±¡
+	KMC_SHO,		// "sho\sho.x" // çŽ‹å°†
 
-	KMC_HAK,		// "hak\hak.x" // ”’‹î
-	KMC_KEI,		// "kei\kei.x" // Œ~éÇ
-	KMC_SIK,		// "sik\sik.x" // ”òŽ­
-	KMC_USI,		// "usi\usi.x" // ”ò‹
-	KMC_INO,		// "ino\ino.x" // –z’–
-	KMC_WAS,		// "was\was.x" // ”ò˜h
-	KMC_TAK,		// "tak\tak.x" // Šp‘é
-	KMC_TAI,		// "tai\tai.x" // ‘¾Žq
+	KMC_HAK,		// "hak\hak.x" // ç™½é§’
+	KMC_KEI,		// "kei\kei.x" // é¯¨é¯¢
+	KMC_SIK,		// "sik\sik.x" // é£›é¹¿
+	KMC_USI,		// "usi\usi.x" // é£›ç‰›
+	KMC_INO,		// "ino\ino.x" // å¥”çŒª
+	KMC_WAS,		// "was\was.x" // é£›é·²
+	KMC_TAK,		// "tak\tak.x" // è§’é·¹
+	KMC_TAI,		// "tai\tai.x" // å¤ªå­
 	KMC_MAX = KMC_SHO
 };
 
 ////////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////////// \‘¢‘Ì
+///////////////////////////////////////////////////////////////////////// æ§‹é€ ä½“
 
-///////////////////////////////////////////////////// ‹î•\Ž¦\‘¢‘Ìiƒm[ƒ}ƒ‹ƒ‚[ƒhj
-// KBASE‚Ì\‘¢‘Ì”z—ñ‚Æˆê‘Îˆê‚Å‘Î‰ž‚·‚éB
-// ƒm[ƒ}ƒ‹ƒ‚[ƒh—p‚Í KDNORM¨"sh_norm.h"
+///////////////////////////////////////////////////// é§’è¡¨ç¤ºæ§‹é€ ä½“ï¼ˆãƒŽãƒ¼ãƒžãƒ«ãƒ¢ãƒ¼ãƒ‰ï¼‰
+// KBASEã®æ§‹é€ ä½“é…åˆ—ã¨ä¸€å¯¾ä¸€ã§å¯¾å¿œã™ã‚‹ã€‚
+// ãƒŽãƒ¼ãƒžãƒ«ãƒ¢ãƒ¼ãƒ‰ç”¨ã¯ KDNORMâ†’"sh_norm.h"
 
-typedef	BOOL (*LPFKDCHAR)(LPKBASE);		// ‹îƒLƒƒƒ‰•Ê•\Ž¦ˆ—ŠÖ”Œ^
+typedef	BOOL (*LPFKDCHAR)(LPKBASE);		// é§’ã‚­ãƒ£ãƒ©åˆ¥è¡¨ç¤ºå‡¦ç†é–¢æ•°åž‹
 
 typedef	struct tagKDCHAR*	LPKDCHAR;
 typedef	struct tagKDCHAR
 {
-	int						iFlag;				// ƒtƒ‰ƒO
-	int						iJob;				// “®ì”Ô†
-	int						iDataNo;			// ƒf[ƒ^”Ô†
-	LPDIRECT3DRMFRAME3		frParent;			// eƒtƒŒ[ƒ€
-	LPDIRECT3DRMFRAME3		frBase;				// Šî‘bƒtƒŒ[ƒ€
-	LPDIRECT3DRMFRAME3		frBody;				// ƒ‚ƒfƒ‹ƒtƒŒ[ƒ€
-	LPCASCONTAINER			lpAnim;				// ƒAƒjƒ[ƒVƒ‡ƒ“ƒf[ƒ^ƒRƒ“ƒeƒi
-	LPFKDCHAR				lpProg;				// ‹îŽí—Þ•Êˆ—ƒvƒƒOƒ‰ƒ€ƒAƒhƒŒƒX
+	int						iFlag;				// ãƒ•ãƒ©ã‚°
+	int						iJob;				// å‹•ä½œç•ªå·
+	int						iDataNo;			// ãƒ‡ãƒ¼ã‚¿ç•ªå·
+	LPDIRECT3DRMFRAME3		frParent;			// è¦ªãƒ•ãƒ¬ãƒ¼ãƒ 
+	LPDIRECT3DRMFRAME3		frBase;				// åŸºç¤Žãƒ•ãƒ¬ãƒ¼ãƒ 
+	LPDIRECT3DRMFRAME3		frBody;				// ãƒ¢ãƒ‡ãƒ«ãƒ•ãƒ¬ãƒ¼ãƒ 
+	LPCASCONTAINER			lpAnim;				// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ãƒ‡ãƒ¼ã‚¿ã‚³ãƒ³ãƒ†ãƒŠ
+	LPFKDCHAR				lpProg;				// é§’ç¨®é¡žåˆ¥å‡¦ç†ãƒ—ãƒ­ã‚°ãƒ©ãƒ ã‚¢ãƒ‰ãƒ¬ã‚¹
 } KDCHAR;
 
 
 extern	BOOL	PlayInit_CHARA();
 extern	void	PlayMain_CHARA();
-extern	BOOL	PlayEnd_CHARA();		// ƒm[ƒ}ƒ‹ƒ‚[ƒhI—¹ˆ—
+extern	BOOL	PlayEnd_CHARA();		// ãƒŽãƒ¼ãƒžãƒ«ãƒ¢ãƒ¼ãƒ‰çµ‚äº†å‡¦ç†
 
-extern LRESULT CALLBACK WndProcSub_CHARA(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam);		// ƒm[ƒ}ƒ‹ƒ‚[ƒh—pWndProcƒTƒu
+extern LRESULT CALLBACK WndProcSub_CHARA(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam);		// ãƒŽãƒ¼ãƒžãƒ«ãƒ¢ãƒ¼ãƒ‰ç”¨WndProcã‚µãƒ–
 
 #endif

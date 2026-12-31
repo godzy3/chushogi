@@ -1,7 +1,7 @@
 //-------------------------------------------------------------------------------
 //                     project ACHOO for DirectX & D3Z
 //-------------------------------------------------------------------------------
-//	sh_panel.cpp:‘€ìƒpƒlƒ‹ƒVƒXƒeƒ€					Godzy	99/12/16 - 
+//	sh_panel.cpp:æ“ä½œãƒ‘ãƒãƒ«ã‚·ã‚¹ãƒ†ãƒ 					Godzy	99/12/16 - 
 //
 
 
@@ -24,8 +24,8 @@
 
 
 ////////////////////////////////////////////////////////////////////////////////
-/////////////////////////////////////////////////////////////////////// “à•”•Ï”
-//***** ƒpƒlƒ‹‰æ‘œ
+/////////////////////////////////////////////////////////////////////// å†…éƒ¨å¤‰æ•°
+//***** ãƒ‘ãƒãƒ«ç”»åƒ
 static	LPVOID			lpPanelBmp;
 static	LPVOID			lpPanelBits;
 static	LPBITMAPINFO	lpPanelBmi;
@@ -33,7 +33,7 @@ static	LPSTR	lpsPanelBmpName[2] = {
 	"W_IMAGE.BMP","S_IMAGE.BMP"
 };
 
-//***** ƒ^ƒCƒ}[ƒo[
+//***** ã‚¿ã‚¤ãƒžãƒ¼ãƒãƒ¼
 static	LPVOID			lpTimerBmp;
 static	LPVOID			lpTimerBits;
 static	LPBITMAPINFO	lpTimerBmi;
@@ -41,19 +41,19 @@ static	LPSTR	lpsTimerBmpName[2] = {
 	"W_TIMER.BMP","S_TIMER.BMP"
 };
 
-//***** Šeƒ{ƒ^ƒ“
+//***** å„ãƒœã‚¿ãƒ³
 static	LPVOID			lpButtonBmp[6][2];
 static	LPVOID			lpButtonBits[6][2];
 static	LPBITMAPINFO	lpButtonBmi[6][2];
 static	LPSTR	lpsButtonBmpName[2][6][2] = {
-	// ƒm[ƒ}ƒ‹ƒ‚[ƒh—pi–Ø–Új
+	// ãƒŽãƒ¼ãƒžãƒ«ãƒ¢ãƒ¼ãƒ‰ç”¨ï¼ˆæœ¨ç›®ï¼‰
 	"W0_SAVE.BMP" ,"W1_SAVE.BMP",
 	"W0_LOAD.BMP" ,"W1_LOAD.BMP",
 	"W0_MATTA.BMP","W1_MATTA.BMP",
 	"W0_HELP.BMP" ,"W1_HELP.BMP",
 	"W0_G_UP.BMP" ,"W1_G_UP.BMP",
 	"W0_EXIT.BMP" ,"W1_EXIT.BMP",
-	// ƒLƒƒƒ‰ƒ‚[ƒh—piÎÞj
+	// ã‚­ãƒ£ãƒ©ãƒ¢ãƒ¼ãƒ‰ç”¨ï¼ˆçŸ³æï¼‰
 	"S0_SAVE.BMP" ,"S1_SAVE.BMP",
 	"S0_LOAD.BMP" ,"S1_LOAD.BMP",
 	"S0_MATTA.BMP","S1_MATTA.BMP",
@@ -62,35 +62,35 @@ static	LPSTR	lpsButtonBmpName[2][6][2] = {
 	"S0_EXIT.BMP" ,"S1_EXIT.BMP"
 };
 
-//***** ƒNƒŠƒbƒNƒ`ƒFƒbƒN•ƒ{ƒ^ƒ“•`‰æ—p ˆÊ’uƒf[ƒ^
+//***** ã‚¯ãƒªãƒƒã‚¯ãƒã‚§ãƒƒã‚¯ï¼†ãƒœã‚¿ãƒ³æç”»ç”¨ ä½ç½®ãƒ‡ãƒ¼ã‚¿
 static	int	iButtonDIBitsPos[6][4] = {
 	0*128, 0*48   , 0*128+127, 0*48+47   ,		1*128, 0*48   , 1*128+127, 0*48+47   ,
 	0*128, 1*48   , 0*128+127, 1*48+47   ,		1*128, 1*48   , 1*128+127, 1*48+47   ,
 	0*128, 2*48+32, 0*128+127, 2*48+47+32,		1*128, 2*48+32, 1*128+127, 2*48+47+32
 };
 
-//***** ƒ{ƒ^ƒ“•`‰æ—p ó‘Ôƒf[ƒ^
+//***** ãƒœã‚¿ãƒ³æç”»ç”¨ çŠ¶æ…‹ãƒ‡ãƒ¼ã‚¿
 static	int		iDownBNo = -1;
 
 
 ////////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////// “à•”ŠÖ”ƒvƒƒg
+///////////////////////////////////////////////////////////////// å†…éƒ¨é–¢æ•°ãƒ—ãƒ­ãƒˆ
 
-//////////////////////////// ƒpƒlƒ‹ŠÖŒW
+//////////////////////////// ãƒ‘ãƒãƒ«é–¢ä¿‚
 LRESULT CALLBACK PanelWndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam);
 BOOL	DrawButton(HDC hDC, int iBNo, int iMode);
 BOOL	DrawTimer(HDC hDC, int iTime, int iBan);
 
-//void	PanelFontSetup(HDC hDC); ŠO•”ŠÖ”
+//void	PanelFontSetup(HDC hDC); å¤–éƒ¨é–¢æ•°
 
-//////////////////////////// ƒƒbƒZ[ƒWƒpƒlƒ‹ŠÖŒW
+//////////////////////////// ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒ‘ãƒãƒ«é–¢ä¿‚
 
 
 
 ////////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////// ƒRƒ}ƒ“ƒhƒpƒlƒ‹ˆ—
+///////////////////////////////////////////////////////////// ã‚³ãƒžãƒ³ãƒ‰ãƒ‘ãƒãƒ«å‡¦ç†
 
-//////////////////////////// ‰Šú‰»
+//////////////////////////// åˆæœŸåŒ–
 BOOL	CreatePanel()
 {
 	static char szAppName[] = "Advanced CHUSHOGI Control Panel";
@@ -98,7 +98,7 @@ BOOL	CreatePanel()
 	WNDCLASSEX	wndclass;
 	RECT		rcRect;
 
-	//************************************ ƒEƒBƒ“ƒhƒE‰Šú‰»
+	//************************************ ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦åˆæœŸåŒ–
 	wndclass.cbSize 	   = sizeof(wndclass);
 	wndclass.style		   = CS_NOCLOSE | CS_OWNDC;
 	wndclass.lpfnWndProc   = PanelWndProc;
@@ -113,50 +113,50 @@ BOOL	CreatePanel()
 	wndclass.lpszClassName = szAppName;
 	RegisterClassEx(&wndclass);
 
-	GetWindowRect(gVal.hWin, &rcRect);	// ƒƒCƒ“ƒEƒBƒ“ƒhƒE‚ÌˆÊ’uŽæ“¾
+	GetWindowRect(gVal.hWin, &rcRect);	// ãƒ¡ã‚¤ãƒ³ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®ä½ç½®å–å¾—
 
 	hWnd = CreateWindow(szAppName, 		// window class name
 				"Control Panel",		// window caption
  				WS_OVERLAPPED,			// window style
 				rcRect.left + MAINWIN_W-256,	// initial x position
 				rcRect.top,				// initial y position
-				256,					// initial x size (©ƒNƒ‰ƒCƒAƒ“ƒg—Ìˆæ‚ÌƒTƒCƒY:Œã‚Å’²®)
-				176,					// initial y size (©ƒNƒ‰ƒCƒAƒ“ƒg—Ìˆæ‚ÌƒTƒCƒY:Œã‚Å’²®)
+				256,					// initial x size (â†ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆé ˜åŸŸã®ã‚µã‚¤ã‚º:å¾Œã§èª¿æ•´)
+				176,					// initial y size (â†ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆé ˜åŸŸã®ã‚µã‚¤ã‚º:å¾Œã§èª¿æ•´)
 				gVal.hWin,			// parent window handle
 				NULL,					// window menu handle
 				gVal.hAppInstance,	// program instance handle
 				NULL);					// creation parameters
 
-	if (!hWnd)	return FALSE;		// Ž¸”sI
+	if (!hWnd)	return FALSE;		// å¤±æ•—ï¼
 	gVal.hPanelWin = hWnd;
 
-	//************************************ ƒpƒlƒ‹‰Šú‰»
+	//************************************ ãƒ‘ãƒãƒ«åˆæœŸåŒ–
 	ShowWindow(hWnd, SW_SHOW);
 	UpdateWindow(hWnd);
 
-	//************************************ I—¹
+	//************************************ çµ‚äº†
 	return TRUE;
 }
 
 
-//////////////////////////// ƒpƒlƒ‹WinProc
+//////////////////////////// ãƒ‘ãƒãƒ«WinProc
 LRESULT CALLBACK PanelWndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	int		i,j;
 	HDC		hDC;
 
 	switch (iMsg) {
-		//************************************ ƒEƒBƒ“ƒhƒE‰Šú‰»
+		//************************************ ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦åˆæœŸåŒ–
 		case WM_CREATE :
 		{
 			int		iFileno,iLen;
 			RECT	rcWin, rcCli;
 
-			//******************* ƒpƒlƒ‹ƒrƒbƒgƒ}ƒbƒvƒ[ƒh
-			//***** ƒfƒBƒŒƒNƒgƒŠ•ÏX
+			//******************* ãƒ‘ãƒãƒ«ãƒ“ãƒƒãƒˆãƒžãƒƒãƒ—ãƒ­ãƒ¼ãƒ‰
+			//***** ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªå¤‰æ›´
 			TRYWP(_chdir("PANEL") != -1);
 
-			//***** ƒpƒlƒ‹‰æ‘œ“Ç‚Ýž‚Ý
+			//***** ãƒ‘ãƒãƒ«ç”»åƒèª­ã¿è¾¼ã¿
 			TRYWP((iFileno = _open(lpsPanelBmpName[BOOLINT(cOpt.GetCharMode())], _O_RDONLY | _O_BINARY)) != -1);
 			TRYWP(lpPanelBmp = malloc(iLen = _filelength(iFileno)));
 			TRYWP(_read(iFileno, lpPanelBmp, iLen) != -1);
@@ -164,7 +164,7 @@ LRESULT CALLBACK PanelWndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam
 			lpPanelBmi = (LPBITMAPINFO)((ULONG)lpPanelBmp + sizeof(BITMAPFILEHEADER));
 			lpPanelBits = (LPVOID)(&lpPanelBmi->bmiColors[0]);
 
-			//***** ƒ^ƒCƒ}[ƒo[“Ç‚Ýž‚Ý
+			//***** ã‚¿ã‚¤ãƒžãƒ¼ãƒãƒ¼èª­ã¿è¾¼ã¿
 			TRYWP((iFileno = _open(lpsTimerBmpName[BOOLINT(cOpt.GetCharMode())], _O_RDONLY | _O_BINARY)) != -1);
 			TRYWP(lpTimerBmp = malloc(iLen = _filelength(iFileno)));
 			TRYWP(_read(iFileno, lpTimerBmp, iLen) != -1);
@@ -172,7 +172,7 @@ LRESULT CALLBACK PanelWndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam
 			lpTimerBmi = (LPBITMAPINFO)((ULONG)lpTimerBmp + sizeof(BITMAPFILEHEADER));
 			lpTimerBits = (LPVOID)(&lpTimerBmi->bmiColors[0]);
 
-			//***** ƒ{ƒ^ƒ““Ç‚Ýž‚Ý
+			//***** ãƒœã‚¿ãƒ³èª­ã¿è¾¼ã¿
 			for (i = 0; i < 6; i++) {
 				for (j = 0; j < 2; j++) {
 					TRYWP((iFileno = _open(lpsButtonBmpName[BOOLINT(cOpt.GetCharMode())][i][j], _O_RDONLY | _O_BINARY)) != -1);
@@ -184,7 +184,7 @@ LRESULT CALLBACK PanelWndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam
 				}
 			}
 
-			//******************* ƒEƒBƒ“ƒhƒEƒTƒCƒY’²®
+			//******************* ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚µã‚¤ã‚ºèª¿æ•´
 			GetWindowRect(hWnd, &rcWin);
 			GetClientRect(hWnd, &rcCli);
 			SetWindowPos(hWnd, HWND_TOP, 0, 0,
@@ -192,11 +192,11 @@ LRESULT CALLBACK PanelWndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam
 				(rcWin.bottom - rcWin.top) * 2 - (rcCli.bottom - rcCli.top),
 				SWP_NOMOVE | SWP_SHOWWINDOW);
 
-			//******************* ƒ^ƒCƒ}[¶¬
-			TRYWP(SetTimer(hWnd, PLAY_TIMER_0,  300, NULL));	// ƒpƒlƒ‹ˆ——p
-			TRYWP(SetTimer(hWnd, PLAY_TIMER_1, 1000, NULL));	// ƒ^ƒCƒ}[ˆ——p
+			//******************* ã‚¿ã‚¤ãƒžãƒ¼ç”Ÿæˆ
+			TRYWP(SetTimer(hWnd, PLAY_TIMER_0,  300, NULL));	// ãƒ‘ãƒãƒ«å‡¦ç†ç”¨
+			TRYWP(SetTimer(hWnd, PLAY_TIMER_1, 1000, NULL));	// ã‚¿ã‚¤ãƒžãƒ¼å‡¦ç†ç”¨
 
-			//******************* ƒtƒHƒ“ƒgî•ñŽæ“¾
+			//******************* ãƒ•ã‚©ãƒ³ãƒˆæƒ…å ±å–å¾—
 			TRYWP(hDC = GetDC(hWnd));
 			SelectObject(hDC, gVal.hFont[0]);	GetTextMetrics(hDC, &gVal.tmFont[0]);
 			SelectObject(hDC, gVal.hFont[1]);	GetTextMetrics(hDC, &gVal.tmFont[1]);
@@ -204,13 +204,13 @@ LRESULT CALLBACK PanelWndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam
 			SelectObject(hDC, gVal.hFont[3]);	GetTextMetrics(hDC, &gVal.tmFont[3]);
 			ReleaseDC(hWnd, hDC);
 
-			//***** ƒfƒBƒŒƒNƒgƒŠ–ß‚·
+			//***** ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªæˆ»ã™
 			TRYWP(_chdir("..\\") != -1);
 
 			break;
 		}
 
-		//************************************ ƒEƒBƒ“ƒhƒE•`‰æ
+		//************************************ ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦æç”»
 		case WM_PAINT :
 		{
 			int	n;
@@ -218,22 +218,22 @@ LRESULT CALLBACK PanelWndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam
 			COLORREF		clBack;
 
 			TRYWP(hDC = BeginPaint(hWnd, &psPaint));
-			SelectObject(hDC, gVal.hFont[1]);	// ƒtƒHƒ“ƒg‚P‘I‘ð
+			SelectObject(hDC, gVal.hFont[1]);	// ãƒ•ã‚©ãƒ³ãƒˆï¼‘é¸æŠž
 			PanelFontSetup(hDC);
 
-			//***************** •`‰æFÝ’è
+			//***************** æç”»è‰²è¨­å®š
 			clBack = GetTextColor(hDC);
 			if (cOpt.GetCharMode())	SetTextColor(hDC, 0x00f0f0f0);
 			else					SetTextColor(hDC, 0x00080808);
 
-			//******* ƒ^ƒCƒ}[ƒo[
+			//******* ã‚¿ã‚¤ãƒžãƒ¼ãƒãƒ¼
 			DrawTimer(hDC, gTai.cBan.GetTimer(0), 0);
 			DrawTimer(hDC, gTai.cBan.GetTimer(1), 1);
 
-			//***************** •`‰æF–ß‚·
+			//***************** æç”»è‰²æˆ»ã™
 			SetTextColor(hDC, clBack);
 
-			//******* ƒ{ƒ^ƒ“
+			//******* ãƒœã‚¿ãƒ³
 			for (i = 0; i < 6; i++) {
 				n = (i == iDownBNo)	? 1 : 0;
 				DrawButton(hDC, i, n);
@@ -243,13 +243,13 @@ LRESULT CALLBACK PanelWndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam
 			return 0L;
 		}
 
-		//************************************ ƒ{ƒ^ƒ“‰Ÿ‚µ‚½
+		//************************************ ãƒœã‚¿ãƒ³æŠ¼ã—ãŸ
 		case WM_LBUTTONDOWN :
 		{
 			WORD	wPosx,wPosy;
 
-			wPosx = LOWORD(lParam); // ƒJ[ƒ\ƒ‹‚Ì…•½•ûŒü‚ÌˆÊ’u
-			wPosy = HIWORD(lParam); // ƒJ[ƒ\ƒ‹‚Ì‚’¼•ûŒü‚ÌˆÊ’u
+			wPosx = LOWORD(lParam); // ã‚«ãƒ¼ã‚½ãƒ«ã®æ°´å¹³æ–¹å‘ã®ä½ç½®
+			wPosy = HIWORD(lParam); // ã‚«ãƒ¼ã‚½ãƒ«ã®åž‚ç›´æ–¹å‘ã®ä½ç½®
 
 			for (i = 0; i < 6; i++) {
 				if (wPosx > iButtonDIBitsPos[i][0] && wPosx <= iButtonDIBitsPos[i][2]
@@ -264,17 +264,17 @@ LRESULT CALLBACK PanelWndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam
 
 			break;
 		}
-		//************************************ ƒ{ƒ^ƒ“—£‚µ‚½
+		//************************************ ãƒœã‚¿ãƒ³é›¢ã—ãŸ
 		case WM_LBUTTONUP :
 		{
-			int	iJob = iDownBNo;	// ƒR[ƒ‹ˆ—”Ô†
+			int	iJob = iDownBNo;	// ã‚³ãƒ¼ãƒ«å‡¦ç†ç•ªå·
 
 			TRYWP(hDC = GetDC(hWnd));
 			DrawButton(hDC, iDownBNo, 0);
 			ReleaseDC(hWnd, hDC);
 			iDownBNo = -1;
 
-			// ‰Ÿ‚³‚ê‚½ƒ{ƒ^ƒ“‚Ìˆ—‚ðƒR[ƒ‹
+			// æŠ¼ã•ã‚ŒãŸãƒœã‚¿ãƒ³ã®å‡¦ç†ã‚’ã‚³ãƒ¼ãƒ«
 			
 			
 			
@@ -282,10 +282,10 @@ LRESULT CALLBACK PanelWndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam
 			break;
 		}
 
-		//************************************ ƒ^ƒCƒ}[ˆ—
+		//************************************ ã‚¿ã‚¤ãƒžãƒ¼å‡¦ç†
 		case WM_TIMER :
 			switch (wParam) {
-				case PLAY_TIMER_0 :	//***************** ƒ{ƒ^ƒ“—£‚µƒ`ƒFƒbƒN
+				case PLAY_TIMER_0 :	//***************** ãƒœã‚¿ãƒ³é›¢ã—ãƒã‚§ãƒƒã‚¯
 					if (iDownBNo != -1) {
 						POINT	poPoint;
 
@@ -302,38 +302,38 @@ LRESULT CALLBACK PanelWndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam
 						}
 					}
 					return 0L;
-				case PLAY_TIMER_1 :	//***************** ƒ^ƒCƒ}[ˆ—
+				case PLAY_TIMER_1 :	//***************** ã‚¿ã‚¤ãƒžãƒ¼å‡¦ç†
 				{
 					COLORREF		clBack;
-					WINDOWPLACEMENT	wpcWin;							// ƒEƒBƒ“ƒhƒEó‘Ô
-					int				iTeban = gTai.cBan.GetTeban();	// Žè”Ô
+					WINDOWPLACEMENT	wpcWin;							// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦çŠ¶æ…‹
+					int				iTeban = gTai.cBan.GetTeban();	// æ‰‹ç•ª
 
-					//***************** ŠJŽn
+					//***************** é–‹å§‹
 					TRYWP(hDC = GetDC(hWnd));
 
-					//***************** ƒJƒEƒ“ƒgƒ_ƒEƒ“
-					gTai.cBan.TimerJob();		// ƒJƒEƒ“ƒgƒ_ƒEƒ“ˆ—
+					//***************** ã‚«ã‚¦ãƒ³ãƒˆãƒ€ã‚¦ãƒ³
+					gTai.cBan.TimerJob();		// ã‚«ã‚¦ãƒ³ãƒˆãƒ€ã‚¦ãƒ³å‡¦ç†
 
-					//***************** Å¬‰»ƒ`ƒFƒbƒN
+					//***************** æœ€å°åŒ–ãƒã‚§ãƒƒã‚¯
 					wpcWin.length = sizeof(WINDOWPLACEMENT);
 					GetWindowPlacement(hWnd, &wpcWin);
 					if (wpcWin.showCmd == SW_SHOWMINIMIZED)	return 0L;
 
-					//***************** •`‰æFÝ’è
+					//***************** æç”»è‰²è¨­å®š
 					clBack = GetTextColor(hDC);
 					if (cOpt.GetCharMode())	SetTextColor(hDC, 0x00f0f0f0);
 					else					SetTextColor(hDC, 0x00080808);
 
-					//***************** ƒ^ƒCƒ}[ƒo[•`‰æ
-					SelectObject(hDC, gVal.hFont[1]);	// ƒtƒHƒ“ƒg‚P‘I‘ð
+					//***************** ã‚¿ã‚¤ãƒžãƒ¼ãƒãƒ¼æç”»
+					SelectObject(hDC, gVal.hFont[1]);	// ãƒ•ã‚©ãƒ³ãƒˆï¼‘é¸æŠž
 					PanelFontSetup(hDC);
 
-					DrawTimer(hDC, gTai.cBan.GetTimer(iTeban), iTeban);	// Žè”Ô‚ÌŽžŠÔ•`‰æ
+					DrawTimer(hDC, gTai.cBan.GetTimer(iTeban), iTeban);	// æ‰‹ç•ªã®æ™‚é–“æç”»
 
-					//***************** •`‰æF–ß‚·
+					//***************** æç”»è‰²æˆ»ã™
 					SetTextColor(hDC, clBack);
 
-					//***************** I—¹
+					//***************** çµ‚äº†
 					ReleaseDC(hWnd, hDC);
 					return 0L;
 				}
@@ -342,15 +342,15 @@ LRESULT CALLBACK PanelWndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam
 			}
 			return 0L;
 
-		//************************************ ƒƒCƒ“ƒEƒBƒ“ƒhƒE‚ÉI—¹ŽwŽ¦
-		case WM_KEYDOWN :		// "Q"FI—¹	(Žb’è)
+		//************************************ ãƒ¡ã‚¤ãƒ³ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã«çµ‚äº†æŒ‡ç¤º
+		case WM_KEYDOWN :		// "Q"ï¼šçµ‚äº†	(æš«å®š)
 			if (wParam == (WPARAM)"Q" || wParam == (WPARAM)"q") {
 				DestroyWindow(gVal.hWin);
 				return 0L;
 			}
 
-		//************************************ ƒvƒƒOƒ‰ƒ€I—¹
-		case WM_DESTROY :		// I—¹ˆ—
+		//************************************ ãƒ—ãƒ­ã‚°ãƒ©ãƒ çµ‚äº†
+		case WM_DESTROY :		// çµ‚äº†å‡¦ç†
 		{
 			free(lpPanelBmp);
 			free(lpTimerBmp);
@@ -359,8 +359,8 @@ LRESULT CALLBACK PanelWndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam
 					free(lpButtonBmp[i][j]);
 			}
 
-			KillTimer(hWnd, PLAY_TIMER_0);		// ƒ^ƒCƒ}[’âŽ~
-			KillTimer(hWnd, PLAY_TIMER_1);		// ƒ^ƒCƒ}[’âŽ~
+			KillTimer(hWnd, PLAY_TIMER_0);		// ã‚¿ã‚¤ãƒžãƒ¼åœæ­¢
+			KillTimer(hWnd, PLAY_TIMER_1);		// ã‚¿ã‚¤ãƒžãƒ¼åœæ­¢
 			PostQuitMessage(0);
 			return 0L;
 		}
@@ -372,51 +372,51 @@ LRESULT CALLBACK PanelWndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam
 	return DefWindowProc(hWnd, iMsg, wParam, lParam);
 }
 
-//////////////////// ƒeƒLƒXƒg•`‰æƒZƒbƒgƒAƒbƒvƒTƒu
-//HDC	hDC			ƒfƒoƒCƒXƒRƒ“ƒeƒLƒXƒg
+//////////////////// ãƒ†ã‚­ã‚¹ãƒˆæç”»ã‚»ãƒƒãƒˆã‚¢ãƒƒãƒ—ã‚µãƒ–
+//HDC	hDC			ãƒ‡ãƒã‚¤ã‚¹ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆ
 //
 void	PanelFontSetup(HDC hDC)
 {
-	SetBkMode(hDC, TRANSPARENT);	// “§‰ßÝ’è
-	if (!cOpt.GetCharMode())	SetROP2(hDC, R2_BLACK);	// ƒm[ƒ}ƒ‹ƒ‚[ƒh‚Ìê‡‚ÍƒtƒHƒ“ƒgF•
-	else						SetROP2(hDC, R2_WHITE);	// ƒLƒƒƒ‰ƒ‚[ƒh‚Ìê‡‚ÍƒtƒHƒ“ƒgF”’
+	SetBkMode(hDC, TRANSPARENT);	// é€éŽè¨­å®š
+	if (!cOpt.GetCharMode())	SetROP2(hDC, R2_BLACK);	// ãƒŽãƒ¼ãƒžãƒ«ãƒ¢ãƒ¼ãƒ‰ã®å ´åˆã¯ãƒ•ã‚©ãƒ³ãƒˆè‰²ï¼é»’
+	else						SetROP2(hDC, R2_WHITE);	// ã‚­ãƒ£ãƒ©ãƒ¢ãƒ¼ãƒ‰ã®å ´åˆã¯ãƒ•ã‚©ãƒ³ãƒˆè‰²ï¼ç™½
 }
 
 
-//////////////////// ƒ{ƒ^ƒ“•`‰æƒTƒu
-//HDC	hDC			ƒfƒoƒCƒXƒRƒ“ƒeƒLƒXƒg
-//int	iBNo		ƒ{ƒ^ƒ“”Ô†
-//int	iMode		0:’Êí 1:‰Ÿ‰º
-//–ß‚è	TRUE:¬Œ÷  FALSE:Ž¸”s
+//////////////////// ãƒœã‚¿ãƒ³æç”»ã‚µãƒ–
+//HDC	hDC			ãƒ‡ãƒã‚¤ã‚¹ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆ
+//int	iBNo		ãƒœã‚¿ãƒ³ç•ªå·
+//int	iMode		0:é€šå¸¸ 1:æŠ¼ä¸‹
+//æˆ»ã‚Š	TRUE:æˆåŠŸ  FALSE:å¤±æ•—
 //
 BOOL	DrawButton(HDC hDC, int iBNo, int iMode)
 {
 	return (SetDIBitsToDevice(hDC, iButtonDIBitsPos[iBNo][0], iButtonDIBitsPos[iBNo][1], 128, 48, 0, 47, 47, 48, lpButtonBits[iBNo][iMode], lpButtonBmi[iBNo][iMode], DIB_RGB_COLORS)) ? TRUE : FALSE;
 }
 
-//////////////////// ƒ^ƒCƒ}[•`‰æƒTƒu
-//HDC	hDC			ƒfƒoƒCƒXƒRƒ“ƒeƒLƒXƒg
-//int	iTime		ŽžŠÔ
-//int	iBan		Žè”Ô
-//–ß‚è	TRUE:¬Œ÷  FALSE:Ž¸”s
+//////////////////// ã‚¿ã‚¤ãƒžãƒ¼æç”»ã‚µãƒ–
+//HDC	hDC			ãƒ‡ãƒã‚¤ã‚¹ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆ
+//int	iTime		æ™‚é–“
+//int	iBan		æ‰‹ç•ª
+//æˆ»ã‚Š	TRUE:æˆåŠŸ  FALSE:å¤±æ•—
 //
 BOOL	DrawTimer(HDC hDC, int iTime, int iBan)
 {
-	char	lpsTime[40];	// ƒ^ƒCƒ}[•¶Žš—ñ
-	RECT	rcTime;			// ƒ^ƒCƒ}[•`‰æ—Ìˆæ
-	int		iTm0 = gTai.cBan.GetTimer(0);	// æŽèŽžŠÔ
-	int		iTm1 = gTai.cBan.GetTimer(1);	// ŒãŽèŽžŠÔ
+	char	lpsTime[40];	// ã‚¿ã‚¤ãƒžãƒ¼æ–‡å­—åˆ—
+	RECT	rcTime;			// ã‚¿ã‚¤ãƒžãƒ¼æç”»é ˜åŸŸ
+	int		iTm0 = gTai.cBan.GetTimer(0);	// å…ˆæ‰‹æ™‚é–“
+	int		iTm1 = gTai.cBan.GetTimer(1);	// å¾Œæ‰‹æ™‚é–“
 
 	rcTime.top		=  96;
 	rcTime.bottom	= 128;
-	if (!iBan) {	// æŽè
+	if (!iBan) {	// å…ˆæ‰‹
 		if (!SetDIBitsToDevice(hDC,   0, 96, 128, 32,   0, 31, 31, 32, lpTimerBits, lpTimerBmi, DIB_RGB_COLORS)) return FALSE;
-		sprintf(lpsTime, "æŽè %2.2d:%2.2d:%2.2d",iTm0/3600, (iTm0/60)%60, iTm0%60);	// ƒ^ƒCƒ}[•¶Žš—ñ‚ðƒoƒbƒtƒ@‚Ö
+		sprintf(lpsTime, "å…ˆæ‰‹ %2.2d:%2.2d:%2.2d",iTm0/3600, (iTm0/60)%60, iTm0%60);	// ã‚¿ã‚¤ãƒžãƒ¼æ–‡å­—åˆ—ã‚’ãƒãƒƒãƒ•ã‚¡ã¸
 		rcTime.left		=   0+8;
 		rcTime.right	= 128;
-	} else {		// ŒãŽè
+	} else {		// å¾Œæ‰‹
 		if (!SetDIBitsToDevice(hDC, 128, 96, 128, 32, 128, 31, 31, 32, lpTimerBits, lpTimerBmi, DIB_RGB_COLORS)) return FALSE;
-		sprintf(lpsTime, "ŒãŽè %2.2d:%2.2d:%2.2d",iTm1/3600, (iTm1/60)%60, iTm1%60);	// ƒ^ƒCƒ}[•¶Žš—ñ‚ðƒoƒbƒtƒ@‚Ö
+		sprintf(lpsTime, "å¾Œæ‰‹ %2.2d:%2.2d:%2.2d",iTm1/3600, (iTm1/60)%60, iTm1%60);	// ã‚¿ã‚¤ãƒžãƒ¼æ–‡å­—åˆ—ã‚’ãƒãƒƒãƒ•ã‚¡ã¸
 		rcTime.left		= 128;
 		rcTime.right	= 256-8;
 	}

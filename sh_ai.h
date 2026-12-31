@@ -1,7 +1,7 @@
 //-------------------------------------------------------------------------------
 //                     project ACHOO for DirectX & D3Z
 //-------------------------------------------------------------------------------
-//	sh_ai.h:vlƒ‹[ƒ`ƒ“ƒwƒbƒ_							Godzy	00/3/3 - 
+//	sh_ai.h:æ€è€ƒãƒ«ãƒ¼ãƒãƒ³ãƒ˜ãƒƒãƒ€							Godzy	00/3/3 - 
 //
 
 #ifndef	__SH_AI__
@@ -12,16 +12,16 @@
 #include	"sh_tai.h"
 
 ////////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////// ‚`‚hƒNƒ‰ƒX
+///////////////////////////////////////////////////////////////////// ï¼¡ï¼©ã‚¯ãƒ©ã‚¹
 enum {
-	// ‚`‚h‘¤
-	AIF_JITTO   = 0x0001,					// ‚¶‚Á‚Æ‰Â”\
-	AIF_TAISHI  = 0x0002,					// ‘¾q‚¢‚é
-	AIF_OTEOK   = 0x0004,					// ‰¤è‰Â”\
-	AIF_OTEING  = 0x0008					// ‰¤è‚©‚¯‚Ä‚¢‚é
+	// ï¼¡ï¼©å´
+	AIF_JITTO   = 0x0001,					// ã˜ã£ã¨å¯èƒ½
+	AIF_TAISHI  = 0x0002,					// å¤ªå­ã„ã‚‹
+	AIF_OTEOK   = 0x0004,					// ç‹æ‰‹å¯èƒ½
+	AIF_OTEING  = 0x0008					// ç‹æ‰‹ã‹ã‘ã¦ã„ã‚‹
 };
 
-enum {	 // è¶¬ƒ‹[ƒ`ƒ“”Ô†
+enum {	 // æ‰‹ç”Ÿæˆãƒ«ãƒ¼ãƒãƒ³ç•ªå·
 	APT_PLA_OUSHU1		= 0x0000,
 	APT_PLA_OUSHU2		= 0x0001,
 	APT_PLA_OUSHU3		= 0x0002,
@@ -89,100 +89,100 @@ enum {	 // è¶¬ƒ‹[ƒ`ƒ“”Ô†
 	APT_PLP_NOKORI4		= 0x00f3
 };
 
-#define	MAX_VALUE	LONG_MAX				// •]‰¿Å‘å’li‹l‚İ•]‰¿j
-#define	PLY_MAX		128						// Å‘åw‚µè”		Å‘å‚P‚Q‚Wè¶¬
-#define	DEPTH_MAX	64						// Å‘å’Tõ[‚³		Å‘å‚U‚Sè“Ç‚İ
+#define	MAX_VALUE	LONG_MAX				// è©•ä¾¡æœ€å¤§å€¤ï¼ˆè©°ã¿è©•ä¾¡ï¼‰
+#define	PLY_MAX		128						// æœ€å¤§æŒ‡ã—æ‰‹æ•°		æœ€å¤§ï¼‘ï¼’ï¼˜æ‰‹ç”Ÿæˆ
+#define	DEPTH_MAX	64						// æœ€å¤§æ¢ç´¢æ·±ã•		æœ€å¤§ï¼–ï¼”æ‰‹èª­ã¿
 
 typedef	struct tagPLYBASE
 {
-	LPCKOMALIST	lpPly;						// w‚µè‹îî•ñ
-	int			iFlag;						// ƒtƒ‰ƒO
-	int			iSortScore;					// ‚»‚Ì‹Ç–Ê‚Å‚Ì•]‰¿(ƒ\[ƒg—p)
-	int			iScore;						// ’Tõ‚Å“¾‚½•]‰¿(––’[‚Å‚Í‚O)
+	LPCKOMALIST	lpPly;						// æŒ‡ã—æ‰‹é§’æƒ…å ±
+	int			iFlag;						// ãƒ•ãƒ©ã‚°
+	int			iSortScore;					// ãã®å±€é¢ã§ã®è©•ä¾¡(ã‚½ãƒ¼ãƒˆç”¨)
+	int			iScore;						// æ¢ç´¢ã§å¾—ãŸè©•ä¾¡(æœ«ç«¯ã§ã¯ï¼)
 
-	int			iCreateType;				// è¶¬‚µ‚½ƒ‹[ƒ`ƒ“‚Ì”Ô†(ƒfƒoƒbƒO—p)
+	int			iCreateType;				// æ‰‹ç”Ÿæˆã—ãŸãƒ«ãƒ¼ãƒãƒ³ã®ç•ªå·(ãƒ‡ãƒãƒƒã‚°ç”¨)
 } PLYBASE, *LPPLYBASE;
 
 class	CBrain
 {
-	// ********************** Ã“Iƒf[ƒ^
-	static int	iJoseki[2][256];			// ˜”Õw‚µèƒf[ƒ^
+	// ********************** é™çš„ãƒ‡ãƒ¼ã‚¿
+	static int	iJoseki[2][256];			// åºç›¤æŒ‡ã—æ‰‹ãƒ‡ãƒ¼ã‚¿
 
-	// ********************** “à•”•Ï”
-	CBan		cBan;						// ‚`‚h—p ”Õƒf[ƒ^
-	int			iLevel;						// vlƒŒƒxƒ‹	0:Ô‚¿‚á‚ñ  1:‰€™  2:™“¶
+	// ********************** å†…éƒ¨å¤‰æ•°
+	CBan		cBan;						// ï¼¡ï¼©ç”¨ ç›¤ãƒ‡ãƒ¼ã‚¿
+	int			iLevel;						// æ€è€ƒãƒ¬ãƒ™ãƒ«	0:èµ¤ã¡ã‚ƒã‚“  1:åœ’å…  2:å…ç«¥
 
-	int			iFlags;						// Šeíƒtƒ‰ƒO
-	int			iStage;						// ‹Ç–Ê  0:˜”Õ  1:’†”Õ  2:I”Õ
+	int			iFlags;						// å„ç¨®ãƒ•ãƒ©ã‚°
+	int			iStage;						// å±€é¢  0:åºç›¤  1:ä¸­ç›¤  2:çµ‚ç›¤
 
-	int			iDepthMax;					// Å‘å’Tõ[‚³ İ’è	‰Šú’l‚S
+	int			iDepthMax;					// æœ€å¤§æ¢ç´¢æ·±ã• è¨­å®š	åˆæœŸå€¤ï¼ï¼”
 
-	BOOL		fTeban;						// è”Ô  FALSE:‚`‚h  TRUE:ƒvƒŒƒCƒ„[
-	int			iDepth;						// Œ»İ‚Ì’Tõ[‚³
+	BOOL		fTeban;						// æ‰‹ç•ª  FALSE:ï¼¡ï¼©  TRUE:ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
+	int			iDepth;						// ç¾åœ¨ã®æ¢ç´¢æ·±ã•
 
-	PLYBASE		sPly[DEPTH_MAX][PLY_MAX];	// w‚µèî•ñ
-	int			iPlyChoice[DEPTH_MAX];		// ‘I‘ğ”Ô†i‚»‚Ì[‚³‚Å‘I‘ğ‚µ‚½w‚µè”Ô†‚ğŠi”[j
-	int			iPlyMax[DEPTH_MAX];			// w‚µè”i‚»‚Ì[‚³‚Å¶¬‚µ‚½w‚µè”j
-	int			iAlphaBeta[DEPTH_MAX];		// ƒ¿ƒÀ’l
+	PLYBASE		sPly[DEPTH_MAX][PLY_MAX];	// æŒ‡ã—æ‰‹æƒ…å ±
+	int			iPlyChoice[DEPTH_MAX];		// é¸æŠç•ªå·ï¼ˆãã®æ·±ã•ã§é¸æŠã—ãŸæŒ‡ã—æ‰‹ç•ªå·ã‚’æ ¼ç´ï¼‰
+	int			iPlyMax[DEPTH_MAX];			// æŒ‡ã—æ‰‹æ•°ï¼ˆãã®æ·±ã•ã§ç”Ÿæˆã—ãŸæŒ‡ã—æ‰‹æ•°ï¼‰
+	int			iAlphaBeta[DEPTH_MAX];		// Î±Î²å€¤
 
-	// ********************** “à•”ŠÖ”
-	int		SearchSub(int iDP, BOOL fTB);	// ’Tõ
+	// ********************** å†…éƒ¨é–¢æ•°
+	int		SearchSub(int iDP, BOOL fTB);	// æ¢ç´¢
 
-	// ‚`‚h‘¤¶¬
-	int		PlyListUpA(int iDP, int iPlyMax);					// ‚`‚hw‚µè¶¬
-	int		PLA_Oushu(int iDP, int iPlyMax, int iPlyCount);		// [–hŒä] ‰¤è‚³‚ê‚Ä‚¢‚é‚©ƒ`ƒFƒbƒNF‰è¶¬
-	int		PLA_Ohte(int iDP, int iPlyMax, int iPlyCount);		// [UŒ‚] ‰¤è‰Â”\‚©ƒ`ƒFƒbƒNF‰¤è¶¬
-	int		PLA_Kikitsuke(int iDP, int iPlyMax, int iPlyCount);	// [–hŒä] ƒ^ƒ_‚Åæ‚ç‚ê‚é‹î‚ª‚ ‚é‚©ƒ`ƒFƒbƒNF–h‚®è¶¬
-	int		PLA_Tadadori(int iDP, int iPlyMax, int iPlyCount);	// [UŒ‚] ƒ^ƒ_‚Åæ‚ê‚é“G‹î‚ª‚ ‚é‚©E¬‚ê‚é‚©ƒ`ƒFƒbƒNFæ‚éè¶¬
-	int		PLA_Narasezu(int iDP, int iPlyMax, int iPlyCount);	// [–hŒä] ¬‚Á‚Ä‚­‚é“G‹î‚ª‚ ‚é‚©ƒ`ƒFƒbƒNF–h‚®è¶¬
-	int		PLA_Nari(int iDP, int iPlyMax, int iPlyCount);		// [UŒ‚] ¬‚ê‚é‹î‚ª‚ ‚é‚©ƒ`ƒFƒbƒNF¬‚èè¶¬
-	int		PLA_Toriai(int iDP, int iPlyMax, int iPlyCount);	// [–hŒäEUŒ‚] ‘«‚ª‚ ‚é‹î‚Ìæ‚è‡‚¢•]‰¿Fæ‚éè¶¬
-	int		PLA_Nokori(int iDP, int iPlyMax, int iPlyCount);	// ©EèˆÈŠO‚ğ‘S•”¶¬
+	// ï¼¡ï¼©å´ç”Ÿæˆ
+	int		PlyListUpA(int iDP, int iPlyMax);					// ï¼¡ï¼©æŒ‡ã—æ‰‹ç”Ÿæˆ
+	int		PLA_Oushu(int iDP, int iPlyMax, int iPlyCount);		// [é˜²å¾¡] ç‹æ‰‹ã•ã‚Œã¦ã„ã‚‹ã‹ãƒã‚§ãƒƒã‚¯ï¼šå¿œæ‰‹ç”Ÿæˆ
+	int		PLA_Ohte(int iDP, int iPlyMax, int iPlyCount);		// [æ”»æ’ƒ] ç‹æ‰‹å¯èƒ½ã‹ãƒã‚§ãƒƒã‚¯ï¼šç‹æ‰‹ç”Ÿæˆ
+	int		PLA_Kikitsuke(int iDP, int iPlyMax, int iPlyCount);	// [é˜²å¾¡] ã‚¿ãƒ€ã§å–ã‚‰ã‚Œã‚‹é§’ãŒã‚ã‚‹ã‹ãƒã‚§ãƒƒã‚¯ï¼šé˜²ãæ‰‹ç”Ÿæˆ
+	int		PLA_Tadadori(int iDP, int iPlyMax, int iPlyCount);	// [æ”»æ’ƒ] ã‚¿ãƒ€ã§å–ã‚Œã‚‹æ•µé§’ãŒã‚ã‚‹ã‹ãƒ»æˆã‚Œã‚‹ã‹ãƒã‚§ãƒƒã‚¯ï¼šå–ã‚‹æ‰‹ç”Ÿæˆ
+	int		PLA_Narasezu(int iDP, int iPlyMax, int iPlyCount);	// [é˜²å¾¡] æˆã£ã¦ãã‚‹æ•µé§’ãŒã‚ã‚‹ã‹ãƒã‚§ãƒƒã‚¯ï¼šé˜²ãæ‰‹ç”Ÿæˆ
+	int		PLA_Nari(int iDP, int iPlyMax, int iPlyCount);		// [æ”»æ’ƒ] æˆã‚Œã‚‹é§’ãŒã‚ã‚‹ã‹ãƒã‚§ãƒƒã‚¯ï¼šæˆã‚Šæ‰‹ç”Ÿæˆ
+	int		PLA_Toriai(int iDP, int iPlyMax, int iPlyCount);	// [é˜²å¾¡ãƒ»æ”»æ’ƒ] è¶³ãŒã‚ã‚‹é§’ã®å–ã‚Šåˆã„è©•ä¾¡ï¼šå–ã‚‹æ‰‹ç”Ÿæˆ
+	int		PLA_Nokori(int iDP, int iPlyMax, int iPlyCount);	// è‡ªæ®ºæ‰‹ä»¥å¤–ã‚’å…¨éƒ¨ç”Ÿæˆ
 
-	// ƒvƒŒƒCƒ„[‘¤¶¬
-	int		PlyListUpP(int iDP, int iPlyMax);					// ƒvƒŒƒCƒ„[w‚µè¶¬
-	int		PLP_Oushu(int iDP, int iPlyMax, int iPlyCount);		// [–hŒä] ‰¤è‚³‚ê‚Ä‚¢‚é‚©ƒ`ƒFƒbƒNF‰è¶¬
-	int		PLP_Ohte(int iDP, int iPlyMax, int iPlyCount);		// [UŒ‚] ‰¤è‰Â”\‚©ƒ`ƒFƒbƒNF‰¤è¶¬
-	int		PLP_Kikitsuke(int iDP, int iPlyMax, int iPlyCount);	// [–hŒä] ƒ^ƒ_‚Åæ‚ç‚ê‚é‹î‚ª‚ ‚é‚©ƒ`ƒFƒbƒNF–h‚®è¶¬
-	int		PLP_Tadadori(int iDP, int iPlyMax, int iPlyCount);	// [UŒ‚] ƒ^ƒ_‚Åæ‚ê‚é“G‹î‚ª‚ ‚é‚©E¬‚ê‚é‚©ƒ`ƒFƒbƒNFæ‚éè¶¬
-	int		PLP_Narasezu(int iDP, int iPlyMax, int iPlyCount);	// [–hŒä] ¬‚Á‚Ä‚­‚é“G‹î‚ª‚ ‚é‚©ƒ`ƒFƒbƒNF–h‚®è¶¬
-	int		PLP_Nari(int iDP, int iPlyMax, int iPlyCount);		// [UŒ‚] ¬‚ê‚é‹î‚ª‚ ‚é‚©ƒ`ƒFƒbƒNF¬‚èè¶¬
-	int		PLP_Toriai(int iDP, int iPlyMax, int iPlyCount);	// [–hŒäEUŒ‚] ‘«‚ª‚ ‚é‹î‚Ìæ‚è‡‚¢•]‰¿Fæ‚éè¶¬
-	int		PLP_Nokori(int iDP, int iPlyMax, int iPlyCount);	// ©EèˆÈŠO‚ğ‘S•”¶¬
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼å´ç”Ÿæˆ
+	int		PlyListUpP(int iDP, int iPlyMax);					// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼æŒ‡ã—æ‰‹ç”Ÿæˆ
+	int		PLP_Oushu(int iDP, int iPlyMax, int iPlyCount);		// [é˜²å¾¡] ç‹æ‰‹ã•ã‚Œã¦ã„ã‚‹ã‹ãƒã‚§ãƒƒã‚¯ï¼šå¿œæ‰‹ç”Ÿæˆ
+	int		PLP_Ohte(int iDP, int iPlyMax, int iPlyCount);		// [æ”»æ’ƒ] ç‹æ‰‹å¯èƒ½ã‹ãƒã‚§ãƒƒã‚¯ï¼šç‹æ‰‹ç”Ÿæˆ
+	int		PLP_Kikitsuke(int iDP, int iPlyMax, int iPlyCount);	// [é˜²å¾¡] ã‚¿ãƒ€ã§å–ã‚‰ã‚Œã‚‹é§’ãŒã‚ã‚‹ã‹ãƒã‚§ãƒƒã‚¯ï¼šé˜²ãæ‰‹ç”Ÿæˆ
+	int		PLP_Tadadori(int iDP, int iPlyMax, int iPlyCount);	// [æ”»æ’ƒ] ã‚¿ãƒ€ã§å–ã‚Œã‚‹æ•µé§’ãŒã‚ã‚‹ã‹ãƒ»æˆã‚Œã‚‹ã‹ãƒã‚§ãƒƒã‚¯ï¼šå–ã‚‹æ‰‹ç”Ÿæˆ
+	int		PLP_Narasezu(int iDP, int iPlyMax, int iPlyCount);	// [é˜²å¾¡] æˆã£ã¦ãã‚‹æ•µé§’ãŒã‚ã‚‹ã‹ãƒã‚§ãƒƒã‚¯ï¼šé˜²ãæ‰‹ç”Ÿæˆ
+	int		PLP_Nari(int iDP, int iPlyMax, int iPlyCount);		// [æ”»æ’ƒ] æˆã‚Œã‚‹é§’ãŒã‚ã‚‹ã‹ãƒã‚§ãƒƒã‚¯ï¼šæˆã‚Šæ‰‹ç”Ÿæˆ
+	int		PLP_Toriai(int iDP, int iPlyMax, int iPlyCount);	// [é˜²å¾¡ãƒ»æ”»æ’ƒ] è¶³ãŒã‚ã‚‹é§’ã®å–ã‚Šåˆã„è©•ä¾¡ï¼šå–ã‚‹æ‰‹ç”Ÿæˆ
+	int		PLP_Nokori(int iDP, int iPlyMax, int iPlyCount);	// è‡ªæ®ºæ‰‹ä»¥å¤–ã‚’å…¨éƒ¨ç”Ÿæˆ
 
-	// Ì“_
-	int		PlyScoring();				// ‹Ç–ÊÌ“_i‚`‚h‚ª—L—˜‚È‚Ù‚Ç‚“¾“_j
+	// æ¡ç‚¹
+	int		PlyScoring();				// å±€é¢æ¡ç‚¹ï¼ˆï¼¡ï¼©ãŒæœ‰åˆ©ãªã»ã©é«˜å¾—ç‚¹ï¼‰
 
-	// ‚`‚h‘¤Ì“_
-	int		PosScoringA1(int iNo);		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (‚`‚h˜”Õ)
-	int		PosScoringA2(int iNo);		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (‚`‚h’†”Õ)
-	int		PosScoringA3(int iNo);		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (‚`‚hI”Õ)
+	// ï¼¡ï¼©å´æ¡ç‚¹
+	int		PosScoringA1(int iNo);		// ãƒã‚¸ã‚·ãƒ§ãƒ³æ¡ç‚¹ã‚µãƒ– (ï¼¡ï¼©åºç›¤)
+	int		PosScoringA2(int iNo);		// ãƒã‚¸ã‚·ãƒ§ãƒ³æ¡ç‚¹ã‚µãƒ– (ï¼¡ï¼©ä¸­ç›¤)
+	int		PosScoringA3(int iNo);		// ãƒã‚¸ã‚·ãƒ§ãƒ³æ¡ç‚¹ã‚µãƒ– (ï¼¡ï¼©çµ‚ç›¤)
 
-	// ƒvƒŒƒCƒ„[‘¤Ì“_
-	int		PosScoringP1(int iNo);		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (ƒvƒŒƒCƒ„[˜”Õ)
-	int		PosScoringP2(int iNo);		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (ƒvƒŒƒCƒ„[’†”Õ)
-	int		PosScoringP3(int iNo);		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (ƒvƒŒƒCƒ„[I”Õ)
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼å´æ¡ç‚¹
+	int		PosScoringP1(int iNo);		// ãƒã‚¸ã‚·ãƒ§ãƒ³æ¡ç‚¹ã‚µãƒ– (ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼åºç›¤)
+	int		PosScoringP2(int iNo);		// ãƒã‚¸ã‚·ãƒ§ãƒ³æ¡ç‚¹ã‚µãƒ– (ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ä¸­ç›¤)
+	int		PosScoringP3(int iNo);		// ãƒã‚¸ã‚·ãƒ§ãƒ³æ¡ç‚¹ã‚µãƒ– (ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼çµ‚ç›¤)
 
-	// ˜E’†EI”Õ”»’è
+	// åºãƒ»ä¸­ãƒ»çµ‚ç›¤åˆ¤å®š
 	void	UpdateStage();
 
-//	// ”Õ–Ê‚ğ“à•”ˆ—”Õ–Ê‚ÖƒRƒs[
+//	// ç›¤é¢ã‚’å†…éƒ¨å‡¦ç†ç›¤é¢ã¸ã‚³ãƒ”ãƒ¼
 //	void	Translate(APPTAI *lpTai)	{ cBan.GetAll(&lpTai->cBan); }
 
-	void	UpperSort(LPPLYBASE lpPly, int iFirst, int iLast);		// èƒ\[ƒgi¸‡j
-	void	DownerSort(LPPLYBASE lpPly, int iFirst, int iLast);		// èƒ\[ƒgi~‡j
+	void	UpperSort(LPPLYBASE lpPly, int iFirst, int iLast);		// æ‰‹ã‚½ãƒ¼ãƒˆï¼ˆæ˜‡é †ï¼‰
+	void	DownerSort(LPPLYBASE lpPly, int iFirst, int iLast);		// æ‰‹ã‚½ãƒ¼ãƒˆï¼ˆé™é †ï¼‰
 //	int		OneStep(LPKBASE lpSrc, LPKBASE lpKoma);
 
 public:
-	// ********************** \’zE”jŠü
-	CBrain();							// ‰Šú‰»
-	~CBrain();							// I—¹ˆ—
+	// ********************** æ§‹ç¯‰ãƒ»ç ´æ£„
+	CBrain();							// åˆæœŸåŒ–
+	~CBrain();							// çµ‚äº†å‡¦ç†
 
-	// ********************** ‚`‚h
-	BOOL	InitTable();														// Šeíƒe[ƒuƒ‹‰Šú‰»
-	int		Think(LPCBAN lpSrcBan, LPCKOMALIST *lplpList);						// ‚`‚h‹N“®
-	int		GetStage()			{ return iStage; }								// ˜E’†EI”Õî•ñæ“¾
-	void	SetLevel(int iLev)	{ if (0 <= iLev && iLev <= 2) iLevel = iLev; }	// ƒŒƒxƒ‹İ’è
+	// ********************** ï¼¡ï¼©
+	BOOL	InitTable();														// å„ç¨®ãƒ†ãƒ¼ãƒ–ãƒ«åˆæœŸåŒ–
+	int		Think(LPCBAN lpSrcBan, LPCKOMALIST *lplpList);						// ï¼¡ï¼©èµ·å‹•
+	int		GetStage()			{ return iStage; }								// åºãƒ»ä¸­ãƒ»çµ‚ç›¤æƒ…å ±å–å¾—
+	void	SetLevel(int iLev)	{ if (0 <= iLev && iLev <= 2) iLevel = iLev; }	// ãƒ¬ãƒ™ãƒ«è¨­å®š
 
 };
 

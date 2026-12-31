@@ -1,7 +1,7 @@
 //-------------------------------------------------------------------------------
 //                     project ACHOO for DirectX & D3Z
 //-------------------------------------------------------------------------------
-//	sh_win.cpp:ƒEƒBƒ“ƒhƒEƒvƒƒW[ƒWƒƒ					Godzy	99/12/15 - 
+//	sh_win.cpp:ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒ—ãƒ­ã‚¸ãƒ¼ã‚¸ãƒ£					Godzy	99/12/15 - 
 //
 
 
@@ -17,7 +17,7 @@
 #include	"resource.h"
 
 ////////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////// “à•”ŠÖ”ƒvƒƒg
+///////////////////////////////////////////////////////////////// å†…éƒ¨é–¢æ•°ãƒ—ãƒ­ãƒˆ
 LRESULT CALLBACK WndProc(HWND, UINT, WPARAM, LPARAM);
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -29,7 +29,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR szCmdLine,
 	MSG 		msg;
 	WNDCLASSEX	wndclass;
 
-	//************************************ ƒEƒBƒ“ƒhƒE‰Šú‰»
+	//************************************ ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦åˆæœŸåŒ–
 	wndclass.cbSize 	   = sizeof(wndclass);
 	wndclass.style		   = CS_NOCLOSE | CS_OWNDC;
 	wndclass.lpfnWndProc   = WndProc;
@@ -47,57 +47,57 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR szCmdLine,
 	RegisterClassEx(&wndclass);
 
 	hWnd = CreateWindow(szAppName, 		// window class name
-				"Advanced’†«ŠûiŠJ”­’†j",	// window caption
+				"Advancedä¸­å°†æ£‹ï¼ˆé–‹ç™ºä¸­ï¼‰",	// window caption
 // 				WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_MAXIMIZEBOX,	// window style
 // 				WS_POPUP | WS_DLGFRAME,	// window style
  				WS_OVERLAPPED,			// window style
 				32,						// initial x position
 				32,						// initial y position
-				MAINWIN_W,				// initial x size (©ƒNƒ‰ƒCƒAƒ“ƒg—Ìˆæ‚ÌƒTƒCƒY:Œã‚Å’²®)
-				MAINWIN_H,				// initial y size (©ƒNƒ‰ƒCƒAƒ“ƒg—Ìˆæ‚ÌƒTƒCƒY:Œã‚Å’²®)
+				MAINWIN_W,				// initial x size (â†ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆé ˜åŸŸã®ã‚µã‚¤ã‚º:å¾Œã§èª¿æ•´)
+				MAINWIN_H,				// initial y size (â†ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆé ˜åŸŸã®ã‚µã‚¤ã‚º:å¾Œã§èª¿æ•´)
 				NULL,					// parent window handle
 				NULL,					// window menu handle
 				hInstance,				// program instance handle
 				NULL);					// creation parameters
 
-	if (!hWnd)	return 0xffff;		// ¸”s‚¶‚áI
+	if (!hWnd)	return 0xffff;		// å¤±æ•—ã˜ã‚ƒï¼
 
-	gVal.hWin = hWnd;					// ƒEƒBƒ“ƒhƒEƒnƒ“ƒhƒ‹‚ğƒOƒ[ƒoƒ‹•Ï”‚ÖƒRƒs[
-	gVal.hAppInstance = hInstance;		// ƒCƒ“ƒXƒ^ƒ“ƒXƒnƒ“ƒhƒ‹‚ğƒOƒ[ƒoƒ‹•Ï”‚ÖƒRƒs[
+	gVal.hWin = hWnd;					// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒãƒ³ãƒ‰ãƒ«ã‚’ã‚°ãƒ­ãƒ¼ãƒãƒ«å¤‰æ•°ã¸ã‚³ãƒ”ãƒ¼
+	gVal.hAppInstance = hInstance;		// ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒãƒ³ãƒ‰ãƒ«ã‚’ã‚°ãƒ­ãƒ¼ãƒãƒ«å¤‰æ•°ã¸ã‚³ãƒ”ãƒ¼
 
-	//************************************ ‹N“®‰Šú‰»
+	//************************************ èµ·å‹•åˆæœŸåŒ–
 	if (_chdir("DATA") == -1)	return 0xffff;
-//	if (!GameInit()) return 0xffff;		// ‰Šú‰»
-	if (!TestInit()) return 0xffff;		// ‰Šú‰»iƒeƒXƒgj
+//	if (!GameInit()) return 0xffff;		// åˆæœŸåŒ–
+	if (!TestInit()) return 0xffff;		// åˆæœŸåŒ–ï¼ˆãƒ†ã‚¹ãƒˆï¼‰
 	ShowWindow(hWnd, iCmdShow);
 	UpdateWindow(hWnd);
 
-	//************************************ ƒƒbƒZ[ƒWƒ‹[ƒv
+	//************************************ ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒ«ãƒ¼ãƒ—
 	while (TRUE) {
 		if (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE)) {
 			if (msg.message == WM_QUIT) break;
 			TranslateMessage(&msg);
 			DispatchMessage(&msg);
 		} else {
-			GameMain();			// ƒQ[ƒ€ƒƒCƒ“ˆ—
+			GameMain();			// ã‚²ãƒ¼ãƒ ãƒ¡ã‚¤ãƒ³å‡¦ç†
 			RenderD3D();
 		}
 	}
 
-	//************************************ I—¹
+	//************************************ çµ‚äº†
 
 	return msg.wParam;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////// ƒEƒBƒ“ƒhƒEƒvƒƒV[ƒWƒƒ
+///////////////////////////////////////////////////////// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒ—ãƒ­ã‚·ãƒ¼ã‚¸ãƒ£
 LRESULT CALLBACK WndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	HDC		hDC;
 
 	switch (iMsg) {
 
-		//************************************ ƒEƒBƒ“ƒhƒE‰Šú‰»
+		//************************************ ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦åˆæœŸåŒ–
 		case WM_CREATE :
 		{
 			int		iBits, iPlanes;
@@ -106,25 +106,25 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam)
 
 			hDC = GetDC(hWnd);
 
-			// **** ƒfƒBƒXƒvƒŒƒC•\¦Fƒ`ƒFƒbƒNI
+			// **** ãƒ‡ã‚£ã‚¹ãƒ—ãƒ¬ã‚¤è¡¨ç¤ºè‰²ãƒã‚§ãƒƒã‚¯ï¼
 			iBits = GetDeviceCaps(hDC, BITSPIXEL);
 			iPlanes = GetDeviceCaps(hDC, PLANES);
 			if ((iBits * iPlanes) < 15) {
-				MessageBox(hWnd, "ERRORF32000FˆÈã‚ÌƒfƒBƒXƒvƒŒƒCƒ‚[ƒh‚Å‹N“®‚µ‚Ä‰º‚³‚¢B", "ƒGƒ‰[", MB_OK | MB_SYSTEMMODAL);
+				MessageBox(hWnd, "ERRORï¼š32000è‰²ä»¥ä¸Šã®ãƒ‡ã‚£ã‚¹ãƒ—ãƒ¬ã‚¤ãƒ¢ãƒ¼ãƒ‰ã§èµ·å‹•ã—ã¦ä¸‹ã•ã„ã€‚", "ã‚¨ãƒ©ãƒ¼", MB_OK | MB_SYSTEMMODAL);
 				PostQuitMessage(0);
 				return 0L;
 			}
 
-			// **** ƒfƒBƒXƒvƒŒƒC•\¦ƒTƒCƒYƒ`ƒFƒbƒNI
+			// **** ãƒ‡ã‚£ã‚¹ãƒ—ãƒ¬ã‚¤è¡¨ç¤ºã‚µã‚¤ã‚ºãƒã‚§ãƒƒã‚¯ï¼
 			iHor = GetDeviceCaps(hDC, HORZRES);
 			iVer = GetDeviceCaps(hDC, VERTRES);
 			if (iHor < MAINWIN_W || iVer < MAINWIN_H) {
-				MessageBox(hWnd, "ERRORF‚W‚O‚O~‚U‚O‚OƒsƒNƒZƒ‹ˆÈã‚Ì‰æ–Êƒ‚[ƒh‚Å‹N“®‚µ‚Ä‰º‚³‚¢B", "ƒGƒ‰[", MB_OK | MB_SYSTEMMODAL);
+				MessageBox(hWnd, "ERRORï¼šï¼˜ï¼ï¼Ã—ï¼–ï¼ï¼ãƒ”ã‚¯ã‚»ãƒ«ä»¥ä¸Šã®ç”»é¢ãƒ¢ãƒ¼ãƒ‰ã§èµ·å‹•ã—ã¦ä¸‹ã•ã„ã€‚", "ã‚¨ãƒ©ãƒ¼", MB_OK | MB_SYSTEMMODAL);
 				PostQuitMessage(0);
 				return 0L;
 			}
 
-			//******************* ƒEƒBƒ“ƒhƒEƒTƒCƒY’²®
+			//******************* ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚µã‚¤ã‚ºèª¿æ•´
 			GetWindowRect(hWnd, &rcWin);
 			GetClientRect(hWnd, &rcCli);
 			SetWindowPos(hWnd, HWND_TOP, 0, 0,
@@ -132,20 +132,20 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam)
 				(rcWin.bottom - rcWin.top) * 2 - (rcCli.bottom - rcCli.top),
 				SWP_NOMOVE | SWP_SHOWWINDOW);
 
-			//******************* ƒfƒtƒHƒ‹ƒgƒtƒHƒ“ƒgTEXTMETRICî•ñİ’è
-			GetTextMetrics(hDC, &gVal.tmSysFont);	// ƒfƒtƒHƒ‹ƒgƒtƒHƒ“ƒgî•ñ
+			//******************* ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆãƒ•ã‚©ãƒ³ãƒˆTEXTMETRICæƒ…å ±è¨­å®š
+			GetTextMetrics(hDC, &gVal.tmSysFont);	// ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆãƒ•ã‚©ãƒ³ãƒˆæƒ…å ±
 
 			ReleaseDC(hWnd, hDC);
 
-			//******************* ƒ^ƒCƒ}[İ’è
-			TRYWP(SetTimer(hWnd, MAIN_TIMER, 1000, NULL));	// ƒ^ƒCƒ}[ˆ——p
+			//******************* ã‚¿ã‚¤ãƒãƒ¼è¨­å®š
+			TRYWP(SetTimer(hWnd, MAIN_TIMER, 1000, NULL));	// ã‚¿ã‚¤ãƒãƒ¼å‡¦ç†ç”¨
 
 			break;
 		}
 
-		//************************************ ƒEƒBƒ“ƒhƒE•`‰æ
+		//************************************ ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦æç”»
 		case WM_PAINT :
-			if (!D3Z.bUseWindow) break;		// ƒtƒ‹ƒXƒNƒŠ[ƒ“‚ÍƒLƒƒƒ“ƒZƒ‹
+			if (!D3Z.bUseWindow) break;		// ãƒ•ãƒ«ã‚¹ã‚¯ãƒªãƒ¼ãƒ³æ™‚ã¯ã‚­ãƒ£ãƒ³ã‚»ãƒ«
 
 			if ((D3Z.bInitialized)&&(D3Z.bIsActive)) {
 				D3Z_Render3D(gD3D.frScene);
@@ -153,25 +153,25 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam)
 			}
 			break;
 
-		//************************************ ƒEƒBƒ“ƒhƒEƒAƒNƒeƒBƒuˆ—
+		//************************************ ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚¢ã‚¯ãƒ†ã‚£ãƒ–å‡¦ç†
 		case WM_ACTIVATEAPP:
-			D3Z_ActivateHandle(wParam);	// WM_ACTIVATEAPPƒƒbƒZ[ƒWƒnƒ“ƒhƒ‰
+			D3Z_ActivateHandle(wParam);	// WM_ACTIVATEAPPãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒãƒ³ãƒ‰ãƒ©
 			break;
 
-		//************************************ ƒEƒBƒ“ƒhƒE•ÏX
-		case WM_MOVE:			// ƒEƒBƒ“ƒhƒEˆÚ“®
+		//************************************ ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦å¤‰æ›´
+		case WM_MOVE:			// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ç§»å‹•
 			if (D3Z.bUseWindow)
 				D3Z_MoveHandle(hWnd);
 			break;
 
-		//************************************ ALT‚ğƒgƒ‰ƒbƒv‚µAƒAƒvƒŠƒP[ƒVƒ‡ƒ“‚ªƒ|[ƒY‚µ‚È‚¢‚æ‚¤‚É‚·‚é
+		//************************************ ALTã‚’ãƒˆãƒ©ãƒƒãƒ—ã—ã€ã‚¢ãƒ—ãƒªã‚±ãƒ¼ã‚·ãƒ§ãƒ³ãŒãƒãƒ¼ã‚ºã—ãªã„ã‚ˆã†ã«ã™ã‚‹
 		case WM_SYSCOMMAND:
 			switch (wParam) {
 				case SC_KEYMENU : return 0;
 			}
 			break;
 
-		//************************************ ƒm[ƒ}ƒ‹EƒLƒƒƒ‰ƒ‚[ƒh•Êˆ—
+		//************************************ ãƒãƒ¼ãƒãƒ«ãƒ»ã‚­ãƒ£ãƒ©ãƒ¢ãƒ¼ãƒ‰åˆ¥å‡¦ç†
 		case WM_MOUSEMOVE :
 		case WM_LBUTTONUP :
 		case WM_LBUTTONDOWN :
@@ -180,22 +180,22 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam)
 		case WM_SETFOCUS :
 		case WM_KILLFOCUS :
 		case WM_TIMER :
-			if (!cOpt.GetCharMode())	return WndProcSub_NORMAL(hWnd, iMsg, wParam, lParam);	// ƒm[ƒ}ƒ‹ƒ‚[ƒh
-			else						return WndProcSub_CHARA(hWnd, iMsg, wParam, lParam);	// ƒLƒƒƒ‰ƒ‚[ƒh
+			if (!cOpt.GetCharMode())	return WndProcSub_NORMAL(hWnd, iMsg, wParam, lParam);	// ãƒãƒ¼ãƒãƒ«ãƒ¢ãƒ¼ãƒ‰
+			else						return WndProcSub_CHARA(hWnd, iMsg, wParam, lParam);	// ã‚­ãƒ£ãƒ©ãƒ¢ãƒ¼ãƒ‰
 
-		//************************************ ƒm[ƒ}ƒ‹EƒLƒƒƒ‰ƒ‚[ƒh•Êˆ—
+		//************************************ ãƒãƒ¼ãƒãƒ«ãƒ»ã‚­ãƒ£ãƒ©ãƒ¢ãƒ¼ãƒ‰åˆ¥å‡¦ç†
 			break;
 
-		//************************************ ƒvƒƒOƒ‰ƒ€I—¹
-		case WM_KEYDOWN:		// "Q"FI—¹	(b’è)
+		//************************************ ãƒ—ãƒ­ã‚°ãƒ©ãƒ çµ‚äº†
+		case WM_KEYDOWN:		// "Q"ï¼šçµ‚äº†	(æš«å®š)
 			if (wParam == (WPARAM)"Q" || wParam == (WPARAM)"q") {
 				DestroyWindow(hWnd);
 				return 0L;
 			}
 			return 0L;
 
-		case WM_DESTROY :		// I—¹ˆ—
-			KillTimer(hWnd, MAIN_TIMER);	// ƒ^ƒCƒ}[’â~
+		case WM_DESTROY :		// çµ‚äº†å‡¦ç†
+			KillTimer(hWnd, MAIN_TIMER);	// ã‚¿ã‚¤ãƒãƒ¼åœæ­¢
 			Finish();
 			PostQuitMessage(0);
 			return 0L;
@@ -208,29 +208,29 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam)
 	return DefWindowProc(hWnd, iMsg, wParam, lParam);
 }
 
-//		//************************************ ƒƒjƒ…[ˆ—(ƒeƒXƒg”Å)
+//		//************************************ ãƒ¡ãƒ‹ãƒ¥ãƒ¼å‡¦ç†(ãƒ†ã‚¹ãƒˆç‰ˆ)
 //		case WM_COMMAND :
 //			HMENU		hMenu;
 //			hMenu = GetMenu(hWnd);
 //			switch (LOWORD(wParam)) {
 //				case IDM_BOUHATU	:
-//					PostMessage(hWnd, WM_SYSCOMMAND, SC_MAXIMIZE, 0);	// ƒEƒBƒ“ƒhƒEÅ‘å‰»(‚µ‚Ä‚à‚ç‚¤)
+//					PostMessage(hWnd, WM_SYSCOMMAND, SC_MAXIMIZE, 0);	// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦æœ€å¤§åŒ–(ã—ã¦ã‚‚ã‚‰ã†)
 //					return 0;
 //				case IDM_TAIKYAKU	:
-//					PostMessage(hWnd, WM_SYSCOMMAND, SC_MINIMIZE, 0);	// ƒEƒBƒ“ƒhƒEÅ¬‰»(‚µ‚Ä‚à‚ç‚¤)
+//					PostMessage(hWnd, WM_SYSCOMMAND, SC_MINIMIZE, 0);	// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦æœ€å°åŒ–(ã—ã¦ã‚‚ã‚‰ã†)
 //					return 0;
 //				case IDM_BAKUSI		:
-//					PostQuitMessage(0);				// I—¹
+//					PostQuitMessage(0);				// çµ‚äº†
 //					return 0;
 //			}
 //			break;
-//		//************************************ ƒEƒBƒ“ƒhƒE•`‰æ
+//		//************************************ ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦æç”»
 //		case WM_PAINT :
 //			HDC 		hdc;
 //			PAINTSTRUCT ps;
 //			RECT		rect;
 //			hdc = BeginPaint(hWnd, &ps);
 //			GetClientRect(hWnd, &rect);
-//			DrawText(hdc, "ƒAƒ`ƒ‡[[[[III", -1, &rect, DT_SINGLELINE | DT_CENTER | DT_VCENTER);
+//			DrawText(hdc, "ã‚¢ãƒãƒ§ãƒ¼ãƒ¼ãƒ¼ãƒ¼ï¼ï¼ï¼", -1, &rect, DT_SINGLELINE | DT_CENTER | DT_VCENTER);
 //			EndPaint(hWnd, &ps);
 //			return 0;

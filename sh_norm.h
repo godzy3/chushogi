@@ -1,7 +1,7 @@
 //-------------------------------------------------------------------------------
 //                     project ACHOO for DirectX & D3Z
 //-------------------------------------------------------------------------------
-//	sh_norm.h:ƒm[ƒ}ƒ‹ƒ‚[ƒhƒƒCƒ“ˆ—ƒwƒbƒ_			Godzy	00/2/2 - 
+//	sh_norm.h:ãƒŽãƒ¼ãƒžãƒ«ãƒ¢ãƒ¼ãƒ‰ãƒ¡ã‚¤ãƒ³å‡¦ç†ãƒ˜ãƒƒãƒ€			Godzy	00/2/2 - 
 //
 
 #ifndef	__SH_NORM__
@@ -11,70 +11,70 @@
 #include	"sh_tai.h"
 
 ////////////////////////////////////////////////////////////////////////////////
-/////////////////////////////////////////////////////////////////////////// ’è”
+/////////////////////////////////////////////////////////////////////////// å®šæ•°
 
-///////////////////////////////////////////////////// ƒƒbƒVƒ…ƒRƒ“ƒeƒi—pƒVƒ“ƒ{ƒ‹
+///////////////////////////////////////////////////// ãƒ¡ãƒƒã‚·ãƒ¥ã‚³ãƒ³ãƒ†ãƒŠç”¨ã‚·ãƒ³ãƒœãƒ«
 enum {
-	KMN_SHOUGIBAN = 0,	// "shougiban.x",	// «Šû”Õ
-	KMN_TATAMI,			// "tatami.x",		// ô
-	KMN_FUHYOU,			// "fuhyou.x",		// •à•º
-	KMN_CHUNIN,			// "chunin.x",		// ’‡l
-	KMN_DOUSHO,			// "dousho.x",		// “º«
-	KMN_GINSHO,			// "ginsho.x",		// ‹â«
-	KMN_KINSHO,			// "kinsho.x",		// ‹à«
-	KMN_MOUHYOU,		// "mouhyou.x",		// –Ò•^
-	KMN_MOUKO,			// "mouko.x",		// –ÓŒÕ
-	KMN_KIRIN,			// "kirin.x",		// êi—Ù
-	KMN_HOUOU,			// "houou.x",		// –P™€
-	KMN_KYOSHA,			// "kyosha.x",		// ŽÔ
-	KMN_HENSHA,			// "hensha.x",		// ”½ŽÔ
-	KMN_SHUGYOU,		// "shugyou.x",		// ’Gs
-	KMN_OUGYOU,			// "ougyou.x",		// ‰¡s
-	KMN_KAKUGYOU,		// "kakugyou.x",	// Šps
-	KMN_HISHA,			// "hisha.x",		// ”òŽÔ
-	KMN_RYOUMA,			// "ryouma.x",		// —´”n
-	KMN_RYUOU,			// "ryuou.x",		// —´‰¤
-	KMN_HONNO,			// "honno.x",		// –z‰¤
-	KMN_SISI,			// "sisi.x",		// Ž‚Žq
-	KMN_SUIZOU,			// "suizou.x",		// ŒÛ
-	KMN_OUSHOU,			// "oushou.x",		// ‹Ê«
+	KMN_SHOUGIBAN = 0,	// "shougiban.x",	// å°†æ£‹ç›¤
+	KMN_TATAMI,			// "tatami.x",		// ç•³
+	KMN_FUHYOU,			// "fuhyou.x",		// æ­©å…µ
+	KMN_CHUNIN,			// "chunin.x",		// ä»²äºº
+	KMN_DOUSHO,			// "dousho.x",		// éŠ…å°†
+	KMN_GINSHO,			// "ginsho.x",		// éŠ€å°†
+	KMN_KINSHO,			// "kinsho.x",		// é‡‘å°†
+	KMN_MOUHYOU,		// "mouhyou.x",		// çŒ›è±¹
+	KMN_MOUKO,			// "mouko.x",		// ç›²è™Ž
+	KMN_KIRIN,			// "kirin.x",		// éº’éºŸ
+	KMN_HOUOU,			// "houou.x",		// é³³å‡°
+	KMN_KYOSHA,			// "kyosha.x",		// é¦™è»Š
+	KMN_HENSHA,			// "hensha.x",		// åè»Š
+	KMN_SHUGYOU,		// "shugyou.x",		// ç«ªè¡Œ
+	KMN_OUGYOU,			// "ougyou.x",		// æ¨ªè¡Œ
+	KMN_KAKUGYOU,		// "kakugyou.x",	// è§’è¡Œ
+	KMN_HISHA,			// "hisha.x",		// é£›è»Š
+	KMN_RYOUMA,			// "ryouma.x",		// é¾é¦¬
+	KMN_RYUOU,			// "ryuou.x",		// é¾çŽ‹
+	KMN_HONNO,			// "honno.x",		// å¥”çŽ‹
+	KMN_SISI,			// "sisi.x",		// ç…å­
+	KMN_SUIZOU,			// "suizou.x",		// é…”è±¡
+	KMN_OUSHOU,			// "oushou.x",		// çŽ‰å°†
 	KMN_MAX = KMN_OUSHOU
 };
 
-///////////////////////////////////////////////////// –‘–ÚƒTƒCƒYiŠ|‚¯‚é”j
+///////////////////////////////////////////////////// æ¡ç›®ã‚µã‚¤ã‚ºï¼ˆæŽ›ã‘ã‚‹æ•°ï¼‰
 enum {
 	KMASU_VERT  = 1,
 	KMASU_WIDTH = 1
 };
 
 ////////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////////// \‘¢‘Ì
+///////////////////////////////////////////////////////////////////////// æ§‹é€ ä½“
 
-///////////////////////////////////////////////////// ‹î•\Ž¦\‘¢‘Ìiƒm[ƒ}ƒ‹ƒ‚[ƒhj
-// KBASE‚Ì\‘¢‘Ì”z—ñ‚Æˆê‘Îˆê‚Å‘Î‰ž‚·‚éB
-// ƒLƒƒƒ‰ƒ‚[ƒh—p‚Í KDCHAR¨"sh_char.h"
+///////////////////////////////////////////////////// é§’è¡¨ç¤ºæ§‹é€ ä½“ï¼ˆãƒŽãƒ¼ãƒžãƒ«ãƒ¢ãƒ¼ãƒ‰ï¼‰
+// KBASEã®æ§‹é€ ä½“é…åˆ—ã¨ä¸€å¯¾ä¸€ã§å¯¾å¿œã™ã‚‹ã€‚
+// ã‚­ãƒ£ãƒ©ãƒ¢ãƒ¼ãƒ‰ç”¨ã¯ KDCHARâ†’"sh_char.h"
 
-typedef	BOOL (*LPFKDNORM)(LPKBASE);		// ‹îƒLƒƒƒ‰•Ê•\Ž¦ˆ—ŠÖ”Œ^
+typedef	BOOL (*LPFKDNORM)(LPKBASE);		// é§’ã‚­ãƒ£ãƒ©åˆ¥è¡¨ç¤ºå‡¦ç†é–¢æ•°åž‹
 
 typedef	struct tagKDNORM*	LPKDNORM;
 typedef	struct tagKDNORM
 {
-	int					iFlag;				// ƒtƒ‰ƒO
-	int					iJob;				// “®ì”Ô†
-	int					iDataNo;			// ƒƒbƒVƒ…”Ô†
-	LPDIRECT3DRMFRAME3	frParent;			// eƒtƒŒ[ƒ€
-	LPDIRECT3DRMFRAME3	frBase;				// Šî‘bƒtƒŒ[ƒ€
-	LPDIRECT3DRMFRAME3	frBody;				// ƒ‚ƒfƒ‹ƒtƒŒ[ƒ€
-	LPFKDNORM			lpProg;				// ‹îŽí—Þ•Êˆ—ƒvƒƒOƒ‰ƒ€ƒAƒhƒŒƒX
+	int					iFlag;				// ãƒ•ãƒ©ã‚°
+	int					iJob;				// å‹•ä½œç•ªå·
+	int					iDataNo;			// ãƒ¡ãƒƒã‚·ãƒ¥ç•ªå·
+	LPDIRECT3DRMFRAME3	frParent;			// è¦ªãƒ•ãƒ¬ãƒ¼ãƒ 
+	LPDIRECT3DRMFRAME3	frBase;				// åŸºç¤Žãƒ•ãƒ¬ãƒ¼ãƒ 
+	LPDIRECT3DRMFRAME3	frBody;				// ãƒ¢ãƒ‡ãƒ«ãƒ•ãƒ¬ãƒ¼ãƒ 
+	LPFKDNORM			lpProg;				// é§’ç¨®é¡žåˆ¥å‡¦ç†ãƒ—ãƒ­ã‚°ãƒ©ãƒ ã‚¢ãƒ‰ãƒ¬ã‚¹
 } KDNORM;
 
 
 ////////////////////////////////////////////////////////////////////////////////
-/////////////////////////////////////////////////////////////////////// ŠO•”ŠÖ”
-extern	BOOL	PlayInit_NORMAL();		// ƒm[ƒ}ƒ‹ƒ‚[ƒh‰Šú‰»
-extern	BOOL	PlayEnd_NORMAL();		// ƒm[ƒ}ƒ‹ƒ‚[ƒhI—¹ˆ—
-extern	void	PlayMain_NORMAL();		// ƒm[ƒ}ƒ‹ƒ‚[ƒhƒƒCƒ“ƒ‹[ƒ`ƒ“
+/////////////////////////////////////////////////////////////////////// å¤–éƒ¨é–¢æ•°
+extern	BOOL	PlayInit_NORMAL();		// ãƒŽãƒ¼ãƒžãƒ«ãƒ¢ãƒ¼ãƒ‰åˆæœŸåŒ–
+extern	BOOL	PlayEnd_NORMAL();		// ãƒŽãƒ¼ãƒžãƒ«ãƒ¢ãƒ¼ãƒ‰çµ‚äº†å‡¦ç†
+extern	void	PlayMain_NORMAL();		// ãƒŽãƒ¼ãƒžãƒ«ãƒ¢ãƒ¼ãƒ‰ãƒ¡ã‚¤ãƒ³ãƒ«ãƒ¼ãƒãƒ³
 
-extern LRESULT CALLBACK WndProcSub_NORMAL(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam);		// ƒm[ƒ}ƒ‹ƒ‚[ƒh—pWndProcƒTƒu
+extern LRESULT CALLBACK WndProcSub_NORMAL(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam);		// ãƒŽãƒ¼ãƒžãƒ«ãƒ¢ãƒ¼ãƒ‰ç”¨WndProcã‚µãƒ–
 
 #endif

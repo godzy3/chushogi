@@ -1,26 +1,26 @@
 //-------------------------------------------------------------------------------
 //                     project ACHOO for DirectX & D3Z
 //-------------------------------------------------------------------------------
-//	sh_msg.h:ƒƒbƒZ[ƒWƒpƒlƒ‹ƒwƒbƒ_						Godzy	00/2/13 - 
+//	sh_msg.h:ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒ‘ãƒãƒ«ãƒ˜ãƒƒãƒ€						Godzy	00/2/13 - 
 //
 
 #ifndef	__SH_MSG__
 #define	__SH_MSG__
 
 ////////////////////////////////////////////////////////////////////////////////
-/////////////////////////////////////////////////////////////////////////// ’è”
-#define	MSGWIN_H	128		// ƒƒbƒZ[ƒWƒEƒBƒ“ƒhƒE‚‚³
-#define	MSGWIN_W	256		// ƒƒbƒZ[ƒWƒEƒBƒ“ƒhƒE‰¡•
-#define	MSGWIN_HM	 10		// ƒƒbƒZ[ƒWƒEƒBƒ“ƒhƒEcƒ}[ƒWƒ“
-#define	MSGWIN_WM	 14		// ƒƒbƒZ[ƒWƒEƒBƒ“ƒhƒE‰¡ƒ}[ƒWƒ“
+/////////////////////////////////////////////////////////////////////////// å®šæ•°
+#define	MSGWIN_H	128		// ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦é«˜ã•
+#define	MSGWIN_W	256		// ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦æ¨ªå¹…
+#define	MSGWIN_HM	 10		// ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ç¸¦ãƒãƒ¼ã‚¸ãƒ³
+#define	MSGWIN_WM	 14		// ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦æ¨ªãƒãƒ¼ã‚¸ãƒ³
 
-#define	INPUTWIN_H	 48		// ƒCƒ“ƒvƒbƒgƒEƒBƒ“ƒhƒE‚‚³
-#define	INPUTWIN_W	256		// ƒCƒ“ƒvƒbƒgƒEƒBƒ“ƒhƒE‰¡•
-#define	INPUTWIN_HM	 18		// ƒCƒ“ƒvƒbƒgƒEƒBƒ“ƒhƒEcƒ}[ƒWƒ“
-#define	INPUTWIN_WM	 12		// ƒCƒ“ƒvƒbƒgƒEƒBƒ“ƒhƒE‰¡ƒ}[ƒWƒ“
+#define	INPUTWIN_H	 48		// ã‚¤ãƒ³ãƒ—ãƒƒãƒˆã‚¦ã‚£ãƒ³ãƒ‰ã‚¦é«˜ã•
+#define	INPUTWIN_W	256		// ã‚¤ãƒ³ãƒ—ãƒƒãƒˆã‚¦ã‚£ãƒ³ãƒ‰ã‚¦æ¨ªå¹…
+#define	INPUTWIN_HM	 18		// ã‚¤ãƒ³ãƒ—ãƒƒãƒˆã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ç¸¦ãƒãƒ¼ã‚¸ãƒ³
+#define	INPUTWIN_WM	 12		// ã‚¤ãƒ³ãƒ—ãƒƒãƒˆã‚¦ã‚£ãƒ³ãƒ‰ã‚¦æ¨ªãƒãƒ¼ã‚¸ãƒ³
 
 ////////////////////////////////////////////////////////////////////////////////
-/////////////////////////////////////////////////////////// ƒeƒLƒXƒgƒŠƒXƒgƒNƒ‰ƒX
+/////////////////////////////////////////////////////////// ãƒ†ã‚­ã‚¹ãƒˆãƒªã‚¹ãƒˆã‚¯ãƒ©ã‚¹
 typedef	class CMsgText*	LPCMSGTEXT;
 
 class CMsgText
@@ -33,33 +33,33 @@ class CMsgText
 	LPCMSGTEXT	lpNext;
 	LPSTR		lpText;
 
-	void	InitPtr();				// ƒ|ƒ“ƒ^‰Šú‰»ƒTƒu
+	void	InitPtr();				// ãƒãƒ³ã‚¿åˆæœŸåŒ–ã‚µãƒ–
 
 public:
-	CMsgText();						// ¶¬iƒeƒLƒXƒg–³‚µj
-	CMsgText(LPSTR lpNewText);		// ¶¬iƒeƒLƒXƒg—L‚èj
-	CMsgText(LPSTR lpNewText, LPCMSGTEXT lpIns);	// ¶¬iƒeƒLƒXƒg—L‚èE‘}“üj
-	~CMsgText();					// ”jŠü
+	CMsgText();						// ç”Ÿæˆï¼ˆãƒ†ã‚­ã‚¹ãƒˆç„¡ã—ï¼‰
+	CMsgText(LPSTR lpNewText);		// ç”Ÿæˆï¼ˆãƒ†ã‚­ã‚¹ãƒˆæœ‰ã‚Šï¼‰
+	CMsgText(LPSTR lpNewText, LPCMSGTEXT lpIns);	// ç”Ÿæˆï¼ˆãƒ†ã‚­ã‚¹ãƒˆæœ‰ã‚Šãƒ»æŒ¿å…¥ï¼‰
+	~CMsgText();					// ç ´æ£„
 
-	void	NewText(LPSTR lpNewText);		// V‹KƒeƒLƒXƒg“o˜^
-	void	ClearText();					// ƒeƒLƒXƒg”jŠü
+	void	NewText(LPSTR lpNewText);		// æ–°è¦ãƒ†ã‚­ã‚¹ãƒˆç™»éŒ²
+	void	ClearText();					// ãƒ†ã‚­ã‚¹ãƒˆç ´æ£„
 
-	LPCMSGTEXT	GetRelative(int iNo);		// ‘Š‘ÎƒIƒuƒWƒFƒNƒgƒAƒhƒŒƒXæ“¾
+	LPCMSGTEXT	GetRelative(int iNo);		// ç›¸å¯¾ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚¢ãƒ‰ãƒ¬ã‚¹å–å¾—
 
-	inline	LPSTR		GetText()	{ return lpText; }		// ƒeƒLƒXƒgƒAƒhƒŒƒXæ“¾
-	inline	LPCMSGTEXT	GetPrev()	{ return lpPrev; }		// ‘OƒIƒuƒWƒFƒNƒg
-	inline	LPCMSGTEXT	GetNext()	{ return lpNext; }		// ŸƒIƒuƒWƒFƒNƒg
+	inline	LPSTR		GetText()	{ return lpText; }		// ãƒ†ã‚­ã‚¹ãƒˆã‚¢ãƒ‰ãƒ¬ã‚¹å–å¾—
+	inline	LPCMSGTEXT	GetPrev()	{ return lpPrev; }		// å‰ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
+	inline	LPCMSGTEXT	GetNext()	{ return lpNext; }		// æ¬¡ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
 
-	inline	LPCMSGTEXT	GetTop()	{ return lpTop; }		// æ“ªƒIƒuƒWƒFƒNƒg
-	inline	LPCMSGTEXT	GetBottom()	{ return lpBottom; }	// ––’[ƒIƒuƒWƒFƒNƒg
+	inline	LPCMSGTEXT	GetTop()	{ return lpTop; }		// å…ˆé ­ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
+	inline	LPCMSGTEXT	GetBottom()	{ return lpBottom; }	// æœ«ç«¯ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
 };
 
 ////////////////////////////////////////////////////////////////////////////////
-/////////////////////////////////////////////////////////////////////// ‘åˆæ•Ï”
-//extern	CMsgText	cmtTopText;		// ƒeƒLƒXƒgƒŠƒXƒgæ“ª
+/////////////////////////////////////////////////////////////////////// å¤§åŸŸå¤‰æ•°
+//extern	CMsgText	cmtTopText;		// ãƒ†ã‚­ã‚¹ãƒˆãƒªã‚¹ãƒˆå…ˆé ­
 
 ////////////////////////////////////////////////////////////////////////////////
-/////////////////////////////////////////////////////////////////////// ŠÖ”’è‹`
+/////////////////////////////////////////////////////////////////////// é–¢æ•°å®šç¾©
 extern	BOOL	CreateMsgPanel();
 
 

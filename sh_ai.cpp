@@ -1,22 +1,22 @@
 //-------------------------------------------------------------------------------
 //                     project ACHOO for DirectX & D3Z
 //-------------------------------------------------------------------------------
-//	sh_ai.cpp:vlƒ‹[ƒ`ƒ“							Godzy	00/3/3 - 
+//	sh_ai.cpp:æ€è€ƒãƒ«ãƒ¼ãƒãƒ³							Godzy	00/3/3 - 
 //
 
 #include	"sh_inc.h"
 #include	"sh_main.h"
 #include	"sh_ai.h"
 
-// •\Œü‚«‚É‚ÍƒvƒŒƒCƒ„[‚Æ“¯“™‚ÌU‚é•‘‚¢‚ğ‚·‚éB
-// w‚µèŒˆ’è‚ÉŠÖ‚·‚éˆ—ˆÈŠO‚Ìˆ—‚ÍˆêØ“ü‚ê‚È‚¢–B
+// è¡¨å‘ãã«ã¯ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã¨åŒç­‰ã®æŒ¯ã‚‹èˆã„ã‚’ã™ã‚‹ã€‚
+// æŒ‡ã—æ‰‹æ±ºå®šã«é–¢ã™ã‚‹å‡¦ç†ä»¥å¤–ã®å‡¦ç†ã¯ä¸€åˆ‡å…¥ã‚Œãªã„äº‹ã€‚
 
 ////////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////// ‚`‚hƒNƒ‰ƒX
+///////////////////////////////////////////////////////////////////// ï¼¡ï¼©ã‚¯ãƒ©ã‚¹
 
-/////////////////////////////////////// ˜”Õw‚µèƒf[ƒ^
+/////////////////////////////////////// åºç›¤æŒ‡ã—æ‰‹ãƒ‡ãƒ¼ã‚¿
 int	CBrain::iJoseki[2][256] = {
-	{	// ˜”Õ‚PiuÀ‘H•ˆvæèj
+	{	// åºç›¤ï¼‘ï¼ˆã€Œå®Ÿè·µè­œã€å…ˆæ‰‹ï¼‰
 		KA_SHI		, 6, 5,
 		KA_FU8		, 8, 5,
 		KA_SHI		, 6, 6,
@@ -35,7 +35,7 @@ int	CBrain::iJoseki[2][256] = {
 		KA_FU7		, 7, 6,
 		-1,
 	},
-	{	// ˜”Õ‚QiuÀ‘H•ˆvŒãèj
+	{	// åºç›¤ï¼’ï¼ˆã€Œå®Ÿè·µè­œã€å¾Œæ‰‹ï¼‰
 		KA_SHI		, 6, 5,
 		KA_FU8		, 8, 5,
 		KA_FU5		, 5, 5,
@@ -68,28 +68,28 @@ int	CBrain::iJoseki[2][256] = {
 };
 
 
-///////////////////////////////////////// ‚`‚h‰Šú‰»
+///////////////////////////////////////// ï¼¡ï¼©åˆæœŸåŒ–
 CBrain::CBrain()
 {
 	int	i,j;
 
-	iLevel		= 0;			// ƒfƒtƒHƒ‹ƒgƒŒƒxƒ‹İ’è
-	iDepthMax	= 3;			// Å‘å’Tõ[‚³ İ’è	‰Šú’l=3
+	iLevel		= 0;			// ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆãƒ¬ãƒ™ãƒ«è¨­å®š
+	iDepthMax	= 3;			// æœ€å¤§æ¢ç´¢æ·±ã• è¨­å®š	åˆæœŸå€¤=3
 
-	for (i = 0; i < DEPTH_MAX; i++)		// w‚µèƒŠƒXƒg¶¬
+	for (i = 0; i < DEPTH_MAX; i++)		// æŒ‡ã—æ‰‹ãƒªã‚¹ãƒˆç”Ÿæˆ
 		for (j = 0; j < PLY_MAX; j++)
 			sPly[i][j].lpPly = new CKomaList(3);
 
-	InitTable();	// Šeíƒe[ƒuƒ‹‰Šú‰»
+	InitTable();	// å„ç¨®ãƒ†ãƒ¼ãƒ–ãƒ«åˆæœŸåŒ–
 }
 
-BOOL	CBrain::InitTable()		// Šeíƒe[ƒuƒ‹‰Šú‰»
+BOOL	CBrain::InitTable()		// å„ç¨®ãƒ†ãƒ¼ãƒ–ãƒ«åˆæœŸåŒ–
 {
 	int i,j;
 
-	//******************* w‚µèƒe[ƒuƒ‹‰Šú‰»
-	fTeban = FALSE;		// ‚`‚h‚Ìè”ÔB
-	iDepth = 0;			// [‚³‰Šú‰»
+	//******************* æŒ‡ã—æ‰‹ãƒ†ãƒ¼ãƒ–ãƒ«åˆæœŸåŒ–
+	fTeban = FALSE;		// ï¼¡ï¼©ã®æ‰‹ç•ªã€‚
+	iDepth = 0;			// æ·±ã•åˆæœŸåŒ–
 
 	for (i = 0; i < DEPTH_MAX; i++) {
 		for (j = 0; j < PLY_MAX; j++) {
@@ -98,20 +98,20 @@ BOOL	CBrain::InitTable()		// Šeíƒe[ƒuƒ‹‰Šú‰»
 			sPly[i][j].iSortScore	= 0;
 			sPly[i][j].iScore		= 0;
 		}
-		iPlyChoice[i]	= 0;								// ‘I‘ğ”Ô†i‚»‚Ì[‚³‚Å‘I‘ğ‚µ‚½w‚µè”Ô†‚ğŠi”[j
-		iPlyMax[i]		= 0;								// w‚µè”i‚»‚Ì[‚³‚Å¶¬‚µ‚½w‚µè”j
-		iAlphaBeta[i]	= (i&1) ? MAX_VALUE : -MAX_VALUE;	// ƒ¿ƒÀ’l ‰Šú‰»
+		iPlyChoice[i]	= 0;								// é¸æŠç•ªå·ï¼ˆãã®æ·±ã•ã§é¸æŠã—ãŸæŒ‡ã—æ‰‹ç•ªå·ã‚’æ ¼ç´ï¼‰
+		iPlyMax[i]		= 0;								// æŒ‡ã—æ‰‹æ•°ï¼ˆãã®æ·±ã•ã§ç”Ÿæˆã—ãŸæŒ‡ã—æ‰‹æ•°ï¼‰
+		iAlphaBeta[i]	= (i&1) ? MAX_VALUE : -MAX_VALUE;	// Î±Î²å€¤ åˆæœŸåŒ–
 	}
 
 	return TRUE;
 }
 
-///////////////////////////////////////// I—¹ˆ—
+///////////////////////////////////////// çµ‚äº†å‡¦ç†
 CBrain::~CBrain()
 {
 	int i,j;
 
-	//******************* w‚µèƒŠƒXƒg”jŠü
+	//******************* æŒ‡ã—æ‰‹ãƒªã‚¹ãƒˆç ´æ£„
 	for (i = 0; i < DEPTH_MAX; i++)
 		for (j = 0; j < PLY_MAX; j++)
 			delete sPly[i][j].lpPly;
@@ -125,55 +125,55 @@ CBrain::~CBrain()
 
 
 ////////////////////////////////////////////////////////////////////////////////
-/////////////////////////////////////////////////////////////////////// ‚`‚h–{‘Ì
+/////////////////////////////////////////////////////////////////////// ï¼¡ï¼©æœ¬ä½“
 
-///////////////////////////////////// ˜E’†EI”Õ”»’è
-void	CBrain::UpdateStage()		// iStageXV
+///////////////////////////////////// åºãƒ»ä¸­ãƒ»çµ‚ç›¤åˆ¤å®š
+void	CBrain::UpdateStage()		// iStageæ›´æ–°
 {
-	if (cBan.GetPly() >= 20) 								iStage = 0;		// ‚Q‚Oè–Ú‚Ü‚Å˜”Õ
-	else if (cBan.GetNari(0) >= 3 || cBan.GetNari(1) >= 3)	iStage = 2;		// “GE–¡•û‚É¬‚è‹î‚ª‚RŒÂˆÈã‚ ‚é‚È‚çI”Õ
-	else													iStage = 1;		// ‚»‚êˆÈŠO‚Í’†”Õ
+	if (cBan.GetPly() >= 20) 								iStage = 0;		// ï¼’ï¼æ‰‹ç›®ã¾ã§åºç›¤
+	else if (cBan.GetNari(0) >= 3 || cBan.GetNari(1) >= 3)	iStage = 2;		// æ•µãƒ»å‘³æ–¹ã«æˆã‚Šé§’ãŒï¼“å€‹ä»¥ä¸Šã‚ã‚‹ãªã‚‰çµ‚ç›¤
+	else													iStage = 1;		// ãã‚Œä»¥å¤–ã¯ä¸­ç›¤
 }
 
 
-///////////////////////////////////////// ‚`‚hƒGƒ“ƒgƒŠ
-// “®‚©‚·‹îEˆÚ“®æ‚ğƒŠƒXƒgŒ`®‚Å•Ô‚·B
+///////////////////////////////////////// ï¼¡ï¼©ã‚¨ãƒ³ãƒˆãƒª
+// å‹•ã‹ã™é§’ãƒ»ç§»å‹•å…ˆã‚’ãƒªã‚¹ãƒˆå½¢å¼ã§è¿”ã™ã€‚
 int	CBrain::Think(LPCBAN lpSrcBan, LPCKOMALIST *lplpList)
 {
-	InitTable();			// ƒe[ƒuƒ‹‰Šú‰»
-	cBan.GetAll(lpSrcBan);	// Œ»İ‚Ì”Õ–Ê‚ğ“]‘—
-	SearchSub(0, FALSE);	// vlI	¦•K‚¸‚`‚h‚Ìè”Ô‚©‚ç
+	InitTable();			// ãƒ†ãƒ¼ãƒ–ãƒ«åˆæœŸåŒ–
+	cBan.GetAll(lpSrcBan);	// ç¾åœ¨ã®ç›¤é¢ã‚’è»¢é€
+	SearchSub(0, FALSE);	// æ€è€ƒï¼	â€»å¿…ãšï¼¡ï¼©ã®æ‰‹ç•ªã‹ã‚‰
 
-//	if (iAlphaBeta[0] != MAX_VALUE && iAlphaBeta[0] != -MAX_VALUE) {	// “Š—¹‚Å‚È‚¢‚È‚ç
-		*lplpList = sPly[0][iPlyChoice[0]].lpPly;						// w‚µèƒ|ƒCƒ“ƒ^‚ğ“n‚·
+//	if (iAlphaBeta[0] != MAX_VALUE && iAlphaBeta[0] != -MAX_VALUE) {	// æŠ•äº†ã§ãªã„ãªã‚‰
+		*lplpList = sPly[0][iPlyChoice[0]].lpPly;						// æŒ‡ã—æ‰‹ãƒã‚¤ãƒ³ã‚¿ã‚’æ¸¡ã™
 //	}
 
-OutputDebugString2("CreateType:%d", sPly[0][iPlyChoice[0]].iCreateType);	// è¶¬ƒ‹[ƒ`ƒ“”Ô†‚ğ•\¦
+OutputDebugString2("CreateType:%d", sPly[0][iPlyChoice[0]].iCreateType);	// æ‰‹ç”Ÿæˆãƒ«ãƒ¼ãƒãƒ³ç•ªå·ã‚’è¡¨ç¤º
 
-	return sPly[0][iPlyChoice[0]].iScore;	// “¾“_‚ğ•Ô‚·
-//	return iAlphaBeta[0];	// “¾“_‚ğ•Ô‚·
+	return sPly[0][iPlyChoice[0]].iScore;	// å¾—ç‚¹ã‚’è¿”ã™
+//	return iAlphaBeta[0];	// å¾—ç‚¹ã‚’è¿”ã™
 }
 
-///////////////////////////////////////// ’Tõ–{‘Ì
-// y’†«ŠûS“¾z
-// ‚PD‚q‚ğw“ª‚Éo‚·
-// ‚QD“G‚q‚ğ•t‚¯‚ç‚ê‚È‚¢‚æ‚¤‚É‚·‚é
-// ‚RD‹î‚É‘«‚ğ‚Â‚¯‚é
-// ‚SD‘å‘–‚è‚ğ‰º’i‚É’u‚­
-// ‚TD¬‹î‚ğ‚­‚èo‚·–
+///////////////////////////////////////// æ¢ç´¢æœ¬ä½“
+// ã€ä¸­å°†æ£‹å¿ƒå¾—ã€‘
+// ï¼‘ï¼ç…å­ã‚’é™£é ­ã«å‡ºã™
+// ï¼’ï¼æ•µç…å­ã‚’ä»˜ã‘ã‚‰ã‚Œãªã„ã‚ˆã†ã«ã™ã‚‹
+// ï¼“ï¼é§’ã«è¶³ã‚’ã¤ã‘ã‚‹
+// ï¼”ï¼å¤§èµ°ã‚Šã‚’ä¸‹æ®µã«ç½®ã
+// ï¼•ï¼å°é§’ã‚’ãã‚Šå‡ºã™äº‹
 
-// ¶¬è
-// ‚PD[–hŒä] ‰¤è‚³‚ê‚Ä‚¢‚é‚©ƒ`ƒFƒbƒN
-// ‚QD[UŒ‚] ‰¤è‰Â”\‚©ƒ`ƒFƒbƒN
-// ‚RD[–hŒä] ƒ^ƒ_‚Åæ‚ç‚ê‚é‹î‚ª‚ ‚é‚©ƒ`ƒFƒbƒN
-// ‚SD[UŒ‚] ƒ^ƒ_‚Åæ‚ê‚é“G‹î‚ª‚ ‚é‚©E¬‚ê‚é‚©ƒ`ƒFƒbƒN
-// ‚TD[–hŒä] ¬‚Á‚Ä‚­‚é“G‹î‚ª‚ ‚é‚©ƒ`ƒFƒbƒN
-// ‚UD[UŒ‚] ¬‚ê‚é‹î‚ª‚ ‚é‚©ƒ`ƒFƒbƒN
-// ‚VD[–hŒäEUŒ‚] ©EèˆÈŠO‘S•”¶¬
+// ç”Ÿæˆæ‰‹
+// ï¼‘ï¼[é˜²å¾¡] ç‹æ‰‹ã•ã‚Œã¦ã„ã‚‹ã‹ãƒã‚§ãƒƒã‚¯
+// ï¼’ï¼[æ”»æ’ƒ] ç‹æ‰‹å¯èƒ½ã‹ãƒã‚§ãƒƒã‚¯
+// ï¼“ï¼[é˜²å¾¡] ã‚¿ãƒ€ã§å–ã‚‰ã‚Œã‚‹é§’ãŒã‚ã‚‹ã‹ãƒã‚§ãƒƒã‚¯
+// ï¼”ï¼[æ”»æ’ƒ] ã‚¿ãƒ€ã§å–ã‚Œã‚‹æ•µé§’ãŒã‚ã‚‹ã‹ãƒ»æˆã‚Œã‚‹ã‹ãƒã‚§ãƒƒã‚¯
+// ï¼•ï¼[é˜²å¾¡] æˆã£ã¦ãã‚‹æ•µé§’ãŒã‚ã‚‹ã‹ãƒã‚§ãƒƒã‚¯
+// ï¼–ï¼[æ”»æ’ƒ] æˆã‚Œã‚‹é§’ãŒã‚ã‚‹ã‹ãƒã‚§ãƒƒã‚¯
+// ï¼—ï¼[é˜²å¾¡ãƒ»æ”»æ’ƒ] è‡ªæ®ºæ‰‹ä»¥å¤–å…¨éƒ¨ç”Ÿæˆ
 
-int	CBrain::SearchSub(int iDP, BOOL fTB)		// ’Tõ
+int	CBrain::SearchSub(int iDP, BOOL fTB)		// æ¢ç´¢
 {
-	static int	iDefaultSearchPly[16] = { 40,20,10,5,5,5,5,5,5,5,5,5,5,5,5,5 };	// ’Tõ”
+	static int	iDefaultSearchPly[16] = { 40,20,10,5,5,5,5,5,5,5,5,5,5,5,5,5 };	// æ¢ç´¢æ•°
 
 	int		i;
 	int		iScore;
@@ -182,73 +182,73 @@ int	CBrain::SearchSub(int iDP, BOOL fTB)		// ’Tõ
 	UpdateStage();
 
 
-// ––’[
-// ‚PDÌ“_
-// ‚QD“¾“_‚ğ•Ô‚·
+// æœ«ç«¯
+// ï¼‘ï¼æ¡ç‚¹
+// ï¼’ï¼å¾—ç‚¹ã‚’è¿”ã™
 // 
-// ß
-// ‚PDˆê’i‰º‚Ìß/––’[‚Ì“¾“_‚ğ‘S‚Ä“¾‚éB
-// ‚QDÅ‚orÅ’á‚ğ‘I‚Ô
-// ‚RD‘I‚ñ‚¾ß‚Ì“¾“_‚ª‚»‚Ìß‚Ì“¾“_‚É‚È‚éB
-// ‚SD“¾“_‚ğ•Ô‚·
+// ç¯€
+// ï¼‘ï¼ä¸€æ®µä¸‹ã®ç¯€/æœ«ç«¯ã®å¾—ç‚¹ã‚’å…¨ã¦å¾—ã‚‹ã€‚
+// ï¼’ï¼æœ€é«˜oræœ€ä½ã‚’é¸ã¶
+// ï¼“ï¼é¸ã‚“ã ç¯€ã®å¾—ç‚¹ãŒãã®ç¯€ã®å¾—ç‚¹ã«ãªã‚‹ã€‚
+// ï¼”ï¼å¾—ç‚¹ã‚’è¿”ã™
 
 
-	// ’Pƒƒ~ƒjƒ}ƒbƒNƒXiƒeƒXƒg—pj
+	// å˜ç´”ãƒŸãƒ‹ãƒãƒƒã‚¯ã‚¹ï¼ˆãƒ†ã‚¹ãƒˆç”¨ï¼‰
 	if (iDP == iDepthMax) {
-		//***************** ––’[
-		return PlyScoring();											// Ì“_‚Ì‚İ
+		//***************** æœ«ç«¯
+		return PlyScoring();											// æ¡ç‚¹ã®ã¿
 	} else if (!fTB) {
-		//***************** ‚`‚hß
+		//***************** ï¼¡ï¼©ç¯€
 		int		iMax, iMaxIndex;
 
-		//***** ‚`‚h‚ÌèiƒvƒŒƒCƒ„[è”Ô‚Ì‹Ç–Êj‚ğ¶¬
-		iPlyMax[iDP] = PlyListUpA(iDP, iDefaultSearchPly[iDP]);			// è‚ğ¶¬		¶¬è”ãŒÀ‚à“n‚·
-		if (!iPlyMax[iDP])	return PlyScoring();						// }–³‚µ‚È‚çß‚ğÌ“_
-//		PlyCheckA();		// ƒ‹[ƒ‹ƒ`ƒFƒbƒN
+		//***** ï¼¡ï¼©ã®æ‰‹ï¼ˆãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼æ‰‹ç•ªã®å±€é¢ï¼‰ã‚’ç”Ÿæˆ
+		iPlyMax[iDP] = PlyListUpA(iDP, iDefaultSearchPly[iDP]);			// æ‰‹ã‚’ç”Ÿæˆ		ç”Ÿæˆæ‰‹æ•°ä¸Šé™ã‚‚æ¸¡ã™
+		if (!iPlyMax[iDP])	return PlyScoring();						// æç„¡ã—ãªã‚‰ç¯€ã‚’æ¡ç‚¹
+//		PlyCheckA();		// ãƒ«ãƒ¼ãƒ«ãƒã‚§ãƒƒã‚¯
 
-		//***** ˆê’i‰º‚Öi‚Ş • Å‚“_‚Ì}‚ğƒsƒbƒNƒAƒbƒv
+		//***** ä¸€æ®µä¸‹ã¸é€²ã‚€ ï¼† æœ€é«˜ç‚¹ã®æã‚’ãƒ”ãƒƒã‚¯ã‚¢ãƒƒãƒ—
 		iMax = -MAX_VALUE;		iMaxIndex = 0;
 		for (i = 0; i < iPlyMax[iDP]; i++) {
-			cBan.MoveAndPush(sPly[iDP][i].lpPly);					// ‹î‚ği‚ß‚é
+			cBan.MoveAndPush(sPly[iDP][i].lpPly);					// é§’ã‚’é€²ã‚ã‚‹
 			cBan.AddPly();		UpdateStage();
-			iScore = SearchSub(iDP + 1, !fTB);						// ˆê’i‰º‚Öi‚Ş
+			iScore = SearchSub(iDP + 1, !fTB);						// ä¸€æ®µä¸‹ã¸é€²ã‚€
 			cBan.SubPly();		UpdateStage();
 			if (iScore > iMax) {
-				iMax = iScore;										// Å‚“_‚ğXV
-				iMaxIndex = i;										// Å‚“_‚Ì}”Ô†‚ğ‹L˜^
+				iMax = iScore;										// æœ€é«˜ç‚¹ã‚’æ›´æ–°
+				iMaxIndex = i;										// æœ€é«˜ç‚¹ã®æç•ªå·ã‚’è¨˜éŒ²
 			}
-			sPly[iDP][i].iScore = iScore;							// “¾“_‚ğ‹L˜^
-			cBan.Pop();												// ‹î‚ğ–ß‚·
+			sPly[iDP][i].iScore = iScore;							// å¾—ç‚¹ã‚’è¨˜éŒ²
+			cBan.Pop();												// é§’ã‚’æˆ»ã™
 		}
 
-		iPlyChoice[iDP] = iMaxIndex;								// Œˆ’èB
-		return sPly[iDP][iMaxIndex].iScore;							// ˆê’iã‚É–ß‚é
+		iPlyChoice[iDP] = iMaxIndex;								// æ±ºå®šã€‚
+		return sPly[iDP][iMaxIndex].iScore;							// ä¸€æ®µä¸Šã«æˆ»ã‚‹
 	} else {
-		//***************** ƒvƒŒƒCƒ„[ß
+		//***************** ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ç¯€
 		int		iMin, iMinIndex;
 
-		//***** ƒvƒŒƒCƒ„[‚Ìèi‚`‚hè”Ô‚Ì‹Ç–Êj‚ğ¶¬
-		iPlyMax[iDP] = PlyListUpP(iDP, iDefaultSearchPly[iDP]);			// è‚ğ¶¬		¶¬è”ãŒÀ‚à“n‚·
+		//***** ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®æ‰‹ï¼ˆï¼¡ï¼©æ‰‹ç•ªã®å±€é¢ï¼‰ã‚’ç”Ÿæˆ
+		iPlyMax[iDP] = PlyListUpP(iDP, iDefaultSearchPly[iDP]);			// æ‰‹ã‚’ç”Ÿæˆ		ç”Ÿæˆæ‰‹æ•°ä¸Šé™ã‚‚æ¸¡ã™
 		if (!iPlyMax[iDP])	return PlyScoring();
-//		PlyCheckP();		// ƒ‹[ƒ‹ƒ`ƒFƒbƒN
+//		PlyCheckP();		// ãƒ«ãƒ¼ãƒ«ãƒã‚§ãƒƒã‚¯
 
-		//***** ˆê’i‰º‚Öi‚Ş • Å’á“_‚Ì}‚ğƒsƒbƒNƒAƒbƒv
+		//***** ä¸€æ®µä¸‹ã¸é€²ã‚€ ï¼† æœ€ä½ç‚¹ã®æã‚’ãƒ”ãƒƒã‚¯ã‚¢ãƒƒãƒ—
 		iMin = MAX_VALUE;	iMinIndex = 0;
 		for (i = 0; i < iPlyMax[iDP]; i++) {
-			cBan.MoveAndPush(sPly[iDP][i].lpPly);					// ‹î‚ği‚ß‚é
+			cBan.MoveAndPush(sPly[iDP][i].lpPly);					// é§’ã‚’é€²ã‚ã‚‹
 			cBan.AddPly();		UpdateStage();
-			iScore = SearchSub(iDP + 1, !fTB);						// ˆê’i‰º‚Öi‚Ş
+			iScore = SearchSub(iDP + 1, !fTB);						// ä¸€æ®µä¸‹ã¸é€²ã‚€
 			cBan.SubPly();		UpdateStage();
 			if (iScore < iMin) {
-				iMin = iScore;										// Å’á“_‚ğXV
-				iMinIndex = i;										// Å’á“_‚Ì—t”Ô†‚ğ‹L˜^
+				iMin = iScore;										// æœ€ä½ç‚¹ã‚’æ›´æ–°
+				iMinIndex = i;										// æœ€ä½ç‚¹ã®è‘‰ç•ªå·ã‚’è¨˜éŒ²
 			}
-			sPly[iDP][i].iScore = iScore;							// “¾“_‚ğ‹L˜^
-			cBan.Pop();												// ‹î‚ğ–ß‚·
+			sPly[iDP][i].iScore = iScore;							// å¾—ç‚¹ã‚’è¨˜éŒ²
+			cBan.Pop();												// é§’ã‚’æˆ»ã™
 		}
 
-		iPlyChoice[iDP] = iMinIndex;								// Œˆ’èB
-		return sPly[iDP][iMinIndex].iScore;							// ˆê’iã‚É–ß‚é
+		iPlyChoice[iDP] = iMinIndex;								// æ±ºå®šã€‚
+		return sPly[iDP][iMinIndex].iScore;							// ä¸€æ®µä¸Šã«æˆ»ã‚‹
 	}
 
 
@@ -259,80 +259,80 @@ int	CBrain::SearchSub(int iDP, BOOL fTB)		// ’Tõ
 
 #if 0
 
-			//***** ˆê’i‰º‚Öi‚Ş • Å‚“_‚Ì}‚ğƒsƒbƒNƒAƒbƒv
+			//***** ä¸€æ®µä¸‹ã¸é€²ã‚€ ï¼† æœ€é«˜ç‚¹ã®æã‚’ãƒ”ãƒƒã‚¯ã‚¢ãƒƒãƒ—
 			for (i = 0; i < iPlyMax[iDP]; i++) {
-				cBan.MoveAndPush(sPly[iDP][i].lpPly);					// ‹î‚ği‚ß‚é
+				cBan.MoveAndPush(sPly[iDP][i].lpPly);					// é§’ã‚’é€²ã‚ã‚‹
 				cBan.AddPly();		UpdateStage();
-				iIndex = SearchSub(iDP + 1, !fTB);						// ˆê’i‰º‚Öi‚Ş
+				iIndex = SearchSub(iDP + 1, !fTB);						// ä¸€æ®µä¸‹ã¸é€²ã‚€
 				cBan.SubPly();		UpdateStage();
 
-				if (iIndex == -2) {										// }‚ª–³‚¢
+				if (iIndex == -2) {										// æãŒç„¡ã„
 					sPly[iDP][i].iScore = PlyScoring();
 				} else {
-					iScore = sPly[iDP+1][iIndex].iScore;				// ‘I‘ğ‚µ‚½}‚Ì“¾“_
+					iScore = sPly[iDP+1][iIndex].iScore;				// é¸æŠã—ãŸæã®å¾—ç‚¹
 					if (iScore > iMax) {
-						iMax = iScore;									// Å‚“_‚ğXV
-						iMaxIndex = i;									// Å‚“_‚Ì}”Ô†‚ğ‹L˜^
+						iMax = iScore;									// æœ€é«˜ç‚¹ã‚’æ›´æ–°
+						iMaxIndex = i;									// æœ€é«˜ç‚¹ã®æç•ªå·ã‚’è¨˜éŒ²
 					}
-					sPly[iDP][i].iScore = iScore;						// “¾“_‚ğ‹L˜^
+					sPly[iDP][i].iScore = iScore;						// å¾—ç‚¹ã‚’è¨˜éŒ²
 				}
-				cBan.Pop();												// ‹î‚ğ–ß‚·
+				cBan.Pop();												// é§’ã‚’æˆ»ã™
 			}
-			iPlyChoice[iDP] = iMaxIndex;								// Œˆ’èB
-			return iMaxIndex;											// ˆê’iã‚É–ß‚é
+			iPlyChoice[iDP] = iMaxIndex;								// æ±ºå®šã€‚
+			return iMaxIndex;											// ä¸€æ®µä¸Šã«æˆ»ã‚‹
 		}
 	} else {
-		//***************** ƒvƒŒƒCƒ„[‚Ìèi‚`‚hè”Ô‚Ì‹Ç–Êj‚ğ¶¬
+		//***************** ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®æ‰‹ï¼ˆï¼¡ï¼©æ‰‹ç•ªã®å±€é¢ï¼‰ã‚’ç”Ÿæˆ
 		int		iMin, iMinIndex;
 
-		iPlyMax[iDP] = PlyListUpP(iDP, iDefaultSearchPly[iDP]);			// è‚ğ¶¬		¶¬è”ãŒÀ‚à“n‚·
+		iPlyMax[iDP] = PlyListUpP(iDP, iDefaultSearchPly[iDP]);			// æ‰‹ã‚’ç”Ÿæˆ		ç”Ÿæˆæ‰‹æ•°ä¸Šé™ã‚‚æ¸¡ã™
 		if (!iPlyMax[iDP])	return -2;
 
-//		PlyCheckP();		// ƒ‹[ƒ‹ƒ`ƒFƒbƒN
+//		PlyCheckP();		// ãƒ«ãƒ¼ãƒ«ãƒã‚§ãƒƒã‚¯
 
 		iMin = MAX_VALUE;	iMinIndex = 0;
 
 		if (iDP == iDepthMax) {
-			//***************** ––’[
-			//***** Å’á“_‚Ì—t‚ğƒsƒbƒNƒAƒbƒv
+			//***************** æœ«ç«¯
+			//***** æœ€ä½ç‚¹ã®è‘‰ã‚’ãƒ”ãƒƒã‚¯ã‚¢ãƒƒãƒ—
 			for (i = 0; i < iPlyMax[iDP]; i++) {
-				cBan.MoveAndPush(sPly[iDP][i].lpPly);					// ‹î‚ği‚ß‚é
-				iScore = PlyScoring();									// Ì“_
-				cBan.Pop();												// ‹î‚ğ–ß‚·
+				cBan.MoveAndPush(sPly[iDP][i].lpPly);					// é§’ã‚’é€²ã‚ã‚‹
+				iScore = PlyScoring();									// æ¡ç‚¹
+				cBan.Pop();												// é§’ã‚’æˆ»ã™
 				if (iScore < iMin) {
-					iMin = iScore;										// Å’á“_‚ğXV
-					iMinIndex = i;										// Å’á“_‚Ì—t”Ô†‚ğ‹L˜^
+					iMin = iScore;										// æœ€ä½ç‚¹ã‚’æ›´æ–°
+					iMinIndex = i;										// æœ€ä½ç‚¹ã®è‘‰ç•ªå·ã‚’è¨˜éŒ²
 				}
-				sPly[iDP][i].iScore = iScore;							// “¾“_‚ğ‹L˜^
+				sPly[iDP][i].iScore = iScore;							// å¾—ç‚¹ã‚’è¨˜éŒ²
 			}
-			iPlyChoice[iDP] = iMinIndex;								// Œˆ’èB
-			return iMinIndex;											// ˆê’iã‚É–ß‚é
+			iPlyChoice[iDP] = iMinIndex;								// æ±ºå®šã€‚
+			return iMinIndex;											// ä¸€æ®µä¸Šã«æˆ»ã‚‹
 		} else {
-			//***************** ß
-			//***** ˆê’i‰º‚Öi‚Ş • Å’á“_‚Ì}‚ğƒsƒbƒNƒAƒbƒv
+			//***************** ç¯€
+			//***** ä¸€æ®µä¸‹ã¸é€²ã‚€ ï¼† æœ€ä½ç‚¹ã®æã‚’ãƒ”ãƒƒã‚¯ã‚¢ãƒƒãƒ—
 			for (i = 0; i < iPlyMax[iDP]; i++) {
-				cBan.MoveAndPush(sPly[iDP][i].lpPly);					// ‹î‚ği‚ß‚é
+				cBan.MoveAndPush(sPly[iDP][i].lpPly);					// é§’ã‚’é€²ã‚ã‚‹
 				cBan.AddPly();		UpdateStage();
-				iIndex = SearchSub(iDP + 1, !fTB);						// ˆê’i‰º‚Öi‚Ş
+				iIndex = SearchSub(iDP + 1, !fTB);						// ä¸€æ®µä¸‹ã¸é€²ã‚€
 				cBan.SubPly();		UpdateStage();
 
-				if (iIndex == -2) {										// }‚ª–³‚¢
-					iScore =  PlyScoring();								// Ì“_
+				if (iIndex == -2) {										// æãŒç„¡ã„
+					iScore =  PlyScoring();								// æ¡ç‚¹
 
 					sPly[iDP][i].iScore = PlyScoring();
 				} else {
-					iScore = sPly[iDP+1][iIndex].iScore;				// ‘I‘ğ‚µ‚½}‚Ì“¾“_
+					iScore = sPly[iDP+1][iIndex].iScore;				// é¸æŠã—ãŸæã®å¾—ç‚¹
 					if (iScore < iMin) {
-						iMin = iScore;									// Å’á“_‚ğXV
-						iMinIndex = i;									// Å’á“_‚Ì}”Ô†‚ğ‹L˜^
+						iMin = iScore;									// æœ€ä½ç‚¹ã‚’æ›´æ–°
+						iMinIndex = i;									// æœ€ä½ç‚¹ã®æç•ªå·ã‚’è¨˜éŒ²
 					}
-					sPly[iDP][i].iScore = iScore;						// “¾“_‚ğ‹L˜^
+					sPly[iDP][i].iScore = iScore;						// å¾—ç‚¹ã‚’è¨˜éŒ²
 				}
-				cBan.Pop();												// ‹î‚ğ–ß‚·
+				cBan.Pop();												// é§’ã‚’æˆ»ã™
 				
 			}
-			iPlyChoice[iDP] = iMinIndex;								// Œˆ’èB
-			return iMinIndex;											// ˆê’iã‚É–ß‚é
+			iPlyChoice[iDP] = iMinIndex;								// æ±ºå®šã€‚
+			return iMinIndex;											// ä¸€æ®µä¸Šã«æˆ»ã‚‹
 		}
 	}
 
@@ -343,220 +343,220 @@ int	CBrain::SearchSub(int iDP, BOOL fTB)		// ’Tõ
 
 #if 0
 	if (!fTB) {
-		//***************** ‚`‚h‚ÌèiƒvƒŒƒCƒ„[è”Ô‚Ì‹Ç–Êj‚ğ¶¬
+		//***************** ï¼¡ï¼©ã®æ‰‹ï¼ˆãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼æ‰‹ç•ªã®å±€é¢ï¼‰ã‚’ç”Ÿæˆ
 		int		iMax, iMaxIndex;
 
-		iPlyMax[iDP] = PlyListUpA(iDP, iDefaultSearchPly[iDP]);			// è‚ğ¶¬		¶¬è”ãŒÀ‚à“n‚·
+		iPlyMax[iDP] = PlyListUpA(iDP, iDefaultSearchPly[iDP]);			// æ‰‹ã‚’ç”Ÿæˆ		ç”Ÿæˆæ‰‹æ•°ä¸Šé™ã‚‚æ¸¡ã™
 		if (!iPlyMax[iDP])	return -2;
 
-//		PlyCheckA();		// ƒ‹[ƒ‹ƒ`ƒFƒbƒN
+//		PlyCheckA();		// ãƒ«ãƒ¼ãƒ«ãƒã‚§ãƒƒã‚¯
 
 		iMax = -MAX_VALUE;		iMaxIndex = -1;
 
 		if (iDP == iDepthMax) {
-			//***************** ––’[
-			//***** Å‚“_‚Ì—t‚ğƒsƒbƒNƒAƒbƒv
+			//***************** æœ«ç«¯
+			//***** æœ€é«˜ç‚¹ã®è‘‰ã‚’ãƒ”ãƒƒã‚¯ã‚¢ãƒƒãƒ—
 			for (i = 0; i < iPlyMax[iDP]; i++) {
-				cBan.MoveAndPush(sPly[iDP][i].lpPly);					// ‹î‚ği‚ß‚é
+				cBan.MoveAndPush(sPly[iDP][i].lpPly);					// é§’ã‚’é€²ã‚ã‚‹
 				
-				iScore = PlyScoring();									// Ì“_
-				cBan.Pop();												// ‹î‚ğ–ß‚·
-//				if (iDP && iAlphaBeta[iDP-1] < iScore) {				// ƒ¿ƒJƒbƒgi–³ˆÓ–¡‚È’Tõ‚ğƒJƒbƒgj
-////OutputDebugString("ƒ¿ƒJƒbƒg(––’[)\n");
+				iScore = PlyScoring();									// æ¡ç‚¹
+				cBan.Pop();												// é§’ã‚’æˆ»ã™
+//				if (iDP && iAlphaBeta[iDP-1] < iScore) {				// Î±ã‚«ãƒƒãƒˆï¼ˆç„¡æ„å‘³ãªæ¢ç´¢ã‚’ã‚«ãƒƒãƒˆï¼‰
+////OutputDebugString("Î±ã‚«ãƒƒãƒˆ(æœ«ç«¯)\n");
 //					return -1;
 //				}
 				if (iScore > iMax) {
-					iMax = iScore;										// Å‚“_‚ğXV
-					iMaxIndex = i;										// Å‚“_‚Ì—t”Ô†‚ğ‹L˜^
+					iMax = iScore;										// æœ€é«˜ç‚¹ã‚’æ›´æ–°
+					iMaxIndex = i;										// æœ€é«˜ç‚¹ã®è‘‰ç•ªå·ã‚’è¨˜éŒ²
 				}
-				sPly[iDP][i].iScore = iScore;							// “¾“_‚ğ‹L˜^
+				sPly[iDP][i].iScore = iScore;							// å¾—ç‚¹ã‚’è¨˜éŒ²
 			}
-			iPlyChoice[iDP] = iMaxIndex;								// Œˆ’èB
-			return iMaxIndex;											// ˆê’iã‚É–ß‚é
+			iPlyChoice[iDP] = iMaxIndex;								// æ±ºå®šã€‚
+			return iMaxIndex;											// ä¸€æ®µä¸Šã«æˆ»ã‚‹
 		} else {
-			//***************** ß
-			//***** ‘å‚«‚¢‡‚Éƒ\[ƒg
+			//***************** ç¯€
+			//***** å¤§ãã„é †ã«ã‚½ãƒ¼ãƒˆ
 			for (i = 0; i < iPlyMax[iDP]; i++) {
-				cBan.MoveAndPush(sPly[iDP][i].lpPly);					// ‹î‚ği‚ß‚é
-				sPly[iDP][i].iSortScore = PlyScoring();					// ƒ\[ƒg—pÌ“_
-				cBan.Pop();												// ‹î‚ğ–ß‚·
+				cBan.MoveAndPush(sPly[iDP][i].lpPly);					// é§’ã‚’é€²ã‚ã‚‹
+				sPly[iDP][i].iSortScore = PlyScoring();					// ã‚½ãƒ¼ãƒˆç”¨æ¡ç‚¹
+				cBan.Pop();												// é§’ã‚’æˆ»ã™
 				
 			}
-			DownerSort(&sPly[iDP][0], 0, iPlyMax[iDP] - 1);				// ƒ\[ƒg
+			DownerSort(&sPly[iDP][0], 0, iPlyMax[iDP] - 1);				// ã‚½ãƒ¼ãƒˆ
 
-			//***** ˆê’i‰º‚Öi‚Ş • Å‚“_‚Ì}‚ğƒsƒbƒNƒAƒbƒv
+			//***** ä¸€æ®µä¸‹ã¸é€²ã‚€ ï¼† æœ€é«˜ç‚¹ã®æã‚’ãƒ”ãƒƒã‚¯ã‚¢ãƒƒãƒ—
 			for (i = 0; i < iPlyMax[iDP]; i++) {
-				cBan.MoveAndPush(sPly[iDP][i].lpPly);					// ‹î‚ği‚ß‚é
+				cBan.MoveAndPush(sPly[iDP][i].lpPly);					// é§’ã‚’é€²ã‚ã‚‹
 
 //cBan.BanOut();
 
 				cBan.AddPly();		UpdateStage();
-				iIndex = SearchSub(iDP + 1, !fTB);						// ˆê’i‰º‚Öi‚Ş
+				iIndex = SearchSub(iDP + 1, !fTB);						// ä¸€æ®µä¸‹ã¸é€²ã‚€
 				cBan.SubPly();		UpdateStage();
 
-				if (iIndex == -2) {										// }‚ª–³‚¢
-					sPly[iDP][i].iScore = sPly[iDP][i].iSortScore;		// “¾“_‚Íƒ\[ƒg—p‚ğƒRƒs[
-				} else if (iIndex == -1) {								// ƒ¿ƒJƒbƒg‚³‚ê‚½B
-					sPly[iDP][i].iScore = -MAX_VALUE;					// “¾“_‚Íƒ_ƒ~[
+				if (iIndex == -2) {										// æãŒç„¡ã„
+					sPly[iDP][i].iScore = sPly[iDP][i].iSortScore;		// å¾—ç‚¹ã¯ã‚½ãƒ¼ãƒˆç”¨ã‚’ã‚³ãƒ”ãƒ¼
+				} else if (iIndex == -1) {								// Î±ã‚«ãƒƒãƒˆã•ã‚ŒãŸã€‚
+					sPly[iDP][i].iScore = -MAX_VALUE;					// å¾—ç‚¹ã¯ãƒ€ãƒŸãƒ¼
 				} else {
-					iScore = sPly[iDP+1][iIndex].iScore;				// ‘I‘ğ‚µ‚½}‚Ì“¾“_
-//					if (iDP && iAlphaBeta[iDP-1] < iScore) {			// ƒ¿ƒJƒbƒgi–³ˆÓ–¡‚È’Tõ‚ğƒJƒbƒgj
-////OutputDebugString("ƒ¿ƒJƒbƒg\n");
-//						cBan.Pop();										// ‹î‚ğ–ß‚·
+					iScore = sPly[iDP+1][iIndex].iScore;				// é¸æŠã—ãŸæã®å¾—ç‚¹
+//					if (iDP && iAlphaBeta[iDP-1] < iScore) {			// Î±ã‚«ãƒƒãƒˆï¼ˆç„¡æ„å‘³ãªæ¢ç´¢ã‚’ã‚«ãƒƒãƒˆï¼‰
+////OutputDebugString("Î±ã‚«ãƒƒãƒˆ\n");
+//						cBan.Pop();										// é§’ã‚’æˆ»ã™
 //						
 //						return -1;
 //					}
 					if (iScore > iMax) {
-						iMax = iAlphaBeta[iDP] = iScore;				// Å‚“_•ƒ¿’l‚ğXV
-						iMaxIndex = i;									// Å‚“_‚Ì}”Ô†‚ğ‹L˜^
+						iMax = iAlphaBeta[iDP] = iScore;				// æœ€é«˜ç‚¹ï¼†Î±å€¤ã‚’æ›´æ–°
+						iMaxIndex = i;									// æœ€é«˜ç‚¹ã®æç•ªå·ã‚’è¨˜éŒ²
 					}
-					sPly[iDP][i].iScore = iScore;						// “¾“_‚ğ‹L˜^
+					sPly[iDP][i].iScore = iScore;						// å¾—ç‚¹ã‚’è¨˜éŒ²
 				}
-				cBan.Pop();												// ‹î‚ğ–ß‚·
+				cBan.Pop();												// é§’ã‚’æˆ»ã™
 			}
-			iPlyChoice[iDP] = iMaxIndex;								// Œˆ’èB
-			return iMaxIndex;											// ˆê’iã‚É–ß‚é
+			iPlyChoice[iDP] = iMaxIndex;								// æ±ºå®šã€‚
+			return iMaxIndex;											// ä¸€æ®µä¸Šã«æˆ»ã‚‹
 		}
 	} else {
-		//***************** ƒvƒŒƒCƒ„[‚Ìèi‚`‚hè”Ô‚Ì‹Ç–Êj‚ğ¶¬
+		//***************** ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®æ‰‹ï¼ˆï¼¡ï¼©æ‰‹ç•ªã®å±€é¢ï¼‰ã‚’ç”Ÿæˆ
 		int		iMin, iMinIndex;
 
-		iPlyMax[iDP] = PlyListUpP(iDP, iDefaultSearchPly[iDP]);			// è‚ğ¶¬		¶¬è”ãŒÀ‚à“n‚·
+		iPlyMax[iDP] = PlyListUpP(iDP, iDefaultSearchPly[iDP]);			// æ‰‹ã‚’ç”Ÿæˆ		ç”Ÿæˆæ‰‹æ•°ä¸Šé™ã‚‚æ¸¡ã™
 		if (!iPlyMax[iDP])	return -2;
 
-//		PlyCheckP();		// ƒ‹[ƒ‹ƒ`ƒFƒbƒN
+//		PlyCheckP();		// ãƒ«ãƒ¼ãƒ«ãƒã‚§ãƒƒã‚¯
 
 		iMin = MAX_VALUE;	iMinIndex = -1;
 
 		if (iDP == iDepthMax) {
-			//***************** ––’[
-			//***** Å’á“_‚Ì—t‚ğƒsƒbƒNƒAƒbƒv
+			//***************** æœ«ç«¯
+			//***** æœ€ä½ç‚¹ã®è‘‰ã‚’ãƒ”ãƒƒã‚¯ã‚¢ãƒƒãƒ—
 			for (i = 0; i < iPlyMax[iDP]; i++) {
-				cBan.MoveAndPush(sPly[iDP][i].lpPly);					// ‹î‚ği‚ß‚é
-				iScore = PlyScoring();									// Ì“_
-				cBan.Pop();												// ‹î‚ğ–ß‚·
-//				if (iDP && iAlphaBeta[iDP-1] > iScore) {				// ƒÀƒJƒbƒgi–³ˆÓ–¡‚È’Tõ‚ğƒJƒbƒgj
-////OutputDebugString("ƒÀƒJƒbƒg(––’[)\n");
+				cBan.MoveAndPush(sPly[iDP][i].lpPly);					// é§’ã‚’é€²ã‚ã‚‹
+				iScore = PlyScoring();									// æ¡ç‚¹
+				cBan.Pop();												// é§’ã‚’æˆ»ã™
+//				if (iDP && iAlphaBeta[iDP-1] > iScore) {				// Î²ã‚«ãƒƒãƒˆï¼ˆç„¡æ„å‘³ãªæ¢ç´¢ã‚’ã‚«ãƒƒãƒˆï¼‰
+////OutputDebugString("Î²ã‚«ãƒƒãƒˆ(æœ«ç«¯)\n");
 //					return -1;
 //				}
 				if (iScore < iMin) {
-					iMin = iScore;										// Å’á“_‚ğXV
-					iMinIndex = i;										// Å’á“_‚Ì—t”Ô†‚ğ‹L˜^
+					iMin = iScore;										// æœ€ä½ç‚¹ã‚’æ›´æ–°
+					iMinIndex = i;										// æœ€ä½ç‚¹ã®è‘‰ç•ªå·ã‚’è¨˜éŒ²
 				}
-				sPly[iDP][i].iScore = iScore;							// “¾“_‚ğ‹L˜^
+				sPly[iDP][i].iScore = iScore;							// å¾—ç‚¹ã‚’è¨˜éŒ²
 			}
-			iPlyChoice[iDP] = iMinIndex;								// Œˆ’èB
-			return iMinIndex;											// ˆê’iã‚É–ß‚é
+			iPlyChoice[iDP] = iMinIndex;								// æ±ºå®šã€‚
+			return iMinIndex;											// ä¸€æ®µä¸Šã«æˆ»ã‚‹
 		} else {
-			//***************** ß
-			//***** ¬‚³‚¢‡‚Éƒ\[ƒg
+			//***************** ç¯€
+			//***** å°ã•ã„é †ã«ã‚½ãƒ¼ãƒˆ
 			for (i = 0; i < iPlyMax[iDP]; i++) {
-				cBan.MoveAndPush(sPly[iDP][i].lpPly);					// ‹î‚ği‚ß‚é
-				sPly[iDP][i].iSortScore = PlyScoring();					// ƒ\[ƒg—pÌ“_
-				cBan.Pop();												// ‹î‚ğ–ß‚·
+				cBan.MoveAndPush(sPly[iDP][i].lpPly);					// é§’ã‚’é€²ã‚ã‚‹
+				sPly[iDP][i].iSortScore = PlyScoring();					// ã‚½ãƒ¼ãƒˆç”¨æ¡ç‚¹
+				cBan.Pop();												// é§’ã‚’æˆ»ã™
 				
 			}	
-			UpperSort(&sPly[iDP][0], 0, iPlyMax[iDP] - 1);				// ƒ\[ƒg
+			UpperSort(&sPly[iDP][0], 0, iPlyMax[iDP] - 1);				// ã‚½ãƒ¼ãƒˆ
 
-			//***** ˆê’i‰º‚Öi‚Ş • Å’á“_‚Ì}‚ğƒsƒbƒNƒAƒbƒv
+			//***** ä¸€æ®µä¸‹ã¸é€²ã‚€ ï¼† æœ€ä½ç‚¹ã®æã‚’ãƒ”ãƒƒã‚¯ã‚¢ãƒƒãƒ—
 			for (i = 0; i < iPlyMax[iDP]; i++) {
-				cBan.MoveAndPush(sPly[iDP][i].lpPly);					// ‹î‚ği‚ß‚é
+				cBan.MoveAndPush(sPly[iDP][i].lpPly);					// é§’ã‚’é€²ã‚ã‚‹
 
 //cBan.BanOut();
 
 				cBan.AddPly();		UpdateStage();
-				iIndex = SearchSub(iDP + 1, !fTB);						// ˆê’i‰º‚Öi‚Ş
+				iIndex = SearchSub(iDP + 1, !fTB);						// ä¸€æ®µä¸‹ã¸é€²ã‚€
 				cBan.SubPly();		UpdateStage();
 
-				if (iIndex == -2) {										// }‚ª–³‚¢
-					sPly[iDP][i].iScore = sPly[iDP][i].iSortScore;		// “¾“_‚Íƒ\[ƒg—p‚ğƒRƒs[
-				} else if (iIndex == -1) {								// ƒÀƒJƒbƒg‚³‚ê‚½B
-					sPly[iDP][i].iScore = MAX_VALUE;					// “¾“_‚Íƒ_ƒ~[
+				if (iIndex == -2) {										// æãŒç„¡ã„
+					sPly[iDP][i].iScore = sPly[iDP][i].iSortScore;		// å¾—ç‚¹ã¯ã‚½ãƒ¼ãƒˆç”¨ã‚’ã‚³ãƒ”ãƒ¼
+				} else if (iIndex == -1) {								// Î²ã‚«ãƒƒãƒˆã•ã‚ŒãŸã€‚
+					sPly[iDP][i].iScore = MAX_VALUE;					// å¾—ç‚¹ã¯ãƒ€ãƒŸãƒ¼
 				} else {
-					iScore = sPly[iDP+1][iIndex].iScore;				// ‘I‘ğ‚µ‚½}‚Ì“¾“_
-//					if (iDP && iAlphaBeta[iDP-1] > iScore) {			// ƒÀƒJƒbƒgi–³ˆÓ–¡‚È’Tõ‚ğƒJƒbƒgj
-////OutputDebugString("ƒÀƒJƒbƒg\n");
-//						cBan.Pop();										// ‹î‚ğ–ß‚·
+					iScore = sPly[iDP+1][iIndex].iScore;				// é¸æŠã—ãŸæã®å¾—ç‚¹
+//					if (iDP && iAlphaBeta[iDP-1] > iScore) {			// Î²ã‚«ãƒƒãƒˆï¼ˆç„¡æ„å‘³ãªæ¢ç´¢ã‚’ã‚«ãƒƒãƒˆï¼‰
+////OutputDebugString("Î²ã‚«ãƒƒãƒˆ\n");
+//						cBan.Pop();										// é§’ã‚’æˆ»ã™
 //						return -1;
 //					}
 					if (iScore < iMin) {
-						iMin = iAlphaBeta[iDP] = iScore;				// Å’á“_•ƒÀ’l‚ğXV
-						iMinIndex = i;									// Å’á“_‚Ì}”Ô†‚ğ‹L˜^
+						iMin = iAlphaBeta[iDP] = iScore;				// æœ€ä½ç‚¹ï¼†Î²å€¤ã‚’æ›´æ–°
+						iMinIndex = i;									// æœ€ä½ç‚¹ã®æç•ªå·ã‚’è¨˜éŒ²
 					}
-					sPly[iDP][i].iScore = iScore;						// “¾“_‚ğ‹L˜^
+					sPly[iDP][i].iScore = iScore;						// å¾—ç‚¹ã‚’è¨˜éŒ²
 				}
-				cBan.Pop();												// ‹î‚ğ–ß‚·
+				cBan.Pop();												// é§’ã‚’æˆ»ã™
 				
 			}
-			iPlyChoice[iDP] = iMinIndex;								// Œˆ’èB
-			return iMinIndex;											// ˆê’iã‚É–ß‚é
+			iPlyChoice[iDP] = iMinIndex;								// æ±ºå®šã€‚
+			return iMinIndex;											// ä¸€æ®µä¸Šã«æˆ»ã‚‹
 		}
 	}
 
 
 #endif
 
-	return 0;	// ƒ_ƒ~[
+	return 0;	// ãƒ€ãƒŸãƒ¼
 }
 
 
 //**************************************************************************
-//***************** ‚`‚h‚ÌèiƒvƒŒƒCƒ„[è”Ô‚Ì‹Ç–Êj¶¬ *******************
+//***************** ï¼¡ï¼©ã®æ‰‹ï¼ˆãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼æ‰‹ç•ªã®å±€é¢ï¼‰ç”Ÿæˆ *******************
 
-// ƒ¬‚ç‚È‚¢‹î„
-// ‰¤«E–z‰¤E‚q
+// ï¼œæˆã‚‰ãªã„é§’ï¼
+// ç‹å°†ãƒ»å¥”ç‹ãƒ»ç…å­
 //
-// ƒ•s¬‚è‚ğl—¶‚·‚é•K—v‚Ì‚È‚¢‹î„
-// •à•ºE”½ÔEÔE–ÓŒÕEêi—ÙE”òÔEŠpsE—´”nE—³‰¤EŒÛ
+// ï¼œä¸æˆã‚Šã‚’è€ƒæ…®ã™ã‚‹å¿…è¦ã®ãªã„é§’ï¼
+// æ­©å…µãƒ»åè»Šãƒ»é¦™è»Šãƒ»ç›²è™ãƒ»éº’éºŸãƒ»é£›è»Šãƒ»è§’è¡Œãƒ»é¾é¦¬ãƒ»ç«œç‹ãƒ»é…”è±¡
 //
-// ƒ•s¬‚è‚ğl—¶‚·‚é•K—v‚Ì‚ ‚é‹î„
-// ’‡lE‰¡sE’GsE–Ò•^E“º«E‹â«E‹à«E–P™€
+// ï¼œä¸æˆã‚Šã‚’è€ƒæ…®ã™ã‚‹å¿…è¦ã®ã‚ã‚‹é§’ï¼
+// ä»²äººãƒ»æ¨ªè¡Œãƒ»ç«ªè¡Œãƒ»çŒ›è±¹ãƒ»éŠ…å°†ãƒ»éŠ€å°†ãƒ»é‡‘å°†ãƒ»é³³å‡°
 
-int	CBrain::PlyListUpA(int iDP, int iPlyMax)		// ‚`‚hw‚µè¶¬
+int	CBrain::PlyListUpA(int iDP, int iPlyMax)		// ï¼¡ï¼©æŒ‡ã—æ‰‹ç”Ÿæˆ
 {
 	int		i, iPlyCount = 0;
 
-	//********** w‚µèƒf[ƒ^‰Šú‰»
+	//********** æŒ‡ã—æ‰‹ãƒ‡ãƒ¼ã‚¿åˆæœŸåŒ–
 	for (i = 0; i < iPlyMax; i++)
 		sPly[iDP][i].lpPly->Reset();
 
-	//********** [–hŒä] ‰¤è‚³‚ê‚Ä‚¢‚é‚©ƒ`ƒFƒbƒNF‰è¶¬		¦‚QŒÂˆÈã‚Ì“G—˜‚«i‰¤èj‚Í—L‚è“¾‚È‚¢‚Æ‚¢‚¤‘O’ñ‚Åˆ—‚·‚éB
+	//********** [é˜²å¾¡] ç‹æ‰‹ã•ã‚Œã¦ã„ã‚‹ã‹ãƒã‚§ãƒƒã‚¯ï¼šå¿œæ‰‹ç”Ÿæˆ		â€»ï¼’å€‹ä»¥ä¸Šã®æ•µåˆ©ãï¼ˆç‹æ‰‹ï¼‰ã¯æœ‰ã‚Šå¾—ãªã„ã¨ã„ã†å‰æã§å‡¦ç†ã™ã‚‹ã€‚
 	iPlyCount = PLA_Oushu(iDP, iPlyMax, iPlyCount);
 	if (iPlyCount == -1 || iPlyCount >= iPlyMax)	return iPlyCount;
 
-	//********** [UŒ‚] ‰¤è‰Â”\‚©ƒ`ƒFƒbƒNF‰¤è¶¬
+	//********** [æ”»æ’ƒ] ç‹æ‰‹å¯èƒ½ã‹ãƒã‚§ãƒƒã‚¯ï¼šç‹æ‰‹ç”Ÿæˆ
 	iPlyCount = PLA_Ohte(iDP, iPlyMax, iPlyCount);
 	if (iPlyCount >= iPlyMax)	return iPlyCount;
 
-	//********** [–hŒä] ƒ^ƒ_‚Åæ‚ç‚ê‚é‹î‚ª‚ ‚é‚©ƒ`ƒFƒbƒNF–h‚®è¶¬
+	//********** [é˜²å¾¡] ã‚¿ãƒ€ã§å–ã‚‰ã‚Œã‚‹é§’ãŒã‚ã‚‹ã‹ãƒã‚§ãƒƒã‚¯ï¼šé˜²ãæ‰‹ç”Ÿæˆ
 	iPlyCount = PLA_Kikitsuke(iDP, iPlyMax, iPlyCount);
 	if (iPlyCount >= iPlyMax)	return iPlyCount;
 
-	//********** [UŒ‚] ƒ^ƒ_‚Åæ‚ê‚é“G‹î‚ª‚ ‚é‚©E¬‚ê‚é‚©ƒ`ƒFƒbƒNFæ‚éè¶¬
+	//********** [æ”»æ’ƒ] ã‚¿ãƒ€ã§å–ã‚Œã‚‹æ•µé§’ãŒã‚ã‚‹ã‹ãƒ»æˆã‚Œã‚‹ã‹ãƒã‚§ãƒƒã‚¯ï¼šå–ã‚‹æ‰‹ç”Ÿæˆ
 	iPlyCount = PLA_Tadadori(iDP, iPlyMax, iPlyCount);
 	if (iPlyCount >= iPlyMax)	return iPlyCount;
 
-	//********** [–hŒä] ¬‚Á‚Ä‚­‚é“G‹î‚ª‚ ‚é‚©ƒ`ƒFƒbƒNF–h‚®è¶¬
+	//********** [é˜²å¾¡] æˆã£ã¦ãã‚‹æ•µé§’ãŒã‚ã‚‹ã‹ãƒã‚§ãƒƒã‚¯ï¼šé˜²ãæ‰‹ç”Ÿæˆ
 	iPlyCount = PLA_Narasezu(iDP, iPlyMax, iPlyCount);
 	if (iPlyCount >= iPlyMax)	return iPlyCount;
 
-	//********** [UŒ‚] ¬‚ê‚é‹î‚ª‚ ‚é‚©ƒ`ƒFƒbƒNF¬‚èè¶¬
+	//********** [æ”»æ’ƒ] æˆã‚Œã‚‹é§’ãŒã‚ã‚‹ã‹ãƒã‚§ãƒƒã‚¯ï¼šæˆã‚Šæ‰‹ç”Ÿæˆ
 	iPlyCount = PLA_Nari(iDP, iPlyMax, iPlyCount);
 	if (iPlyCount >= iPlyMax)	return iPlyCount;
 
-	//********** [–hŒäEUŒ‚] ‘«‚ª‚ ‚é‹î‚Ìæ‚è‡‚¢•]‰¿Fæ‚éè¶¬
+	//********** [é˜²å¾¡ãƒ»æ”»æ’ƒ] è¶³ãŒã‚ã‚‹é§’ã®å–ã‚Šåˆã„è©•ä¾¡ï¼šå–ã‚‹æ‰‹ç”Ÿæˆ
 	iPlyCount = PLA_Toriai(iDP, iPlyMax, iPlyCount);
 	if (iPlyCount >= iPlyMax)	return iPlyCount;
 
-	//********** ©EèˆÈŠO‚ğ‘S•”¶¬
+	//********** è‡ªæ®ºæ‰‹ä»¥å¤–ã‚’å…¨éƒ¨ç”Ÿæˆ
 	iPlyCount = PLA_Nokori(iDP, iPlyMax, iPlyCount);
 	if (iPlyCount >= iPlyMax)	return iPlyCount;
 
-	//********** –ß‚è
+	//********** æˆ»ã‚Š
 	return iPlyCount;
 }
 
-//********** [–hŒä] ‰¤è‚³‚ê‚Ä‚¢‚é‚©ƒ`ƒFƒbƒNF‰è¶¬		¦‚QŒÂˆÈã‚Ì“G—˜‚«i‰¤èj‚Í—L‚è“¾‚È‚¢‚Æ‚¢‚¤‘O’ñ‚Åˆ—‚·‚éB
+//********** [é˜²å¾¡] ç‹æ‰‹ã•ã‚Œã¦ã„ã‚‹ã‹ãƒã‚§ãƒƒã‚¯ï¼šå¿œæ‰‹ç”Ÿæˆ		â€»ï¼’å€‹ä»¥ä¸Šã®æ•µåˆ©ãï¼ˆç‹æ‰‹ï¼‰ã¯æœ‰ã‚Šå¾—ãªã„ã¨ã„ã†å‰æã§å‡¦ç†ã™ã‚‹ã€‚
 int	CBrain::PLA_Oushu(int iDP, int iPlyMax, int iPlyCount)
 {
 	int			i, j, k;
@@ -566,53 +566,53 @@ int	CBrain::PLA_Oushu(int iDP, int iPlyMax, int iPlyCount)
 	LPKBASE		lpKoma;
 	BOOL		fIgui;
 
-	if (iKKCount = cBan.EnumKiki(KEN_PLAY1, KA_SHOU, iKK) && !cBan.CheckNioh(0)) {	// ‹Ê‚ªˆêl‚Ì‚É ‹Ê‚ÉƒvƒŒƒCƒ„[‹î‚Ì—˜‚«‚ª‚ ‚é‚©H
-		iOhte = iKK[0];						// ‰¤è‹î‚Ì”Ô†
-		iOhteType = cBan.GetType(iOhte);	// ‰¤è‹î‚Ìí—Ş
+	if (iKKCount = cBan.EnumKiki(KEN_PLAY1, KA_SHOU, iKK) && !cBan.CheckNioh(0)) {	// ç‰ãŒä¸€äººã®æ™‚ã« ç‰ã«ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼é§’ã®åˆ©ããŒã‚ã‚‹ã‹ï¼Ÿ
+		iOhte = iKK[0];						// ç‹æ‰‹é§’ã®ç•ªå·
+		iOhteType = cBan.GetType(iOhte);	// ç‹æ‰‹é§’ã®ç¨®é¡
 
-		// ==== æ‚ê‚é‚©ƒ`ƒFƒbƒN
-		if (iKKCount2 = cBan.EnumKiki(KEN_AI1, iOhte, iKK2)) {		// ‰¤è‹î‚É—˜‚¢‚Ä‚¢‚é–¡•û‹î‚ğ—ñ‹“
+		// ==== å–ã‚Œã‚‹ã‹ãƒã‚§ãƒƒã‚¯
+		if (iKKCount2 = cBan.EnumKiki(KEN_AI1, iOhte, iKK2)) {		// ç‹æ‰‹é§’ã«åˆ©ã„ã¦ã„ã‚‹å‘³æ–¹é§’ã‚’åˆ—æŒ™
 
-			// ---- æ‚éè‚ğ‘S•”¶¬
+			// ---- å–ã‚‹æ‰‹ã‚’å…¨éƒ¨ç”Ÿæˆ
 			for (i = 0; i < iKKCount2; i++) {
 				fIgui = FALSE;
 				if (iKK2[i] != KA_SHOU) {
-					// ‹ÊˆÈŠO‚Ì‹î‚Åæ‚éê‡‚ÍA‹Ê‚Ö‚ÌŠÔÚ—˜‚«‚ğƒ`ƒFƒbƒN
-					if (cBan.CheckIndirectKiki(KA_SHOU, iKK2[i]) == iOhte) {						// “®‚­‚Æ•Ê‚Ì‰¤è‚ª‚ ‚éê‡
-						if ((cBan.GetType(iKK2[i]) & KM_IGUI) && cBan.CheckIgui(iKK2[i], iOhte)) {	// ‹H‚¢‹î‚ÅA‹H‚¢‰Â”\‚È‚ç
-							if (cBan.CheckIndirectKiki(KA_SHOU, iOhte) >= KP_FU1)	continue;		// ‹H‚¢‚·‚é‚Æ•Ê‚Ì‰¤è‚È‚Ì‚Å‚m‚f
-							fIgui = TRUE;	// ‹H‚¢‚·‚éè¶¬
+					// ç‰ä»¥å¤–ã®é§’ã§å–ã‚‹å ´åˆã¯ã€ç‰ã¸ã®é–“æ¥åˆ©ãã‚’ãƒã‚§ãƒƒã‚¯
+					if (cBan.CheckIndirectKiki(KA_SHOU, iKK2[i]) == iOhte) {						// å‹•ãã¨åˆ¥ã®ç‹æ‰‹ãŒã‚ã‚‹å ´åˆ
+						if ((cBan.GetType(iKK2[i]) & KM_IGUI) && cBan.CheckIgui(iKK2[i], iOhte)) {	// å±…é£Ÿã„é§’ã§ã€å±…é£Ÿã„å¯èƒ½ãªã‚‰
+							if (cBan.CheckIndirectKiki(KA_SHOU, iOhte) >= KP_FU1)	continue;		// å±…é£Ÿã„ã™ã‚‹ã¨åˆ¥ã®ç‹æ‰‹ãªã®ã§ï¼®ï¼§
+							fIgui = TRUE;	// å±…é£Ÿã„ã™ã‚‹æ‰‹ç”Ÿæˆ
 						} else {
-							continue;		// æ‚é‚Æ•Ê‚Ì‰¤è‚È‚Ì‚Å‚m‚f
+							continue;		// å–ã‚‹ã¨åˆ¥ã®ç‹æ‰‹ãªã®ã§ï¼®ï¼§
 						}
 					}
 				} else {
-					// ‹Ê‚Åæ‚éê‡‚ÍAˆÚ“®æ‚É—˜‚«‚ª‚ ‚é‚©ƒ`ƒFƒbƒN
-					if (cBan.CheckKiki(KEN_PLAY1, cBan.GetX(iOhte), cBan.GetY(iOhte)))	continue;	// ˆÚ“®æ‚É’¼Ú—˜‚«‚ª‚ ‚éê‡‚ÍˆÚ“®•s‰Â
+					// ç‰ã§å–ã‚‹å ´åˆã¯ã€ç§»å‹•å…ˆã«åˆ©ããŒã‚ã‚‹ã‹ãƒã‚§ãƒƒã‚¯
+					if (cBan.CheckKiki(KEN_PLAY1, cBan.GetX(iOhte), cBan.GetY(iOhte)))	continue;	// ç§»å‹•å…ˆã«ç›´æ¥åˆ©ããŒã‚ã‚‹å ´åˆã¯ç§»å‹•ä¸å¯
 				}
-				// æ‚éè¶¬
+				// å–ã‚‹æ‰‹ç”Ÿæˆ
 				sPly[iDP][iPlyCount].lpPly->AddData(&cBan.GetKoma(iKK2[i]));
 				sPly[iDP][iPlyCount].lpPly->AddData(cBan.GetX(iOhte), cBan.GetY(iOhte));
 				if (fIgui) {
-					sPly[iDP][iPlyCount].lpPly->AddData(&cBan.GetKoma(iKK2[i]));		// ‹H‚¢i‚Pè–Ú‚É–ß‚éj	¦‰¤è‚Ì‰è‚Æ‚µ‚Ä‚QŒÂæ‚è‚Í¶¬‚µ‚È‚¢ijB
+					sPly[iDP][iPlyCount].lpPly->AddData(&cBan.GetKoma(iKK2[i]));		// å±…é£Ÿã„ï¼ˆï¼‘æ‰‹ç›®ã«æˆ»ã‚‹ï¼‰	â€»ç‹æ‰‹ã®å¿œæ‰‹ã¨ã—ã¦ï¼’å€‹å–ã‚Šã¯ç”Ÿæˆã—ãªã„ï¼ˆï¼‰ã€‚
 				}
 				sPly[iDP][iPlyCount].iCreateType = APT_PLA_OUSHU1;
-				if (++iPlyCount == iPlyMax)	return iPlyCount;	// è”{{
+				if (++iPlyCount == iPlyMax)	return iPlyCount;	// æ‰‹æ•°ï¼‹ï¼‹
 			}
 		}
 
-		// ==== ‡‚¢‹î‚ ‚é‚©ƒ`ƒFƒbƒN
-		if (iOhteType & KM_RUN) {		// ‰¤è‹î‚ª‘–‚è‹î‚Ìê‡
-			int	iDiffX = cBan.GetX(iOhte) - cBan.GetX(KA_SHOU);		// ‰¤è‹î‚Ì‘Š‘ÎˆÊ’u‚w
-			int	iDiffY = cBan.GetY(iOhte) - cBan.GetY(KA_SHOU);		// ‰¤è‹î‚Ì‘Š‘ÎˆÊ’u‚x
+		// ==== åˆã„é§’ã‚ã‚‹ã‹ãƒã‚§ãƒƒã‚¯
+		if (iOhteType & KM_RUN) {		// ç‹æ‰‹é§’ãŒèµ°ã‚Šé§’ã®å ´åˆ
+			int	iDiffX = cBan.GetX(iOhte) - cBan.GetX(KA_SHOU);		// ç‹æ‰‹é§’ã®ç›¸å¯¾ä½ç½®ï¼¸
+			int	iDiffY = cBan.GetY(iOhte) - cBan.GetY(KA_SHOU);		// ç‹æ‰‹é§’ã®ç›¸å¯¾ä½ç½®ï¼¹
 
-			// ”ò˜hEŠp‘é‚ÌƒWƒƒƒ“ƒvƒ`ƒFƒbƒN		gotog‚Á‚¿‚á‚Á‚½ƒSƒƒ“I
+			// é£›é·²ãƒ»è§’é·¹ã®ã‚¸ãƒ£ãƒ³ãƒ—ãƒã‚§ãƒƒã‚¯		gotoä½¿ã£ã¡ã‚ƒã£ãŸã‚´ãƒ¡ãƒ³ï¼
 			if ((iOhteType & KM_IGUI) && iDiffY == 2) {
-				if (LOBYTE(iOhteType) == _KM_KAKUOH && !iDiffX)					goto nige;	// Šp‘é‚ÌƒWƒƒƒ“ƒvæ‚È‚Ì‚ÅƒXƒLƒbƒv
-				if (LOBYTE(iOhteType) == _KM_HIJU   && absolute(iDiffX) == 2)	goto nige;	// ”ò˜h‚ÌƒWƒƒƒ“ƒvæ‚È‚Ì‚ÅƒXƒLƒbƒv
+				if (LOBYTE(iOhteType) == _KM_KAKUOH && !iDiffX)					goto nige;	// è§’é·¹ã®ã‚¸ãƒ£ãƒ³ãƒ—å…ˆãªã®ã§ã‚¹ã‚­ãƒƒãƒ—
+				if (LOBYTE(iOhteType) == _KM_HIJU   && absolute(iDiffX) == 2)	goto nige;	// é£›é·²ã®ã‚¸ãƒ£ãƒ³ãƒ—å…ˆãªã®ã§ã‚¹ã‚­ãƒƒãƒ—
 			}
 
-			// ‰¤è‹î‚Æ‹Ê‚ÌŠÔ‚É‹ó‚«ƒ}ƒX‚ª‚ ‚é‚È‚çAó‚¯‚ğ¶¬
+			// ç‹æ‰‹é§’ã¨ç‰ã®é–“ã«ç©ºããƒã‚¹ãŒã‚ã‚‹ãªã‚‰ã€å—ã‘ã‚’ç”Ÿæˆ
 			if (maximum(absolute(iDiffX), absolute(iDiffY)) > 1) {
 				int	iXStep = sign(iDiffX);
 				int	iYStep = sign(iDiffY);
@@ -620,55 +620,55 @@ int	CBrain::PLA_Oushu(int iDP, int iPlyMax, int iPlyCount)
 				for (i = cBan.GetX(KA_SHOU) + iXStep, j = cBan.GetY(KA_SHOU) + iYStep;
 					 i != cBan.GetX(iOhte) || j != cBan.GetY(iOhte);
 					 i += iXStep, j += iYStep) {
-					if (!cBan.GetNo(i, j) && (iKKCount2 = cBan.EnumKiki(KEN_AI1, i, j, iKK2))) {	// ‹ó‚«ƒ}ƒX‚É—˜‚¢‚Ä‚¢‚é–¡•û‹î‚ğ—ñ‹“
-						for (k = 0; k < iKKCount2; k++) {	// ‰Â”\‚Èè‚ğ‘S‚Ä¶¬
-							if (iKK2[k] == KA_SHOU)	continue;	// ‹Ê‚Íœ‚­
-							// ‹Ê‚Ö‚ÌŠÔÚ—˜‚«‚ğƒ`ƒFƒbƒN
-							if (cBan.CheckIndirectKiki(KA_SHOU, iKK2[k]) == iOhte)	continue;	// ˆÚ“®‚·‚é‚Æ•Ê‚Ì‰¤è‚È‚Ì‚Å‚m‚f
-							// Ç‚®è¶¬
+					if (!cBan.GetNo(i, j) && (iKKCount2 = cBan.EnumKiki(KEN_AI1, i, j, iKK2))) {	// ç©ºããƒã‚¹ã«åˆ©ã„ã¦ã„ã‚‹å‘³æ–¹é§’ã‚’åˆ—æŒ™
+						for (k = 0; k < iKKCount2; k++) {	// å¯èƒ½ãªæ‰‹ã‚’å…¨ã¦ç”Ÿæˆ
+							if (iKK2[k] == KA_SHOU)	continue;	// ç‰ã¯é™¤ã
+							// ç‰ã¸ã®é–“æ¥åˆ©ãã‚’ãƒã‚§ãƒƒã‚¯
+							if (cBan.CheckIndirectKiki(KA_SHOU, iKK2[k]) == iOhte)	continue;	// ç§»å‹•ã™ã‚‹ã¨åˆ¥ã®ç‹æ‰‹ãªã®ã§ï¼®ï¼§
+							// å¡ãæ‰‹ç”Ÿæˆ
 							sPly[iDP][iPlyCount].lpPly->AddData(&cBan.GetKoma(iKK2[k]));
 							sPly[iDP][iPlyCount].lpPly->AddData(i, j);
 							sPly[iDP][iPlyCount].iCreateType = APT_PLA_OUSHU2;
-							if (++iPlyCount == iPlyMax)	return iPlyCount;	// è”{{
+							if (++iPlyCount == iPlyMax)	return iPlyCount;	// æ‰‹æ•°ï¼‹ï¼‹
 						}
 					}
 				}
 			}
 		}
 
-nige:	// ==== “¦‚°‚ç‚ê‚é‚©ƒ`ƒFƒbƒN
+nige:	// ==== é€ƒã’ã‚‰ã‚Œã‚‹ã‹ãƒã‚§ãƒƒã‚¯
 		cBan.ListUp(KLU_SCOPE, KA_SHOU, &cList);
 		for (i = j = k = 0; i < cList.GetCount(); i++) {
 			lpKoma = cList.GetData(i);
-			// ’¼Ú—˜‚«ƒ`ƒFƒbƒN
-			if (cBan.CheckKiki(KEN_PLAY1, lpKoma->iPosX, lpKoma->iPosY))	continue;	// “G‹î‚ª—˜‚¢‚Ä‚¢‚é
-			// ŠÔÚ—˜‚«ƒ`ƒFƒbƒN
-			if (cBan.CheckKiki(KEN_PLAY3, lpKoma->iPosX, lpKoma->iPosY))	iKK2[j++] = i;	// “G‚ÌŠÔÚ—˜‚«‚ª‚ ‚é
-			else															iKK [k++] = i;	// ‚È‚¢
+			// ç›´æ¥åˆ©ããƒã‚§ãƒƒã‚¯
+			if (cBan.CheckKiki(KEN_PLAY1, lpKoma->iPosX, lpKoma->iPosY))	continue;	// æ•µé§’ãŒåˆ©ã„ã¦ã„ã‚‹
+			// é–“æ¥åˆ©ããƒã‚§ãƒƒã‚¯
+			if (cBan.CheckKiki(KEN_PLAY3, lpKoma->iPosX, lpKoma->iPosY))	iKK2[j++] = i;	// æ•µã®é–“æ¥åˆ©ããŒã‚ã‚‹
+			else															iKK [k++] = i;	// ãªã„
 		}
-		// “G‚ÌŠÔÚ—˜‚«‚ª–³‚¢è‚ğæ‚É¶¬
+		// æ•µã®é–“æ¥åˆ©ããŒç„¡ã„æ‰‹ã‚’å…ˆã«ç”Ÿæˆ
 		for (i = 0; i < k; i++) {
 			sPly[iDP][iPlyCount].lpPly->AddData(&cBan.GetKoma(KA_SHOU));
 			sPly[iDP][iPlyCount].lpPly->AddData(cBan.GetX(iKK[i]), cBan.GetY(iKK[i]));
 			sPly[iDP][iPlyCount].iCreateType = APT_PLA_OUSHU3;
-			if (++iPlyCount == iPlyMax)	return iPlyCount;	// è”{{
+			if (++iPlyCount == iPlyMax)	return iPlyCount;	// æ‰‹æ•°ï¼‹ï¼‹
 		}
-		// “G‚ÌŠÔÚ—˜‚«‚ª‚ ‚éè‚ğ¶¬
+		// æ•µã®é–“æ¥åˆ©ããŒã‚ã‚‹æ‰‹ã‚’ç”Ÿæˆ
 		for (i = 0; i < j; i++) {
 			sPly[iDP][iPlyCount].lpPly->AddData(&cBan.GetKoma(KA_SHOU));
 			sPly[iDP][iPlyCount].lpPly->AddData(cBan.GetX(iKK2[i]), cBan.GetY(iKK2[i]));
 			sPly[iDP][iPlyCount].iCreateType = APT_PLA_OUSHU4;
-			if (++iPlyCount == iPlyMax)	return iPlyCount;	// è”{{
+			if (++iPlyCount == iPlyMax)	return iPlyCount;	// æ‰‹æ•°ï¼‹ï¼‹
 		}
 
-		// ==== ‚±‚±‚Ü‚Å‚É‚Pè‚à¶¬o—ˆ‚Ä‚È‚¢ê‡‚Íó‚¯–³‚µB
+		// ==== ã“ã“ã¾ã§ã«ï¼‘æ‰‹ã‚‚ç”Ÿæˆå‡ºæ¥ã¦ãªã„å ´åˆã¯å—ã‘ç„¡ã—ã€‚
 		return -1;
 	}
 
 	return	iPlyCount;
 }
 
-//********** [UŒ‚] ‰¤è‰Â”\‚©ƒ`ƒFƒbƒNF‰¤è¶¬
+//********** [æ”»æ’ƒ] ç‹æ‰‹å¯èƒ½ã‹ãƒã‚§ãƒƒã‚¯ï¼šç‹æ‰‹ç”Ÿæˆ
 int	CBrain::PLA_Ohte(int iDP, int iPlyMax, int iPlyCount)
 {
 	int			i, j;
@@ -676,28 +676,28 @@ int	CBrain::PLA_Ohte(int iDP, int iPlyMax, int iPlyCount)
 	LPKBASE		lpKoma, lpMasu;
 	CKomaList	cList, cScope;
 
-	if (!cBan.CheckNioh(1)) {		// “G‹Ê‚ªˆêl‚Ì	¨ “ñl‚¢‚éê‡‚Í‰¤è‚Í‘_‚í‚È‚¢
+	if (!cBan.CheckNioh(1)) {		// æ•µç‰ãŒä¸€äººã®æ™‚	â†’ äºŒäººã„ã‚‹å ´åˆã¯ç‹æ‰‹ã¯ç‹™ã‚ãªã„
 		for (i = KA_FU1; i <= KA_SHOU; i++) {
-			if (!cBan.LAD(i))	continue;	// ‘¶İ‚¹‚¸
+			if (!cBan.LAD(i))	continue;	// å­˜åœ¨ã›ãš
 
 			cList.Reset();
 			cScope.Reset();
 
 			lpKoma = &cBan.GetKoma(i);
-			if (!cBan.CheckTerritory(KP_SHOU, lpKoma->iPosX, lpKoma->iPosY))	continue;	// —˜‚«”ÍˆÍŠÈˆÕ”»’è
+			if (!cBan.CheckTerritory(KP_SHOU, lpKoma->iPosX, lpKoma->iPosY))	continue;	// åˆ©ãç¯„å›²ç°¡æ˜“åˆ¤å®š
 
-			iKC = cBan.Kikitsuke(i, KP_SHOU, &cScope);			// —˜‚«•t‚¯ƒXƒR[ƒv ƒŠƒXƒgƒAƒbƒv
+			iKC = cBan.Kikitsuke(i, KP_SHOU, &cScope);			// åˆ©ãä»˜ã‘ã‚¹ã‚³ãƒ¼ãƒ— ãƒªã‚¹ãƒˆã‚¢ãƒƒãƒ—
 			for (j = 0; j < iKC; j++) {
 				lpMasu = cScope.GetData(j);
 				iAKC  = cBan.CountKiki(KEN_AI1,   lpMasu->iPosX, lpMasu->iPosY);
 				iPKC  = cBan.CountKiki(KEN_PLAY1, lpMasu->iPosX, lpMasu->iPosY);
 				iAKC2 = cBan.CountKiki(KEN_AI3  , lpMasu->iPosX, lpMasu->iPosY);
 				iPKC2 = cBan.CountKiki(KEN_PLAY3, lpMasu->iPosX, lpMasu->iPosY);
-				if (!iPKC || iPKC+iPKC2 < iAKC+iAKC2) {			// “G‚Ì—˜‚«‚ª–³‚¢A‚Ü‚½‚Í–¡•û‚Ì—˜‚«‚ª‘½‚¢ê‡	¦‚±‚±‚Ì”»’f‚Í‘åG”c‚Å‚·B		¦Œ»“_‚Å‚Í‹î‚Í‰¿’l‚ªŒvZ‚É“ü‚Á‚Ä‚¢‚È‚¢
+				if (!iPKC || iPKC+iPKC2 < iAKC+iAKC2) {			// æ•µã®åˆ©ããŒç„¡ã„ã€ã¾ãŸã¯å‘³æ–¹ã®åˆ©ããŒå¤šã„å ´åˆ	â€»ã“ã“ã®åˆ¤æ–­ã¯å¤§é›‘æŠŠã§ã™ã€‚		â€»ç¾æ™‚ç‚¹ã§ã¯é§’ã¯ä¾¡å€¤ãŒè¨ˆç®—ã«å…¥ã£ã¦ã„ãªã„
 					sPly[iDP][iPlyCount].lpPly->AddData(lpKoma);
 					sPly[iDP][iPlyCount].lpPly->AddData(lpMasu->iPosX, lpMasu->iPosY);
 					sPly[iDP][iPlyCount].iCreateType = APT_PLA_OHTE1;
-					if (++iPlyCount == iPlyMax)	return iPlyCount;	// è”{{
+					if (++iPlyCount == iPlyMax)	return iPlyCount;	// æ‰‹æ•°ï¼‹ï¼‹
 				}
 			}
 		}
@@ -706,7 +706,7 @@ int	CBrain::PLA_Ohte(int iDP, int iPlyMax, int iPlyCount)
 	return	iPlyCount;
 }
 
-//********** [–hŒä] ƒ^ƒ_‚Åæ‚ç‚ê‚é‹î‚ª‚ ‚é‚©ƒ`ƒFƒbƒNF–h‚®è¶¬
+//********** [é˜²å¾¡] ã‚¿ãƒ€ã§å–ã‚‰ã‚Œã‚‹é§’ãŒã‚ã‚‹ã‹ãƒã‚§ãƒƒã‚¯ï¼šé˜²ãæ‰‹ç”Ÿæˆ
 int	CBrain::PLA_Kikitsuke(int iDP, int iPlyMax, int iPlyCount)
 {
 	int			i, j, k, l;
@@ -720,55 +720,55 @@ int	CBrain::PLA_Kikitsuke(int iDP, int iPlyMax, int iPlyCount)
 	cList.Reset();
 
 	for (i = KA_FU1; i <= KA_ZOU; i++) {
-		if (!cBan.LAD(i))	continue;	// ‘¶İ‚¹‚¸
+		if (!cBan.LAD(i))	continue;	// å­˜åœ¨ã›ãš
 		fChecked = FALSE;
 		lpKoma = &cBan.GetKoma(i);
 
-		// ***** ‘«‚Ì–³‚¢–¡•û‹î‚ğ’Šo
-		if (!cBan.CheckKiki(KEN_AI1, i)) {			// ‘«
+		// ***** è¶³ã®ç„¡ã„å‘³æ–¹é§’ã‚’æŠ½å‡º
+		if (!cBan.CheckKiki(KEN_AI1, i)) {			// è¶³
 
-			// ***** ‚»‚Ì’†‚Å“G‚Ì—˜‚«‚Ì‚ ‚é‹î‚ğ’Šo
-			iKKCount = cBan.EnumKiki(KEN_PLAY1, i, iKK);	// “G—˜‚«—ñ‹“
+			// ***** ãã®ä¸­ã§æ•µã®åˆ©ãã®ã‚ã‚‹é§’ã‚’æŠ½å‡º
+			iKKCount = cBan.EnumKiki(KEN_PLAY1, i, iKK);	// æ•µåˆ©ãåˆ—æŒ™
 			for (j = 0; j < iKKCount; j++) {
 
-				// ==== æ‚ê‚é‚©ƒ`ƒFƒbƒN
-				if (iAKC = cBan.EnumKiki(KEN_AI1, iKK[j], iKK2)) {									// —˜‚«‚ª‚ ‚é‚È‚ç
-					if (cBan.LAG(iKK[j]) < 0) {		// ‹î‘¹­‚È‚¢‚È‚ç
-						for (k = 0; k < iAKC; k++) {		// æ‚éè‚ğ‘S•”¶¬
+				// ==== å–ã‚Œã‚‹ã‹ãƒã‚§ãƒƒã‚¯
+				if (iAKC = cBan.EnumKiki(KEN_AI1, iKK[j], iKK2)) {									// åˆ©ããŒã‚ã‚‹ãªã‚‰
+					if (cBan.LAG(iKK[j]) < 0) {		// é§’æå°‘ãªã„ãªã‚‰
+						for (k = 0; k < iAKC; k++) {		// å–ã‚‹æ‰‹ã‚’å…¨éƒ¨ç”Ÿæˆ
 							sPly[iDP][iPlyCount].lpPly->AddData(&cBan.GetKoma(iKK2[k]));
 							sPly[iDP][iPlyCount].lpPly->AddData(cBan.GetX(iKK[j]), cBan.GetY(iKK[j]));
 							sPly[iDP][iPlyCount].iCreateType = APT_PLA_KIKITSUKE1;
-							if (++iPlyCount == iPlyMax)	return iPlyCount;	// è”{{
+							if (++iPlyCount == iPlyMax)	return iPlyCount;	// æ‰‹æ•°ï¼‹ï¼‹
 						}
 					}
 				}
 
-				// ==== ‘«•t‚¯‚ç‚ê‚é‚©ƒ`ƒFƒbƒN
-				for (k = KA_FU1; k <= KA_ZOU; k++) {					// –¡•û‹î‚ğˆê’Ê‚èƒ`ƒFƒbƒN
-					if (!cBan.LAD(k) || i == k || !cBan.CheckTerritory(k, lpKoma->iPosX, lpKoma->iPosY))	continue;	// ‘¶İ‚¹‚¸ or ©•ª©g or —˜‚«”ÍˆÍŠO
+				// ==== è¶³ä»˜ã‘ã‚‰ã‚Œã‚‹ã‹ãƒã‚§ãƒƒã‚¯
+				for (k = KA_FU1; k <= KA_ZOU; k++) {					// å‘³æ–¹é§’ã‚’ä¸€é€šã‚Šãƒã‚§ãƒƒã‚¯
+					if (!cBan.LAD(k) || i == k || !cBan.CheckTerritory(k, lpKoma->iPosX, lpKoma->iPosY))	continue;	// å­˜åœ¨ã›ãš or è‡ªåˆ†è‡ªèº« or åˆ©ãç¯„å›²å¤–
 
 					if (iKiki = cBan.Kikitsuke(k, i, &cKiki)) {
-						for (l = 0; l < iKiki; l++) {					// ‘«•t‚¯‘S•”¶¬
+						for (l = 0; l < iKiki; l++) {					// è¶³ä»˜ã‘å…¨éƒ¨ç”Ÿæˆ
 							sPly[iDP][iPlyCount].lpPly->AddData(&cBan.GetKoma(k));
 							sPly[iDP][iPlyCount].lpPly->AddData(cKiki.GetData(l));
 							sPly[iDP][iPlyCount].iCreateType = APT_PLA_KIKITSUKE2;
-							if (++iPlyCount == iPlyMax)	return iPlyCount;	// è”{{
+							if (++iPlyCount == iPlyMax)	return iPlyCount;	// æ‰‹æ•°ï¼‹ï¼‹
 						}
 						fChecked = TRUE;
 					}
 				}
 
-				// ==== “¦‚°‚ç‚ê‚é‚©ƒ`ƒFƒbƒN
+				// ==== é€ƒã’ã‚‰ã‚Œã‚‹ã‹ãƒã‚§ãƒƒã‚¯
 				cScope.Reset();
-				cBan.ListUp(KLU_SCOPE, i, &cScope);			// ˆÚ“®”ÍˆÍ
+				cBan.ListUp(KLU_SCOPE, i, &cScope);			// ç§»å‹•ç¯„å›²
 				iScope = cScope.GetCount();
 				for (k = 0; k < iScope; k++) {
 					lpMasu = cScope.GetData(k);
-					if (!cBan.CheckKiki(KEN_PLAY1, lpMasu->iPosX, lpMasu->iPosY)) {		// “G—˜‚«‚Ì–³‚¢êŠ‚Ö‚Ì“¦‚°‚ğ¶¬
+					if (!cBan.CheckKiki(KEN_PLAY1, lpMasu->iPosX, lpMasu->iPosY)) {		// æ•µåˆ©ãã®ç„¡ã„å ´æ‰€ã¸ã®é€ƒã’ã‚’ç”Ÿæˆ
 						sPly[iDP][iPlyCount].lpPly->AddData(lpKoma);
 						sPly[iDP][iPlyCount].lpPly->AddData(lpMasu->iPosX, lpMasu->iPosY);
 						sPly[iDP][iPlyCount].iCreateType = APT_PLA_KIKITSUKE3;
-						if (++iPlyCount == iPlyMax)	return iPlyCount;					// è”{{
+						if (++iPlyCount == iPlyMax)	return iPlyCount;					// æ‰‹æ•°ï¼‹ï¼‹
 						fChecked = TRUE;
 					}
 				}
@@ -781,7 +781,7 @@ int	CBrain::PLA_Kikitsuke(int iDP, int iPlyMax, int iPlyCount)
 	return	iPlyCount;
 }
 
-//********** [UŒ‚] ƒ^ƒ_‚Åæ‚ê‚é“G‹î‚ª‚ ‚é‚©E¬‚ê‚é‚©ƒ`ƒFƒbƒNFæ‚éè¶¬
+//********** [æ”»æ’ƒ] ã‚¿ãƒ€ã§å–ã‚Œã‚‹æ•µé§’ãŒã‚ã‚‹ã‹ãƒ»æˆã‚Œã‚‹ã‹ãƒã‚§ãƒƒã‚¯ï¼šå–ã‚‹æ‰‹ç”Ÿæˆ
 int	CBrain::PLA_Tadadori(int iDP, int iPlyMax, int iPlyCount)
 {
 	int			i, j, k, iKiki, iKKCount;
@@ -790,33 +790,33 @@ int	CBrain::PLA_Tadadori(int iDP, int iPlyMax, int iPlyCount)
 	CKomaList	cScope;
 
 	for (i = KP_FU1; i <= KP_ZOU; i++) {
-		if (!cBan.LAD(i))	continue;	// ‘¶İ‚¹‚¸
+		if (!cBan.LAD(i))	continue;	// å­˜åœ¨ã›ãš
 		lpKoma = &cBan.GetKoma(i);
 
-		// ***** ‘«‚Ì–³‚¢“G‹î‚ğ’Šo
-		if (!cBan.CheckKiki(KEN_PLAY1, i)) {		// ‘«
-			if (iKKCount = cBan.EnumKiki(KEN_AI1, i, iKK)) {	// ***** –¡•û‚Ì—˜‚«‚Ì‚ ‚éê‡
-				// ==== æ‚é
+		// ***** è¶³ã®ç„¡ã„æ•µé§’ã‚’æŠ½å‡º
+		if (!cBan.CheckKiki(KEN_PLAY1, i)) {		// è¶³
+			if (iKKCount = cBan.EnumKiki(KEN_AI1, i, iKK)) {	// ***** å‘³æ–¹ã®åˆ©ãã®ã‚ã‚‹å ´åˆ
+				// ==== å–ã‚‹
 				for (j = 0; j < iKKCount; j++) {
 					sPly[iDP][iPlyCount].lpPly->AddData(&cBan.GetKoma(iKK[j]));
 					sPly[iDP][iPlyCount].lpPly->AddData(lpKoma->iPosX, lpKoma->iPosY);
 					sPly[iDP][iPlyCount].iCreateType = APT_PLA_TADADORI1;
-					if (++iPlyCount == iPlyMax)	return iPlyCount;	// è”{{
+					if (++iPlyCount == iPlyMax)	return iPlyCount;	// æ‰‹æ•°ï¼‹ï¼‹
 				}
-			} else {											// ***** –¡•û‚Ì—˜‚«‚Ì–³‚¢ê‡
-				// ==== ‰Â”\‚È‚ç—˜‚«‚ğ•t‚¯‚é
+			} else {											// ***** å‘³æ–¹ã®åˆ©ãã®ç„¡ã„å ´åˆ
+				// ==== å¯èƒ½ãªã‚‰åˆ©ãã‚’ä»˜ã‘ã‚‹
 				for (j = KA_FU1; j < KA_ZOU; j++) {
-					if (!cBan.LAD(j) || !cBan.CheckTerritory(j, lpKoma->iPosX, lpKoma->iPosX))	continue;	// ‘¶İ‚¹‚¸ or —˜‚«”ÍˆÍŠO
+					if (!cBan.LAD(j) || !cBan.CheckTerritory(j, lpKoma->iPosX, lpKoma->iPosX))	continue;	// å­˜åœ¨ã›ãš or åˆ©ãç¯„å›²å¤–
 
 					cScope.Reset();
 					iKiki = cBan.Kikitsuke(j, i, &cScope);
 					for (k = 0; k < iKiki; k++) {
 						lpMasu = cScope.GetData(k);
-						if (!cBan.CheckKiki(KEN_PLAY1, lpMasu->iPosX, lpMasu->iPosY)) {		// ˆÚ“®æ‚É“G—˜‚«‚ª–³‚¢‚È‚ç—˜‚«•t‚¯‚ğ¶¬
+						if (!cBan.CheckKiki(KEN_PLAY1, lpMasu->iPosX, lpMasu->iPosY)) {		// ç§»å‹•å…ˆã«æ•µåˆ©ããŒç„¡ã„ãªã‚‰åˆ©ãä»˜ã‘ã‚’ç”Ÿæˆ
 							sPly[iDP][iPlyCount].lpPly->AddData(&cBan.GetKoma(j));
 							sPly[iDP][iPlyCount].lpPly->AddData(lpMasu->iPosX, lpMasu->iPosY);
 							sPly[iDP][iPlyCount].iCreateType = APT_PLA_TADADORI2;
-							if (++iPlyCount == iPlyMax)	return iPlyCount;	// è”{{
+							if (++iPlyCount == iPlyMax)	return iPlyCount;	// æ‰‹æ•°ï¼‹ï¼‹
 						}
 					}
 				}
@@ -827,28 +827,28 @@ int	CBrain::PLA_Tadadori(int iDP, int iPlyMax, int iPlyCount)
 	return	iPlyCount;
 }
 
-//********** [–hŒä] ¬‚Á‚Ä‚­‚é“G‹î‚ª‚ ‚é‚©ƒ`ƒFƒbƒNF–h‚®è¶¬
+//********** [é˜²å¾¡] æˆã£ã¦ãã‚‹æ•µé§’ãŒã‚ã‚‹ã‹ãƒã‚§ãƒƒã‚¯ï¼šé˜²ãæ‰‹ç”Ÿæˆ
 int	CBrain::PLA_Narasezu(int iDP, int iPlyMax, int iPlyCount)
 {
 	int			i, j, k, l, iKiki;
 	LPKBASE		lpMasu;
 	CKomaList	cScope;
 
-	// ***** ©w“à‚Å“G—˜‚«‚ª‚ ‚Á‚Ä–¡•û—˜‚«‚Ì–³‚¢‹ó‚«ƒ}ƒX‚ğ’Šo
-	for (i = 1; i <= 4; i++) {	// ˆê’i–Ú`l’i–Úi‚`‚hw’nj
+	// ***** è‡ªé™£å†…ã§æ•µåˆ©ããŒã‚ã£ã¦å‘³æ–¹åˆ©ãã®ç„¡ã„ç©ºããƒã‚¹ã‚’æŠ½å‡º
+	for (i = 1; i <= 4; i++) {	// ä¸€æ®µç›®ï½å››æ®µç›®ï¼ˆï¼¡ï¼©é™£åœ°ï¼‰
 		for (j = 1; j <= 16; j++) {
-			if (!cBan.GetNo(j, i) && !cBan.CheckKiki(KEN_AI1, j, i) && cBan.CheckKiki(KEN_PLAY1, j, i)) {		// –¡•û—˜‚«‚ª–³‚­“G‚ª¬‚Á‚Ä‚­‚é‹ó‚«ƒ}ƒX‚ğƒ`ƒFƒbƒN
-				// ==== ’¼Ú—˜‚«‚ª•t‚¯‚ç‚ê‚é‚©ƒ`ƒFƒbƒN
+			if (!cBan.GetNo(j, i) && !cBan.CheckKiki(KEN_AI1, j, i) && cBan.CheckKiki(KEN_PLAY1, j, i)) {		// å‘³æ–¹åˆ©ããŒç„¡ãæ•µãŒæˆã£ã¦ãã‚‹ç©ºããƒã‚¹ã‚’ãƒã‚§ãƒƒã‚¯
+				// ==== ç›´æ¥åˆ©ããŒä»˜ã‘ã‚‰ã‚Œã‚‹ã‹ãƒã‚§ãƒƒã‚¯
 				for (k = KA_FU1; k < KA_ZOU; k++) {
-					if (!cBan.LAD(k) || !cBan.CheckTerritory(k, j, i))	continue;	// ‘¶İ‚¹‚¸ or —˜‚«”ÍˆÍŠO
+					if (!cBan.LAD(k) || !cBan.CheckTerritory(k, j, i))	continue;	// å­˜åœ¨ã›ãš or åˆ©ãç¯„å›²å¤–
 					iKiki = cBan.Kikitsuke(k, j, i, &cScope);
 					for (l = 0; l < iKiki; l++) {
 						lpMasu = cScope.GetData(l);
-						if (!cBan.CheckKiki(KEN_PLAY1, lpMasu->iPosX, lpMasu->iPosY)) {		// ˆÚ“®æ‚É“G—˜‚«‚ª–³‚¢‚È‚ç—˜‚«•t‚¯‚ğ¶¬
+						if (!cBan.CheckKiki(KEN_PLAY1, lpMasu->iPosX, lpMasu->iPosY)) {		// ç§»å‹•å…ˆã«æ•µåˆ©ããŒç„¡ã„ãªã‚‰åˆ©ãä»˜ã‘ã‚’ç”Ÿæˆ
 							sPly[iDP][iPlyCount].lpPly->AddData(&cBan.GetKoma(j));
 							sPly[iDP][iPlyCount].lpPly->AddData(lpMasu->iPosX, lpMasu->iPosY);
 							sPly[iDP][iPlyCount].iCreateType = APT_PLA_NARASEZU1;
-							if (++iPlyCount == iPlyMax)	return iPlyCount;	// è”{{
+							if (++iPlyCount == iPlyMax)	return iPlyCount;	// æ‰‹æ•°ï¼‹ï¼‹
 						}
 					}
 				}
@@ -859,23 +859,23 @@ int	CBrain::PLA_Narasezu(int iDP, int iPlyMax, int iPlyCount)
 	return	iPlyCount;
 }
 
-//********** [UŒ‚] ¬‚ê‚é‹î‚ª‚ ‚é‚©ƒ`ƒFƒbƒNF¬‚èè¶¬
+//********** [æ”»æ’ƒ] æˆã‚Œã‚‹é§’ãŒã‚ã‚‹ã‹ãƒã‚§ãƒƒã‚¯ï¼šæˆã‚Šæ‰‹ç”Ÿæˆ
 int	CBrain::PLA_Nari(int iDP, int iPlyMax, int iPlyCount)
 {
 	int		i, j, k;
 	int		iKKCount;
 	int		iKK[96];
 
-	// ***** “Gw“à‚Å–¡•û—˜‚«‚ª‚ ‚Á‚Ä“G—˜‚«‚Ì–³‚¢‹ó‚«ƒ}ƒX‚ğ’Šo
-	for (i = 9; i <= 12; i++) {	// ‹ã’i–Ú`\“ñ’i–ÚiƒvƒŒƒCƒ„[w’nj
+	// ***** æ•µé™£å†…ã§å‘³æ–¹åˆ©ããŒã‚ã£ã¦æ•µåˆ©ãã®ç„¡ã„ç©ºããƒã‚¹ã‚’æŠ½å‡º
+	for (i = 9; i <= 12; i++) {	// ä¹æ®µç›®ï½åäºŒæ®µç›®ï¼ˆãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼é™£åœ°ï¼‰
 		for (j = 1; j <= 16; j++) {
-			if (!cBan.GetNo(j, i) && !cBan.CheckKiki(KEN_PLAY1, j, i) && cBan.CheckKiki(KEN_AI1, j, i)) {		// “G—˜‚«‚ª–³‚­–¡•û‚ª¬‚ê‚é‹ó‚«ƒ}ƒX‚ğƒ`ƒFƒbƒN
+			if (!cBan.GetNo(j, i) && !cBan.CheckKiki(KEN_PLAY1, j, i) && cBan.CheckKiki(KEN_AI1, j, i)) {		// æ•µåˆ©ããŒç„¡ãå‘³æ–¹ãŒæˆã‚Œã‚‹ç©ºããƒã‚¹ã‚’ãƒã‚§ãƒƒã‚¯
 				iKKCount = cBan.EnumKiki(KEN_AI1, i, j, iKK);
-				for (k = 0; k < iKKCount; k++) {							// ¬‚éè‘S•”¶¬	¦¬‚é¬‚ç‚¸‚ÍŒã‚Åˆ—B
+				for (k = 0; k < iKKCount; k++) {							// æˆã‚‹æ‰‹å…¨éƒ¨ç”Ÿæˆ	â€»æˆã‚‹æˆã‚‰ãšã¯å¾Œã§å‡¦ç†ã€‚
 					sPly[iDP][iPlyCount].lpPly->AddData(&cBan.GetKoma(k));
 					sPly[iDP][iPlyCount].lpPly->AddData(j, i);
 					sPly[iDP][iPlyCount].iCreateType = APT_PLA_NARI1;
-					if (++iPlyCount == iPlyMax)	return iPlyCount;			// è”{{
+					if (++iPlyCount == iPlyMax)	return iPlyCount;			// æ‰‹æ•°ï¼‹ï¼‹
 				}
 			}
 		}
@@ -884,7 +884,7 @@ int	CBrain::PLA_Nari(int iDP, int iPlyMax, int iPlyCount)
 	return	iPlyCount;
 }
 
-//********** [–hŒäEUŒ‚] ‘«‚ª‚ ‚é‹î‚Ìæ‚è‡‚¢•]‰¿Fæ‚éè¶¬
+//********** [é˜²å¾¡ãƒ»æ”»æ’ƒ] è¶³ãŒã‚ã‚‹é§’ã®å–ã‚Šåˆã„è©•ä¾¡ï¼šå–ã‚‹æ‰‹ç”Ÿæˆ
 int	CBrain::PLA_Toriai(int iDP, int iPlyMax, int iPlyCount)
 {
 	int			i, j;
@@ -893,11 +893,11 @@ int	CBrain::PLA_Toriai(int iDP, int iPlyMax, int iPlyCount)
 	LPKBASE		lpKoma;
 
 	for (i = KP_FU1; i <= KP_ZOU; i++) {
-		if (!cBan.LAD(i))	continue;	// ‘¶İ‚¹‚¸
+		if (!cBan.LAD(i))	continue;	// å­˜åœ¨ã›ãš
 		lpKoma = &cBan.GetKoma(i);
 
-		// ***** ‘«‚Ì‚ ‚é“G‹î‚ğ’Šo
-		if (cBan.CheckKiki(KEN_PLAY1, i)		// —¼•û‚Ì—˜‚«‚ª‚ ‚èA“G—˜‚«‚æ‚è‘½‚¢E‹î‘¹‚ª­‚È‚¢‚È‚ç
+		// ***** è¶³ã®ã‚ã‚‹æ•µé§’ã‚’æŠ½å‡º
+		if (cBan.CheckKiki(KEN_PLAY1, i)		// ä¸¡æ–¹ã®åˆ©ããŒã‚ã‚Šã€æ•µåˆ©ãã‚ˆã‚Šå¤šã„ãƒ»é§’æãŒå°‘ãªã„ãªã‚‰
 		&&	cBan.CheckKiki(KEN_AI1  , i)
 		&&	cBan.LAG(i) < 0) {
 			iKKCount = cBan.EnumKiki(KEN_AI1, i, iKK);
@@ -905,7 +905,7 @@ int	CBrain::PLA_Toriai(int iDP, int iPlyMax, int iPlyCount)
 				sPly[iDP][iPlyCount].lpPly->AddData(&cBan.GetKoma(iKK[j]));
 				sPly[iDP][iPlyCount].lpPly->AddData(&cBan.GetKoma(i));
 				sPly[iDP][iPlyCount].iCreateType = APT_PLA_TORIAI1;
-				if (++iPlyCount == iPlyMax)	return iPlyCount;	// è”{{
+				if (++iPlyCount == iPlyMax)	return iPlyCount;	// æ‰‹æ•°ï¼‹ï¼‹
 			}
 		}
 	}
@@ -913,7 +913,7 @@ int	CBrain::PLA_Toriai(int iDP, int iPlyMax, int iPlyCount)
 	return	iPlyCount;
 }
 
-//********** ©EèˆÈŠO‚ğ‘S•”¶¬
+//********** è‡ªæ®ºæ‰‹ä»¥å¤–ã‚’å…¨éƒ¨ç”Ÿæˆ
 int	CBrain::PLA_Nokori(int iDP, int iPlyMax, int iPlyCount)
 {
 	int			i, j, k, l;
@@ -924,51 +924,51 @@ int	CBrain::PLA_Nokori(int iDP, int iPlyMax, int iPlyCount)
 	CKomaList	cScope;
 
 	for (i = KA_FU1, l = 0; i <= KA_ZOU; i++, l++) {
-		if (!cBan.LAD(i)) {	// ‘¶İ‚¹‚¸
-			iChartCount[0][l] = iChartCount[1][l] = iChartCount[2][l] = 0;	// ƒJƒEƒ“ƒ^ƒNƒŠƒA
+		if (!cBan.LAD(i)) {	// å­˜åœ¨ã›ãš
+			iChartCount[0][l] = iChartCount[1][l] = iChartCount[2][l] = 0;	// ã‚«ã‚¦ãƒ³ã‚¿ã‚¯ãƒªã‚¢
 			continue;
 		}
 
-		// ******** ˆÚ“®”ÍˆÍƒŠƒXƒgƒAƒbƒv
+		// ******** ç§»å‹•ç¯„å›²ãƒªã‚¹ãƒˆã‚¢ãƒƒãƒ—
 		cScope.Reset();
-		cBan.ListUp(KLU_SCOPE, i, &cScope);		// ˆÚ“®”ÍˆÍ
+		cBan.ListUp(KLU_SCOPE, i, &cScope);		// ç§»å‹•ç¯„å›²
 
-		// ******** —Dæ“x•ÊU‚è•ª‚¯
+		// ******** å„ªå…ˆåº¦åˆ¥æŒ¯ã‚Šåˆ†ã‘
 		iLV1 = iLV2 = iLV3 = 0;
 		if (cScope.GetCount()) {
-			iMask  = cBan.GetMask(i);	// ©•ª‚Ì—˜‚«ƒ}ƒXƒN
-			iIndex = cBan.GetIndex(i);	// ©•ª‚Ì—˜‚«ƒCƒ“ƒfƒbƒNƒX
+			iMask  = cBan.GetMask(i);	// è‡ªåˆ†ã®åˆ©ããƒã‚¹ã‚¯
+			iIndex = cBan.GetIndex(i);	// è‡ªåˆ†ã®åˆ©ãã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
 
 			for (j = 0; j < cScope.GetCount(); j++) {
-				lpMasu = cScope.GetData(j);											// ƒ}ƒXî•ñæ“¾
+				lpMasu = cScope.GetData(j);											// ãƒã‚¹æƒ…å ±å–å¾—
 
 
 if (!lpMasu->iPosX || !lpMasu->iPosY){
-	OutputDebugString("‚¨‚©‚µ‚©[[[[III\n");
+	OutputDebugString("ãŠã‹ã—ã‹ãƒ¼ãƒ¼ãƒ¼ãƒ¼ï¼ï¼ï¼\n");
 }
 
 
-				if (cBan.GetNo(lpMasu->iPosX, lpMasu->iPosY))	continue;			// æ‚éè‚Í¶¬Ï‚İ‚È‚Ì‚ÅƒXƒLƒbƒv
+				if (cBan.GetNo(lpMasu->iPosX, lpMasu->iPosY))	continue;			// å–ã‚‹æ‰‹ã¯ç”Ÿæˆæ¸ˆã¿ãªã®ã§ã‚¹ã‚­ãƒƒãƒ—
 
-				lpMKiki = cBan.GetKiki(KEN_AI1,   lpMasu->iPosX, lpMasu->iPosY);	// –¡•û—˜‚«æ“¾
-				lpEKiki = cBan.GetKiki(KEN_PLAY1, lpMasu->iPosX, lpMasu->iPosY);	// “G—˜‚«æ“¾
-				lpMKiki[iIndex] &= ~iMask;											// ©•ª‚Ì—˜‚«‚ÍÁ‚·
+				lpMKiki = cBan.GetKiki(KEN_AI1,   lpMasu->iPosX, lpMasu->iPosY);	// å‘³æ–¹åˆ©ãå–å¾—
+				lpEKiki = cBan.GetKiki(KEN_PLAY1, lpMasu->iPosX, lpMasu->iPosY);	// æ•µåˆ©ãå–å¾—
+				lpMKiki[iIndex] &= ~iMask;											// è‡ªåˆ†ã®åˆ©ãã¯æ¶ˆã™
 				if (lpMKiki[0] || lpMKiki[1]) {
-					if (!lpEKiki[0] && !lpEKiki[1]) {		// –¡•û—˜‚«—L‚èE“G—˜‚«–³‚µ		—Dæ“x‚P
+					if (!lpEKiki[0] && !lpEKiki[1]) {		// å‘³æ–¹åˆ©ãæœ‰ã‚Šãƒ»æ•µåˆ©ãç„¡ã—		å„ªå…ˆåº¦ï¼‘
 						iChart[0][l][iLV1][0] = lpMasu->iPosX;
 						iChart[0][l][iLV1][1] = lpMasu->iPosY;
 						iLV1++;
-					} else {								// –¡•û—˜‚«—L‚èE“G—˜‚«—L‚è		—Dæ“x‚Q
+					} else {								// å‘³æ–¹åˆ©ãæœ‰ã‚Šãƒ»æ•µåˆ©ãæœ‰ã‚Š		å„ªå…ˆåº¦ï¼’
 						iChart[1][l][iLV2][0] = lpMasu->iPosX;
 						iChart[1][l][iLV2][1] = lpMasu->iPosY;
 						iLV2++;
 					}
-				} else if (!lpEKiki[0] && !lpEKiki[1]) {	// –¡•û—˜‚«–³‚µE“G—˜‚«–³‚µ		—Dæ“x‚R
+				} else if (!lpEKiki[0] && !lpEKiki[1]) {	// å‘³æ–¹åˆ©ãç„¡ã—ãƒ»æ•µåˆ©ãç„¡ã—		å„ªå…ˆåº¦ï¼“
 					iChart[2][l][iLV3][0] = lpMasu->iPosX;
 					iChart[2][l][iLV3][1] = lpMasu->iPosY;
 					iLV3++;
 				}
-				lpMKiki[iIndex] |= iMask;											// ©•ª‚Ì—˜‚«‚ğ–ß‚·	‚±‚ê‚ª•K—vII
+				lpMKiki[iIndex] |= iMask;											// è‡ªåˆ†ã®åˆ©ãã‚’æˆ»ã™	ã“ã‚ŒãŒå¿…è¦ï¼ï¼
 			}
 		}
 
@@ -977,14 +977,14 @@ if (!lpMasu->iPosX || !lpMasu->iPosY){
 		iChartCount[2][l] = iLV3;
 	}
 
-	// ******** —Dæ“x•Ê¶¬
-	for (i = 0; i < 3; i++) {								// ƒŒƒxƒ‹‚²‚Æ
-		for (j = KA_FU1, l = 0; j <= KA_ZOU; j++, l++) {		// ‹î‚²‚Æ
-			for (k = 0; k < iChartCount[i][l]; k++) {				// Šeƒf[ƒ^
+	// ******** å„ªå…ˆåº¦åˆ¥ç”Ÿæˆ
+	for (i = 0; i < 3; i++) {								// ãƒ¬ãƒ™ãƒ«ã”ã¨
+		for (j = KA_FU1, l = 0; j <= KA_ZOU; j++, l++) {		// é§’ã”ã¨
+			for (k = 0; k < iChartCount[i][l]; k++) {				// å„ãƒ‡ãƒ¼ã‚¿
 				sPly[iDP][iPlyCount].lpPly->AddData(&cBan.GetKoma(j));
 				sPly[iDP][iPlyCount].lpPly->AddData(iChart[i][l][k][0], iChart[i][l][k][1]);
 				sPly[iDP][iPlyCount].iCreateType = APT_PLA_NOKORI1 + i;
-				if (++iPlyCount == iPlyMax)	return iPlyCount;			// è”{{
+				if (++iPlyCount == iPlyMax)	return iPlyCount;			// æ‰‹æ•°ï¼‹ï¼‹
 			}
 		}
 	}
@@ -993,56 +993,56 @@ if (!lpMasu->iPosX || !lpMasu->iPosY){
 }
 
 //**************************************************************************
-//***************** ƒvƒŒƒCƒ„[‚Ìèi‚`‚hè”Ô‚Ì‹Ç–Êj¶¬ *******************
+//***************** ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®æ‰‹ï¼ˆï¼¡ï¼©æ‰‹ç•ªã®å±€é¢ï¼‰ç”Ÿæˆ *******************
 
-int	CBrain::PlyListUpP(int iDP, int iPlyMax)		// ƒvƒŒƒCƒ„[w‚µè¶¬
+int	CBrain::PlyListUpP(int iDP, int iPlyMax)		// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼æŒ‡ã—æ‰‹ç”Ÿæˆ
 {
 	int		i, iPlyCount = 0;
 
-	//********** w‚µèƒf[ƒ^‰Šú‰»
+	//********** æŒ‡ã—æ‰‹ãƒ‡ãƒ¼ã‚¿åˆæœŸåŒ–
 	for (i = 0; i < iPlyMax; i++)
 		sPly[iDP][i].lpPly->Reset();
 
-	//********** [–hŒä] ‰¤è‚³‚ê‚Ä‚¢‚é‚©ƒ`ƒFƒbƒNF‰è¶¬		¦‚QŒÂˆÈã‚Ì“G—˜‚«i‰¤èj‚Í—L‚è“¾‚È‚¢‚Æ‚¢‚¤‘O’ñ‚Åˆ—‚·‚éB
+	//********** [é˜²å¾¡] ç‹æ‰‹ã•ã‚Œã¦ã„ã‚‹ã‹ãƒã‚§ãƒƒã‚¯ï¼šå¿œæ‰‹ç”Ÿæˆ		â€»ï¼’å€‹ä»¥ä¸Šã®æ•µåˆ©ãï¼ˆç‹æ‰‹ï¼‰ã¯æœ‰ã‚Šå¾—ãªã„ã¨ã„ã†å‰æã§å‡¦ç†ã™ã‚‹ã€‚
 	iPlyCount = PLP_Oushu(iDP, iPlyMax, iPlyCount);
 	if (iPlyCount == -1 || iPlyCount >= iPlyMax)	return iPlyCount;
 
-	//********** [UŒ‚] ‰¤è‰Â”\‚©ƒ`ƒFƒbƒNF‰¤è¶¬
+	//********** [æ”»æ’ƒ] ç‹æ‰‹å¯èƒ½ã‹ãƒã‚§ãƒƒã‚¯ï¼šç‹æ‰‹ç”Ÿæˆ
 	iPlyCount = PLP_Ohte(iDP, iPlyMax, iPlyCount);
 	if (iPlyCount >= iPlyMax)	return iPlyCount;
 
-	//********** [–hŒä] ƒ^ƒ_‚Åæ‚ç‚ê‚é‹î‚ª‚ ‚é‚©ƒ`ƒFƒbƒNF–h‚®è¶¬
+	//********** [é˜²å¾¡] ã‚¿ãƒ€ã§å–ã‚‰ã‚Œã‚‹é§’ãŒã‚ã‚‹ã‹ãƒã‚§ãƒƒã‚¯ï¼šé˜²ãæ‰‹ç”Ÿæˆ
 	iPlyCount = PLP_Kikitsuke(iDP, iPlyMax, iPlyCount);
 	if (iPlyCount >= iPlyMax)	return iPlyCount;
 
-	//********** [UŒ‚] ƒ^ƒ_‚Åæ‚ê‚é“G‹î‚ª‚ ‚é‚©E¬‚ê‚é‚©ƒ`ƒFƒbƒNi‹H‚¢‹î—pjFæ‚éè¶¬
-//	‚±‚±‚³
+	//********** [æ”»æ’ƒ] ã‚¿ãƒ€ã§å–ã‚Œã‚‹æ•µé§’ãŒã‚ã‚‹ã‹ãƒ»æˆã‚Œã‚‹ã‹ãƒã‚§ãƒƒã‚¯ï¼ˆå±…é£Ÿã„é§’ç”¨ï¼‰ï¼šå–ã‚‹æ‰‹ç”Ÿæˆ
+//	ã“ã“ã•
 
-	//********** [UŒ‚] ƒ^ƒ_‚Åæ‚ê‚é“G‹î‚ª‚ ‚é‚©E¬‚ê‚é‚©ƒ`ƒFƒbƒNFæ‚éè¶¬
+	//********** [æ”»æ’ƒ] ã‚¿ãƒ€ã§å–ã‚Œã‚‹æ•µé§’ãŒã‚ã‚‹ã‹ãƒ»æˆã‚Œã‚‹ã‹ãƒã‚§ãƒƒã‚¯ï¼šå–ã‚‹æ‰‹ç”Ÿæˆ
 	iPlyCount = PLP_Tadadori(iDP, iPlyMax, iPlyCount);
 	if (iPlyCount >= iPlyMax)	return iPlyCount;
 
-	//********** [–hŒä] ¬‚Á‚Ä‚­‚é“G‹î‚ª‚ ‚é‚©ƒ`ƒFƒbƒNF–h‚®è¶¬
+	//********** [é˜²å¾¡] æˆã£ã¦ãã‚‹æ•µé§’ãŒã‚ã‚‹ã‹ãƒã‚§ãƒƒã‚¯ï¼šé˜²ãæ‰‹ç”Ÿæˆ
 	iPlyCount = PLP_Narasezu(iDP, iPlyMax, iPlyCount);
 	if (iPlyCount >= iPlyMax)	return iPlyCount;
 
-	//********** [UŒ‚] ¬‚ê‚é‹î‚ª‚ ‚é‚©ƒ`ƒFƒbƒNF¬‚èè¶¬
+	//********** [æ”»æ’ƒ] æˆã‚Œã‚‹é§’ãŒã‚ã‚‹ã‹ãƒã‚§ãƒƒã‚¯ï¼šæˆã‚Šæ‰‹ç”Ÿæˆ
 	iPlyCount = PLP_Nari(iDP, iPlyMax, iPlyCount);
 	if (iPlyCount >= iPlyMax)	return iPlyCount;
 
-	//********** [–hŒäEUŒ‚] ‘«‚ª‚ ‚é‹î‚Ìæ‚è‡‚¢•]‰¿Fæ‚éè¶¬
+	//********** [é˜²å¾¡ãƒ»æ”»æ’ƒ] è¶³ãŒã‚ã‚‹é§’ã®å–ã‚Šåˆã„è©•ä¾¡ï¼šå–ã‚‹æ‰‹ç”Ÿæˆ
 	iPlyCount = PLP_Toriai(iDP, iPlyMax, iPlyCount);
 	if (iPlyCount >= iPlyMax)	return iPlyCount;
 
-	//********** ©EèˆÈŠO‚ğ‘S•”¶¬
+	//********** è‡ªæ®ºæ‰‹ä»¥å¤–ã‚’å…¨éƒ¨ç”Ÿæˆ
 	iPlyCount = PLP_Nokori(iDP, iPlyMax, iPlyCount);
 	if (iPlyCount >= iPlyMax)	return iPlyCount;
 
-	//********** –ß‚è
+	//********** æˆ»ã‚Š
 	return iPlyCount;
 }
 
-//********** [–hŒä] ‰¤è‚³‚ê‚Ä‚¢‚é‚©ƒ`ƒFƒbƒNF‰è¶¬		¦‚QŒÂˆÈã‚Ì“G—˜‚«i‰¤èj‚Í—L‚è“¾‚È‚¢‚Æ‚¢‚¤‘O’ñ‚Åˆ—‚·‚éB
+//********** [é˜²å¾¡] ç‹æ‰‹ã•ã‚Œã¦ã„ã‚‹ã‹ãƒã‚§ãƒƒã‚¯ï¼šå¿œæ‰‹ç”Ÿæˆ		â€»ï¼’å€‹ä»¥ä¸Šã®æ•µåˆ©ãï¼ˆç‹æ‰‹ï¼‰ã¯æœ‰ã‚Šå¾—ãªã„ã¨ã„ã†å‰æã§å‡¦ç†ã™ã‚‹ã€‚
 int	CBrain::PLP_Oushu(int iDP, int iPlyMax, int iPlyCount)
 {
 	int			i, j, k;
@@ -1052,53 +1052,53 @@ int	CBrain::PLP_Oushu(int iDP, int iPlyMax, int iPlyCount)
 	LPKBASE		lpKoma;
 	BOOL		fIgui;
 
-	if (iKKCount = cBan.EnumKiki(KEN_AI1, KP_SHOU, iKK) && !cBan.CheckNioh(0)) {	// ‹Ê‚ªˆêl‚Ì‚É ‹Ê‚É‚`‚h‹î‚Ì—˜‚«‚ª‚ ‚é‚©H
-		iOhte = iKK[0];						// ‰¤è‹î‚Ì”Ô†
-		iOhteType = cBan.GetType(iOhte);	// ‰¤è‹î‚Ìí—Ş
+	if (iKKCount = cBan.EnumKiki(KEN_AI1, KP_SHOU, iKK) && !cBan.CheckNioh(0)) {	// ç‰ãŒä¸€äººã®æ™‚ã« ç‰ã«ï¼¡ï¼©é§’ã®åˆ©ããŒã‚ã‚‹ã‹ï¼Ÿ
+		iOhte = iKK[0];						// ç‹æ‰‹é§’ã®ç•ªå·
+		iOhteType = cBan.GetType(iOhte);	// ç‹æ‰‹é§’ã®ç¨®é¡
 
-		// ==== æ‚ê‚é‚©ƒ`ƒFƒbƒN
-		if (iKKCount2 = cBan.EnumKiki(KEN_PLAY1, iOhte, iKK2)) {		// ‰¤è‹î‚É—˜‚¢‚Ä‚¢‚é–¡•û‹î‚ğ—ñ‹“
+		// ==== å–ã‚Œã‚‹ã‹ãƒã‚§ãƒƒã‚¯
+		if (iKKCount2 = cBan.EnumKiki(KEN_PLAY1, iOhte, iKK2)) {		// ç‹æ‰‹é§’ã«åˆ©ã„ã¦ã„ã‚‹å‘³æ–¹é§’ã‚’åˆ—æŒ™
 
-			// ---- æ‚éè‚ğ‘S•”¶¬
+			// ---- å–ã‚‹æ‰‹ã‚’å…¨éƒ¨ç”Ÿæˆ
 			for (i = 0; i < iKKCount2; i++) {
 				fIgui = FALSE;
 				if (iKK2[i] != KP_SHOU) {
-					// ‹ÊˆÈŠO‚Ì‹î‚Åæ‚éê‡‚ÍA‹Ê‚Ö‚ÌŠÔÚ—˜‚«‚ğƒ`ƒFƒbƒN
-					if (cBan.CheckIndirectKiki(KP_SHOU, iKK2[i]) == iOhte) {						// “®‚­‚Æ•Ê‚Ì‰¤è‚ª‚ ‚éê‡
-						if ((cBan.GetType(iKK2[i]) & KM_IGUI) && cBan.CheckIgui(iKK2[i], iOhte)) {	// ‹H‚¢‹î‚ÅA‹H‚¢‰Â”\‚È‚ç
-							if (cBan.CheckIndirectKiki(KP_SHOU, iOhte) <= KA_SHOU)	continue;		// ‹H‚¢‚·‚é‚Æ•Ê‚Ì‰¤è‚È‚Ì‚Å‚m‚f
-							fIgui = TRUE;	// ‹H‚¢‚·‚éè¶¬
+					// ç‰ä»¥å¤–ã®é§’ã§å–ã‚‹å ´åˆã¯ã€ç‰ã¸ã®é–“æ¥åˆ©ãã‚’ãƒã‚§ãƒƒã‚¯
+					if (cBan.CheckIndirectKiki(KP_SHOU, iKK2[i]) == iOhte) {						// å‹•ãã¨åˆ¥ã®ç‹æ‰‹ãŒã‚ã‚‹å ´åˆ
+						if ((cBan.GetType(iKK2[i]) & KM_IGUI) && cBan.CheckIgui(iKK2[i], iOhte)) {	// å±…é£Ÿã„é§’ã§ã€å±…é£Ÿã„å¯èƒ½ãªã‚‰
+							if (cBan.CheckIndirectKiki(KP_SHOU, iOhte) <= KA_SHOU)	continue;		// å±…é£Ÿã„ã™ã‚‹ã¨åˆ¥ã®ç‹æ‰‹ãªã®ã§ï¼®ï¼§
+							fIgui = TRUE;	// å±…é£Ÿã„ã™ã‚‹æ‰‹ç”Ÿæˆ
 						} else {
-							continue;		// æ‚é‚Æ•Ê‚Ì‰¤è‚È‚Ì‚Å‚m‚f
+							continue;		// å–ã‚‹ã¨åˆ¥ã®ç‹æ‰‹ãªã®ã§ï¼®ï¼§
 						}
 					}
 				} else {
-					// ‹Ê‚Åæ‚éê‡‚ÍAˆÚ“®æ‚É—˜‚«‚ª‚ ‚é‚©ƒ`ƒFƒbƒN
-					if (cBan.CheckKiki(KEN_AI1, cBan.GetX(iOhte), cBan.GetY(iOhte)))	continue;	// ˆÚ“®æ‚É’¼Ú—˜‚«‚ª‚ ‚éê‡‚ÍˆÚ“®•s‰Â
+					// ç‰ã§å–ã‚‹å ´åˆã¯ã€ç§»å‹•å…ˆã«åˆ©ããŒã‚ã‚‹ã‹ãƒã‚§ãƒƒã‚¯
+					if (cBan.CheckKiki(KEN_AI1, cBan.GetX(iOhte), cBan.GetY(iOhte)))	continue;	// ç§»å‹•å…ˆã«ç›´æ¥åˆ©ããŒã‚ã‚‹å ´åˆã¯ç§»å‹•ä¸å¯
 				}
-				// æ‚éè¶¬
+				// å–ã‚‹æ‰‹ç”Ÿæˆ
 				sPly[iDP][iPlyCount].lpPly->AddData(&cBan.GetKoma(iKK2[i]));
 				sPly[iDP][iPlyCount].lpPly->AddData(cBan.GetX(iOhte), cBan.GetY(iOhte));
 				if (fIgui) {
-					sPly[iDP][iPlyCount].lpPly->AddData(&cBan.GetKoma(iKK2[i]));		// ‹H‚¢i‚Pè–Ú‚É–ß‚éj	¦‰¤è‚Ì‰è‚Æ‚µ‚Ä‚QŒÂæ‚è‚Í¶¬‚µ‚È‚¢B
+					sPly[iDP][iPlyCount].lpPly->AddData(&cBan.GetKoma(iKK2[i]));		// å±…é£Ÿã„ï¼ˆï¼‘æ‰‹ç›®ã«æˆ»ã‚‹ï¼‰	â€»ç‹æ‰‹ã®å¿œæ‰‹ã¨ã—ã¦ï¼’å€‹å–ã‚Šã¯ç”Ÿæˆã—ãªã„ã€‚
 				}
 				sPly[iDP][iPlyCount].iCreateType = APT_PLP_OUSHU1;
-				if (++iPlyCount == iPlyMax)	return iPlyCount;	// è”{{
+				if (++iPlyCount == iPlyMax)	return iPlyCount;	// æ‰‹æ•°ï¼‹ï¼‹
 			}
 		}
 
-		// ==== ‡‚¢‹î‚ ‚é‚©ƒ`ƒFƒbƒN
-		if (iOhteType & KM_RUN) {		// ‰¤è‹î‚ª‘–‚è‹î‚Ìê‡
-			int	iDiffX = cBan.GetX(iOhte) - cBan.GetX(KP_SHOU);		// ‰¤è‹î‚Ì‘Š‘ÎˆÊ’u‚w
-			int	iDiffY = cBan.GetY(iOhte) - cBan.GetY(KP_SHOU);		// ‰¤è‹î‚Ì‘Š‘ÎˆÊ’u‚x
+		// ==== åˆã„é§’ã‚ã‚‹ã‹ãƒã‚§ãƒƒã‚¯
+		if (iOhteType & KM_RUN) {		// ç‹æ‰‹é§’ãŒèµ°ã‚Šé§’ã®å ´åˆ
+			int	iDiffX = cBan.GetX(iOhte) - cBan.GetX(KP_SHOU);		// ç‹æ‰‹é§’ã®ç›¸å¯¾ä½ç½®ï¼¸
+			int	iDiffY = cBan.GetY(iOhte) - cBan.GetY(KP_SHOU);		// ç‹æ‰‹é§’ã®ç›¸å¯¾ä½ç½®ï¼¹
 
-			// ”ò˜hEŠp‘é‚ÌƒWƒƒƒ“ƒvƒ`ƒFƒbƒN		gotog‚Á‚¿‚á‚Á‚½ƒSƒƒ“I
+			// é£›é·²ãƒ»è§’é·¹ã®ã‚¸ãƒ£ãƒ³ãƒ—ãƒã‚§ãƒƒã‚¯		gotoä½¿ã£ã¡ã‚ƒã£ãŸã‚´ãƒ¡ãƒ³ï¼
 			if ((iOhteType & KM_IGUI) && iDiffY == 2) {
-				if (LOBYTE(iOhteType) == _KM_KAKUOH && !iDiffX)					goto nige;	// Šp‘é‚ÌƒWƒƒƒ“ƒvæ‚È‚Ì‚ÅƒXƒLƒbƒv
-				if (LOBYTE(iOhteType) == _KM_HIJU   && absolute(iDiffX) == 2)	goto nige;	// ”ò˜h‚ÌƒWƒƒƒ“ƒvæ‚È‚Ì‚ÅƒXƒLƒbƒv
+				if (LOBYTE(iOhteType) == _KM_KAKUOH && !iDiffX)					goto nige;	// è§’é·¹ã®ã‚¸ãƒ£ãƒ³ãƒ—å…ˆãªã®ã§ã‚¹ã‚­ãƒƒãƒ—
+				if (LOBYTE(iOhteType) == _KM_HIJU   && absolute(iDiffX) == 2)	goto nige;	// é£›é·²ã®ã‚¸ãƒ£ãƒ³ãƒ—å…ˆãªã®ã§ã‚¹ã‚­ãƒƒãƒ—
 			}
 
-			// ‰¤è‹î‚Æ‹Ê‚ÌŠÔ‚É‹ó‚«ƒ}ƒX‚ª‚ ‚é‚È‚çAó‚¯‚ğ¶¬
+			// ç‹æ‰‹é§’ã¨ç‰ã®é–“ã«ç©ºããƒã‚¹ãŒã‚ã‚‹ãªã‚‰ã€å—ã‘ã‚’ç”Ÿæˆ
 			if (maximum(absolute(iDiffX), absolute(iDiffY)) > 1) {
 				int	iXStep = sign(iDiffX);
 				int	iYStep = sign(iDiffY);
@@ -1106,55 +1106,55 @@ int	CBrain::PLP_Oushu(int iDP, int iPlyMax, int iPlyCount)
 				for (i = cBan.GetX(KP_SHOU) + iXStep, j = cBan.GetY(KP_SHOU) + iYStep;
 					 i != cBan.GetX(iOhte) || j != cBan.GetY(iOhte);
 					 i += iXStep, j += iYStep) {
-					if (!cBan.GetNo(i, j) && (iKKCount2 = cBan.EnumKiki(KEN_PLAY1, i, j, iKK2))) {	// ‹ó‚«ƒ}ƒX‚É—˜‚¢‚Ä‚¢‚é–¡•û‹î‚ğ—ñ‹“
-						for (k = 0; k < iKKCount2; k++) {	// ‰Â”\‚Èè‚ğ‘S‚Ä¶¬
-							if (iKK2[k] == KP_SHOU)	continue;	// ‹Ê‚Íœ‚­
-							// ‹Ê‚Ö‚ÌŠÔÚ—˜‚«‚ğƒ`ƒFƒbƒN
-							if (cBan.CheckIndirectKiki(KP_SHOU, iKK2[k]) == iOhte)	continue;	// ˆÚ“®‚·‚é‚Æ•Ê‚Ì‰¤è‚È‚Ì‚Å‚m‚f
-							// Ç‚®è¶¬
+					if (!cBan.GetNo(i, j) && (iKKCount2 = cBan.EnumKiki(KEN_PLAY1, i, j, iKK2))) {	// ç©ºããƒã‚¹ã«åˆ©ã„ã¦ã„ã‚‹å‘³æ–¹é§’ã‚’åˆ—æŒ™
+						for (k = 0; k < iKKCount2; k++) {	// å¯èƒ½ãªæ‰‹ã‚’å…¨ã¦ç”Ÿæˆ
+							if (iKK2[k] == KP_SHOU)	continue;	// ç‰ã¯é™¤ã
+							// ç‰ã¸ã®é–“æ¥åˆ©ãã‚’ãƒã‚§ãƒƒã‚¯
+							if (cBan.CheckIndirectKiki(KP_SHOU, iKK2[k]) == iOhte)	continue;	// ç§»å‹•ã™ã‚‹ã¨åˆ¥ã®ç‹æ‰‹ãªã®ã§ï¼®ï¼§
+							// å¡ãæ‰‹ç”Ÿæˆ
 							sPly[iDP][iPlyCount].lpPly->AddData(&cBan.GetKoma(iKK2[k]));
 							sPly[iDP][iPlyCount].lpPly->AddData(i, j);
 							sPly[iDP][iPlyCount].iCreateType = APT_PLP_OUSHU2;
-							if (++iPlyCount == iPlyMax)	return iPlyCount;	// è”{{
+							if (++iPlyCount == iPlyMax)	return iPlyCount;	// æ‰‹æ•°ï¼‹ï¼‹
 						}
 					}
 				}
 			}
 		}
 
-nige:	// ==== “¦‚°‚ç‚ê‚é‚©ƒ`ƒFƒbƒN
+nige:	// ==== é€ƒã’ã‚‰ã‚Œã‚‹ã‹ãƒã‚§ãƒƒã‚¯
 		cBan.ListUp(KLU_SCOPE, KP_SHOU, &cList);
 		for (i = j = k = 0; i < cList.GetCount(); i++) {
 			lpKoma = cList.GetData(i);
-			// ’¼Ú—˜‚«ƒ`ƒFƒbƒN
-			if (cBan.CheckKiki(KEN_AI1, lpKoma->iPosX, lpKoma->iPosY))	continue;	// “G‹î‚ª—˜‚¢‚Ä‚¢‚é
-			// ŠÔÚ—˜‚«ƒ`ƒFƒbƒN
-			if (cBan.CheckKiki(KEN_AI3, lpKoma->iPosX, lpKoma->iPosY))	iKK2[j++] = i;	// “G‚ÌŠÔÚ—˜‚«‚ª‚ ‚é
-			else														iKK [k++] = i;	// ‚È‚¢
+			// ç›´æ¥åˆ©ããƒã‚§ãƒƒã‚¯
+			if (cBan.CheckKiki(KEN_AI1, lpKoma->iPosX, lpKoma->iPosY))	continue;	// æ•µé§’ãŒåˆ©ã„ã¦ã„ã‚‹
+			// é–“æ¥åˆ©ããƒã‚§ãƒƒã‚¯
+			if (cBan.CheckKiki(KEN_AI3, lpKoma->iPosX, lpKoma->iPosY))	iKK2[j++] = i;	// æ•µã®é–“æ¥åˆ©ããŒã‚ã‚‹
+			else														iKK [k++] = i;	// ãªã„
 		}
-		// “G‚ÌŠÔÚ—˜‚«‚ª–³‚¢è‚ğæ‚É¶¬
+		// æ•µã®é–“æ¥åˆ©ããŒç„¡ã„æ‰‹ã‚’å…ˆã«ç”Ÿæˆ
 		for (i = 0; i < k; i++) {
 			sPly[iDP][iPlyCount].lpPly->AddData(&cBan.GetKoma(KP_SHOU));
 			sPly[iDP][iPlyCount].lpPly->AddData(cBan.GetX(iKK[i]), cBan.GetY(iKK[i]));
 			sPly[iDP][iPlyCount].iCreateType = APT_PLP_OUSHU3;
-			if (++iPlyCount == iPlyMax)	return iPlyCount;	// è”{{
+			if (++iPlyCount == iPlyMax)	return iPlyCount;	// æ‰‹æ•°ï¼‹ï¼‹
 		}
-		// “G‚ÌŠÔÚ—˜‚«‚ª‚ ‚éè‚ğ¶¬
+		// æ•µã®é–“æ¥åˆ©ããŒã‚ã‚‹æ‰‹ã‚’ç”Ÿæˆ
 		for (i = 0; i < j; i++) {
 			sPly[iDP][iPlyCount].lpPly->AddData(&cBan.GetKoma(KP_SHOU));
 			sPly[iDP][iPlyCount].lpPly->AddData(cBan.GetX(iKK2[i]), cBan.GetY(iKK2[i]));
 			sPly[iDP][iPlyCount].iCreateType = APT_PLP_OUSHU4;
-			if (++iPlyCount == iPlyMax)	return iPlyCount;	// è”{{
+			if (++iPlyCount == iPlyMax)	return iPlyCount;	// æ‰‹æ•°ï¼‹ï¼‹
 		}
 
-		// ==== ‚±‚±‚Ü‚Å‚É‚Pè‚à¶¬o—ˆ‚Ä‚È‚¢ê‡‚Íó‚¯–³‚µB
+		// ==== ã“ã“ã¾ã§ã«ï¼‘æ‰‹ã‚‚ç”Ÿæˆå‡ºæ¥ã¦ãªã„å ´åˆã¯å—ã‘ç„¡ã—ã€‚
 		return -1;
 	}
 
 	return	iPlyCount;
 }
 
-//********** [UŒ‚] ‰¤è‰Â”\‚©ƒ`ƒFƒbƒNF‰¤è¶¬
+//********** [æ”»æ’ƒ] ç‹æ‰‹å¯èƒ½ã‹ãƒã‚§ãƒƒã‚¯ï¼šç‹æ‰‹ç”Ÿæˆ
 int	CBrain::PLP_Ohte(int iDP, int iPlyMax, int iPlyCount)
 {
 	int			i, j;
@@ -1162,28 +1162,28 @@ int	CBrain::PLP_Ohte(int iDP, int iPlyMax, int iPlyCount)
 	LPKBASE		lpKoma, lpMasu;
 	CKomaList	cList, cScope;
 
-	if (!cBan.CheckNioh(0)) {		// “G‹Ê‚ªˆêl‚Ì	¨ “ñl‚¢‚éê‡‚Í‰¤è‚Í‘_‚í‚È‚¢
+	if (!cBan.CheckNioh(0)) {		// æ•µç‰ãŒä¸€äººã®æ™‚	â†’ äºŒäººã„ã‚‹å ´åˆã¯ç‹æ‰‹ã¯ç‹™ã‚ãªã„
 		for (i = KP_FU1; i <= KP_SHOU; i++) {
-			if (!cBan.LAD(i))	continue;	// ‘¶İ‚¹‚¸
+			if (!cBan.LAD(i))	continue;	// å­˜åœ¨ã›ãš
 
 			cList.Reset();
 			cScope.Reset();
 
 			lpKoma = &cBan.GetKoma(i);
-			if (!cBan.CheckTerritory(KA_SHOU, lpKoma->iPosX, lpKoma->iPosY))	continue;	// —˜‚«”ÍˆÍŠÈˆÕ”»’è
+			if (!cBan.CheckTerritory(KA_SHOU, lpKoma->iPosX, lpKoma->iPosY))	continue;	// åˆ©ãç¯„å›²ç°¡æ˜“åˆ¤å®š
 
-			iKC = cBan.Kikitsuke(i, KA_SHOU, &cScope);			// —˜‚«•t‚¯ƒXƒR[ƒv ƒŠƒXƒgƒAƒbƒv
+			iKC = cBan.Kikitsuke(i, KA_SHOU, &cScope);			// åˆ©ãä»˜ã‘ã‚¹ã‚³ãƒ¼ãƒ— ãƒªã‚¹ãƒˆã‚¢ãƒƒãƒ—
 			for (j = 0; j < iKC; j++) {
 				lpMasu = cScope.GetData(j);
 				iPKC  = cBan.CountKiki(KEN_PLAY1, lpMasu->iPosX, lpMasu->iPosY);
 				iAKC  = cBan.CountKiki(KEN_AI1  , lpMasu->iPosX, lpMasu->iPosY);
 				iPKC2 = cBan.CountKiki(KEN_PLAY3, lpMasu->iPosX, lpMasu->iPosY);
 				iAKC2 = cBan.CountKiki(KEN_AI3  , lpMasu->iPosX, lpMasu->iPosY);
-				if (!iAKC || iAKC+iAKC2 < iPKC+iPKC2) {			// “G‚Ì—˜‚«‚ª–³‚¢A‚Ü‚½‚Í–¡•û‚Ì—˜‚«‚ª‘½‚¢ê‡	¦‚±‚±‚Ì”»’f‚Í‘åG”c‚Å‚·B		¦Œ»“_‚Å‚Í‹î‚Í‰¿’l‚ªŒvZ‚É“ü‚Á‚Ä‚¢‚È‚¢
+				if (!iAKC || iAKC+iAKC2 < iPKC+iPKC2) {			// æ•µã®åˆ©ããŒç„¡ã„ã€ã¾ãŸã¯å‘³æ–¹ã®åˆ©ããŒå¤šã„å ´åˆ	â€»ã“ã“ã®åˆ¤æ–­ã¯å¤§é›‘æŠŠã§ã™ã€‚		â€»ç¾æ™‚ç‚¹ã§ã¯é§’ã¯ä¾¡å€¤ãŒè¨ˆç®—ã«å…¥ã£ã¦ã„ãªã„
 					sPly[iDP][iPlyCount].lpPly->AddData(lpKoma);
 					sPly[iDP][iPlyCount].lpPly->AddData(lpMasu->iPosX, lpMasu->iPosY);
 					sPly[iDP][iPlyCount].iCreateType = APT_PLP_OHTE1;
-					if (++iPlyCount == iPlyMax)	return iPlyCount;	// è”{{
+					if (++iPlyCount == iPlyMax)	return iPlyCount;	// æ‰‹æ•°ï¼‹ï¼‹
 				}
 			}
 		}
@@ -1192,7 +1192,7 @@ int	CBrain::PLP_Ohte(int iDP, int iPlyMax, int iPlyCount)
 	return	iPlyCount;
 }
 
-//********** [–hŒä] ƒ^ƒ_‚Åæ‚ç‚ê‚é‹î‚ª‚ ‚é‚©ƒ`ƒFƒbƒNF–h‚®è¶¬
+//********** [é˜²å¾¡] ã‚¿ãƒ€ã§å–ã‚‰ã‚Œã‚‹é§’ãŒã‚ã‚‹ã‹ãƒã‚§ãƒƒã‚¯ï¼šé˜²ãæ‰‹ç”Ÿæˆ
 int	CBrain::PLP_Kikitsuke(int iDP, int iPlyMax, int iPlyCount)
 {
 	int			i, j, k, l;
@@ -1206,55 +1206,55 @@ int	CBrain::PLP_Kikitsuke(int iDP, int iPlyMax, int iPlyCount)
 	cList.Reset();
 
 	for (i = KP_FU1; i <= KP_ZOU; i++) {
-		if (!cBan.LAD(i))	continue;	// ‘¶İ‚¹‚¸
+		if (!cBan.LAD(i))	continue;	// å­˜åœ¨ã›ãš
 		fChecked = FALSE;
 		lpKoma = &cBan.GetKoma(i);
 
-		// ***** ‘«‚Ì–³‚¢–¡•û‹î‚ğ’Šo
-		if (!cBan.CheckKiki(KEN_PLAY1, i)) {			// ‘«
+		// ***** è¶³ã®ç„¡ã„å‘³æ–¹é§’ã‚’æŠ½å‡º
+		if (!cBan.CheckKiki(KEN_PLAY1, i)) {			// è¶³
 
-			// ***** ‚»‚Ì’†‚Å“G‚Ì—˜‚«‚Ì‚ ‚é‹î‚ğ’Šo
-			iKKCount = cBan.EnumKiki(KEN_AI1, i, iKK);	// “G—˜‚«—ñ‹“
+			// ***** ãã®ä¸­ã§æ•µã®åˆ©ãã®ã‚ã‚‹é§’ã‚’æŠ½å‡º
+			iKKCount = cBan.EnumKiki(KEN_AI1, i, iKK);	// æ•µåˆ©ãåˆ—æŒ™
 			for (j = 0; j < iKKCount; j++) {
 
-				// ==== æ‚ê‚é‚©ƒ`ƒFƒbƒN
-				if (iPKC = cBan.EnumKiki(KEN_PLAY1, iKK[j], iKK2)) {									// —˜‚«‚ª‚ ‚é‚È‚ç
-					if (cBan.LAG(iKK[j]) > 0) {		// “G—˜‚«‚æ‚è‘½‚¢‚È‚çE‹î‘¹­‚È‚¢‚È‚ç
-						for (k = 0; k < iPKC; k++) {		// æ‚éè‚ğ‘S•”¶¬
+				// ==== å–ã‚Œã‚‹ã‹ãƒã‚§ãƒƒã‚¯
+				if (iPKC = cBan.EnumKiki(KEN_PLAY1, iKK[j], iKK2)) {									// åˆ©ããŒã‚ã‚‹ãªã‚‰
+					if (cBan.LAG(iKK[j]) > 0) {		// æ•µåˆ©ãã‚ˆã‚Šå¤šã„ãªã‚‰ãƒ»é§’æå°‘ãªã„ãªã‚‰
+						for (k = 0; k < iPKC; k++) {		// å–ã‚‹æ‰‹ã‚’å…¨éƒ¨ç”Ÿæˆ
 							sPly[iDP][iPlyCount].lpPly->AddData(&cBan.GetKoma(iKK2[k]));
 							sPly[iDP][iPlyCount].lpPly->AddData(cBan.GetX(iKK[j]), cBan.GetY(iKK[j]));
 							sPly[iDP][iPlyCount].iCreateType = APT_PLP_KIKITSUKE1;
-							if (++iPlyCount == iPlyMax)	return iPlyCount;	// è”{{
+							if (++iPlyCount == iPlyMax)	return iPlyCount;	// æ‰‹æ•°ï¼‹ï¼‹
 						}
 					}
 				}
 
-				// ==== ‘«•t‚¯‚ç‚ê‚é‚©ƒ`ƒFƒbƒN
-				for (k = KP_FU1; k <= KP_ZOU; k++) {					// –¡•û‹î‚ğˆê’Ê‚èƒ`ƒFƒbƒN
-					if (!cBan.LAD(k) || i == k || !cBan.CheckTerritory(k, lpKoma->iPosX, lpKoma->iPosY))	continue;	// ‘¶İ‚¹‚¸ or ©•ª©g or —˜‚«”ÍˆÍŠO
+				// ==== è¶³ä»˜ã‘ã‚‰ã‚Œã‚‹ã‹ãƒã‚§ãƒƒã‚¯
+				for (k = KP_FU1; k <= KP_ZOU; k++) {					// å‘³æ–¹é§’ã‚’ä¸€é€šã‚Šãƒã‚§ãƒƒã‚¯
+					if (!cBan.LAD(k) || i == k || !cBan.CheckTerritory(k, lpKoma->iPosX, lpKoma->iPosY))	continue;	// å­˜åœ¨ã›ãš or è‡ªåˆ†è‡ªèº« or åˆ©ãç¯„å›²å¤–
 
 					if (iKiki = cBan.Kikitsuke(k, i, &cKiki)) {
-						for (l = 0; l < iKiki; l++) {					// ‘«•t‚¯‘S•”¶¬
+						for (l = 0; l < iKiki; l++) {					// è¶³ä»˜ã‘å…¨éƒ¨ç”Ÿæˆ
 							sPly[iDP][iPlyCount].lpPly->AddData(&cBan.GetKoma(k));
 							sPly[iDP][iPlyCount].lpPly->AddData(cKiki.GetData(l));
 							sPly[iDP][iPlyCount].iCreateType = APT_PLP_KIKITSUKE2;
-							if (++iPlyCount == iPlyMax)	return iPlyCount;	// è”{{
+							if (++iPlyCount == iPlyMax)	return iPlyCount;	// æ‰‹æ•°ï¼‹ï¼‹
 						}
 						fChecked = TRUE;
 					}
 				}
 
-				// ==== “¦‚°‚ç‚ê‚é‚©ƒ`ƒFƒbƒN
+				// ==== é€ƒã’ã‚‰ã‚Œã‚‹ã‹ãƒã‚§ãƒƒã‚¯
 				cScope.Reset();
-				cBan.ListUp(KLU_SCOPE, i, &cScope);			// ˆÚ“®”ÍˆÍ
+				cBan.ListUp(KLU_SCOPE, i, &cScope);			// ç§»å‹•ç¯„å›²
 				iScope = cScope.GetCount();
 				for (k = 0; k < iScope; k++) {
 					lpMasu = cScope.GetData(k);
-					if (!cBan.CheckKiki(KEN_AI1, lpMasu->iPosX, lpMasu->iPosY)) {		// “G—˜‚«‚Ì–³‚¢êŠ‚Ö‚Ì“¦‚°‚ğ¶¬
+					if (!cBan.CheckKiki(KEN_AI1, lpMasu->iPosX, lpMasu->iPosY)) {		// æ•µåˆ©ãã®ç„¡ã„å ´æ‰€ã¸ã®é€ƒã’ã‚’ç”Ÿæˆ
 						sPly[iDP][iPlyCount].lpPly->AddData(lpKoma);
 						sPly[iDP][iPlyCount].lpPly->AddData(lpMasu->iPosX, lpMasu->iPosY);
 						sPly[iDP][iPlyCount].iCreateType = APT_PLP_KIKITSUKE3;
-						if (++iPlyCount == iPlyMax)	return iPlyCount;					// è”{{
+						if (++iPlyCount == iPlyMax)	return iPlyCount;					// æ‰‹æ•°ï¼‹ï¼‹
 						fChecked = TRUE;
 					}
 				}
@@ -1267,7 +1267,7 @@ int	CBrain::PLP_Kikitsuke(int iDP, int iPlyMax, int iPlyCount)
 	return	iPlyCount;
 }
 
-//********** [UŒ‚] ƒ^ƒ_‚Åæ‚ê‚é“G‹î‚ª‚ ‚é‚©E¬‚ê‚é‚©ƒ`ƒFƒbƒNFæ‚éè¶¬
+//********** [æ”»æ’ƒ] ã‚¿ãƒ€ã§å–ã‚Œã‚‹æ•µé§’ãŒã‚ã‚‹ã‹ãƒ»æˆã‚Œã‚‹ã‹ãƒã‚§ãƒƒã‚¯ï¼šå–ã‚‹æ‰‹ç”Ÿæˆ
 int	CBrain::PLP_Tadadori(int iDP, int iPlyMax, int iPlyCount)
 {
 	int			i, j, k, iKiki, iKKCount;
@@ -1276,33 +1276,33 @@ int	CBrain::PLP_Tadadori(int iDP, int iPlyMax, int iPlyCount)
 	CKomaList	cScope;
 
 	for (i = KA_FU1; i <= KA_ZOU; i++) {
-		if (!cBan.LAD(i))	continue;	// ‘¶İ‚¹‚¸
+		if (!cBan.LAD(i))	continue;	// å­˜åœ¨ã›ãš
 		lpKoma = &cBan.GetKoma(i);
 
-		// ***** ‘«‚Ì–³‚¢“G‹î‚ğ’Šo
-		if (!cBan.CheckKiki(KEN_AI1, i)) {		// ‘«
-			if (iKKCount = cBan.EnumKiki(KEN_PLAY1, i, iKK)) {	// ***** –¡•û‚Ì—˜‚«‚Ì‚ ‚éê‡
-				// ==== æ‚é
+		// ***** è¶³ã®ç„¡ã„æ•µé§’ã‚’æŠ½å‡º
+		if (!cBan.CheckKiki(KEN_AI1, i)) {		// è¶³
+			if (iKKCount = cBan.EnumKiki(KEN_PLAY1, i, iKK)) {	// ***** å‘³æ–¹ã®åˆ©ãã®ã‚ã‚‹å ´åˆ
+				// ==== å–ã‚‹
 				for (j = 0; j < iKKCount; j++) {
 					sPly[iDP][iPlyCount].lpPly->AddData(&cBan.GetKoma(iKK[j]));
 					sPly[iDP][iPlyCount].lpPly->AddData(lpKoma->iPosX, lpKoma->iPosY);
 					sPly[iDP][iPlyCount].iCreateType = APT_PLP_TADADORI1;
-					if (++iPlyCount == iPlyMax)	return iPlyCount;	// è”{{
+					if (++iPlyCount == iPlyMax)	return iPlyCount;	// æ‰‹æ•°ï¼‹ï¼‹
 				}
-			} else {											// ***** –¡•û‚Ì—˜‚«‚Ì–³‚¢ê‡
-				// ==== ‰Â”\‚È‚ç—˜‚«‚ğ•t‚¯‚é
+			} else {											// ***** å‘³æ–¹ã®åˆ©ãã®ç„¡ã„å ´åˆ
+				// ==== å¯èƒ½ãªã‚‰åˆ©ãã‚’ä»˜ã‘ã‚‹
 				for (j = KP_FU1; j < KP_ZOU; j++) {
-					if (!cBan.LAD(j) || !cBan.CheckTerritory(j, lpKoma->iPosX, lpKoma->iPosX))	continue;	// ‘¶İ‚¹‚¸ or —˜‚«”ÍˆÍŠO
+					if (!cBan.LAD(j) || !cBan.CheckTerritory(j, lpKoma->iPosX, lpKoma->iPosX))	continue;	// å­˜åœ¨ã›ãš or åˆ©ãç¯„å›²å¤–
 
 					cScope.Reset();
 					iKiki = cBan.Kikitsuke(j, i, &cScope);
 					for (k = 0; k < iKiki; k++) {
 						lpMasu = cScope.GetData(k);
-						if (!cBan.CheckKiki(KEN_AI1, lpMasu->iPosX, lpMasu->iPosY)) {		// ˆÚ“®æ‚É“G—˜‚«‚ª–³‚¢‚È‚ç—˜‚«•t‚¯‚ğ¶¬
+						if (!cBan.CheckKiki(KEN_AI1, lpMasu->iPosX, lpMasu->iPosY)) {		// ç§»å‹•å…ˆã«æ•µåˆ©ããŒç„¡ã„ãªã‚‰åˆ©ãä»˜ã‘ã‚’ç”Ÿæˆ
 							sPly[iDP][iPlyCount].lpPly->AddData(&cBan.GetKoma(j));
 							sPly[iDP][iPlyCount].lpPly->AddData(lpMasu->iPosX, lpMasu->iPosY);
 							sPly[iDP][iPlyCount].iCreateType = APT_PLP_TADADORI2;
-							if (++iPlyCount == iPlyMax)	return iPlyCount;	// è”{{
+							if (++iPlyCount == iPlyMax)	return iPlyCount;	// æ‰‹æ•°ï¼‹ï¼‹
 						}
 					}
 				}
@@ -1313,28 +1313,28 @@ int	CBrain::PLP_Tadadori(int iDP, int iPlyMax, int iPlyCount)
 	return	iPlyCount;
 }
 
-//********** [–hŒä] ¬‚Á‚Ä‚­‚é“G‹î‚ª‚ ‚é‚©ƒ`ƒFƒbƒNF–h‚®è¶¬
+//********** [é˜²å¾¡] æˆã£ã¦ãã‚‹æ•µé§’ãŒã‚ã‚‹ã‹ãƒã‚§ãƒƒã‚¯ï¼šé˜²ãæ‰‹ç”Ÿæˆ
 int	CBrain::PLP_Narasezu(int iDP, int iPlyMax, int iPlyCount)
 {
 	int			i, j, k, l, iKiki;
 	LPKBASE		lpMasu;
 	CKomaList	cScope;
 
-	// ***** ©w“à‚Å“G—˜‚«‚ª‚ ‚Á‚Ä–¡•û—˜‚«‚Ì–³‚¢‹ó‚«ƒ}ƒX‚ğ’Šo
-	for (i = 9; i <= 12; i++) {	//  ‹ã’i–Ú`\“ñ’i–ÚiƒvƒŒƒCƒ„[w’nj
+	// ***** è‡ªé™£å†…ã§æ•µåˆ©ããŒã‚ã£ã¦å‘³æ–¹åˆ©ãã®ç„¡ã„ç©ºããƒã‚¹ã‚’æŠ½å‡º
+	for (i = 9; i <= 12; i++) {	//  ä¹æ®µç›®ï½åäºŒæ®µç›®ï¼ˆãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼é™£åœ°ï¼‰
 		for (j = 1; j <= 16; j++) {
-			if (!cBan.GetNo(j, i) && !cBan.CheckKiki(KEN_PLAY1, j, i) && cBan.CheckKiki(KEN_AI1, j, i)) {		// –¡•û—˜‚«‚ª–³‚­“G‚ª¬‚Á‚Ä‚­‚é‹ó‚«ƒ}ƒX‚ğƒ`ƒFƒbƒN
-				// ==== ’¼Ú—˜‚«‚ª•t‚¯‚ç‚ê‚é‚©ƒ`ƒFƒbƒN
+			if (!cBan.GetNo(j, i) && !cBan.CheckKiki(KEN_PLAY1, j, i) && cBan.CheckKiki(KEN_AI1, j, i)) {		// å‘³æ–¹åˆ©ããŒç„¡ãæ•µãŒæˆã£ã¦ãã‚‹ç©ºããƒã‚¹ã‚’ãƒã‚§ãƒƒã‚¯
+				// ==== ç›´æ¥åˆ©ããŒä»˜ã‘ã‚‰ã‚Œã‚‹ã‹ãƒã‚§ãƒƒã‚¯
 				for (k = KP_FU1; k < KP_ZOU; k++) {
-					if (!cBan.LAD(k) || !cBan.CheckTerritory(k, j, i))	continue;	// ‘¶İ‚¹‚¸ or —˜‚«”ÍˆÍŠO
+					if (!cBan.LAD(k) || !cBan.CheckTerritory(k, j, i))	continue;	// å­˜åœ¨ã›ãš or åˆ©ãç¯„å›²å¤–
 					iKiki = cBan.Kikitsuke(k, j, i, &cScope);
 					for (l = 0; l < iKiki; l++) {
 						lpMasu = cScope.GetData(l);
-						if (!cBan.CheckKiki(KEN_AI1, lpMasu->iPosX, lpMasu->iPosY)) {		// ˆÚ“®æ‚É“G—˜‚«‚ª–³‚¢‚È‚ç—˜‚«•t‚¯‚ğ¶¬
+						if (!cBan.CheckKiki(KEN_AI1, lpMasu->iPosX, lpMasu->iPosY)) {		// ç§»å‹•å…ˆã«æ•µåˆ©ããŒç„¡ã„ãªã‚‰åˆ©ãä»˜ã‘ã‚’ç”Ÿæˆ
 							sPly[iDP][iPlyCount].lpPly->AddData(&cBan.GetKoma(j));
 							sPly[iDP][iPlyCount].lpPly->AddData(lpMasu->iPosX, lpMasu->iPosY);
 							sPly[iDP][iPlyCount].iCreateType = APT_PLP_NARASEZU1;
-							if (++iPlyCount == iPlyMax)	return iPlyCount;	// è”{{
+							if (++iPlyCount == iPlyMax)	return iPlyCount;	// æ‰‹æ•°ï¼‹ï¼‹
 						}
 					}
 				}
@@ -1345,23 +1345,23 @@ int	CBrain::PLP_Narasezu(int iDP, int iPlyMax, int iPlyCount)
 	return	iPlyCount;
 }
 
-//********** [UŒ‚] ¬‚ê‚é‹î‚ª‚ ‚é‚©ƒ`ƒFƒbƒNF¬‚èè¶¬
+//********** [æ”»æ’ƒ] æˆã‚Œã‚‹é§’ãŒã‚ã‚‹ã‹ãƒã‚§ãƒƒã‚¯ï¼šæˆã‚Šæ‰‹ç”Ÿæˆ
 int	CBrain::PLP_Nari(int iDP, int iPlyMax, int iPlyCount)
 {
 	int			i, j, k;
 	int			iKKCount;
 	int			iKK[96];
 
-	// ***** “Gw“à‚Å–¡•û—˜‚«‚ª‚ ‚Á‚Ä“G—˜‚«‚Ì–³‚¢‹ó‚«ƒ}ƒX‚ğ’Šo
-	for (i = 1; i <= 4; i++) {	// ˆê’i–Ú`l’i–Úi‚`‚hw’nj
+	// ***** æ•µé™£å†…ã§å‘³æ–¹åˆ©ããŒã‚ã£ã¦æ•µåˆ©ãã®ç„¡ã„ç©ºããƒã‚¹ã‚’æŠ½å‡º
+	for (i = 1; i <= 4; i++) {	// ä¸€æ®µç›®ï½å››æ®µç›®ï¼ˆï¼¡ï¼©é™£åœ°ï¼‰
 		for (j = 1; j <= 16; j++) {
-			if (!cBan.GetNo(j, i) && !cBan.CheckKiki(KEN_AI1, j, i) && cBan.CheckKiki(KEN_PLAY1, j, i)) {		// “G—˜‚«‚ª–³‚­–¡•û‚ª¬‚ê‚é‹ó‚«ƒ}ƒX‚ğƒ`ƒFƒbƒN
+			if (!cBan.GetNo(j, i) && !cBan.CheckKiki(KEN_AI1, j, i) && cBan.CheckKiki(KEN_PLAY1, j, i)) {		// æ•µåˆ©ããŒç„¡ãå‘³æ–¹ãŒæˆã‚Œã‚‹ç©ºããƒã‚¹ã‚’ãƒã‚§ãƒƒã‚¯
 				iKKCount = cBan.EnumKiki(KEN_PLAY1, i, j, iKK);
-				for (k = 0; k < iKKCount; k++) {							// ¬‚éè‘S•”¶¬	¦¬‚é¬‚ç‚¸‚ÍŒã‚Åˆ—B
+				for (k = 0; k < iKKCount; k++) {							// æˆã‚‹æ‰‹å…¨éƒ¨ç”Ÿæˆ	â€»æˆã‚‹æˆã‚‰ãšã¯å¾Œã§å‡¦ç†ã€‚
 					sPly[iDP][iPlyCount].lpPly->AddData(&cBan.GetKoma(k));
 					sPly[iDP][iPlyCount].lpPly->AddData(j, i);
 					sPly[iDP][iPlyCount].iCreateType = APT_PLP_NARI1;
-					if (++iPlyCount == iPlyMax)	return iPlyCount;			// è”{{
+					if (++iPlyCount == iPlyMax)	return iPlyCount;			// æ‰‹æ•°ï¼‹ï¼‹
 				}
 			}
 		}
@@ -1370,7 +1370,7 @@ int	CBrain::PLP_Nari(int iDP, int iPlyMax, int iPlyCount)
 	return	iPlyCount;
 }
 
-//********** [–hŒäEUŒ‚] ‘«‚ª‚ ‚é‹î‚Ìæ‚è‡‚¢•]‰¿Fæ‚éè¶¬
+//********** [é˜²å¾¡ãƒ»æ”»æ’ƒ] è¶³ãŒã‚ã‚‹é§’ã®å–ã‚Šåˆã„è©•ä¾¡ï¼šå–ã‚‹æ‰‹ç”Ÿæˆ
 int	CBrain::PLP_Toriai(int iDP, int iPlyMax, int iPlyCount)
 {
 	int			i, j;
@@ -1379,11 +1379,11 @@ int	CBrain::PLP_Toriai(int iDP, int iPlyMax, int iPlyCount)
 	LPKBASE		lpKoma;
 
 	for (i = KA_FU1; i <= KA_ZOU; i++) {
-		if (!cBan.LAD(i))	continue;	// ‘¶İ‚¹‚¸
+		if (!cBan.LAD(i))	continue;	// å­˜åœ¨ã›ãš
 		lpKoma = &cBan.GetKoma(i);
 
-		// ***** ‘«‚Ì‚ ‚é“G‹î‚ğ’Šo
-		if (cBan.CheckKiki(KEN_AI1  , i)		// —¼•û‚Ì—˜‚«‚ª‚ ‚èA“G—˜‚«‚æ‚è‘½‚¢E‹î‘¹‚ª­‚È‚¢‚È‚ç
+		// ***** è¶³ã®ã‚ã‚‹æ•µé§’ã‚’æŠ½å‡º
+		if (cBan.CheckKiki(KEN_AI1  , i)		// ä¸¡æ–¹ã®åˆ©ããŒã‚ã‚Šã€æ•µåˆ©ãã‚ˆã‚Šå¤šã„ãƒ»é§’æãŒå°‘ãªã„ãªã‚‰
 		&&	cBan.CheckKiki(KEN_PLAY1, i)
 		&&	cBan.LAG(i) > 0) {
 			iKKCount = cBan.EnumKiki(KEN_PLAY1, i, iKK);
@@ -1391,7 +1391,7 @@ int	CBrain::PLP_Toriai(int iDP, int iPlyMax, int iPlyCount)
 				sPly[iDP][iPlyCount].lpPly->AddData(&cBan.GetKoma(iKK[j]));
 				sPly[iDP][iPlyCount].lpPly->AddData(&cBan.GetKoma(i));
 				sPly[iDP][iPlyCount].iCreateType = APT_PLP_TORIAI1;
-				if (++iPlyCount == iPlyMax)	return iPlyCount;	// è”{{
+				if (++iPlyCount == iPlyMax)	return iPlyCount;	// æ‰‹æ•°ï¼‹ï¼‹
 			}
 		}
 	}
@@ -1399,7 +1399,7 @@ int	CBrain::PLP_Toriai(int iDP, int iPlyMax, int iPlyCount)
 	return	iPlyCount;
 }
 
-//********** ©EèˆÈŠO‚ğ‘S•”¶¬
+//********** è‡ªæ®ºæ‰‹ä»¥å¤–ã‚’å…¨éƒ¨ç”Ÿæˆ
 int	CBrain::PLP_Nokori(int iDP, int iPlyMax, int iPlyCount)
 {
 	int			i, j, k, l;
@@ -1410,45 +1410,45 @@ int	CBrain::PLP_Nokori(int iDP, int iPlyMax, int iPlyCount)
 	CKomaList	cScope;
 
 	for (i = KP_FU1, l = 0; i <= KP_ZOU; i++, l++) {
-		if (!cBan.LAD(i)) {			// ‘¶İ‚¹‚¸
-			iChartCount[0][l] = iChartCount[1][l] = iChartCount[2][l] = 0;	// ƒJƒEƒ“ƒ^ƒNƒŠƒA
+		if (!cBan.LAD(i)) {			// å­˜åœ¨ã›ãš
+			iChartCount[0][l] = iChartCount[1][l] = iChartCount[2][l] = 0;	// ã‚«ã‚¦ãƒ³ã‚¿ã‚¯ãƒªã‚¢
 			continue;
 		}
 
-		// ******** ˆÚ“®”ÍˆÍƒŠƒXƒgƒAƒbƒv
+		// ******** ç§»å‹•ç¯„å›²ãƒªã‚¹ãƒˆã‚¢ãƒƒãƒ—
 		cScope.Reset();
-		cBan.ListUp(KLU_SCOPE, i, &cScope);		// ˆÚ“®”ÍˆÍ
+		cBan.ListUp(KLU_SCOPE, i, &cScope);		// ç§»å‹•ç¯„å›²
 
-		// ******** —Dæ“x•ÊU‚è•ª‚¯
+		// ******** å„ªå…ˆåº¦åˆ¥æŒ¯ã‚Šåˆ†ã‘
 		iLV1 = iLV2 = iLV3 = 0;
 
 		if (cScope.GetCount()) {
-			iMask  = cBan.GetMask(i);	// ©•ª‚Ì—˜‚«ƒ}ƒXƒN
-			iIndex = cBan.GetIndex(i);	// ©•ª‚Ì—˜‚«ƒCƒ“ƒfƒbƒNƒX
+			iMask  = cBan.GetMask(i);	// è‡ªåˆ†ã®åˆ©ããƒã‚¹ã‚¯
+			iIndex = cBan.GetIndex(i);	// è‡ªåˆ†ã®åˆ©ãã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
 
 			for (j = 0; j < cScope.GetCount(); j++) {
-				lpMasu = cScope.GetData(j);											// ƒ}ƒXî•ñæ“¾
-				if (cBan.GetNo(lpMasu->iPosX, lpMasu->iPosY))	continue;			// æ‚éè‚Í¶¬Ï‚İ‚È‚Ì‚ÅƒXƒLƒbƒv
+				lpMasu = cScope.GetData(j);											// ãƒã‚¹æƒ…å ±å–å¾—
+				if (cBan.GetNo(lpMasu->iPosX, lpMasu->iPosY))	continue;			// å–ã‚‹æ‰‹ã¯ç”Ÿæˆæ¸ˆã¿ãªã®ã§ã‚¹ã‚­ãƒƒãƒ—
 
-				lpMKiki = cBan.GetKiki(KEN_PLAY1, lpMasu->iPosX, lpMasu->iPosY);	// –¡•û—˜‚«æ“¾
-				lpEKiki = cBan.GetKiki(KEN_AI1  , lpMasu->iPosX, lpMasu->iPosY);	// “G—˜‚«æ“¾
-				lpMKiki[iIndex] &= ~iMask;											// ©•ª‚Ì—˜‚«‚ÍÁ‚·
+				lpMKiki = cBan.GetKiki(KEN_PLAY1, lpMasu->iPosX, lpMasu->iPosY);	// å‘³æ–¹åˆ©ãå–å¾—
+				lpEKiki = cBan.GetKiki(KEN_AI1  , lpMasu->iPosX, lpMasu->iPosY);	// æ•µåˆ©ãå–å¾—
+				lpMKiki[iIndex] &= ~iMask;											// è‡ªåˆ†ã®åˆ©ãã¯æ¶ˆã™
 				if (lpMKiki[0] || lpMKiki[1]) {
-					if (!lpEKiki[0] && !lpEKiki[1]) {		// –¡•û—˜‚«—L‚èE“G—˜‚«–³‚µ		—Dæ“x‚P
+					if (!lpEKiki[0] && !lpEKiki[1]) {		// å‘³æ–¹åˆ©ãæœ‰ã‚Šãƒ»æ•µåˆ©ãç„¡ã—		å„ªå…ˆåº¦ï¼‘
 						iChart[0][l][iLV1][0] = lpMasu->iPosX;
 						iChart[0][l][iLV1][1] = lpMasu->iPosY;
 						iLV1++;
-					} else {								// –¡•û—˜‚«—L‚èE“G—˜‚«—L‚è		—Dæ“x‚Q
+					} else {								// å‘³æ–¹åˆ©ãæœ‰ã‚Šãƒ»æ•µåˆ©ãæœ‰ã‚Š		å„ªå…ˆåº¦ï¼’
 						iChart[1][l][iLV2][0] = lpMasu->iPosX;
 						iChart[1][l][iLV2][1] = lpMasu->iPosY;
 						iLV2++;
 					}
-				} else if (!lpEKiki[0] && !lpEKiki[1]) {	// –¡•û—˜‚«–³‚µE“G—˜‚«–³‚µ		—Dæ“x‚R
+				} else if (!lpEKiki[0] && !lpEKiki[1]) {	// å‘³æ–¹åˆ©ãç„¡ã—ãƒ»æ•µåˆ©ãç„¡ã—		å„ªå…ˆåº¦ï¼“
 					iChart[2][l][iLV3][0] = lpMasu->iPosX;
 					iChart[2][l][iLV3][1] = lpMasu->iPosY;
 					iLV3++;
 				}
-				lpMKiki[iIndex] |= iMask;											// ©•ª‚Ì—˜‚«‚ğ–ß‚·	‚±‚ê‚ª•K—vII
+				lpMKiki[iIndex] |= iMask;											// è‡ªåˆ†ã®åˆ©ãã‚’æˆ»ã™	ã“ã‚ŒãŒå¿…è¦ï¼ï¼
 			}
 		}
 
@@ -1457,14 +1457,14 @@ int	CBrain::PLP_Nokori(int iDP, int iPlyMax, int iPlyCount)
 		iChartCount[2][l] = iLV3;
 	}
 
-	// ******** —Dæ“x•Ê¶¬
-	for (i = 0; i < 3; i++) {								// ƒŒƒxƒ‹‚²‚Æ
-		for (j = KP_FU1, l = 0; j <= KP_ZOU; j++, l++) {		// ‹î‚²‚Æ			¦‘å‹î‚ğæ‚É‚µ‚½‚Ù‚¤‚ª‚¢‚¢‚©‚à
-			for (k = 0; k < iChartCount[i][l]; k++) {				// Šeƒf[ƒ^
+	// ******** å„ªå…ˆåº¦åˆ¥ç”Ÿæˆ
+	for (i = 0; i < 3; i++) {								// ãƒ¬ãƒ™ãƒ«ã”ã¨
+		for (j = KP_FU1, l = 0; j <= KP_ZOU; j++, l++) {		// é§’ã”ã¨			â€»å¤§é§’ã‚’å…ˆã«ã—ãŸã»ã†ãŒã„ã„ã‹ã‚‚
+			for (k = 0; k < iChartCount[i][l]; k++) {				// å„ãƒ‡ãƒ¼ã‚¿
 				sPly[iDP][iPlyCount].lpPly->AddData(&cBan.GetKoma(j));
 				sPly[iDP][iPlyCount].lpPly->AddData(iChart[i][l][k][0], iChart[i][l][k][1]);
 				sPly[iDP][iPlyCount].iCreateType = APT_PLP_NOKORI1 + i;
-				if (++iPlyCount == iPlyMax)	return iPlyCount;			// è”{{
+				if (++iPlyCount == iPlyMax)	return iPlyCount;			// æ‰‹æ•°ï¼‹ï¼‹
 			}
 		}
 	}
@@ -1472,50 +1472,50 @@ int	CBrain::PLP_Nokori(int iDP, int iPlyMax, int iPlyCount)
 	return	iPlyCount;
 }
 
-//	‚·‚Å‚É‰¤è‚È‚ç	‡“_ or |‡“_
-//	¶‚«‚Ä‚¢‚é‹î‚É“¾“_
-//	“GE–¡•û‚Ö‚Ì—˜‚«‹ï‡‚É“¾“_
-//	¬‚ê‚é‹î‚É“¾“_
-//	‹î‚Ìƒ|ƒWƒVƒ‡ƒ“‚É“¾“_
-//	E
-//	E
-//	E
-//	E
+//	ã™ã§ã«ç‹æ‰‹ãªã‚‰	âˆç‚¹ or ï¼âˆç‚¹
+//	ç”Ÿãã¦ã„ã‚‹é§’ã«å¾—ç‚¹
+//	æ•µãƒ»å‘³æ–¹ã¸ã®åˆ©ãå…·åˆã«å¾—ç‚¹
+//	æˆã‚Œã‚‹é§’ã«å¾—ç‚¹
+//	é§’ã®ãƒã‚¸ã‚·ãƒ§ãƒ³ã«å¾—ç‚¹
+//	ãƒ»
+//	ãƒ»
+//	ãƒ»
+//	ãƒ»
 
-int	CBrain::PlyScoring()			// ‹Ç–ÊÌ“_i‚`‚h‚ª—L—˜‚È‚Ù‚Ç‚“¾“_j
+int	CBrain::PlyScoring()			// å±€é¢æ¡ç‚¹ï¼ˆï¼¡ï¼©ãŒæœ‰åˆ©ãªã»ã©é«˜å¾—ç‚¹ï¼‰
 {
 	int		i;
 	int		iScore = 0;
 
-	// **************** ‰¤èƒ`ƒFƒbƒN
-	// ***** ‚`‚h
-	if (!cBan.CheckNioh(0) && cBan.CheckKiki(KEN_PLAY1, KA_SHOU)) return -MAX_VALUE;		// ‰¤è‚³‚ê‚Æ‚é‚ÅI
+	// **************** ç‹æ‰‹ãƒã‚§ãƒƒã‚¯
+	// ***** ï¼¡ï¼©
+	if (!cBan.CheckNioh(0) && cBan.CheckKiki(KEN_PLAY1, KA_SHOU)) return -MAX_VALUE;		// ç‹æ‰‹ã•ã‚Œã¨ã‚‹ã§ï¼
 
-	// ***** ƒvƒŒƒCƒ„[
-	if (!cBan.CheckNioh(1) && cBan.CheckKiki(KEN_AI1  , KP_SHOU)) return  MAX_VALUE;		// ‰¤è‚µ‚Æ‚é‚ÅI
+	// ***** ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
+	if (!cBan.CheckNioh(1) && cBan.CheckKiki(KEN_AI1  , KP_SHOU)) return  MAX_VALUE;		// ç‹æ‰‹ã—ã¨ã‚‹ã§ï¼
 
-	// **************** Ì“_
+	// **************** æ¡ç‚¹
 	iScore = 0;
 
-	// ***** ‚`‚h
+	// ***** ï¼¡ï¼©
 	for (i = KA_FU1; i <= KA_SHOU; i++) {
-		if (!cBan.LAD(i))	continue;	// ‘¶İ‚¹‚¸
-		RFKBASE	cKoma = cBan.GetKoma(i);		// ‹îî•ñ
+		if (!cBan.LAD(i))	continue;	// å­˜åœ¨ã›ãš
+		RFKBASE	cKoma = cBan.GetKoma(i);		// é§’æƒ…å ±
 
-		// **************** ‹î^—˜‚«‹ï‡‚ÌÌ“_
-		iScore += cBan.GetPrice(i);						// ‹î‚Ì‘¶İ
-		iScore += cBan.CountKiki(KEN_AI2  , i) * 10;	// –¡•û‚É•t‚¯‚Ä‚¢‚é—˜‚«		~‚P‚O
-		iScore += cBan.CountKiki(KEN_PLAY2, i) * 50;	// “G‚É•t‚¯‚Ä‚¢‚é’¼Ú—˜‚«	~‚T‚O
-		iScore += cBan.CountKiki(KEN_PLAY4, i) * 20;	// “G‚É•t‚¯‚Ä‚¢‚éŠÔÚ—˜‚«	~‚Q‚O
+		// **************** é§’ï¼åˆ©ãå…·åˆã®æ¡ç‚¹
+		iScore += cBan.GetPrice(i);						// é§’ã®å­˜åœ¨
+		iScore += cBan.CountKiki(KEN_AI2  , i) * 10;	// å‘³æ–¹ã«ä»˜ã‘ã¦ã„ã‚‹åˆ©ã		Ã—ï¼‘ï¼
+		iScore += cBan.CountKiki(KEN_PLAY2, i) * 50;	// æ•µã«ä»˜ã‘ã¦ã„ã‚‹ç›´æ¥åˆ©ã	Ã—ï¼•ï¼
+		iScore += cBan.CountKiki(KEN_PLAY4, i) * 20;	// æ•µã«ä»˜ã‘ã¦ã„ã‚‹é–“æ¥åˆ©ã	Ã—ï¼’ï¼
 		if (cBan.CheckKiki(KEN_AI1, i) && cBan.CheckKiki(KEN_PLAY1, i)) {
-			iScore += cBan.LAG(i);			// æ‚è‡‚¢•]‰¿
+			iScore += cBan.LAG(i);			// å–ã‚Šåˆã„è©•ä¾¡
 		}
 
-		// **************** ‹î‚Ìƒ|ƒWƒVƒ‡ƒ“‚ÌÌ“_
-		// ‹H‚¢‚³‚ê‚éêŠ‚Í‘å•Œ¸“_
+		// **************** é§’ã®ãƒã‚¸ã‚·ãƒ§ãƒ³ã®æ¡ç‚¹
+		// å±…é£Ÿã„ã•ã‚Œã‚‹å ´æ‰€ã¯å¤§å¹…æ¸›ç‚¹
 		if (absolute(cKoma.iPosX - cBan.GetX(KP_SHI)) <= 1
 		&&  absolute(cKoma.iPosY - cBan.GetY(KP_SHI)) <= 1)	iScore -= cBan.GetPrice(i);
-		// ‹î•ÊÌ“_
+		// é§’åˆ¥æ¡ç‚¹
 		switch (iStage) {
 			case 0 :	iScore += PosScoringA1(i);	break;
 			case 1 :	iScore += PosScoringA2(i);	break;
@@ -1525,26 +1525,26 @@ int	CBrain::PlyScoring()			// ‹Ç–ÊÌ“_i‚`‚h‚ª—L—˜‚È‚Ù‚Ç‚“¾“_j
 
 	}
 
-	// ***** ƒvƒŒƒCƒ„[
+	// ***** ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
 	for (i = KP_FU1; i <= KP_SHOU; i++) {
-		if (!cBan.LAD(i))	continue;	// ‘¶İ‚¹‚¸
-		RFKBASE	cKoma = cBan.GetKoma(i);		// ‹îî•ñ
+		if (!cBan.LAD(i))	continue;	// å­˜åœ¨ã›ãš
+		RFKBASE	cKoma = cBan.GetKoma(i);		// é§’æƒ…å ±
 
-		// **************** ‹î^—˜‚«‹ï‡‚ÌÌ“_
-		if (!cBan.LAD(i))	continue;	// ‘¶İ‚¹‚¸
-		iScore -= cBan.GetPrice(i);						// ‹î‚Ì‘¶İ
-		iScore -= cBan.CountKiki(KEN_PLAY2, i) * 10;	// –¡•û‚É•t‚¯‚Ä‚¢‚é—˜‚«		~‚P‚O
-		iScore -= cBan.CountKiki(KEN_AI2  , i) * 50;	// “G‚É•t‚¯‚Ä‚¢‚é’¼Ú—˜‚«	~‚T‚O
-		iScore -= cBan.CountKiki(KEN_AI4  , i) * 20;	// “G‚É•t‚¯‚Ä‚¢‚éŠÔÚ—˜‚«	~‚Q‚O
+		// **************** é§’ï¼åˆ©ãå…·åˆã®æ¡ç‚¹
+		if (!cBan.LAD(i))	continue;	// å­˜åœ¨ã›ãš
+		iScore -= cBan.GetPrice(i);						// é§’ã®å­˜åœ¨
+		iScore -= cBan.CountKiki(KEN_PLAY2, i) * 10;	// å‘³æ–¹ã«ä»˜ã‘ã¦ã„ã‚‹åˆ©ã		Ã—ï¼‘ï¼
+		iScore -= cBan.CountKiki(KEN_AI2  , i) * 50;	// æ•µã«ä»˜ã‘ã¦ã„ã‚‹ç›´æ¥åˆ©ã	Ã—ï¼•ï¼
+		iScore -= cBan.CountKiki(KEN_AI4  , i) * 20;	// æ•µã«ä»˜ã‘ã¦ã„ã‚‹é–“æ¥åˆ©ã	Ã—ï¼’ï¼
 		if (cBan.CheckKiki(KEN_AI1, i) && cBan.CheckKiki(KEN_PLAY1, i)) {
-			iScore += cBan.LAG(i);			// æ‚è‡‚¢•]‰¿
+			iScore += cBan.LAG(i);			// å–ã‚Šåˆã„è©•ä¾¡
 		}
 
-		// **************** ‹î‚Ìƒ|ƒWƒVƒ‡ƒ“‚ÌÌ“_
-		// ‹H‚¢‚³‚ê‚éêŠ‚Í‘å•Œ¸“_
+		// **************** é§’ã®ãƒã‚¸ã‚·ãƒ§ãƒ³ã®æ¡ç‚¹
+		// å±…é£Ÿã„ã•ã‚Œã‚‹å ´æ‰€ã¯å¤§å¹…æ¸›ç‚¹
 		if (absolute(cKoma.iPosX - cBan.GetX(KA_SHI)) <= 1
 		&&  absolute(cKoma.iPosY - cBan.GetY(KA_SHI)) <= 1)	iScore += cBan.GetPrice(i);
-		// ‹î•ÊÌ“_
+		// é§’åˆ¥æ¡ç‚¹
 		switch (iStage) {
 			case 0 :	iScore -= PosScoringA1(i);	break;
 			case 1 :	iScore -= PosScoringA2(i);	break;
@@ -1556,57 +1556,57 @@ int	CBrain::PlyScoring()			// ‹Ç–ÊÌ“_i‚`‚h‚ª—L—˜‚È‚Ù‚Ç‚“¾“_j
 	return iScore;
 }
 
-int	CBrain::PosScoringA1(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (‚`‚h˜”Õ)
+int	CBrain::PosScoringA1(int iNo)		// ãƒã‚¸ã‚·ãƒ§ãƒ³æ¡ç‚¹ã‚µãƒ– (ï¼¡ï¼©åºç›¤)
 {
-	// ˜”Õ‚Í‘«‚ğd‹‚·‚éB
-	// ‘«‚ª–³‚¢ê‡‚ÌŒ¸“_•‚Í‹î‚É‚æ‚Á‚Ä•Ï‚¦‚éB
+	// åºç›¤ã¯è¶³ã‚’é‡è¦–ã™ã‚‹ã€‚
+	// è¶³ãŒç„¡ã„å ´åˆã®æ¸›ç‚¹å¹…ã¯é§’ã«ã‚ˆã£ã¦å¤‰ãˆã‚‹ã€‚
 
-	RFKBASE	cKoma = cBan.GetKoma(iNo);			// ‹îî•ñ
-	int		iType = LOBYTE(cBan.GetType(iNo));	// ‹îí—Ş
+	RFKBASE	cKoma = cBan.GetKoma(iNo);			// é§’æƒ…å ±
+	int		iType = LOBYTE(cBan.GetType(iNo));	// é§’ç¨®é¡
 	int		iNo2;
 	int		iScore = 0;
 
-	// ********************** ‹î•Êˆ—
-	switch (iType) {			// ‹îí—Ş•Ê‚Éˆ—‚·‚éB
-		// ************* •à•º
-		// ‘«‚ª‚ ‚é‚È‚ç’†’i‚Ìˆê•àæ‚ª‚“¾“_
-		// Œü‚©‚¢‚Ì“G•à‚ª–³‚¢‚È‚ç‰Á“_
+	// ********************** é§’åˆ¥å‡¦ç†
+	switch (iType) {			// é§’ç¨®é¡åˆ¥ã«å‡¦ç†ã™ã‚‹ã€‚
+		// ************* æ­©å…µ
+		// è¶³ãŒã‚ã‚‹ãªã‚‰ä¸­æ®µã®ä¸€æ­©å…ˆãŒé«˜å¾—ç‚¹
+		// å‘ã‹ã„ã®æ•µæ­©ãŒç„¡ã„ãªã‚‰åŠ ç‚¹
 		case _KM_FU :
 		{
-			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// ‘«‚ª‚ ‚éê‡
-				iNo2 = KA_FU12-iNo+KP_FU1;			// Œü‚©‚¢‚Ì“G•à”Ô†
-				if (!cBan.LAD(iNo2)) {					// Œü‚©‚¢‚Ì“G•à‚ª‚ ‚é‚È‚ç
-					iScore += (3 - absolute(cBan.GetY(iNo2) - cKoma.iPosY - 2)) * 100;	// “G•à‚Ì‚Q‚Âè‘O‚ªÅ‚
-				} else if (cBan.LAG(iNo) >= 100) {		// ‚»‚ÌˆÊ’u‚ª—L—˜‚È‚ç
+			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
+				iNo2 = KA_FU12-iNo+KP_FU1;			// å‘ã‹ã„ã®æ•µæ­©ç•ªå·
+				if (!cBan.LAD(iNo2)) {					// å‘ã‹ã„ã®æ•µæ­©ãŒã‚ã‚‹ãªã‚‰
+					iScore += (3 - absolute(cBan.GetY(iNo2) - cKoma.iPosY - 2)) * 100;	// æ•µæ­©ã®ï¼’ã¤æ‰‹å‰ãŒæœ€é«˜
+				} else if (cBan.LAG(iNo) >= 100) {		// ãã®ä½ç½®ãŒæœ‰åˆ©ãªã‚‰
 					iScore += (cBan.GetY(iNo) - 4) * 30;
 				}
 			} else {
-				iScore -= 100;	// ‘«‚ª–³‚¢‚È‚çŒ¸“_
+				iScore -= 100;	// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹
 			}
 			break;
 		}
 
-		// ************* ’‡l
-		// ‘«‚ª‚ ‚é‚È‚ç’†’i‚Ìˆê•àæ‚ª‚“¾“_
-		// Œü‚©‚¢‚Ì“G’‡l‚ª–³‚¢‚È‚ç‰Á“_
+		// ************* ä»²äºº
+		// è¶³ãŒã‚ã‚‹ãªã‚‰ä¸­æ®µã®ä¸€æ­©å…ˆãŒé«˜å¾—ç‚¹
+		// å‘ã‹ã„ã®æ•µä»²äººãŒç„¡ã„ãªã‚‰åŠ ç‚¹
 		case _KM_CHUNIN	:
 		{
-			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// ‘«‚ª‚ ‚éê‡
-				iNo2 = KA_CHU2-iNo+KP_CHU1;			// Œü‚©‚¢‚Ì“G’‡l
-				if (!cBan.LAD(iNo2)) {					// Œü‚©‚¢‚Ì“G’‡l‚ª‚ ‚é‚È‚ç
-					iScore += (4 - absolute(7 - cKoma.iPosY)) * 100;	// ‚V’i–Ú‚ªÅ‚
-				} else if (!cBan.LAD(iNo2)) {		// Œü‚©‚¢‚Ì“G’‡l‚ª–³‚¢‚È‚ç
-					iScore += 100;					// ‰Á“_(æ‚éè‚ğ‘£‚·)
+			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
+				iNo2 = KA_CHU2-iNo+KP_CHU1;			// å‘ã‹ã„ã®æ•µä»²äºº
+				if (!cBan.LAD(iNo2)) {					// å‘ã‹ã„ã®æ•µä»²äººãŒã‚ã‚‹ãªã‚‰
+					iScore += (4 - absolute(7 - cKoma.iPosY)) * 100;	// ï¼—æ®µç›®ãŒæœ€é«˜
+				} else if (!cBan.LAD(iNo2)) {		// å‘ã‹ã„ã®æ•µä»²äººãŒç„¡ã„ãªã‚‰
+					iScore += 100;					// åŠ ç‚¹(å–ã‚‹æ‰‹ã‚’ä¿ƒã™)
 				}
 				
 			} else {
-				iScore -= 100;	// ‘«‚ª–³‚¢‚È‚çŒ¸“_
+				iScore -= 100;	// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹
 			}
 			break;
 		}
 
-		// ************* UŒ‚—p¬‹î
-		// “Gw‚É‹ß‚¢‚Ù‚Ç‚“¾“_
+		// ************* æ”»æ’ƒç”¨å°é§’
+		// æ•µé™£ã«è¿‘ã„ã»ã©é«˜å¾—ç‚¹
 		case _KM_DOUSHO	:
 		case _KM_GINSHO	:
 		case _KM_MOUHYO	:
@@ -1614,23 +1614,23 @@ int	CBrain::PosScoringA1(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (‚`‚h˜”Õ)
 		case _KM_HOUOU	:
 		case _KM_NARICHU:
 		{
-			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// ‘«‚ª‚ ‚éê‡
-				iScore += cKoma.iPosY  * 150;		// ‘O‚Éi‚Ş‚Ù‚Ç‚“¾“_
+			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
+				iScore += cKoma.iPosY  * 150;		// å‰ã«é€²ã‚€ã»ã©é«˜å¾—ç‚¹
 			} else {
-				iScore -= 800;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_(‘å•Œ¸“_)
+				iScore -= 800;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹(å¤§å¹…æ¸›ç‚¹)
 			}
 			break;
 		}
 
-		// ************* –hŒä—p¬‹î
-		// ‹Ê‚É‹ß‚¢‚Ù‚Ç‚“¾“_
+		// ************* é˜²å¾¡ç”¨å°é§’
+		// ç‰ã«è¿‘ã„ã»ã©é«˜å¾—ç‚¹
 		case _KM_KINSHO	:
 		case _KM_TOKIN	:
 		case _KM_MOUKO	:
 		{
-			RFKBASE	cShou = cBan.GetKoma(KA_SHOU);	// ‰¤«
+			RFKBASE	cShou = cBan.GetKoma(KA_SHOU);	// ç‹å°†
 
-			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// ‘«‚ª‚ ‚éê‡
+			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
 				if (cKoma.iPosX < cShou.iPosX) {
 					iScore += 200 - (absolute(cKoma.iPosX - cShou.iPosX - 1) + absolute(cKoma.iPosY - cShou.iPosY + 1)) * 8;
 				} else if (cKoma.iPosX > cShou.iPosX) {
@@ -1639,39 +1639,39 @@ int	CBrain::PosScoringA1(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (‚`‚h˜”Õ)
 					iScore += 200 - (absolute(cKoma.iPosX - cShou.iPosX    ) + absolute(cKoma.iPosY - cShou.iPosY + 1)) * 8;
 				}
 			} else {
-				iScore -= 200;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_
+				iScore -= 200;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹
 			}
 			break;
 		}
 
-		// ************* ƒ„ƒŠ‹î
-		// ‚Æ‚­‚É‰½‚à‚¹‚¸B
+		// ************* ãƒ¤ãƒªé§’
+		// ã¨ãã«ä½•ã‚‚ã›ãšã€‚
 		case _KM_KYOUSHA:
 		case _KM_HENSHA	:
 		case _KM_SHUGYO	:
 		case _KM_NARIGIN:
 			break;
 
-		// ************* ‰¡s
-		// ‚RE‚S’i–Ú‚É‹ß‚¢‚Ù‚Ç‚“¾“_
-		// ‚PE‚P‚Q‹Ø‚É‹À‚Á‚½‚Ü‚Ü‚Å‚ÍŒ¸“_
+		// ************* æ¨ªè¡Œ
+		// ï¼“ãƒ»ï¼”æ®µç›®ã«è¿‘ã„ã»ã©é«˜å¾—ç‚¹
+		// ï¼‘ãƒ»ï¼‘ï¼’ç­‹ã«å±…åº§ã£ãŸã¾ã¾ã§ã¯æ¸›ç‚¹
 		case _KM_OUGYO	:
 		case _KM_NARIDO	:
 		{
 			static int	iOugyo_X[12] = { -100, 100, 80, 70, 60, 50, 50, 60, 70, 80, 100, -100 };
 			static int	iOugyo_Y[12] = {  100, 150,200,200,150,100, 50,  0,  0,  0,   0,    0 };
 
-			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// ‘«‚ª‚ ‚éê‡
+			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
 				iScore += iOugyo_X[cKoma.iPosX-1] + iOugyo_Y[cKoma.iPosY-1];
 			} else {
-				iScore -= 200;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_
+				iScore -= 200;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹
 			}
 			break;
 		}
 
-		// ************* UŒ‚—p‘å‹îE‘–‚è‹î
-		// ˜”ÕE’†”Õ‚Í‰º’i‚É‚¢‚é‚Ù‚Ç‚“¾“_
-		// ‰“‚¢“G‚Ö‚Ì—˜‚«‚ğ•t‚¯‚Ä‚¢‚é‚Ù‚Ç‚“¾“_
+		// ************* æ”»æ’ƒç”¨å¤§é§’ãƒ»èµ°ã‚Šé§’
+		// åºç›¤ãƒ»ä¸­ç›¤ã¯ä¸‹æ®µã«ã„ã‚‹ã»ã©é«˜å¾—ç‚¹
+		// é ã„æ•µã¸ã®åˆ©ãã‚’ä»˜ã‘ã¦ã„ã‚‹ã»ã©é«˜å¾—ç‚¹
 		case _KM_KAKU	:
 		case _KM_NARIHYO:
 		case _KM_HISHA	:
@@ -1693,7 +1693,7 @@ int	CBrain::PosScoringA1(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (‚`‚h˜”Õ)
 			static int	iOgoma_Y[12] = { 200, 200, 200, 150, 100, 50, 40, 30, 20, 10, 0, 0  };
 			int			i, iKKCount, iKK[96];
 
-			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// ‘«‚ª‚ ‚éê‡
+			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
 				iScore += iOgoma_Y[cKoma.iPosY-1];
 				iKKCount = cBan.EnumKiki(KEN_PLAY2, iNo, iKK);
 				for (i = 0; i < iKKCount; i++) {
@@ -1701,73 +1701,73 @@ int	CBrain::PosScoringA1(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (‚`‚h˜”Õ)
 					iScore += (absolute(cKoma.iPosX - cTeki.iPosX) + absolute(cKoma.iPosY - cTeki.iPosY)) * 10;
 				}
 			} else {
-				iScore -= 800;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_(‘å•Œ¸“_)
+				iScore -= 800;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹(å¤§å¹…æ¸›ç‚¹)
 			}
 
 			break;
 		}
 
-		// ************* ‚q
-		// w“ª‚ğŒŸo‚µ‚ÄA‚»‚±‚ÉŠñ‚é‚Ù‚Ç‚“¾“_
-		// ‘«‚ª–³‚¢ê‡‚Í‘å•Œ¸“_
-		// ‚qˆÈŠO‚Ì‘«‚Ì‚ ‚é“G‚Ì’¼Ú—˜‚«‚ª‚ ‚éê‡‚Í‘å•Œ¸“_
+		// ************* ç…å­
+		// é™£é ­ã‚’æ¤œå‡ºã—ã¦ã€ãã“ã«å¯„ã‚‹ã»ã©é«˜å¾—ç‚¹
+		// è¶³ãŒç„¡ã„å ´åˆã¯å¤§å¹…æ¸›ç‚¹
+		// ç…å­ä»¥å¤–ã®è¶³ã®ã‚ã‚‹æ•µã®ç›´æ¥åˆ©ããŒã‚ã‚‹å ´åˆã¯å¤§å¹…æ¸›ç‚¹
 		case _KM_SHISHI	:
 		case _KM_NARIKI	:
 		{
 			int		i;
 			int		iKKCount, iKK[96];
 
-			if (cBan.CheckKiki(KEN_AI1, iNo)) {			// ‘«‚ª‚ ‚éê‡
+			if (cBan.CheckKiki(KEN_AI1, iNo)) {			// è¶³ãŒã‚ã‚‹å ´åˆ
 				iKKCount = cBan.EnumKiki(KEN_PLAY1, iNo, iKK);
-				if (iKKCount) {		// “G‹î‚ª—˜‚¢‚Ä‚¢‚é
+				if (iKKCount) {		// æ•µé§’ãŒåˆ©ã„ã¦ã„ã‚‹
 					for (i = 0; i < iKKCount; i++) {
-						if (iKK[i] == KP_SHI)				continue;	// “G‚q
-						if (!cBan.CheckKiki(KEN_PLAY1, i))	continue;	// —˜‚«‹î‚É‘«‚ª–³‚¢
-						iScore -= 5000;		// æ‚ê‚È‚¢“G‚É—˜‚«•t‚¯‚ç‚ê‚Ä‚¢‚é‚È‚çŒ¸“_(‘å•Œ¸“_)
+						if (iKK[i] == KP_SHI)				continue;	// æ•µç…å­
+						if (!cBan.CheckKiki(KEN_PLAY1, i))	continue;	// åˆ©ãé§’ã«è¶³ãŒç„¡ã„
+						iScore -= 5000;		// å–ã‚Œãªã„æ•µã«åˆ©ãä»˜ã‘ã‚‰ã‚Œã¦ã„ã‚‹ãªã‚‰æ¸›ç‚¹(å¤§å¹…æ¸›ç‚¹)
 					}
-				} else {			// “G‹î‚ª—˜‚¢‚Ä‚¢‚È‚¢‚È‚ç
-					iScore += (-absolute(6 - cKoma.iPosY) + 10) * 100;	// ‚U’i–Ú‚ªˆê”Ô—Ç‚¢
+				} else {			// æ•µé§’ãŒåˆ©ã„ã¦ã„ãªã„ãªã‚‰
+					iScore += (-absolute(6 - cKoma.iPosY) + 10) * 100;	// ï¼–æ®µç›®ãŒä¸€ç•ªè‰¯ã„
 				}
 			} else {
-				iScore -= 10000;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_(‘å•Œ¸“_)
+				iScore -= 10000;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹(å¤§å¹…æ¸›ç‚¹)
 			}
 			break;
 		}
 
-		// ************* ŒÛ
-		// ©w“à‚Å‰¤‚©‚ç‰“‚¢‚Ù‚Ç‚“¾“_i“ñ‰¤‘_‚¢€”õj
+		// ************* é…”è±¡
+		// è‡ªé™£å†…ã§ç‹ã‹ã‚‰é ã„ã»ã©é«˜å¾—ç‚¹ï¼ˆäºŒç‹ç‹™ã„æº–å‚™ï¼‰
 		case _KM_SUIZO	:
 		{
-			if (cBan.CheckKiki(KEN_AI1, iNo)) {			// ‘«‚ª‚ ‚éê‡
+			if (cBan.CheckKiki(KEN_AI1, iNo)) {			// è¶³ãŒã‚ã‚‹å ´åˆ
 				if (cKoma.iPosY > 5) {
-					iScore -= 200;		// ©wŠO‚ÍŒ¸“_
+					iScore -= 200;		// è‡ªé™£å¤–ã¯æ¸›ç‚¹
 				} else {
-					if (cKoma.iPosX != 1 && cKoma.iPosX != 12) {						// ‚PE‚P‚Q‹Ø‚Å‚È‚¢‚È‚ç
-						iScore += absolute(cBan.GetX(KA_SHOU) - cKoma.iPosX) * 100;		// ‹Ê‚©‚ç‰“‚¢‚Ù‚Ç‰Á“_
+					if (cKoma.iPosX != 1 && cKoma.iPosX != 12) {						// ï¼‘ãƒ»ï¼‘ï¼’ç­‹ã§ãªã„ãªã‚‰
+						iScore += absolute(cBan.GetX(KA_SHOU) - cKoma.iPosX) * 100;		// ç‰ã‹ã‚‰é ã„ã»ã©åŠ ç‚¹
 					} else {
-						iScore -= 200;		// ‚PE‚P‚Q‹Ø‚ÍŒ¸“_
+						iScore -= 200;		// ï¼‘ãƒ»ï¼‘ï¼’ç­‹ã¯æ¸›ç‚¹
 					}
 				}
 			} else {
-				iScore -= 500;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_(‘å•Œ¸“_)
+				iScore -= 500;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹(å¤§å¹…æ¸›ç‚¹)
 			}
 
 			break;
 		}
 
-		// ************* ‰¤«
-		// ‹Ê‚ÌŒ˜‚³‚ğÌ“_
+		// ************* ç‹å°†
+		// ç‰ã®å …ã•ã‚’æ¡ç‚¹
 		case _KM_OUSHO	:
 		{
 			int		i, iKKCount, iKK[96];
 			int		iDef;
 
-//			if (!cBan.CheckNioh(0) && cBan.CheckKiki(KEN_PLAY1, iNo)) {		// ‹Ê‚ªˆêl‚Ì‚Ì“G—˜‚«(‰¤è)
-//				iScore = -MAX_VALUE;		// ‰¤è‚³‚ê‚Æ‚é‚ÅB
+//			if (!cBan.CheckNioh(0) && cBan.CheckKiki(KEN_PLAY1, iNo)) {		// ç‰ãŒä¸€äººã®æ™‚ã®æ•µåˆ©ã(ç‹æ‰‹)
+//				iScore = -MAX_VALUE;		// ç‹æ‰‹ã•ã‚Œã¨ã‚‹ã§ã€‚
 //				break;
 //			}
-			// ‹Ê‚ÌŒ˜‚³‚ğÌ“_
-			if (cKoma.iPosX >= 2) {		// ‰E
+			// ç‰ã®å …ã•ã‚’æ¡ç‚¹
+			if (cKoma.iPosX >= 2) {		// å³
 				iDef = cBan.GetNo(cKoma.iPosX - 1, cKoma.iPosY);
 				if (iDef && !(cBan.GetType(iDef) & KM_PLAY)) {
 					iKKCount = cBan.EnumKiki(KEN_AI1, iDef, iKK);
@@ -1775,7 +1775,7 @@ int	CBrain::PosScoringA1(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (‚`‚h˜”Õ)
 						if (iKK[i] != KA_SHOU)	iScore += 50;
 				}
 			}
-			if (cKoma.iPosX <= 11) {	// ¶
+			if (cKoma.iPosX <= 11) {	// å·¦
 				iDef = cBan.GetNo(cKoma.iPosX + 1, cKoma.iPosY);
 				if (iDef && !(cBan.GetType(iDef) & KM_PLAY)) {
 					iKKCount = cBan.EnumKiki(KEN_AI1, iDef, iKK);
@@ -1783,14 +1783,14 @@ int	CBrain::PosScoringA1(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (‚`‚h˜”Õ)
 						if (iKK[i] != KA_SHOU)	iScore += 50;
 				}
 			}
-			if (cKoma.iPosY <= 11) {	// ã
+			if (cKoma.iPosY <= 11) {	// ä¸Š
 				iDef = cBan.GetNo(cKoma.iPosX    , cKoma.iPosY + 1);
 				if (iDef && !(cBan.GetType(iDef) & KM_PLAY)) {
 					iKKCount = cBan.EnumKiki(KEN_AI1, iDef, iKK);
 					for (i = 0; i < iKKCount; i++)
 						if (iKK[i] != KA_SHOU)	iScore += 50;
 				}
-				if (cKoma.iPosX >= 2) {		// ‰Eã
+				if (cKoma.iPosX >= 2) {		// å³ä¸Š
 					iDef = cBan.GetNo(cKoma.iPosX - 1, cKoma.iPosY + 1);
 					if (iDef && !(cBan.GetType(iDef) & KM_PLAY)) {
 						iKKCount = cBan.EnumKiki(KEN_AI1, iDef, iKK);
@@ -1798,7 +1798,7 @@ int	CBrain::PosScoringA1(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (‚`‚h˜”Õ)
 							if (iKK[i] != KA_SHOU)	iScore += 50;
 					}
 				}
-				if (cKoma.iPosX <= 11) {	// ¶ã
+				if (cKoma.iPosX <= 11) {	// å·¦ä¸Š
 					iDef = cBan.GetNo(cKoma.iPosX + 1, cKoma.iPosY + 1);
 					if (iDef && !(cBan.GetType(iDef) & KM_PLAY)) {
 						iKKCount = cBan.EnumKiki(KEN_AI1, iDef, iKK);
@@ -1811,8 +1811,8 @@ int	CBrain::PosScoringA1(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (‚`‚h˜”Õ)
 			break;
 		}
 
-		// ************* ‘¾q
-		// ˜”Õ‚ÍŒvZŠO
+		// ************* å¤ªå­
+		// åºç›¤ã¯è¨ˆç®—å¤–
 		case _KM_TAISHI	:
 			break;
 
@@ -1823,57 +1823,57 @@ int	CBrain::PosScoringA1(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (‚`‚h˜”Õ)
 	return iScore;
 }
 
-int	CBrain::PosScoringA2(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (‚`‚h’†”Õ)
+int	CBrain::PosScoringA2(int iNo)		// ãƒã‚¸ã‚·ãƒ§ãƒ³æ¡ç‚¹ã‚µãƒ– (ï¼¡ï¼©ä¸­ç›¤)
 {
-	// ’†”Õ‚à‘«‚ğd‹‚·‚éB
+	// ä¸­ç›¤ã‚‚è¶³ã‚’é‡è¦–ã™ã‚‹ã€‚
 
-	RFKBASE	cKoma = cBan.GetKoma(iNo);			// ‹îî•ñ
-	int		iType = LOBYTE(cBan.GetType(iNo));	// ‹îí—Ş
+	RFKBASE	cKoma = cBan.GetKoma(iNo);			// é§’æƒ…å ±
+	int		iType = LOBYTE(cBan.GetType(iNo));	// é§’ç¨®é¡
 	int		iNo2;
 	int		iScore = 0;
 
-	// ********************** ‹î•Êˆ—
-	switch (iType) {			// ‹îí—Ş•Ê‚Éˆ—‚·‚éB
-		// ************* •à•º
-		// ‘«‚ª‚ ‚é‚È‚ç’†’i‚Ìˆê•àæ‚ª‚“¾“_
-		// Œü‚©‚¢‚Ì“G•à‚ª–³‚¢‚È‚ç‰Á“_
+	// ********************** é§’åˆ¥å‡¦ç†
+	switch (iType) {			// é§’ç¨®é¡åˆ¥ã«å‡¦ç†ã™ã‚‹ã€‚
+		// ************* æ­©å…µ
+		// è¶³ãŒã‚ã‚‹ãªã‚‰ä¸­æ®µã®ä¸€æ­©å…ˆãŒé«˜å¾—ç‚¹
+		// å‘ã‹ã„ã®æ•µæ­©ãŒç„¡ã„ãªã‚‰åŠ ç‚¹
 		case _KM_FU :
 		{
-			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// ‘«‚ª‚ ‚éê‡
-				iNo2 = KA_FU12-iNo+KP_FU1;			// Œü‚©‚¢‚Ì“G•à”Ô†
-				if (!cBan.LAD(iNo2)) {					// Œü‚©‚¢‚Ì“G•à‚ª‚ ‚é‚È‚ç
-					iScore += (3 - absolute(cBan.GetY(iNo2) - cKoma.iPosY - 2)) * 100;	// “G•à‚Ì‚Q‚Âè‘O‚ªÅ‚
-				} else if (cBan.LAG(iNo) >= 100) {		// ‚»‚ÌˆÊ’u‚ª—L—˜‚È‚ç
+			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
+				iNo2 = KA_FU12-iNo+KP_FU1;			// å‘ã‹ã„ã®æ•µæ­©ç•ªå·
+				if (!cBan.LAD(iNo2)) {					// å‘ã‹ã„ã®æ•µæ­©ãŒã‚ã‚‹ãªã‚‰
+					iScore += (3 - absolute(cBan.GetY(iNo2) - cKoma.iPosY - 2)) * 100;	// æ•µæ­©ã®ï¼’ã¤æ‰‹å‰ãŒæœ€é«˜
+				} else if (cBan.LAG(iNo) >= 100) {		// ãã®ä½ç½®ãŒæœ‰åˆ©ãªã‚‰
 					iScore += (cBan.GetY(iNo) - 4) * 30;
 				}
 			} else {
-				iScore -= 100;	// ‘«‚ª–³‚¢‚È‚çŒ¸“_
+				iScore -= 100;	// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹
 			}
 			break;
 		}
 
-		// ************* ’‡l
-		// ‘«‚ª‚ ‚é‚È‚ç’†’i‚Ìˆê•àæ‚ª‚“¾“_
-		// Œü‚©‚¢‚Ì“G’‡l‚ª–³‚¢‚È‚ç‰Á“_
+		// ************* ä»²äºº
+		// è¶³ãŒã‚ã‚‹ãªã‚‰ä¸­æ®µã®ä¸€æ­©å…ˆãŒé«˜å¾—ç‚¹
+		// å‘ã‹ã„ã®æ•µä»²äººãŒç„¡ã„ãªã‚‰åŠ ç‚¹
 		case _KM_CHUNIN	:
 		{
-			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// ‘«‚ª‚ ‚éê‡
-				iNo2 = KA_CHU2-iNo+KP_CHU1;			// Œü‚©‚¢‚Ì“G’‡l
-				if (!cBan.LAD(iNo2)) {					// Œü‚©‚¢‚Ì“G’‡l‚ª‚ ‚é‚È‚ç
-					iScore += (4 - absolute(7 - cKoma.iPosY)) * 100;	// ‚V’i–Ú‚ªÅ‚
-				} else if (!cBan.LAD(iNo2)) {		// Œü‚©‚¢‚Ì“G’‡l‚ª–³‚¢‚È‚ç
-					iScore += 100;					// ‰Á“_(æ‚éè‚ğ‘£‚·)
+			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
+				iNo2 = KA_CHU2-iNo+KP_CHU1;			// å‘ã‹ã„ã®æ•µä»²äºº
+				if (!cBan.LAD(iNo2)) {					// å‘ã‹ã„ã®æ•µä»²äººãŒã‚ã‚‹ãªã‚‰
+					iScore += (4 - absolute(7 - cKoma.iPosY)) * 100;	// ï¼—æ®µç›®ãŒæœ€é«˜
+				} else if (!cBan.LAD(iNo2)) {		// å‘ã‹ã„ã®æ•µä»²äººãŒç„¡ã„ãªã‚‰
+					iScore += 100;					// åŠ ç‚¹(å–ã‚‹æ‰‹ã‚’ä¿ƒã™)
 				}
 				
 			} else {
-				iScore -= 100;	// ‘«‚ª–³‚¢‚È‚çŒ¸“_
+				iScore -= 100;	// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹
 			}
 			break;
 		}
 
-		// ************* UŒ‚—p¬‹î
-		// “Gw‚É‹ß‚¢‚Ù‚Ç‚“¾“_
-		// ‘«‚ª‚ ‚é‚Ù‚Ç‚“¾“_
+		// ************* æ”»æ’ƒç”¨å°é§’
+		// æ•µé™£ã«è¿‘ã„ã»ã©é«˜å¾—ç‚¹
+		// è¶³ãŒã‚ã‚‹ã»ã©é«˜å¾—ç‚¹
 		case _KM_DOUSHO	:
 		case _KM_GINSHO	:
 		case _KM_MOUHYO	:
@@ -1881,24 +1881,24 @@ int	CBrain::PosScoringA2(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (‚`‚h’†”Õ)
 		case _KM_HOUOU	:
 		case _KM_NARICHU:
 		{
-			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// ‘«‚ª‚ ‚éê‡
-				iScore += cKoma.iPosY  * 100;		// ‘O‚Éi‚Ş‚Ù‚Ç‚“¾“_
-				iScore += (cBan.CountKiki(KEN_AI1, iNo) + cBan.CountKiki(KEN_AI3, iNo)) * 50;	// ‘«‚Ì”‚¾‚¯‰Á“_
+			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
+				iScore += cKoma.iPosY  * 100;		// å‰ã«é€²ã‚€ã»ã©é«˜å¾—ç‚¹
+				iScore += (cBan.CountKiki(KEN_AI1, iNo) + cBan.CountKiki(KEN_AI3, iNo)) * 50;	// è¶³ã®æ•°ã ã‘åŠ ç‚¹
 			} else {
-				iScore -= 200;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_
+				iScore -= 200;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹
 			}
 			break;
 		}
 
-		// ************* –hŒä—p¬‹î
-		// ‹Ê‚É‹ß‚¢‚Ù‚Ç‚“¾“_
+		// ************* é˜²å¾¡ç”¨å°é§’
+		// ç‰ã«è¿‘ã„ã»ã©é«˜å¾—ç‚¹
 		case _KM_KINSHO	:
 		case _KM_TOKIN	:
 		case _KM_MOUKO	:
 		{
-			RFKBASE	cShou = cBan.GetKoma(KA_SHOU);	// ‰¤«
+			RFKBASE	cShou = cBan.GetKoma(KA_SHOU);	// ç‹å°†
 
-			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// ‘«‚ª‚ ‚éê‡
+			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
 				if (cKoma.iPosX < cShou.iPosX) {
 					iScore += 200 - (absolute(cKoma.iPosX - cShou.iPosX - 1) + absolute(cKoma.iPosY - cShou.iPosY + 1)) * 8;
 				} else if (cKoma.iPosX > cShou.iPosX) {
@@ -1907,39 +1907,39 @@ int	CBrain::PosScoringA2(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (‚`‚h’†”Õ)
 					iScore += 200 - (absolute(cKoma.iPosX - cShou.iPosX    ) + absolute(cKoma.iPosY - cShou.iPosY + 1)) * 8;
 				}
 			} else {
-				iScore -= 200;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_
+				iScore -= 200;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹
 			}
 			break;
 		}
 
-		// ************* ƒ„ƒŠ‹î
-		// ¡‚Ì‚Æ‚±‚ë‰½‚à‚¹‚¸
+		// ************* ãƒ¤ãƒªé§’
+		// ä»Šã®ã¨ã“ã‚ä½•ã‚‚ã›ãš
 		case _KM_KYOUSHA:
 		case _KM_HENSHA	:
 		case _KM_SHUGYO	:
 		case _KM_NARIGIN:
 			break;
 
-		// ************* ‰¡s
-		// ‚RE‚S’i–Ú‚É‹ß‚¢‚Ù‚Ç‚“¾“_
-		// ‚PE‚P‚Q‹Ø‚É‹À‚Á‚½‚Ü‚Ü‚Å‚ÍŒ¸“_
+		// ************* æ¨ªè¡Œ
+		// ï¼“ãƒ»ï¼”æ®µç›®ã«è¿‘ã„ã»ã©é«˜å¾—ç‚¹
+		// ï¼‘ãƒ»ï¼‘ï¼’ç­‹ã«å±…åº§ã£ãŸã¾ã¾ã§ã¯æ¸›ç‚¹
 		case _KM_OUGYO	:
 		case _KM_NARIDO	:
 		{
 			static int	iOugyo_X[12] = { -100, 100, 80, 70, 60, 50, 50, 60, 70, 80, 100, -100 };
 			static int	iOugyo_Y[12] = {  100, 150,200,200,150,100, 50,  0,  0,  0,   0,    0 };
 
-			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// ‘«‚ª‚ ‚éê‡
+			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
 				iScore += iOugyo_X[cKoma.iPosX-1] + iOugyo_Y[cKoma.iPosY-1];
 			} else {
-				iScore -= 200;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_
+				iScore -= 200;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹
 			}
 			break;
 		}
 
-		// ************* UŒ‚—p‘å‹îE‘–‚è‹î
-		// ˜”ÕE’†”Õ‚Í‰º’i‚É‚¢‚é‚Ù‚Ç‚“¾“_
-		// ‰“‚¢“G‚Ö‚Ì—˜‚«‚ğ•t‚¯‚Ä‚¢‚é‚Ù‚Ç‚“¾“_
+		// ************* æ”»æ’ƒç”¨å¤§é§’ãƒ»èµ°ã‚Šé§’
+		// åºç›¤ãƒ»ä¸­ç›¤ã¯ä¸‹æ®µã«ã„ã‚‹ã»ã©é«˜å¾—ç‚¹
+		// é ã„æ•µã¸ã®åˆ©ãã‚’ä»˜ã‘ã¦ã„ã‚‹ã»ã©é«˜å¾—ç‚¹
 		case _KM_KAKU	:
 		case _KM_NARIHYO:
 		case _KM_HISHA	:
@@ -1961,7 +1961,7 @@ int	CBrain::PosScoringA2(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (‚`‚h’†”Õ)
 			static int	iOgoma_Y[12] = { 200, 200, 200, 150, 100, 50, 40, 30, 20, 10, 0, 0  };
 			int			i, iKKCount, iKK[96];
 
-			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// ‘«‚ª‚ ‚éê‡
+			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
 				iScore += iOgoma_Y[cKoma.iPosY-1];
 				iKKCount = cBan.EnumKiki(KEN_PLAY2, iNo, iKK);
 				for (i = 0; i < iKKCount; i++) {
@@ -1969,68 +1969,68 @@ int	CBrain::PosScoringA2(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (‚`‚h’†”Õ)
 					iScore += (absolute(cKoma.iPosX - cTeki.iPosX) + absolute(cKoma.iPosY - cTeki.iPosY)) * 10;
 				}
 			} else {
-				iScore -= 800;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_(‘å•Œ¸“_)
+				iScore -= 800;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹(å¤§å¹…æ¸›ç‚¹)
 			}
 
 			break;
 		}
 
-		// ************* ‚q
-		// ‘«‚ª–³‚¢ê‡‚Í‘å•Œ¸“_
-		// ‚qˆÈŠO‚Ì‘«‚Ì‚ ‚é“G‚Ì’¼Ú—˜‚«‚ª‚ ‚éê‡‚Í‘å•Œ¸“_
+		// ************* ç…å­
+		// è¶³ãŒç„¡ã„å ´åˆã¯å¤§å¹…æ¸›ç‚¹
+		// ç…å­ä»¥å¤–ã®è¶³ã®ã‚ã‚‹æ•µã®ç›´æ¥åˆ©ããŒã‚ã‚‹å ´åˆã¯å¤§å¹…æ¸›ç‚¹
 		case _KM_SHISHI	:
 		case _KM_NARIKI	:
 		{
 			int		i;
 			int		iKKCount, iKK[96];
 
-			if (cBan.CheckKiki(KEN_AI1, iNo)) {			// ‘«‚ª‚ ‚éê‡
+			if (cBan.CheckKiki(KEN_AI1, iNo)) {			// è¶³ãŒã‚ã‚‹å ´åˆ
 				iKKCount = cBan.EnumKiki(KEN_PLAY1, iNo, iKK);
-				if (iKKCount) {		// “G‹î‚ª—˜‚¢‚Ä‚¢‚é
+				if (iKKCount) {		// æ•µé§’ãŒåˆ©ã„ã¦ã„ã‚‹
 					for (i = 0; i < iKKCount; i++) {
-						if (iKK[i] == KP_SHI)				continue;	// “G‚q
-						if (!cBan.CheckKiki(KEN_PLAY1, i))	continue;	// —˜‚«‹î‚É‘«‚ª–³‚¢
-						iScore -= 5000;		// æ‚ê‚È‚¢“G‚É—˜‚«•t‚¯‚ç‚ê‚Ä‚¢‚é‚È‚çŒ¸“_(‘å•Œ¸“_)
+						if (iKK[i] == KP_SHI)				continue;	// æ•µç…å­
+						if (!cBan.CheckKiki(KEN_PLAY1, i))	continue;	// åˆ©ãé§’ã«è¶³ãŒç„¡ã„
+						iScore -= 5000;		// å–ã‚Œãªã„æ•µã«åˆ©ãä»˜ã‘ã‚‰ã‚Œã¦ã„ã‚‹ãªã‚‰æ¸›ç‚¹(å¤§å¹…æ¸›ç‚¹)
 					}
-				} else {			// “G‹î‚ª—˜‚¢‚Ä‚¢‚È‚¢‚È‚ç
-					iScore += (-absolute(6 - cKoma.iPosY) + 10) * 100;	// ‚U’i–Ú‚ªˆê”Ô—Ç‚¢
+				} else {			// æ•µé§’ãŒåˆ©ã„ã¦ã„ãªã„ãªã‚‰
+					iScore += (-absolute(6 - cKoma.iPosY) + 10) * 100;	// ï¼–æ®µç›®ãŒä¸€ç•ªè‰¯ã„
 				}
 			} else {
-				iScore -= 10000;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_(‘å•Œ¸“_)
+				iScore -= 10000;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹(å¤§å¹…æ¸›ç‚¹)
 			}
 			break;
 		}
 
-		// ************* ŒÛ
+		// ************* é…”è±¡
 		// 
 		case _KM_SUIZO	:
 		{
-			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// ‘«‚ª‚ ‚éê‡
-				iScore += cKoma.iPosY  * 100;		// ‘O‚Éi‚Ş‚Ù‚Ç‚“¾“_
-				iScore += (cBan.CountKiki(KEN_AI1, iNo) + cBan.CountKiki(KEN_AI3, iNo)) * 150;	// ‘«‚Ì”‚¾‚¯‰Á“_
+			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
+				iScore += cKoma.iPosY  * 100;		// å‰ã«é€²ã‚€ã»ã©é«˜å¾—ç‚¹
+				iScore += (cBan.CountKiki(KEN_AI1, iNo) + cBan.CountKiki(KEN_AI3, iNo)) * 150;	// è¶³ã®æ•°ã ã‘åŠ ç‚¹
 			} else {
-				iScore -= 1000;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_(‘å•Œ¸“_)
+				iScore -= 1000;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹(å¤§å¹…æ¸›ç‚¹)
 			}
 			break;
 		}
 
-		// ************* ‰¤«
-		// ‹Ê‚ÌŒ˜‚³‚ğÌ“_
-		// “G‚ÌŠÔÚ—˜‚«‚Ì”‚¾‚¯Œ¸“_
+		// ************* ç‹å°†
+		// ç‰ã®å …ã•ã‚’æ¡ç‚¹
+		// æ•µã®é–“æ¥åˆ©ãã®æ•°ã ã‘æ¸›ç‚¹
 		case _KM_OUSHO	:
 		{
 			int		i, iKKCount, iKK[96];
 			int		iDef;
 
-//			if (!cBan.CheckNioh(0) && cBan.CheckKiki(KEN_PLAY1, iNo)) {		// ‹Ê‚ªˆêl‚Ì‚Ì“G—˜‚«(‰¤è)
-//				iScore = -MAX_VALUE;		// ‰¤è‚³‚ê‚Æ‚é‚ÅB
+//			if (!cBan.CheckNioh(0) && cBan.CheckKiki(KEN_PLAY1, iNo)) {		// ç‰ãŒä¸€äººã®æ™‚ã®æ•µåˆ©ã(ç‹æ‰‹)
+//				iScore = -MAX_VALUE;		// ç‹æ‰‹ã•ã‚Œã¨ã‚‹ã§ã€‚
 //				break;
 //			}
 
-			iScore -= cBan.CheckKiki(KEN_PLAY3, iNo) * 100;		// “G‚ÌŠÔÚ—˜‚«‚Ì”‚¾‚¯Œ¸“_
+			iScore -= cBan.CheckKiki(KEN_PLAY3, iNo) * 100;		// æ•µã®é–“æ¥åˆ©ãã®æ•°ã ã‘æ¸›ç‚¹
 
-			// ‹Ê‚ÌŒ˜‚³‚ğÌ“_
-			if (cKoma.iPosX >= 2) {		// ‰E
+			// ç‰ã®å …ã•ã‚’æ¡ç‚¹
+			if (cKoma.iPosX >= 2) {		// å³
 				iDef = cBan.GetNo(cKoma.iPosX - 1, cKoma.iPosY);
 				if (iDef && !(cBan.GetType(iDef) & KM_PLAY)) {
 					iKKCount = cBan.EnumKiki(KEN_AI1, iDef, iKK);
@@ -2038,7 +2038,7 @@ int	CBrain::PosScoringA2(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (‚`‚h’†”Õ)
 						if (iKK[i] != KA_SHOU)	iScore += 50;
 				}
 			}
-			if (cKoma.iPosX <= 11) {	// ¶
+			if (cKoma.iPosX <= 11) {	// å·¦
 				iDef = cBan.GetNo(cKoma.iPosX + 1, cKoma.iPosY);
 				if (iDef && !(cBan.GetType(iDef) & KM_PLAY)) {
 					iKKCount = cBan.EnumKiki(KEN_AI1, iDef, iKK);
@@ -2046,14 +2046,14 @@ int	CBrain::PosScoringA2(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (‚`‚h’†”Õ)
 						if (iKK[i] != KA_SHOU)	iScore += 50;
 				}
 			}
-			if (cKoma.iPosY <= 11) {	// ã
+			if (cKoma.iPosY <= 11) {	// ä¸Š
 				iDef = cBan.GetNo(cKoma.iPosX    , cKoma.iPosY + 1);
 				if (iDef && !(cBan.GetType(iDef) & KM_PLAY)) {
 					iKKCount = cBan.EnumKiki(KEN_AI1, iDef, iKK);
 					for (i = 0; i < iKKCount; i++)
 						if (iKK[i] != KA_SHOU)	iScore += 50;
 				}
-				if (cKoma.iPosX >= 2) {		// ‰Eã
+				if (cKoma.iPosX >= 2) {		// å³ä¸Š
 					iDef = cBan.GetNo(cKoma.iPosX - 1, cKoma.iPosY + 1);
 					if (iDef && !(cBan.GetType(iDef) & KM_PLAY)) {
 						iKKCount = cBan.EnumKiki(KEN_AI1, iDef, iKK);
@@ -2061,7 +2061,7 @@ int	CBrain::PosScoringA2(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (‚`‚h’†”Õ)
 							if (iKK[i] != KA_SHOU)	iScore += 50;
 					}
 				}
-				if (cKoma.iPosX <= 11) {	// ¶ã
+				if (cKoma.iPosX <= 11) {	// å·¦ä¸Š
 					iDef = cBan.GetNo(cKoma.iPosX + 1, cKoma.iPosY + 1);
 					if (iDef && !(cBan.GetType(iDef) & KM_PLAY)) {
 						iKKCount = cBan.EnumKiki(KEN_AI1, iDef, iKK);
@@ -2073,15 +2073,15 @@ int	CBrain::PosScoringA2(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (‚`‚h’†”Õ)
 			break;
 		}
 
-		// ************* ‘¾q
-		// ˆÀ‘S‚ÈêŠ‚Ö‚Æ‚Ç‚Ü‚é
+		// ************* å¤ªå­
+		// å®‰å…¨ãªå ´æ‰€ã¸ã¨ã©ã¾ã‚‹
 		case _KM_TAISHI	:
 		{
-			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// ‘«‚ª‚ ‚éê‡
-				iScore += cBan.CountKiki(KEN_AI1, iNo) * 200;	// ‘«‚Ì”‚¾‚¯‰Á“_
-				iScore += cBan.CountKiki(KEN_AI3, iNo) *  50;	// ‘«‚Ì”‚¾‚¯‰Á“_
+			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
+				iScore += cBan.CountKiki(KEN_AI1, iNo) * 200;	// è¶³ã®æ•°ã ã‘åŠ ç‚¹
+				iScore += cBan.CountKiki(KEN_AI3, iNo) *  50;	// è¶³ã®æ•°ã ã‘åŠ ç‚¹
 			} else {
-				iScore -= 1500;			// ‘«‚ª–³‚¢‚È‚çŒ¸“_(‘å•Œ¸“_)
+				iScore -= 1500;			// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹(å¤§å¹…æ¸›ç‚¹)
 			}
 			break;
 		}
@@ -2094,33 +2094,33 @@ int	CBrain::PosScoringA2(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (‚`‚h’†”Õ)
 	return iScore;
 }
 
-int	CBrain::PosScoringA3(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (‚`‚hI”Õ)
+int	CBrain::PosScoringA3(int iNo)		// ãƒã‚¸ã‚·ãƒ§ãƒ³æ¡ç‚¹ã‚µãƒ– (ï¼¡ï¼©çµ‚ç›¤)
 {
-	// I”Õ‚ÍUŒ‚‹î‚Ì‘«‚Íd‹‚µ‚È‚¢
-	// ‹Ê‚ğ©w“à‚Ì‹î‚Å‚Å‚«‚é‚¾‚¯ŒÅ‚ß‚é
+	// çµ‚ç›¤ã¯æ”»æ’ƒé§’ã®è¶³ã¯é‡è¦–ã—ãªã„
+	// ç‰ã‚’è‡ªé™£å†…ã®é§’ã§ã§ãã‚‹ã ã‘å›ºã‚ã‚‹
 
-	RFKBASE	cKoma = cBan.GetKoma(iNo);			// ‹îî•ñ
-	int		iType = LOBYTE(cBan.GetType(iNo));	// ‹îí—Ş
+	RFKBASE	cKoma = cBan.GetKoma(iNo);			// é§’æƒ…å ±
+	int		iType = LOBYTE(cBan.GetType(iNo));	// é§’ç¨®é¡
 	int		iScore = 0;
 
-	// ********************** ‹î•Êˆ—
-	switch (iType) {			// ‹îí—Ş•Ê‚Éˆ—‚·‚éB
-		// ************* •à•ºE’‡l
-		// –hŒä‚ÆŠÖŒW–³‚¢‚È‚ç‘Oi‚³‚¹‚é
+	// ********************** é§’åˆ¥å‡¦ç†
+	switch (iType) {			// é§’ç¨®é¡åˆ¥ã«å‡¦ç†ã™ã‚‹ã€‚
+		// ************* æ­©å…µãƒ»ä»²äºº
+		// é˜²å¾¡ã¨é–¢ä¿‚ç„¡ã„ãªã‚‰å‰é€²ã•ã›ã‚‹
 		case _KM_FU :
 		case _KM_CHUNIN	:
 		{
-			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// ‘«‚ª‚ ‚éê‡
-				if (!cBan.CheckKiki(KEN_PLAY1, iNo) && !cBan.CheckKiki(KEN_PLAY1, cKoma.iPosX, cKoma.iPosY - 1)) {	// Œ³‚ÌˆÊ’u‚É‚àŒ»İˆÊ’u‚É‚à“G—˜‚«‚ª–³‚¢ê‡
-					iScore += cKoma.iPosY  * 50;		// ‘O‚Éi‚Ş‚Ù‚Ç‚“¾“_
+			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
+				if (!cBan.CheckKiki(KEN_PLAY1, iNo) && !cBan.CheckKiki(KEN_PLAY1, cKoma.iPosX, cKoma.iPosY - 1)) {	// å…ƒã®ä½ç½®ã«ã‚‚ç¾åœ¨ä½ç½®ã«ã‚‚æ•µåˆ©ããŒç„¡ã„å ´åˆ
+					iScore += cKoma.iPosY  * 50;		// å‰ã«é€²ã‚€ã»ã©é«˜å¾—ç‚¹
 				}
 			}
 			break;
 		}
 
-		// ************* UŒ‚—p¬‹î
-		// “G‹Ê‚É‹ß‚Ã‚­‚Ù‚Ç‚“¾“_
-		// ‘«‚ª‚ ‚é‚Ù‚Ç‚“¾“_
+		// ************* æ”»æ’ƒç”¨å°é§’
+		// æ•µç‰ã«è¿‘ã¥ãã»ã©é«˜å¾—ç‚¹
+		// è¶³ãŒã‚ã‚‹ã»ã©é«˜å¾—ç‚¹
 		case _KM_DOUSHO	:
 		case _KM_GINSHO	:
 		case _KM_MOUHYO	:
@@ -2128,24 +2128,24 @@ int	CBrain::PosScoringA3(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (‚`‚hI”Õ)
 		case _KM_HOUOU	:
 		case _KM_NARICHU:
 		{
-			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// ‘«‚ª‚ ‚éê‡
-				iScore += cKoma.iPosY  * 100;		// ‘O‚Éi‚Ş‚Ù‚Ç‚“¾“_
-				iScore += (cBan.CountKiki(KEN_AI1, iNo) + cBan.CountKiki(KEN_AI3, iNo)) * 50;	// ‘«‚Ì”‚¾‚¯‰Á“_
+			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
+				iScore += cKoma.iPosY  * 100;		// å‰ã«é€²ã‚€ã»ã©é«˜å¾—ç‚¹
+				iScore += (cBan.CountKiki(KEN_AI1, iNo) + cBan.CountKiki(KEN_AI3, iNo)) * 50;	// è¶³ã®æ•°ã ã‘åŠ ç‚¹
 			} else {
-				iScore -= 200;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_
+				iScore -= 200;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹
 			}
 			break;
 		}
 
-		// ************* –hŒä—p¬‹î
-		// ‹Ê‚É‹ß‚¢‚Ù‚Ç‚“¾“_
+		// ************* é˜²å¾¡ç”¨å°é§’
+		// ç‰ã«è¿‘ã„ã»ã©é«˜å¾—ç‚¹
 		case _KM_KINSHO	:
 		case _KM_TOKIN	:
 		case _KM_MOUKO	:
 		{
-			RFKBASE	cShou = cBan.GetKoma(KA_SHOU);	// ‰¤«
+			RFKBASE	cShou = cBan.GetKoma(KA_SHOU);	// ç‹å°†
 
-			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// ‘«‚ª‚ ‚éê‡
+			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
 				if (cKoma.iPosX < cShou.iPosX) {
 					iScore += 200 - (absolute(cKoma.iPosX - cShou.iPosX - 1) + absolute(cKoma.iPosY - cShou.iPosY + 1)) * 8;
 				} else if (cKoma.iPosX > cShou.iPosX) {
@@ -2154,60 +2154,60 @@ int	CBrain::PosScoringA3(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (‚`‚hI”Õ)
 					iScore += 200 - (absolute(cKoma.iPosX - cShou.iPosX    ) + absolute(cKoma.iPosY - cShou.iPosY + 1)) * 8;
 				}
 			} else {
-				iScore -= 200;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_
+				iScore -= 200;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹
 			}
 			break;
 		}
 
-		// ************* ƒ„ƒŠ‹î
-		// ¡‚Ì‚Æ‚±‚ë‰½‚à‚¹‚¸
+		// ************* ãƒ¤ãƒªé§’
+		// ä»Šã®ã¨ã“ã‚ä½•ã‚‚ã›ãš
 		case _KM_KYOUSHA:
 		case _KM_HENSHA	:
 		case _KM_SHUGYO	:
 		case _KM_NARIGIN:
 			break;
 
-		// ************* ‰¡s
-		// ‚RE‚S’i–Ú‚É‹ß‚¢‚Ù‚Ç‚“¾“_
-		// ‚PE‚P‚Q‹Ø‚É‹À‚Á‚½‚Ü‚Ü‚Å‚ÍŒ¸“_
+		// ************* æ¨ªè¡Œ
+		// ï¼“ãƒ»ï¼”æ®µç›®ã«è¿‘ã„ã»ã©é«˜å¾—ç‚¹
+		// ï¼‘ãƒ»ï¼‘ï¼’ç­‹ã«å±…åº§ã£ãŸã¾ã¾ã§ã¯æ¸›ç‚¹
 		case _KM_OUGYO	:
 		case _KM_NARIDO	:
 		{
 			static int	iOugyo_X[12] = { -100, 100, 80, 70, 60, 50, 50, 60, 70, 80, 100, -100 };
 			static int	iOugyo_Y[12] = {  100, 150,200,200,150,100, 50,  0,  0,  0,   0,    0 };
 
-			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// ‘«‚ª‚ ‚éê‡
+			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
 				iScore += iOugyo_X[cKoma.iPosX-1] + iOugyo_Y[cKoma.iPosY-1];
 			} else {
-				iScore -= 200;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_
+				iScore -= 200;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹
 			}
 			break;
 		}
 
-		// ************* –hŒä—p‘å‹îE‘–‚è‹î
-		// ©w‚É–h‰qü‚ğ’£‚é
+		// ************* é˜²å¾¡ç”¨å¤§é§’ãƒ»èµ°ã‚Šé§’
+		// è‡ªé™£ã«é˜²è¡›ç·šã‚’å¼µã‚‹
 		case _KM_HISHA	:
 		case _KM_KAKU	:
 		case _KM_NARIHYO:
 		case _KM_NARIKIN:
 		{
-			RFKBASE	cShou = cBan.GetKoma(KA_SHOU);	// ‰¤«
+			RFKBASE	cShou = cBan.GetKoma(KA_SHOU);	// ç‹å°†
 
-			// ©w‚É‹ß‚­A‘«‚ğ‘½‚­‚Â‚¯‚Ä‚¢‚éêŠ‚Ö
+			// è‡ªé™£ã«è¿‘ãã€è¶³ã‚’å¤šãã¤ã‘ã¦ã„ã‚‹å ´æ‰€ã¸
 			if (cBan.CheckKiki(KEN_AI1, iNo) && cKoma.iPosY <= 4) {
-				iScore += (5 - absolute(cKoma.iPosY - cShou.iPosY)) * 50;						// ‹Ê‚ÉŠñ‚é (‚x‚Ì‚İ)
-				iScore += (cBan.CountKiki(KEN_AI2, iNo) + cBan.CountKiki(KEN_AI4, iNo)) * 100;	// ‘«‚ğ‚Â‚¯‚Ä‚¢‚é”‚É‰Á“_
+				iScore += (5 - absolute(cKoma.iPosY - cShou.iPosY)) * 50;						// ç‰ã«å¯„ã‚‹ (ï¼¹ã®ã¿)
+				iScore += (cBan.CountKiki(KEN_AI2, iNo) + cBan.CountKiki(KEN_AI4, iNo)) * 100;	// è¶³ã‚’ã¤ã‘ã¦ã„ã‚‹æ•°ã«åŠ ç‚¹
 			} else {
-				iScore -= 1000;		// ‘«‚ª–³‚¢ê‡‚ÍŒ¸“_
+				iScore -= 1000;		// è¶³ãŒç„¡ã„å ´åˆã¯æ¸›ç‚¹
 			}
 
 			break;
 		}
 
-		// ************* UŒ‚—p‘å‹îE‘–‚è‹î
-		// I”Õ‚Í‘Oü‚Öo‚é
-		// ‰Â”\‚È‚ç‰¤è‚·‚é
-		// “G‹Ê‚ÖŠÔÚ—˜‚«‚ğ‚Â‚¯‚é
+		// ************* æ”»æ’ƒç”¨å¤§é§’ãƒ»èµ°ã‚Šé§’
+		// çµ‚ç›¤ã¯å‰ç·šã¸å‡ºã‚‹
+		// å¯èƒ½ãªã‚‰ç‹æ‰‹ã™ã‚‹
+		// æ•µç‰ã¸é–“æ¥åˆ©ãã‚’ã¤ã‘ã‚‹
 		case _KM_RYUME	:
 		case _KM_NARIKAKU:
 		case _KM_RYUOH	:
@@ -2225,75 +2225,75 @@ int	CBrain::PosScoringA3(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (‚`‚hI”Õ)
 			static int	iOgoma_Y[12] = { 200, 200, 200, 150, 100, 50, 40, 30, 20, 10, 0, 0  };
 //			int			iKKCount, iKK[96];
 
-			RFKBASE	cShou = cBan.GetKoma(KP_SHOU);	// “G‰¤«
+			RFKBASE	cShou = cBan.GetKoma(KP_SHOU);	// æ•µç‹å°†
 
-			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// ‘«‚ª‚ ‚éê‡
-				iScore += (25 - absolute(cKoma.iPosX - cShou.iPosX) + absolute(cKoma.iPosY - cShou.iPosY)) * 50;	// “G‰¤‚ÉŠñ‚é
-				iScore += cBan.CountKiki(KEN_AI1, KP_SHOU) * 1000;	// ‰¤è‚·‚ê‚Î‚“¾“_
-				iScore += cBan.CountKiki(KEN_AI3, KP_SHOU) * 300;	// ŠÔÚ—˜‚«‚É‰Á“_
+			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
+				iScore += (25 - absolute(cKoma.iPosX - cShou.iPosX) + absolute(cKoma.iPosY - cShou.iPosY)) * 50;	// æ•µç‹ã«å¯„ã‚‹
+				iScore += cBan.CountKiki(KEN_AI1, KP_SHOU) * 1000;	// ç‹æ‰‹ã™ã‚Œã°é«˜å¾—ç‚¹
+				iScore += cBan.CountKiki(KEN_AI3, KP_SHOU) * 300;	// é–“æ¥åˆ©ãã«åŠ ç‚¹
 			} else {
-				iScore -= 800;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_(‘å•Œ¸“_)
+				iScore -= 800;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹(å¤§å¹…æ¸›ç‚¹)
 			}
 
 			break;
 		}
 
-		// ************* ‚q
-		// ‘«‚ª–³‚¢ê‡‚Í‘å•Œ¸“_
-		// ‚qˆÈŠO‚Ì‘«‚Ì‚ ‚é“G‚Ì’¼Ú—˜‚«‚ª‚ ‚éê‡‚Í‘å•Œ¸“_
+		// ************* ç…å­
+		// è¶³ãŒç„¡ã„å ´åˆã¯å¤§å¹…æ¸›ç‚¹
+		// ç…å­ä»¥å¤–ã®è¶³ã®ã‚ã‚‹æ•µã®ç›´æ¥åˆ©ããŒã‚ã‚‹å ´åˆã¯å¤§å¹…æ¸›ç‚¹
 		case _KM_SHISHI	:
 		case _KM_NARIKI	:
 		{
 			int		i;
 			int		iKKCount, iKK[96];
 
-			if (cBan.CheckKiki(KEN_AI1, iNo)) {			// ‘«‚ª‚ ‚éê‡
+			if (cBan.CheckKiki(KEN_AI1, iNo)) {			// è¶³ãŒã‚ã‚‹å ´åˆ
 				iKKCount = cBan.EnumKiki(KEN_PLAY1, iNo, iKK);
-				if (iKKCount) {		// “G‹î‚ª—˜‚¢‚Ä‚¢‚é
+				if (iKKCount) {		// æ•µé§’ãŒåˆ©ã„ã¦ã„ã‚‹
 					for (i = 0; i < iKKCount; i++) {
-						if (iKK[i] == KP_SHI)				continue;	// “G‚q
-						if (!cBan.CheckKiki(KEN_PLAY1, i))	continue;	// —˜‚«‹î‚É‘«‚ª–³‚¢
-						iScore -= 5000;		// æ‚ê‚È‚¢“G‚É—˜‚«•t‚¯‚ç‚ê‚Ä‚¢‚é‚È‚çŒ¸“_(‘å•Œ¸“_)
+						if (iKK[i] == KP_SHI)				continue;	// æ•µç…å­
+						if (!cBan.CheckKiki(KEN_PLAY1, i))	continue;	// åˆ©ãé§’ã«è¶³ãŒç„¡ã„
+						iScore -= 5000;		// å–ã‚Œãªã„æ•µã«åˆ©ãä»˜ã‘ã‚‰ã‚Œã¦ã„ã‚‹ãªã‚‰æ¸›ç‚¹(å¤§å¹…æ¸›ç‚¹)
 					}
-				} else {			// “G‹î‚ª—˜‚¢‚Ä‚¢‚È‚¢‚È‚ç
-					iScore += (-absolute(6 - cKoma.iPosY) + 10) * 100;	// ‚U’i–Ú‚ªˆê”Ô—Ç‚¢
+				} else {			// æ•µé§’ãŒåˆ©ã„ã¦ã„ãªã„ãªã‚‰
+					iScore += (-absolute(6 - cKoma.iPosY) + 10) * 100;	// ï¼–æ®µç›®ãŒä¸€ç•ªè‰¯ã„
 				}
 			} else {
-				iScore -= 10000;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_(‘å•Œ¸“_)
+				iScore -= 10000;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹(å¤§å¹…æ¸›ç‚¹)
 			}
 			break;
 		}
 
-		// ************* ŒÛ
+		// ************* é…”è±¡
 		// 
 		case _KM_SUIZO	:
 		{
-			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// ‘«‚ª‚ ‚éê‡
-				iScore += cKoma.iPosY  * 100;		// ‘O‚Éi‚Ş‚Ù‚Ç‚“¾“_
-				iScore += (cBan.CountKiki(KEN_AI1, iNo) + cBan.CountKiki(KEN_AI3, iNo)) * 150;	// ‘«‚Ì”‚¾‚¯‰Á“_
+			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
+				iScore += cKoma.iPosY  * 100;		// å‰ã«é€²ã‚€ã»ã©é«˜å¾—ç‚¹
+				iScore += (cBan.CountKiki(KEN_AI1, iNo) + cBan.CountKiki(KEN_AI3, iNo)) * 150;	// è¶³ã®æ•°ã ã‘åŠ ç‚¹
 			} else {
-				iScore -= 1000;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_(‘å•Œ¸“_)
+				iScore -= 1000;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹(å¤§å¹…æ¸›ç‚¹)
 			}
 			break;
 		}
 
-		// ************* ‰¤«
-		// ‹Ê‚ÌŒ˜‚³‚ğÌ“_
-		// “G‚ÌŠÔÚ—˜‚«‚Ì”‚¾‚¯Œ¸“_
+		// ************* ç‹å°†
+		// ç‰ã®å …ã•ã‚’æ¡ç‚¹
+		// æ•µã®é–“æ¥åˆ©ãã®æ•°ã ã‘æ¸›ç‚¹
 		case _KM_OUSHO	:
 		{
 			int		i, iKKCount, iKK[96];
 			int		iDef;
 
-//			if (!cBan.CheckNioh(0) && cBan.CheckKiki(KEN_PLAY1, iNo)) {		// ‹Ê‚ªˆêl‚Ì‚Ì“G—˜‚«(‰¤è)
-//				iScore = -MAX_VALUE;		// ‰¤è‚³‚ê‚Æ‚é‚ÅB
+//			if (!cBan.CheckNioh(0) && cBan.CheckKiki(KEN_PLAY1, iNo)) {		// ç‰ãŒä¸€äººã®æ™‚ã®æ•µåˆ©ã(ç‹æ‰‹)
+//				iScore = -MAX_VALUE;		// ç‹æ‰‹ã•ã‚Œã¨ã‚‹ã§ã€‚
 //				break;
 //			}
 
-			iScore -= cBan.CheckKiki(KEN_PLAY3, iNo) * 100;		// “G‚ÌŠÔÚ—˜‚«‚Ì”‚¾‚¯Œ¸“_
+			iScore -= cBan.CheckKiki(KEN_PLAY3, iNo) * 100;		// æ•µã®é–“æ¥åˆ©ãã®æ•°ã ã‘æ¸›ç‚¹
 
-			// ‹Ê‚ÌŒ˜‚³‚ğÌ“_
-			if (cKoma.iPosX >= 2) {		// ‰E
+			// ç‰ã®å …ã•ã‚’æ¡ç‚¹
+			if (cKoma.iPosX >= 2) {		// å³
 				iDef = cBan.GetNo(cKoma.iPosX - 1, cKoma.iPosY);
 				if (iDef && !(cBan.GetType(iDef) & KM_PLAY)) {
 					iKKCount = cBan.EnumKiki(KEN_AI1, iDef, iKK);
@@ -2301,7 +2301,7 @@ int	CBrain::PosScoringA3(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (‚`‚hI”Õ)
 						if (iKK[i] != KA_SHOU)	iScore += 50;
 				}
 			}
-			if (cKoma.iPosX <= 11) {	// ¶
+			if (cKoma.iPosX <= 11) {	// å·¦
 				iDef = cBan.GetNo(cKoma.iPosX + 1, cKoma.iPosY);
 				if (iDef && !(cBan.GetType(iDef) & KM_PLAY)) {
 					iKKCount = cBan.EnumKiki(KEN_AI1, iDef, iKK);
@@ -2309,14 +2309,14 @@ int	CBrain::PosScoringA3(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (‚`‚hI”Õ)
 						if (iKK[i] != KA_SHOU)	iScore += 50;
 				}
 			}
-			if (cKoma.iPosY <= 11) {	// ã
+			if (cKoma.iPosY <= 11) {	// ä¸Š
 				iDef = cBan.GetNo(cKoma.iPosX    , cKoma.iPosY + 1);
 				if (iDef && !(cBan.GetType(iDef) & KM_PLAY)) {
 					iKKCount = cBan.EnumKiki(KEN_AI1, iDef, iKK);
 					for (i = 0; i < iKKCount; i++)
 						if (iKK[i] != KA_SHOU)	iScore += 50;
 				}
-				if (cKoma.iPosX >= 2) {		// ‰Eã
+				if (cKoma.iPosX >= 2) {		// å³ä¸Š
 					iDef = cBan.GetNo(cKoma.iPosX - 1, cKoma.iPosY + 1);
 					if (iDef && !(cBan.GetType(iDef) & KM_PLAY)) {
 						iKKCount = cBan.EnumKiki(KEN_AI1, iDef, iKK);
@@ -2324,7 +2324,7 @@ int	CBrain::PosScoringA3(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (‚`‚hI”Õ)
 							if (iKK[i] != KA_SHOU)	iScore += 50;
 					}
 				}
-				if (cKoma.iPosX <= 11) {	// ¶ã
+				if (cKoma.iPosX <= 11) {	// å·¦ä¸Š
 					iDef = cBan.GetNo(cKoma.iPosX + 1, cKoma.iPosY + 1);
 					if (iDef && !(cBan.GetType(iDef) & KM_PLAY)) {
 						iKKCount = cBan.EnumKiki(KEN_AI1, iDef, iKK);
@@ -2336,15 +2336,15 @@ int	CBrain::PosScoringA3(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (‚`‚hI”Õ)
 			break;
 		}
 
-		// ************* ‘¾q
-		// ˆÀ‘S‚ÈêŠ‚Ö‚Æ‚Ç‚Ü‚é
+		// ************* å¤ªå­
+		// å®‰å…¨ãªå ´æ‰€ã¸ã¨ã©ã¾ã‚‹
 		case _KM_TAISHI	:
 		{
-			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// ‘«‚ª‚ ‚éê‡
-				iScore += cBan.CountKiki(KEN_AI1, iNo) * 200;	// ‘«‚Ì”‚¾‚¯‰Á“_
-				iScore += cBan.CountKiki(KEN_AI3, iNo) *  50;	// ‘«‚Ì”‚¾‚¯‰Á“_
+			if (cBan.CheckKiki(KEN_AI1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
+				iScore += cBan.CountKiki(KEN_AI1, iNo) * 200;	// è¶³ã®æ•°ã ã‘åŠ ç‚¹
+				iScore += cBan.CountKiki(KEN_AI3, iNo) *  50;	// è¶³ã®æ•°ã ã‘åŠ ç‚¹
 			} else {
-				iScore -= 1500;			// ‘«‚ª–³‚¢‚È‚çŒ¸“_(‘å•Œ¸“_)
+				iScore -= 1500;			// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹(å¤§å¹…æ¸›ç‚¹)
 			}
 			break;
 		}
@@ -2356,57 +2356,57 @@ int	CBrain::PosScoringA3(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (‚`‚hI”Õ)
 	return iScore;
 }
 
-int	CBrain::PosScoringP1(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (ƒvƒŒƒCƒ„[˜”Õ)
+int	CBrain::PosScoringP1(int iNo)		// ãƒã‚¸ã‚·ãƒ§ãƒ³æ¡ç‚¹ã‚µãƒ– (ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼åºç›¤)
 {
-	// ˜”Õ‚Í‘«‚ğd‹‚·‚éB
-	// ‘«‚ª–³‚¢ê‡‚ÌŒ¸“_•‚Í‹î‚É‚æ‚Á‚Ä•Ï‚¦‚éB
+	// åºç›¤ã¯è¶³ã‚’é‡è¦–ã™ã‚‹ã€‚
+	// è¶³ãŒç„¡ã„å ´åˆã®æ¸›ç‚¹å¹…ã¯é§’ã«ã‚ˆã£ã¦å¤‰ãˆã‚‹ã€‚
 
-	RFKBASE	cKoma = cBan.GetKoma(iNo);			// ‹îî•ñ
-	int		iType = LOBYTE(cBan.GetType(iNo));	// ‹îí—Ş
+	RFKBASE	cKoma = cBan.GetKoma(iNo);			// é§’æƒ…å ±
+	int		iType = LOBYTE(cBan.GetType(iNo));	// é§’ç¨®é¡
 	int		iNo2;
 	int		iScore = 0;
 
-	// ********************** ‹î•Êˆ—
-	switch (iType) {			// ‹îí—Ş•Ê‚Éˆ—‚·‚éB
-		// ************* •à•º
-		// ‘«‚ª‚ ‚é‚È‚ç’†’i‚Ìˆê•àæ‚ª‚“¾“_
-		// Œü‚©‚¢‚Ì“G•à‚ª–³‚¢‚È‚ç‰Á“_
+	// ********************** é§’åˆ¥å‡¦ç†
+	switch (iType) {			// é§’ç¨®é¡åˆ¥ã«å‡¦ç†ã™ã‚‹ã€‚
+		// ************* æ­©å…µ
+		// è¶³ãŒã‚ã‚‹ãªã‚‰ä¸­æ®µã®ä¸€æ­©å…ˆãŒé«˜å¾—ç‚¹
+		// å‘ã‹ã„ã®æ•µæ­©ãŒç„¡ã„ãªã‚‰åŠ ç‚¹
 		case _KM_FU :
 		{
-			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// ‘«‚ª‚ ‚éê‡
-				iNo2 = KP_FU12-iNo+KA_FU1;			// Œü‚©‚¢‚Ì“G•à”Ô†
-				if (!cBan.LAD(iNo2)) {					// Œü‚©‚¢‚Ì“G•à‚ª‚ ‚é‚È‚ç
-					iScore += (3 - absolute(cBan.GetY(iNo2) - cKoma.iPosY + 2)) * 100;	// “G•à‚Ì‚Q‚Âè‘O‚ªÅ‚
-				} else if (cBan.LAG(iNo) >= 100) {		// ‚»‚ÌˆÊ’u‚ª—L—˜‚È‚ç
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
+				iNo2 = KP_FU12-iNo+KA_FU1;			// å‘ã‹ã„ã®æ•µæ­©ç•ªå·
+				if (!cBan.LAD(iNo2)) {					// å‘ã‹ã„ã®æ•µæ­©ãŒã‚ã‚‹ãªã‚‰
+					iScore += (3 - absolute(cBan.GetY(iNo2) - cKoma.iPosY + 2)) * 100;	// æ•µæ­©ã®ï¼’ã¤æ‰‹å‰ãŒæœ€é«˜
+				} else if (cBan.LAG(iNo) >= 100) {		// ãã®ä½ç½®ãŒæœ‰åˆ©ãªã‚‰
 					iScore += (9 - cBan.GetY(iNo)) * 30;
 				}
 			} else {
-				iScore -= 100;	// ‘«‚ª–³‚¢‚È‚çŒ¸“_
+				iScore -= 100;	// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹
 			}
 			break;
 		}
 
-		// ************* ’‡l
-		// ‘«‚ª‚ ‚é‚È‚ç’†’i‚Ìˆê•àæ‚ª‚“¾“_
-		// Œü‚©‚¢‚Ì“G’‡l‚ª–³‚¢‚È‚ç‰Á“_
+		// ************* ä»²äºº
+		// è¶³ãŒã‚ã‚‹ãªã‚‰ä¸­æ®µã®ä¸€æ­©å…ˆãŒé«˜å¾—ç‚¹
+		// å‘ã‹ã„ã®æ•µä»²äººãŒç„¡ã„ãªã‚‰åŠ ç‚¹
 		case _KM_CHUNIN	:
 		{
-			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// ‘«‚ª‚ ‚éê‡
-				iNo2 = KP_CHU2-iNo+KA_CHU1;			// Œü‚©‚¢‚Ì“G’‡l
-				if (!cBan.LAD(iNo2)) {					// Œü‚©‚¢‚Ì“G’‡l‚ª‚ ‚é‚È‚ç
-					iScore += (4 - absolute(6 - cKoma.iPosY)) * 100;	// ‚U’i–Ú‚ªÅ‚
-				} else if (!cBan.LAD(iNo2)) {		// Œü‚©‚¢‚Ì“G’‡l‚ª–³‚¢‚È‚ç
-					iScore += 100;					// ‰Á“_(æ‚éè‚ğ‘£‚·)
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
+				iNo2 = KP_CHU2-iNo+KA_CHU1;			// å‘ã‹ã„ã®æ•µä»²äºº
+				if (!cBan.LAD(iNo2)) {					// å‘ã‹ã„ã®æ•µä»²äººãŒã‚ã‚‹ãªã‚‰
+					iScore += (4 - absolute(6 - cKoma.iPosY)) * 100;	// ï¼–æ®µç›®ãŒæœ€é«˜
+				} else if (!cBan.LAD(iNo2)) {		// å‘ã‹ã„ã®æ•µä»²äººãŒç„¡ã„ãªã‚‰
+					iScore += 100;					// åŠ ç‚¹(å–ã‚‹æ‰‹ã‚’ä¿ƒã™)
 				}
 				
 			} else {
-				iScore -= 100;	// ‘«‚ª–³‚¢‚È‚çŒ¸“_
+				iScore -= 100;	// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹
 			}
 			break;
 		}
 
-		// ************* UŒ‚—p¬‹î
-		// “Gw‚É‹ß‚¢‚Ù‚Ç‚“¾“_
+		// ************* æ”»æ’ƒç”¨å°é§’
+		// æ•µé™£ã«è¿‘ã„ã»ã©é«˜å¾—ç‚¹
 		case _KM_DOUSHO	:
 		case _KM_GINSHO	:
 		case _KM_MOUHYO	:
@@ -2414,23 +2414,23 @@ int	CBrain::PosScoringP1(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (ƒvƒŒƒCƒ„[˜”Õ)
 		case _KM_HOUOU	:
 		case _KM_NARICHU:
 		{
-			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// ‘«‚ª‚ ‚éê‡
-				iScore += (13 - cKoma.iPosY)  * 150;	// ‘O‚Éi‚Ş‚Ù‚Ç‚“¾“_
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
+				iScore += (13 - cKoma.iPosY)  * 150;	// å‰ã«é€²ã‚€ã»ã©é«˜å¾—ç‚¹
 			} else {
-				iScore -= 800;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_(‘å•Œ¸“_)
+				iScore -= 800;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹(å¤§å¹…æ¸›ç‚¹)
 			}
 			break;
 		}
 
-		// ************* –hŒä—p¬‹î
-		// ‹Ê‚É‹ß‚¢‚Ù‚Ç‚“¾“_
+		// ************* é˜²å¾¡ç”¨å°é§’
+		// ç‰ã«è¿‘ã„ã»ã©é«˜å¾—ç‚¹
 		case _KM_KINSHO	:
 		case _KM_TOKIN	:
 		case _KM_MOUKO	:
 		{
-			RFKBASE	cShou = cBan.GetKoma(KP_SHOU);	// ‰¤«
+			RFKBASE	cShou = cBan.GetKoma(KP_SHOU);	// ç‹å°†
 
-			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// ‘«‚ª‚ ‚éê‡
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
 				if (cKoma.iPosX < cShou.iPosX) {
 					iScore += 200 - (absolute(cKoma.iPosX - cShou.iPosX - 1) + absolute(cKoma.iPosY - cShou.iPosY - 1)) * 8;
 				} else if (cKoma.iPosX > cShou.iPosX) {
@@ -2439,39 +2439,39 @@ int	CBrain::PosScoringP1(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (ƒvƒŒƒCƒ„[˜”Õ)
 					iScore += 200 - (absolute(cKoma.iPosX - cShou.iPosX    ) + absolute(cKoma.iPosY - cShou.iPosY - 1)) * 8;
 				}
 			} else {
-				iScore -= 200;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_
+				iScore -= 200;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹
 			}
 			break;
 		}
 
-		// ************* ƒ„ƒŠ‹î
-		// ‚Æ‚­‚É‰½‚à‚¹‚¸B
+		// ************* ãƒ¤ãƒªé§’
+		// ã¨ãã«ä½•ã‚‚ã›ãšã€‚
 		case _KM_KYOUSHA:
 		case _KM_HENSHA	:
 		case _KM_SHUGYO	:
 		case _KM_NARIGIN:
 			break;
 
-		// ************* ‰¡s
-		// ‚RE‚S’i–Ú‚É‹ß‚¢‚Ù‚Ç‚“¾“_
-		// ‚PE‚P‚Q‹Ø‚É‹À‚Á‚½‚Ü‚Ü‚Å‚ÍŒ¸“_
+		// ************* æ¨ªè¡Œ
+		// ï¼“ãƒ»ï¼”æ®µç›®ã«è¿‘ã„ã»ã©é«˜å¾—ç‚¹
+		// ï¼‘ãƒ»ï¼‘ï¼’ç­‹ã«å±…åº§ã£ãŸã¾ã¾ã§ã¯æ¸›ç‚¹
 		case _KM_OUGYO	:
 		case _KM_NARIDO	:
 		{
 			static int	iOugyo_X[12] = { -100, 100, 80, 70, 60, 50, 50, 60, 70, 80, 100, -100 };
 			static int	iOugyo_Y[12] = {  100, 150,200,200,150,100, 50,  0,  0,  0,   0,    0 };
 
-			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// ‘«‚ª‚ ‚éê‡
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
 				iScore += iOugyo_X[cKoma.iPosX-1] + iOugyo_Y[cKoma.iPosY-1];
 			} else {
-				iScore -= 200;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_
+				iScore -= 200;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹
 			}
 			break;
 		}
 
-		// ************* UŒ‚—p‘å‹îE‘–‚è‹î
-		// ˜”ÕE’†”Õ‚Í‰º’i‚É‚¢‚é‚Ù‚Ç‚“¾“_
-		// ‰“‚¢“G‚Ö‚Ì—˜‚«‚ğ•t‚¯‚Ä‚¢‚é‚Ù‚Ç‚“¾“_
+		// ************* æ”»æ’ƒç”¨å¤§é§’ãƒ»èµ°ã‚Šé§’
+		// åºç›¤ãƒ»ä¸­ç›¤ã¯ä¸‹æ®µã«ã„ã‚‹ã»ã©é«˜å¾—ç‚¹
+		// é ã„æ•µã¸ã®åˆ©ãã‚’ä»˜ã‘ã¦ã„ã‚‹ã»ã©é«˜å¾—ç‚¹
 		case _KM_KAKU	:
 		case _KM_NARIHYO:
 		case _KM_HISHA	:
@@ -2493,7 +2493,7 @@ int	CBrain::PosScoringP1(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (ƒvƒŒƒCƒ„[˜”Õ)
 			static int	iOgoma_Y[12] = { 200, 200, 200, 150, 100, 50, 40, 30, 20, 10, 0, 0  };
 			int			i, iKKCount, iKK[96];
 
-			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// ‘«‚ª‚ ‚éê‡
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
 				iScore += iOgoma_Y[cKoma.iPosY-1];
 				iKKCount = cBan.EnumKiki(KEN_AI2, iNo, iKK);
 				for (i = 0; i < iKKCount; i++) {
@@ -2501,73 +2501,73 @@ int	CBrain::PosScoringP1(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (ƒvƒŒƒCƒ„[˜”Õ)
 					iScore += (absolute(cKoma.iPosX - cTeki.iPosX) + absolute(cKoma.iPosY - cTeki.iPosY)) * 10;
 				}
 			} else {
-				iScore -= 800;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_(‘å•Œ¸“_)
+				iScore -= 800;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹(å¤§å¹…æ¸›ç‚¹)
 			}
 
 			break;
 		}
 
-		// ************* ‚q
-		// w“ª‚ğŒŸo‚µ‚ÄA‚»‚±‚ÉŠñ‚é‚Ù‚Ç‚“¾“_
-		// ‘«‚ª–³‚¢ê‡‚Í‘å•Œ¸“_
-		// ‚qˆÈŠO‚Ì‘«‚Ì‚ ‚é“G‚Ì’¼Ú—˜‚«‚ª‚ ‚éê‡‚Í‘å•Œ¸“_
+		// ************* ç…å­
+		// é™£é ­ã‚’æ¤œå‡ºã—ã¦ã€ãã“ã«å¯„ã‚‹ã»ã©é«˜å¾—ç‚¹
+		// è¶³ãŒç„¡ã„å ´åˆã¯å¤§å¹…æ¸›ç‚¹
+		// ç…å­ä»¥å¤–ã®è¶³ã®ã‚ã‚‹æ•µã®ç›´æ¥åˆ©ããŒã‚ã‚‹å ´åˆã¯å¤§å¹…æ¸›ç‚¹
 		case _KM_SHISHI	:
 		case _KM_NARIKI	:
 		{
 			int		i;
 			int		iKKCount, iKK[96];
 
-			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {			// ‘«‚ª‚ ‚éê‡
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {			// è¶³ãŒã‚ã‚‹å ´åˆ
 				iKKCount = cBan.EnumKiki(KEN_AI1, iNo, iKK);
-				if (iKKCount) {		// “G‹î‚ª—˜‚¢‚Ä‚¢‚é
+				if (iKKCount) {		// æ•µé§’ãŒåˆ©ã„ã¦ã„ã‚‹
 					for (i = 0; i < iKKCount; i++) {
-						if (iKK[i] == KA_SHI)				continue;	// “G‚q
-						if (!cBan.CheckKiki(KEN_AI1, i))	continue;	// —˜‚«‹î‚É‘«‚ª–³‚¢
-						iScore -= 5000;		// æ‚ê‚È‚¢“G‚É—˜‚«•t‚¯‚ç‚ê‚Ä‚¢‚é‚È‚çŒ¸“_(‘å•Œ¸“_)
+						if (iKK[i] == KA_SHI)				continue;	// æ•µç…å­
+						if (!cBan.CheckKiki(KEN_AI1, i))	continue;	// åˆ©ãé§’ã«è¶³ãŒç„¡ã„
+						iScore -= 5000;		// å–ã‚Œãªã„æ•µã«åˆ©ãä»˜ã‘ã‚‰ã‚Œã¦ã„ã‚‹ãªã‚‰æ¸›ç‚¹(å¤§å¹…æ¸›ç‚¹)
 					}
-				} else {			// “G‹î‚ª—˜‚¢‚Ä‚¢‚È‚¢‚È‚ç
-					iScore += (-absolute(7 - cKoma.iPosY) + 10) * 100;	// ‚V’i–Ú‚ªˆê”Ô—Ç‚¢
+				} else {			// æ•µé§’ãŒåˆ©ã„ã¦ã„ãªã„ãªã‚‰
+					iScore += (-absolute(7 - cKoma.iPosY) + 10) * 100;	// ï¼—æ®µç›®ãŒä¸€ç•ªè‰¯ã„
 				}
 			} else {
-				iScore -= 10000;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_(‘å•Œ¸“_)
+				iScore -= 10000;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹(å¤§å¹…æ¸›ç‚¹)
 			}
 			break;
 		}
 
-		// ************* ŒÛ
-		// ©w“à‚Å‰¤‚©‚ç‰“‚¢‚Ù‚Ç‚“¾“_i“ñ‰¤‘_‚¢€”õj
+		// ************* é…”è±¡
+		// è‡ªé™£å†…ã§ç‹ã‹ã‚‰é ã„ã»ã©é«˜å¾—ç‚¹ï¼ˆäºŒç‹ç‹™ã„æº–å‚™ï¼‰
 		case _KM_SUIZO	:
 		{
-			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {			// ‘«‚ª‚ ‚éê‡
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {			// è¶³ãŒã‚ã‚‹å ´åˆ
 				if (cKoma.iPosY < 8) {
-					iScore -= 200;		// ©wŠO‚ÍŒ¸“_
+					iScore -= 200;		// è‡ªé™£å¤–ã¯æ¸›ç‚¹
 				} else {
-					if (cKoma.iPosX != 1 && cKoma.iPosX != 12) {						// ‚PE‚P‚Q‹Ø‚Å‚È‚¢‚È‚ç
-						iScore += absolute(cBan.GetX(KP_SHOU) - cKoma.iPosX) * 100;		// ‹Ê‚©‚ç‰“‚¢‚Ù‚Ç‰Á“_
+					if (cKoma.iPosX != 1 && cKoma.iPosX != 12) {						// ï¼‘ãƒ»ï¼‘ï¼’ç­‹ã§ãªã„ãªã‚‰
+						iScore += absolute(cBan.GetX(KP_SHOU) - cKoma.iPosX) * 100;		// ç‰ã‹ã‚‰é ã„ã»ã©åŠ ç‚¹
 					} else {
-						iScore -= 200;		// ‚PE‚P‚Q‹Ø‚ÍŒ¸“_
+						iScore -= 200;		// ï¼‘ãƒ»ï¼‘ï¼’ç­‹ã¯æ¸›ç‚¹
 					}
 				}
 			} else {
-				iScore -= 500;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_(‘å•Œ¸“_)
+				iScore -= 500;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹(å¤§å¹…æ¸›ç‚¹)
 			}
 
 			break;
 		}
 
-		// ************* ‰¤«
-		// ‹Ê‚ÌŒ˜‚³‚ğÌ“_
+		// ************* ç‹å°†
+		// ç‰ã®å …ã•ã‚’æ¡ç‚¹
 		case _KM_OUSHO	:
 		{
 			int		i, iKKCount, iKK[96];
 			int		iDef;
 
-//			if (!cBan.CheckNioh(1) && cBan.CheckKiki(KEN_AI1, iNo)) {		// ‹Ê‚ªˆêl‚Ì‚Ì“G—˜‚«(‰¤è)
-//				iScore = -MAX_VALUE;		// ‰¤è‚³‚ê‚Æ‚é‚ÅB
+//			if (!cBan.CheckNioh(1) && cBan.CheckKiki(KEN_AI1, iNo)) {		// ç‰ãŒä¸€äººã®æ™‚ã®æ•µåˆ©ã(ç‹æ‰‹)
+//				iScore = -MAX_VALUE;		// ç‹æ‰‹ã•ã‚Œã¨ã‚‹ã§ã€‚
 //				break;
 //			}
-			// ‹Ê‚ÌŒ˜‚³‚ğÌ“_
-			if (cKoma.iPosX >= 2) {		// ‰E
+			// ç‰ã®å …ã•ã‚’æ¡ç‚¹
+			if (cKoma.iPosX >= 2) {		// å³
 				iDef = cBan.GetNo(cKoma.iPosX - 1, cKoma.iPosY);
 				if (iDef && !(cBan.GetType(iDef) & KM_PLAY)) {
 					iKKCount = cBan.EnumKiki(KEN_PLAY1, iDef, iKK);
@@ -2575,7 +2575,7 @@ int	CBrain::PosScoringP1(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (ƒvƒŒƒCƒ„[˜”Õ)
 						if (iKK[i] != KP_SHOU)	iScore += 50;
 				}
 			}
-			if (cKoma.iPosX <= 11) {	// ¶
+			if (cKoma.iPosX <= 11) {	// å·¦
 				iDef = cBan.GetNo(cKoma.iPosX + 1, cKoma.iPosY);
 				if (iDef && !(cBan.GetType(iDef) & KM_PLAY)) {
 					iKKCount = cBan.EnumKiki(KEN_PLAY1, iDef, iKK);
@@ -2583,14 +2583,14 @@ int	CBrain::PosScoringP1(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (ƒvƒŒƒCƒ„[˜”Õ)
 						if (iKK[i] != KP_SHOU)	iScore += 50;
 				}
 			}
-			if (cKoma.iPosY <= 11) {	// ã
+			if (cKoma.iPosY <= 11) {	// ä¸Š
 				iDef = cBan.GetNo(cKoma.iPosX    , cKoma.iPosY - 1);
 				if (iDef && !(cBan.GetType(iDef) & KM_PLAY)) {
 					iKKCount = cBan.EnumKiki(KEN_PLAY1, iDef, iKK);
 					for (i = 0; i < iKKCount; i++)
 						if (iKK[i] != KP_SHOU)	iScore += 50;
 				}
-				if (cKoma.iPosX >= 2) {		// ‰Eã
+				if (cKoma.iPosX >= 2) {		// å³ä¸Š
 					iDef = cBan.GetNo(cKoma.iPosX - 1, cKoma.iPosY - 1);
 					if (iDef && !(cBan.GetType(iDef) & KM_PLAY)) {
 						iKKCount = cBan.EnumKiki(KEN_PLAY1, iDef, iKK);
@@ -2598,7 +2598,7 @@ int	CBrain::PosScoringP1(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (ƒvƒŒƒCƒ„[˜”Õ)
 							if (iKK[i] != KP_SHOU)	iScore += 50;
 					}
 				}
-				if (cKoma.iPosX <= 11) {	// ¶ã
+				if (cKoma.iPosX <= 11) {	// å·¦ä¸Š
 					iDef = cBan.GetNo(cKoma.iPosX + 1, cKoma.iPosY - 1);
 					if (iDef && !(cBan.GetType(iDef) & KM_PLAY)) {
 						iKKCount = cBan.EnumKiki(KEN_PLAY1, iDef, iKK);
@@ -2611,8 +2611,8 @@ int	CBrain::PosScoringP1(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (ƒvƒŒƒCƒ„[˜”Õ)
 			break;
 		}
 
-		// ************* ‘¾q
-		// ˜”Õ‚ÍŒvZŠO
+		// ************* å¤ªå­
+		// åºç›¤ã¯è¨ˆç®—å¤–
 		case _KM_TAISHI	:
 			break;
 
@@ -2623,56 +2623,56 @@ int	CBrain::PosScoringP1(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (ƒvƒŒƒCƒ„[˜”Õ)
 	return iScore;
 }
 
-int	CBrain::PosScoringP2(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (ƒvƒŒƒCƒ„[’†”Õ)
+int	CBrain::PosScoringP2(int iNo)		// ãƒã‚¸ã‚·ãƒ§ãƒ³æ¡ç‚¹ã‚µãƒ– (ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ä¸­ç›¤)
 {
-	// ’†”Õ‚à‘«‚ğd‹‚·‚éB
-	RFKBASE	cKoma = cBan.GetKoma(iNo);			// ‹îî•ñ
-	int		iType = LOBYTE(cBan.GetType(iNo));	// ‹îí—Ş
+	// ä¸­ç›¤ã‚‚è¶³ã‚’é‡è¦–ã™ã‚‹ã€‚
+	RFKBASE	cKoma = cBan.GetKoma(iNo);			// é§’æƒ…å ±
+	int		iType = LOBYTE(cBan.GetType(iNo));	// é§’ç¨®é¡
 	int		iNo2;
 	int		iScore = 0;
 
-	// ********************** ‹î•Êˆ—
-	switch (iType) {			// ‹îí—Ş•Ê‚Éˆ—‚·‚éB
-		// ************* •à•º
-		// ‘«‚ª‚ ‚é‚È‚ç’†’i‚Ìˆê•àæ‚ª‚“¾“_
-		// Œü‚©‚¢‚Ì“G•à‚ª–³‚¢‚È‚ç‰Á“_
+	// ********************** é§’åˆ¥å‡¦ç†
+	switch (iType) {			// é§’ç¨®é¡åˆ¥ã«å‡¦ç†ã™ã‚‹ã€‚
+		// ************* æ­©å…µ
+		// è¶³ãŒã‚ã‚‹ãªã‚‰ä¸­æ®µã®ä¸€æ­©å…ˆãŒé«˜å¾—ç‚¹
+		// å‘ã‹ã„ã®æ•µæ­©ãŒç„¡ã„ãªã‚‰åŠ ç‚¹
 		case _KM_FU :
 		{
-			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// ‘«‚ª‚ ‚éê‡
-				iNo2 = KP_FU12-iNo+KA_FU1;			// Œü‚©‚¢‚Ì“G•à”Ô†
-				if (!cBan.LAD(iNo2)) {					// Œü‚©‚¢‚Ì“G•à‚ª‚ ‚é‚È‚ç
-					iScore += (3 - absolute(cBan.GetY(iNo2) - cKoma.iPosY + 2)) * 100;	// “G•à‚Ì‚Q‚Âè‘O‚ªÅ‚
-				} else if (cBan.LAG(iNo) >= 100) {		// ‚»‚ÌˆÊ’u‚ª—L—˜‚È‚ç
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
+				iNo2 = KP_FU12-iNo+KA_FU1;			// å‘ã‹ã„ã®æ•µæ­©ç•ªå·
+				if (!cBan.LAD(iNo2)) {					// å‘ã‹ã„ã®æ•µæ­©ãŒã‚ã‚‹ãªã‚‰
+					iScore += (3 - absolute(cBan.GetY(iNo2) - cKoma.iPosY + 2)) * 100;	// æ•µæ­©ã®ï¼’ã¤æ‰‹å‰ãŒæœ€é«˜
+				} else if (cBan.LAG(iNo) >= 100) {		// ãã®ä½ç½®ãŒæœ‰åˆ©ãªã‚‰
 					iScore += (9 - cBan.GetY(iNo)) * 30;
 				}
 			} else {
-				iScore -= 100;	// ‘«‚ª–³‚¢‚È‚çŒ¸“_
+				iScore -= 100;	// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹
 			}
 			break;
 		}
 
-		// ************* ’‡l
-		// ‘«‚ª‚ ‚é‚È‚ç’†’i‚Ìˆê•àæ‚ª‚“¾“_
-		// Œü‚©‚¢‚Ì“G’‡l‚ª–³‚¢‚È‚ç‰Á“_
+		// ************* ä»²äºº
+		// è¶³ãŒã‚ã‚‹ãªã‚‰ä¸­æ®µã®ä¸€æ­©å…ˆãŒé«˜å¾—ç‚¹
+		// å‘ã‹ã„ã®æ•µä»²äººãŒç„¡ã„ãªã‚‰åŠ ç‚¹
 		case _KM_CHUNIN	:
 		{
-			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// ‘«‚ª‚ ‚éê‡
-				iNo2 = KP_CHU2-iNo+KA_CHU1;			// Œü‚©‚¢‚Ì“G’‡l
-				if (!cBan.LAD(iNo2)) {					// Œü‚©‚¢‚Ì“G’‡l‚ª‚ ‚é‚È‚ç
-					iScore += (4 - absolute(6 - cKoma.iPosY)) * 100;	// ‚U’i–Ú‚ªÅ‚
-				} else if (!cBan.LAD(iNo2)) {		// Œü‚©‚¢‚Ì“G’‡l‚ª–³‚¢‚È‚ç
-					iScore += 100;					// ‰Á“_(æ‚éè‚ğ‘£‚·)
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
+				iNo2 = KP_CHU2-iNo+KA_CHU1;			// å‘ã‹ã„ã®æ•µä»²äºº
+				if (!cBan.LAD(iNo2)) {					// å‘ã‹ã„ã®æ•µä»²äººãŒã‚ã‚‹ãªã‚‰
+					iScore += (4 - absolute(6 - cKoma.iPosY)) * 100;	// ï¼–æ®µç›®ãŒæœ€é«˜
+				} else if (!cBan.LAD(iNo2)) {		// å‘ã‹ã„ã®æ•µä»²äººãŒç„¡ã„ãªã‚‰
+					iScore += 100;					// åŠ ç‚¹(å–ã‚‹æ‰‹ã‚’ä¿ƒã™)
 				}
 				
 			} else {
-				iScore -= 100;	// ‘«‚ª–³‚¢‚È‚çŒ¸“_
+				iScore -= 100;	// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹
 			}
 			break;
 		}
 
-		// ************* UŒ‚—p¬‹î
-		// “Gw‚É‹ß‚¢‚Ù‚Ç‚“¾“_
-		// ‘«‚ª‚ ‚é‚Ù‚Ç‚“¾“_
+		// ************* æ”»æ’ƒç”¨å°é§’
+		// æ•µé™£ã«è¿‘ã„ã»ã©é«˜å¾—ç‚¹
+		// è¶³ãŒã‚ã‚‹ã»ã©é«˜å¾—ç‚¹
 		case _KM_DOUSHO	:
 		case _KM_GINSHO	:
 		case _KM_MOUHYO	:
@@ -2680,24 +2680,24 @@ int	CBrain::PosScoringP2(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (ƒvƒŒƒCƒ„[’†”Õ)
 		case _KM_HOUOU	:
 		case _KM_NARICHU:
 		{
-			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// ‘«‚ª‚ ‚éê‡
-				iScore += (13 - cKoma.iPosY) * 100;		// ‘O‚Éi‚Ş‚Ù‚Ç‚“¾“_
-				iScore += (cBan.CountKiki(KEN_PLAY1, iNo) + cBan.CountKiki(KEN_PLAY3, iNo)) * 50;	// ‘«‚Ì”‚¾‚¯‰Á“_
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
+				iScore += (13 - cKoma.iPosY) * 100;		// å‰ã«é€²ã‚€ã»ã©é«˜å¾—ç‚¹
+				iScore += (cBan.CountKiki(KEN_PLAY1, iNo) + cBan.CountKiki(KEN_PLAY3, iNo)) * 50;	// è¶³ã®æ•°ã ã‘åŠ ç‚¹
 			} else {
-				iScore -= 200;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_
+				iScore -= 200;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹
 			}
 			break;
 		}
 
-		// ************* –hŒä—p¬‹î
-		// ‹Ê‚É‹ß‚¢‚Ù‚Ç‚“¾“_
+		// ************* é˜²å¾¡ç”¨å°é§’
+		// ç‰ã«è¿‘ã„ã»ã©é«˜å¾—ç‚¹
 		case _KM_KINSHO	:
 		case _KM_TOKIN	:
 		case _KM_MOUKO	:
 		{
-			RFKBASE	cShou = cBan.GetKoma(KP_SHOU);	// ‰¤«
+			RFKBASE	cShou = cBan.GetKoma(KP_SHOU);	// ç‹å°†
 
-			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// ‘«‚ª‚ ‚éê‡
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
 				if (cKoma.iPosX < cShou.iPosX) {
 					iScore += 200 - (absolute(cKoma.iPosX - cShou.iPosX - 1) + absolute(cKoma.iPosY - cShou.iPosY - 1)) * 8;
 				} else if (cKoma.iPosX > cShou.iPosX) {
@@ -2706,39 +2706,39 @@ int	CBrain::PosScoringP2(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (ƒvƒŒƒCƒ„[’†”Õ)
 					iScore += 200 - (absolute(cKoma.iPosX - cShou.iPosX    ) + absolute(cKoma.iPosY - cShou.iPosY - 1)) * 8;
 				}
 			} else {
-				iScore -= 200;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_
+				iScore -= 200;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹
 			}
 			break;
 		}
 
-		// ************* ƒ„ƒŠ‹î
-		// ¡‚Ì‚Æ‚±‚ë‰½‚à‚¹‚¸
+		// ************* ãƒ¤ãƒªé§’
+		// ä»Šã®ã¨ã“ã‚ä½•ã‚‚ã›ãš
 		case _KM_KYOUSHA:
 		case _KM_HENSHA	:
 		case _KM_SHUGYO	:
 		case _KM_NARIGIN:
 			break;
 
-		// ************* ‰¡s
-		// ‚RE‚S’i–Ú‚É‹ß‚¢‚Ù‚Ç‚“¾“_
-		// ‚PE‚P‚Q‹Ø‚É‹À‚Á‚½‚Ü‚Ü‚Å‚ÍŒ¸“_
+		// ************* æ¨ªè¡Œ
+		// ï¼“ãƒ»ï¼”æ®µç›®ã«è¿‘ã„ã»ã©é«˜å¾—ç‚¹
+		// ï¼‘ãƒ»ï¼‘ï¼’ç­‹ã«å±…åº§ã£ãŸã¾ã¾ã§ã¯æ¸›ç‚¹
 		case _KM_OUGYO	:
 		case _KM_NARIDO	:
 		{
 			static int	iOugyo_X[12] = { -100, 100, 80, 70, 60, 50, 50, 60, 70, 80, 100, -100 };
 			static int	iOugyo_Y[12] = {  100, 150,200,200,150,100, 50,  0,  0,  0,   0,    0 };
 
-			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// ‘«‚ª‚ ‚éê‡
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
 				iScore += iOugyo_X[cKoma.iPosX-1] + iOugyo_Y[cKoma.iPosY-1];
 			} else {
-				iScore -= 200;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_
+				iScore -= 200;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹
 			}
 			break;
 		}
 
-		// ************* UŒ‚—p‘å‹îE‘–‚è‹î
-		// ˜”ÕE’†”Õ‚Í‰º’i‚É‚¢‚é‚Ù‚Ç‚“¾“_
-		// ‰“‚¢“G‚Ö‚Ì—˜‚«‚ğ•t‚¯‚Ä‚¢‚é‚Ù‚Ç‚“¾“_
+		// ************* æ”»æ’ƒç”¨å¤§é§’ãƒ»èµ°ã‚Šé§’
+		// åºç›¤ãƒ»ä¸­ç›¤ã¯ä¸‹æ®µã«ã„ã‚‹ã»ã©é«˜å¾—ç‚¹
+		// é ã„æ•µã¸ã®åˆ©ãã‚’ä»˜ã‘ã¦ã„ã‚‹ã»ã©é«˜å¾—ç‚¹
 		case _KM_KAKU	:
 		case _KM_NARIHYO:
 		case _KM_HISHA	:
@@ -2760,7 +2760,7 @@ int	CBrain::PosScoringP2(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (ƒvƒŒƒCƒ„[’†”Õ)
 			static int	iOgoma_Y[12] = { 200, 200, 200, 150, 100, 50, 40, 30, 20, 10, 0, 0  };
 			int			i, iKKCount, iKK[96];
 
-			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// ‘«‚ª‚ ‚éê‡
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
 				iScore += iOgoma_Y[cKoma.iPosY-1];
 				iKKCount = cBan.EnumKiki(KEN_AI2, iNo, iKK);
 				for (i = 0; i < iKKCount; i++) {
@@ -2768,68 +2768,68 @@ int	CBrain::PosScoringP2(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (ƒvƒŒƒCƒ„[’†”Õ)
 					iScore += (absolute(cKoma.iPosX - cTeki.iPosX) + absolute(cKoma.iPosY - cTeki.iPosY)) * 10;
 				}
 			} else {
-				iScore -= 800;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_(‘å•Œ¸“_)
+				iScore -= 800;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹(å¤§å¹…æ¸›ç‚¹)
 			}
 
 			break;
 		}
 
-		// ************* ‚q
-		// ‘«‚ª–³‚¢ê‡‚Í‘å•Œ¸“_
-		// ‚qˆÈŠO‚Ì‘«‚Ì‚ ‚é“G‚Ì’¼Ú—˜‚«‚ª‚ ‚éê‡‚Í‘å•Œ¸“_
+		// ************* ç…å­
+		// è¶³ãŒç„¡ã„å ´åˆã¯å¤§å¹…æ¸›ç‚¹
+		// ç…å­ä»¥å¤–ã®è¶³ã®ã‚ã‚‹æ•µã®ç›´æ¥åˆ©ããŒã‚ã‚‹å ´åˆã¯å¤§å¹…æ¸›ç‚¹
 		case _KM_SHISHI	:
 		case _KM_NARIKI	:
 		{
 			int		i;
 			int		iKKCount, iKK[96];
 
-			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {			// ‘«‚ª‚ ‚éê‡
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {			// è¶³ãŒã‚ã‚‹å ´åˆ
 				iKKCount = cBan.EnumKiki(KEN_AI1, iNo, iKK);
-				if (iKKCount) {		// “G‹î‚ª—˜‚¢‚Ä‚¢‚é
+				if (iKKCount) {		// æ•µé§’ãŒåˆ©ã„ã¦ã„ã‚‹
 					for (i = 0; i < iKKCount; i++) {
-						if (iKK[i] == KA_SHI)				continue;	// “G‚q
-						if (!cBan.CheckKiki(KEN_AI1, i))	continue;	// —˜‚«‹î‚É‘«‚ª–³‚¢
-						iScore -= 5000;		// æ‚ê‚È‚¢“G‚É—˜‚«•t‚¯‚ç‚ê‚Ä‚¢‚é‚È‚çŒ¸“_(‘å•Œ¸“_)
+						if (iKK[i] == KA_SHI)				continue;	// æ•µç…å­
+						if (!cBan.CheckKiki(KEN_AI1, i))	continue;	// åˆ©ãé§’ã«è¶³ãŒç„¡ã„
+						iScore -= 5000;		// å–ã‚Œãªã„æ•µã«åˆ©ãä»˜ã‘ã‚‰ã‚Œã¦ã„ã‚‹ãªã‚‰æ¸›ç‚¹(å¤§å¹…æ¸›ç‚¹)
 					}
-				} else {			// “G‹î‚ª—˜‚¢‚Ä‚¢‚È‚¢‚È‚ç
-					iScore += (-absolute(7 - cKoma.iPosY) + 10) * 100;	// ‚V’i–Ú‚ªˆê”Ô—Ç‚¢
+				} else {			// æ•µé§’ãŒåˆ©ã„ã¦ã„ãªã„ãªã‚‰
+					iScore += (-absolute(7 - cKoma.iPosY) + 10) * 100;	// ï¼—æ®µç›®ãŒä¸€ç•ªè‰¯ã„
 				}
 			} else {
-				iScore -= 10000;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_(‘å•Œ¸“_)
+				iScore -= 10000;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹(å¤§å¹…æ¸›ç‚¹)
 			}
 			break;
 		}
 
-		// ************* ŒÛ
+		// ************* é…”è±¡
 		// 
 		case _KM_SUIZO	:
 		{
-			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// ‘«‚ª‚ ‚éê‡
-				iScore += (13 - cKoma.iPosY) * 100;		// ‘O‚Éi‚Ş‚Ù‚Ç‚“¾“_
-				iScore += (cBan.CountKiki(KEN_PLAY1, iNo) + cBan.CountKiki(KEN_PLAY3, iNo)) * 150;	// ‘«‚Ì”‚¾‚¯‰Á“_
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
+				iScore += (13 - cKoma.iPosY) * 100;		// å‰ã«é€²ã‚€ã»ã©é«˜å¾—ç‚¹
+				iScore += (cBan.CountKiki(KEN_PLAY1, iNo) + cBan.CountKiki(KEN_PLAY3, iNo)) * 150;	// è¶³ã®æ•°ã ã‘åŠ ç‚¹
 			} else {
-				iScore -= 1000;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_(‘å•Œ¸“_)
+				iScore -= 1000;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹(å¤§å¹…æ¸›ç‚¹)
 			}
 			break;
 		}
 
-		// ************* ‰¤«
-		// ‹Ê‚ÌŒ˜‚³‚ğÌ“_
-		// “G‚ÌŠÔÚ—˜‚«‚Ì”‚¾‚¯Œ¸“_
+		// ************* ç‹å°†
+		// ç‰ã®å …ã•ã‚’æ¡ç‚¹
+		// æ•µã®é–“æ¥åˆ©ãã®æ•°ã ã‘æ¸›ç‚¹
 		case _KM_OUSHO	:
 		{
 			int		i, iKKCount, iKK[96];
 			int		iDef;
 
-//			if (!cBan.CheckNioh(1) && cBan.CheckKiki(KEN_AI1, iNo)) {		// ‹Ê‚ªˆêl‚Ì‚Ì“G—˜‚«(‰¤è)
-//				iScore = -MAX_VALUE;		// ‰¤è‚³‚ê‚Æ‚é‚ÅB
+//			if (!cBan.CheckNioh(1) && cBan.CheckKiki(KEN_AI1, iNo)) {		// ç‰ãŒä¸€äººã®æ™‚ã®æ•µåˆ©ã(ç‹æ‰‹)
+//				iScore = -MAX_VALUE;		// ç‹æ‰‹ã•ã‚Œã¨ã‚‹ã§ã€‚
 //				break;
 //			}
 
-			iScore -= cBan.CheckKiki(KEN_AI3, iNo) * 100;		// “G‚ÌŠÔÚ—˜‚«‚Ì”‚¾‚¯Œ¸“_
+			iScore -= cBan.CheckKiki(KEN_AI3, iNo) * 100;		// æ•µã®é–“æ¥åˆ©ãã®æ•°ã ã‘æ¸›ç‚¹
 
-			// ‹Ê‚ÌŒ˜‚³‚ğÌ“_
-			if (cKoma.iPosX >= 2) {		// ‰E
+			// ç‰ã®å …ã•ã‚’æ¡ç‚¹
+			if (cKoma.iPosX >= 2) {		// å³
 				iDef = cBan.GetNo(cKoma.iPosX - 1, cKoma.iPosY);
 				if (iDef && !(cBan.GetType(iDef) & KM_PLAY)) {
 					iKKCount = cBan.EnumKiki(KEN_PLAY1, iDef, iKK);
@@ -2837,7 +2837,7 @@ int	CBrain::PosScoringP2(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (ƒvƒŒƒCƒ„[’†”Õ)
 						if (iKK[i] != KP_SHOU)	iScore += 50;
 				}
 			}
-			if (cKoma.iPosX <= 11) {	// ¶
+			if (cKoma.iPosX <= 11) {	// å·¦
 				iDef = cBan.GetNo(cKoma.iPosX + 1, cKoma.iPosY);
 				if (iDef && !(cBan.GetType(iDef) & KM_PLAY)) {
 					iKKCount = cBan.EnumKiki(KEN_PLAY1, iDef, iKK);
@@ -2845,14 +2845,14 @@ int	CBrain::PosScoringP2(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (ƒvƒŒƒCƒ„[’†”Õ)
 						if (iKK[i] != KP_SHOU)	iScore += 50;
 				}
 			}
-			if (cKoma.iPosY <= 11) {	// ã
+			if (cKoma.iPosY <= 11) {	// ä¸Š
 				iDef = cBan.GetNo(cKoma.iPosX    , cKoma.iPosY - 1);
 				if (iDef && !(cBan.GetType(iDef) & KM_PLAY)) {
 					iKKCount = cBan.EnumKiki(KEN_PLAY1, iDef, iKK);
 					for (i = 0; i < iKKCount; i++)
 						if (iKK[i] != KP_SHOU)	iScore += 50;
 				}
-				if (cKoma.iPosX >= 2) {		// ‰Eã
+				if (cKoma.iPosX >= 2) {		// å³ä¸Š
 					iDef = cBan.GetNo(cKoma.iPosX - 1, cKoma.iPosY - 1);
 					if (iDef && !(cBan.GetType(iDef) & KM_PLAY)) {
 						iKKCount = cBan.EnumKiki(KEN_PLAY1, iDef, iKK);
@@ -2860,7 +2860,7 @@ int	CBrain::PosScoringP2(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (ƒvƒŒƒCƒ„[’†”Õ)
 							if (iKK[i] != KP_SHOU)	iScore += 50;
 					}
 				}
-				if (cKoma.iPosX <= 11) {	// ¶ã
+				if (cKoma.iPosX <= 11) {	// å·¦ä¸Š
 					iDef = cBan.GetNo(cKoma.iPosX + 1, cKoma.iPosY - 1);
 					if (iDef && !(cBan.GetType(iDef) & KM_PLAY)) {
 						iKKCount = cBan.EnumKiki(KEN_PLAY1, iDef, iKK);
@@ -2872,15 +2872,15 @@ int	CBrain::PosScoringP2(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (ƒvƒŒƒCƒ„[’†”Õ)
 			break;
 		}
 
-		// ************* ‘¾q
-		// ˆÀ‘S‚ÈêŠ‚Ö‚Æ‚Ç‚Ü‚é
+		// ************* å¤ªå­
+		// å®‰å…¨ãªå ´æ‰€ã¸ã¨ã©ã¾ã‚‹
 		case _KM_TAISHI	:
 		{
-			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// ‘«‚ª‚ ‚éê‡
-				iScore += cBan.CountKiki(KEN_PLAY1, iNo) * 200;	// ‘«‚Ì”‚¾‚¯‰Á“_
-				iScore += cBan.CountKiki(KEN_PLAY3, iNo) *  50;	// ‘«‚Ì”‚¾‚¯‰Á“_
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
+				iScore += cBan.CountKiki(KEN_PLAY1, iNo) * 200;	// è¶³ã®æ•°ã ã‘åŠ ç‚¹
+				iScore += cBan.CountKiki(KEN_PLAY3, iNo) *  50;	// è¶³ã®æ•°ã ã‘åŠ ç‚¹
 			} else {
-				iScore -= 1500;			// ‘«‚ª–³‚¢‚È‚çŒ¸“_(‘å•Œ¸“_)
+				iScore -= 1500;			// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹(å¤§å¹…æ¸›ç‚¹)
 			}
 			break;
 		}
@@ -2892,32 +2892,32 @@ int	CBrain::PosScoringP2(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (ƒvƒŒƒCƒ„[’†”Õ)
 	return iScore;
 }
 
-int	CBrain::PosScoringP3(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (ƒvƒŒƒCƒ„[I”Õ)
+int	CBrain::PosScoringP3(int iNo)		// ãƒã‚¸ã‚·ãƒ§ãƒ³æ¡ç‚¹ã‚µãƒ– (ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼çµ‚ç›¤)
 {
-	// I”Õ‚ÍUŒ‚‹î‚Ì‘«‚Íd‹‚µ‚È‚¢
-	// ‹Ê‚ğ©w“à‚Ì‹î‚Å‚Å‚«‚é‚¾‚¯ŒÅ‚ß‚é
-	RFKBASE	cKoma = cBan.GetKoma(iNo);			// ‹îî•ñ
-	int		iType = LOBYTE(cBan.GetType(iNo));	// ‹îí—Ş
+	// çµ‚ç›¤ã¯æ”»æ’ƒé§’ã®è¶³ã¯é‡è¦–ã—ãªã„
+	// ç‰ã‚’è‡ªé™£å†…ã®é§’ã§ã§ãã‚‹ã ã‘å›ºã‚ã‚‹
+	RFKBASE	cKoma = cBan.GetKoma(iNo);			// é§’æƒ…å ±
+	int		iType = LOBYTE(cBan.GetType(iNo));	// é§’ç¨®é¡
 	int		iScore = 0;
 
-	// ********************** ‹î•Êˆ—
-	switch (iType) {			// ‹îí—Ş•Ê‚Éˆ—‚·‚éB
-		// ************* •à•ºE’‡l
-		// –hŒä‚ÆŠÖŒW–³‚¢‚È‚ç‘Oi‚³‚¹‚é
+	// ********************** é§’åˆ¥å‡¦ç†
+	switch (iType) {			// é§’ç¨®é¡åˆ¥ã«å‡¦ç†ã™ã‚‹ã€‚
+		// ************* æ­©å…µãƒ»ä»²äºº
+		// é˜²å¾¡ã¨é–¢ä¿‚ç„¡ã„ãªã‚‰å‰é€²ã•ã›ã‚‹
 		case _KM_FU :
 		case _KM_CHUNIN	:
 		{
-			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// ‘«‚ª‚ ‚éê‡
-				if (!cBan.CheckKiki(KEN_AI1, iNo) && !cBan.CheckKiki(KEN_AI1, cKoma.iPosX, cKoma.iPosY + 1)) {	// Œ³‚ÌˆÊ’u‚É‚àŒ»İˆÊ’u‚É‚à“G—˜‚«‚ª–³‚¢ê‡
-					iScore += (13 - cKoma.iPosY) * 50;		// ‘O‚Éi‚Ş‚Ù‚Ç‚“¾“_
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
+				if (!cBan.CheckKiki(KEN_AI1, iNo) && !cBan.CheckKiki(KEN_AI1, cKoma.iPosX, cKoma.iPosY + 1)) {	// å…ƒã®ä½ç½®ã«ã‚‚ç¾åœ¨ä½ç½®ã«ã‚‚æ•µåˆ©ããŒç„¡ã„å ´åˆ
+					iScore += (13 - cKoma.iPosY) * 50;		// å‰ã«é€²ã‚€ã»ã©é«˜å¾—ç‚¹
 				}
 			}
 			break;
 		}
 
-		// ************* UŒ‚—p¬‹î
-		// “G‹Ê‚É‹ß‚Ã‚­‚Ù‚Ç‚“¾“_
-		// ‘«‚ª‚ ‚é‚Ù‚Ç‚“¾“_
+		// ************* æ”»æ’ƒç”¨å°é§’
+		// æ•µç‰ã«è¿‘ã¥ãã»ã©é«˜å¾—ç‚¹
+		// è¶³ãŒã‚ã‚‹ã»ã©é«˜å¾—ç‚¹
 		case _KM_DOUSHO	:
 		case _KM_GINSHO	:
 		case _KM_MOUHYO	:
@@ -2925,24 +2925,24 @@ int	CBrain::PosScoringP3(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (ƒvƒŒƒCƒ„[I”Õ)
 		case _KM_HOUOU	:
 		case _KM_NARICHU:
 		{
-			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// ‘«‚ª‚ ‚éê‡
-				iScore += (13 - cKoma.iPosY) * 100;		// ‘O‚Éi‚Ş‚Ù‚Ç‚“¾“_
-				iScore += (cBan.CountKiki(KEN_PLAY1, iNo) + cBan.CountKiki(KEN_PLAY3, iNo)) * 50;	// ‘«‚Ì”‚¾‚¯‰Á“_
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
+				iScore += (13 - cKoma.iPosY) * 100;		// å‰ã«é€²ã‚€ã»ã©é«˜å¾—ç‚¹
+				iScore += (cBan.CountKiki(KEN_PLAY1, iNo) + cBan.CountKiki(KEN_PLAY3, iNo)) * 50;	// è¶³ã®æ•°ã ã‘åŠ ç‚¹
 			} else {
-				iScore -= 200;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_
+				iScore -= 200;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹
 			}
 			break;
 		}
 
-		// ************* –hŒä—p¬‹î
-		// ‹Ê‚É‹ß‚¢‚Ù‚Ç‚“¾“_
+		// ************* é˜²å¾¡ç”¨å°é§’
+		// ç‰ã«è¿‘ã„ã»ã©é«˜å¾—ç‚¹
 		case _KM_KINSHO	:
 		case _KM_TOKIN	:
 		case _KM_MOUKO	:
 		{
-			RFKBASE	cShou = cBan.GetKoma(KP_SHOU);	// ‰¤«
+			RFKBASE	cShou = cBan.GetKoma(KP_SHOU);	// ç‹å°†
 
-			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// ‘«‚ª‚ ‚éê‡
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
 				if (cKoma.iPosX < cShou.iPosX) {
 					iScore += 200 - (absolute(cKoma.iPosX - cShou.iPosX - 1) + absolute(cKoma.iPosY - cShou.iPosY - 1)) * 8;
 				} else if (cKoma.iPosX > cShou.iPosX) {
@@ -2951,60 +2951,60 @@ int	CBrain::PosScoringP3(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (ƒvƒŒƒCƒ„[I”Õ)
 					iScore += 200 - (absolute(cKoma.iPosX - cShou.iPosX    ) + absolute(cKoma.iPosY - cShou.iPosY - 1)) * 8;
 				}
 			} else {
-				iScore -= 200;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_
+				iScore -= 200;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹
 			}
 			break;
 		}
 
-		// ************* ƒ„ƒŠ‹î
-		// ¡‚Ì‚Æ‚±‚ë‰½‚à‚¹‚¸
+		// ************* ãƒ¤ãƒªé§’
+		// ä»Šã®ã¨ã“ã‚ä½•ã‚‚ã›ãš
 		case _KM_KYOUSHA:
 		case _KM_HENSHA	:
 		case _KM_SHUGYO	:
 		case _KM_NARIGIN:
 			break;
 
-		// ************* ‰¡s
-		// ‚RE‚S’i–Ú‚É‹ß‚¢‚Ù‚Ç‚“¾“_
-		// ‚PE‚P‚Q‹Ø‚É‹À‚Á‚½‚Ü‚Ü‚Å‚ÍŒ¸“_
+		// ************* æ¨ªè¡Œ
+		// ï¼“ãƒ»ï¼”æ®µç›®ã«è¿‘ã„ã»ã©é«˜å¾—ç‚¹
+		// ï¼‘ãƒ»ï¼‘ï¼’ç­‹ã«å±…åº§ã£ãŸã¾ã¾ã§ã¯æ¸›ç‚¹
 		case _KM_OUGYO	:
 		case _KM_NARIDO	:
 		{
 			static int	iOugyo_X[12] = { -100, 100, 80, 70, 60, 50, 50, 60, 70, 80, 100, -100 };
 			static int	iOugyo_Y[12] = {  100, 150,200,200,150,100, 50,  0,  0,  0,   0,    0 };
 
-			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// ‘«‚ª‚ ‚éê‡
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
 				iScore += iOugyo_X[cKoma.iPosX-1] + iOugyo_Y[cKoma.iPosY-1];
 			} else {
-				iScore -= 200;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_
+				iScore -= 200;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹
 			}
 			break;
 		}
 
-		// ************* –hŒä—p‘å‹îE‘–‚è‹î
-		// ©w‚É–h‰qü‚ğ’£‚é
+		// ************* é˜²å¾¡ç”¨å¤§é§’ãƒ»èµ°ã‚Šé§’
+		// è‡ªé™£ã«é˜²è¡›ç·šã‚’å¼µã‚‹
 		case _KM_HISHA	:
 		case _KM_KAKU	:
 		case _KM_NARIHYO:
 		case _KM_NARIKIN:
 		{
-			RFKBASE	cShou = cBan.GetKoma(KP_SHOU);	// ‰¤«
+			RFKBASE	cShou = cBan.GetKoma(KP_SHOU);	// ç‹å°†
 
-			// ©w‚É‹ß‚­A‘«‚ğ‘½‚­‚Â‚¯‚Ä‚¢‚éêŠ‚Ö
+			// è‡ªé™£ã«è¿‘ãã€è¶³ã‚’å¤šãã¤ã‘ã¦ã„ã‚‹å ´æ‰€ã¸
 			if (cBan.CheckKiki(KEN_PLAY1, iNo) && cKoma.iPosY >= 9) {
-				iScore += (5 - absolute(cKoma.iPosY - cShou.iPosY)) * 50;						// ‹Ê‚ÉŠñ‚é (‚x‚Ì‚İ)
-				iScore += (cBan.CountKiki(KEN_PLAY2, iNo) + cBan.CountKiki(KEN_PLAY4, iNo)) * 100;	// ‘«‚ğ‚Â‚¯‚Ä‚¢‚é”‚É‰Á“_
+				iScore += (5 - absolute(cKoma.iPosY - cShou.iPosY)) * 50;						// ç‰ã«å¯„ã‚‹ (ï¼¹ã®ã¿)
+				iScore += (cBan.CountKiki(KEN_PLAY2, iNo) + cBan.CountKiki(KEN_PLAY4, iNo)) * 100;	// è¶³ã‚’ã¤ã‘ã¦ã„ã‚‹æ•°ã«åŠ ç‚¹
 			} else {
-				iScore -= 1000;		// ‘«‚ª–³‚¢ê‡‚ÍŒ¸“_
+				iScore -= 1000;		// è¶³ãŒç„¡ã„å ´åˆã¯æ¸›ç‚¹
 			}
 
 			break;
 		}
 
-		// ************* UŒ‚—p‘å‹îE‘–‚è‹î
-		// I”Õ‚Í‘Oü‚Öo‚é
-		// ‰Â”\‚È‚ç‰¤è‚·‚é
-		// “G‹Ê‚ÖŠÔÚ—˜‚«‚ğ‚Â‚¯‚é
+		// ************* æ”»æ’ƒç”¨å¤§é§’ãƒ»èµ°ã‚Šé§’
+		// çµ‚ç›¤ã¯å‰ç·šã¸å‡ºã‚‹
+		// å¯èƒ½ãªã‚‰ç‹æ‰‹ã™ã‚‹
+		// æ•µç‰ã¸é–“æ¥åˆ©ãã‚’ã¤ã‘ã‚‹
 		case _KM_RYUME	:
 		case _KM_NARIKAKU:
 		case _KM_RYUOH	:
@@ -3021,75 +3021,75 @@ int	CBrain::PosScoringP3(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (ƒvƒŒƒCƒ„[I”Õ)
 		{
 			static int	iOgoma_Y[12] = { 200, 200, 200, 150, 100, 50, 40, 30, 20, 10, 0, 0  };
 
-			RFKBASE	cShou = cBan.GetKoma(KA_SHOU);	// “G‰¤«
+			RFKBASE	cShou = cBan.GetKoma(KA_SHOU);	// æ•µç‹å°†
 
-			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// ‘«‚ª‚ ‚éê‡
-				iScore += (25 - absolute(cKoma.iPosX - cShou.iPosX) + absolute(cKoma.iPosY - cShou.iPosY)) * 50;	// “G‰¤‚ÉŠñ‚é
-				iScore += cBan.CountKiki(KEN_PLAY1, KA_SHOU) * 1000;	// ‰¤è‚·‚ê‚Î‚“¾“_
-				iScore += cBan.CountKiki(KEN_PLAY3, KA_SHOU) * 300;	// ŠÔÚ—˜‚«‚É‰Á“_
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
+				iScore += (25 - absolute(cKoma.iPosX - cShou.iPosX) + absolute(cKoma.iPosY - cShou.iPosY)) * 50;	// æ•µç‹ã«å¯„ã‚‹
+				iScore += cBan.CountKiki(KEN_PLAY1, KA_SHOU) * 1000;	// ç‹æ‰‹ã™ã‚Œã°é«˜å¾—ç‚¹
+				iScore += cBan.CountKiki(KEN_PLAY3, KA_SHOU) * 300;	// é–“æ¥åˆ©ãã«åŠ ç‚¹
 			} else {
-				iScore -= 800;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_(‘å•Œ¸“_)
+				iScore -= 800;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹(å¤§å¹…æ¸›ç‚¹)
 			}
 
 			break;
 		}
 
-		// ************* ‚q
-		// ‘«‚ª–³‚¢ê‡‚Í‘å•Œ¸“_
-		// ‚qˆÈŠO‚Ì‘«‚Ì‚ ‚é“G‚Ì’¼Ú—˜‚«‚ª‚ ‚éê‡‚Í‘å•Œ¸“_
+		// ************* ç…å­
+		// è¶³ãŒç„¡ã„å ´åˆã¯å¤§å¹…æ¸›ç‚¹
+		// ç…å­ä»¥å¤–ã®è¶³ã®ã‚ã‚‹æ•µã®ç›´æ¥åˆ©ããŒã‚ã‚‹å ´åˆã¯å¤§å¹…æ¸›ç‚¹
 		case _KM_SHISHI	:
 		case _KM_NARIKI	:
 		{
 			int		i;
 			int		iKKCount, iKK[96];
 
-			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {			// ‘«‚ª‚ ‚éê‡
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {			// è¶³ãŒã‚ã‚‹å ´åˆ
 				iKKCount = cBan.EnumKiki(KEN_AI1, iNo, iKK);
-				if (iKKCount) {		// “G‹î‚ª—˜‚¢‚Ä‚¢‚é
+				if (iKKCount) {		// æ•µé§’ãŒåˆ©ã„ã¦ã„ã‚‹
 					for (i = 0; i < iKKCount; i++) {
-						if (iKK[i] == KA_SHI)				continue;	// “G‚q
-						if (!cBan.CheckKiki(KEN_AI1, i))	continue;	// —˜‚«‹î‚É‘«‚ª–³‚¢
-						iScore -= 5000;		// æ‚ê‚È‚¢“G‚É—˜‚«•t‚¯‚ç‚ê‚Ä‚¢‚é‚È‚çŒ¸“_(‘å•Œ¸“_)
+						if (iKK[i] == KA_SHI)				continue;	// æ•µç…å­
+						if (!cBan.CheckKiki(KEN_AI1, i))	continue;	// åˆ©ãé§’ã«è¶³ãŒç„¡ã„
+						iScore -= 5000;		// å–ã‚Œãªã„æ•µã«åˆ©ãä»˜ã‘ã‚‰ã‚Œã¦ã„ã‚‹ãªã‚‰æ¸›ç‚¹(å¤§å¹…æ¸›ç‚¹)
 					}
-				} else {			// “G‹î‚ª—˜‚¢‚Ä‚¢‚È‚¢‚È‚ç
-					iScore += (-absolute(7 - cKoma.iPosY) + 10) * 100;	// ‚V’i–Ú‚ªˆê”Ô—Ç‚¢
+				} else {			// æ•µé§’ãŒåˆ©ã„ã¦ã„ãªã„ãªã‚‰
+					iScore += (-absolute(7 - cKoma.iPosY) + 10) * 100;	// ï¼—æ®µç›®ãŒä¸€ç•ªè‰¯ã„
 				}
 			} else {
-				iScore -= 10000;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_(‘å•Œ¸“_)
+				iScore -= 10000;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹(å¤§å¹…æ¸›ç‚¹)
 			}
 			break;
 		}
 
-		// ************* ŒÛ
+		// ************* é…”è±¡
 		// 
 		case _KM_SUIZO	:
 		{
-			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// ‘«‚ª‚ ‚éê‡
-				iScore += (13 - cKoma.iPosY) * 100;		// ‘O‚Éi‚Ş‚Ù‚Ç‚“¾“_
-				iScore += (cBan.CountKiki(KEN_PLAY1, iNo) + cBan.CountKiki(KEN_PLAY3, iNo)) * 150;	// ‘«‚Ì”‚¾‚¯‰Á“_
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
+				iScore += (13 - cKoma.iPosY) * 100;		// å‰ã«é€²ã‚€ã»ã©é«˜å¾—ç‚¹
+				iScore += (cBan.CountKiki(KEN_PLAY1, iNo) + cBan.CountKiki(KEN_PLAY3, iNo)) * 150;	// è¶³ã®æ•°ã ã‘åŠ ç‚¹
 			} else {
-				iScore -= 1000;		// ‘«‚ª–³‚¢‚È‚çŒ¸“_(‘å•Œ¸“_)
+				iScore -= 1000;		// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹(å¤§å¹…æ¸›ç‚¹)
 			}
 			break;
 		}
 
-		// ************* ‰¤«
-		// ‹Ê‚ÌŒ˜‚³‚ğÌ“_
-		// “G‚ÌŠÔÚ—˜‚«‚Ì”‚¾‚¯Œ¸“_
+		// ************* ç‹å°†
+		// ç‰ã®å …ã•ã‚’æ¡ç‚¹
+		// æ•µã®é–“æ¥åˆ©ãã®æ•°ã ã‘æ¸›ç‚¹
 		case _KM_OUSHO	:
 		{
 			int		i, iKKCount, iKK[96];
 			int		iDef;
 
-//			if (!cBan.CheckNioh(1) && cBan.CheckKiki(KEN_AI1, iNo)) {		// ‹Ê‚ªˆêl‚Ì‚Ì“G—˜‚«(‰¤è)
-//				iScore = -MAX_VALUE;		// ‰¤è‚³‚ê‚Æ‚é‚ÅB
+//			if (!cBan.CheckNioh(1) && cBan.CheckKiki(KEN_AI1, iNo)) {		// ç‰ãŒä¸€äººã®æ™‚ã®æ•µåˆ©ã(ç‹æ‰‹)
+//				iScore = -MAX_VALUE;		// ç‹æ‰‹ã•ã‚Œã¨ã‚‹ã§ã€‚
 //				break;
 //			}
 
-			iScore -= cBan.CheckKiki(KEN_AI3, iNo) * 100;		// “G‚ÌŠÔÚ—˜‚«‚Ì”‚¾‚¯Œ¸“_
+			iScore -= cBan.CheckKiki(KEN_AI3, iNo) * 100;		// æ•µã®é–“æ¥åˆ©ãã®æ•°ã ã‘æ¸›ç‚¹
 
-			// ‹Ê‚ÌŒ˜‚³‚ğÌ“_
-			if (cKoma.iPosX >= 2) {		// ‰E
+			// ç‰ã®å …ã•ã‚’æ¡ç‚¹
+			if (cKoma.iPosX >= 2) {		// å³
 				iDef = cBan.GetNo(cKoma.iPosX - 1, cKoma.iPosY);
 				if (iDef && !(cBan.GetType(iDef) & KM_PLAY)) {
 					iKKCount = cBan.EnumKiki(KEN_PLAY1, iDef, iKK);
@@ -3097,7 +3097,7 @@ int	CBrain::PosScoringP3(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (ƒvƒŒƒCƒ„[I”Õ)
 						if (iKK[i] != KP_SHOU)	iScore += 50;
 				}
 			}
-			if (cKoma.iPosX <= 11) {	// ¶
+			if (cKoma.iPosX <= 11) {	// å·¦
 				iDef = cBan.GetNo(cKoma.iPosX + 1, cKoma.iPosY);
 				if (iDef && !(cBan.GetType(iDef) & KM_PLAY)) {
 					iKKCount = cBan.EnumKiki(KEN_PLAY1, iDef, iKK);
@@ -3105,14 +3105,14 @@ int	CBrain::PosScoringP3(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (ƒvƒŒƒCƒ„[I”Õ)
 						if (iKK[i] != KP_SHOU)	iScore += 50;
 				}
 			}
-			if (cKoma.iPosY <= 11) {	// ã
+			if (cKoma.iPosY <= 11) {	// ä¸Š
 				iDef = cBan.GetNo(cKoma.iPosX    , cKoma.iPosY - 1);
 				if (iDef && !(cBan.GetType(iDef) & KM_PLAY)) {
 					iKKCount = cBan.EnumKiki(KEN_PLAY1, iDef, iKK);
 					for (i = 0; i < iKKCount; i++)
 						if (iKK[i] != KP_SHOU)	iScore += 50;
 				}
-				if (cKoma.iPosX >= 2) {		// ‰Eã
+				if (cKoma.iPosX >= 2) {		// å³ä¸Š
 					iDef = cBan.GetNo(cKoma.iPosX - 1, cKoma.iPosY - 1);
 					if (iDef && !(cBan.GetType(iDef) & KM_PLAY)) {
 						iKKCount = cBan.EnumKiki(KEN_PLAY1, iDef, iKK);
@@ -3120,7 +3120,7 @@ int	CBrain::PosScoringP3(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (ƒvƒŒƒCƒ„[I”Õ)
 							if (iKK[i] != KP_SHOU)	iScore += 50;
 					}
 				}
-				if (cKoma.iPosX <= 11) {	// ¶ã
+				if (cKoma.iPosX <= 11) {	// å·¦ä¸Š
 					iDef = cBan.GetNo(cKoma.iPosX + 1, cKoma.iPosY - 1);
 					if (iDef && !(cBan.GetType(iDef) & KM_PLAY)) {
 						iKKCount = cBan.EnumKiki(KEN_PLAY1, iDef, iKK);
@@ -3132,15 +3132,15 @@ int	CBrain::PosScoringP3(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (ƒvƒŒƒCƒ„[I”Õ)
 			break;
 		}
 
-		// ************* ‘¾q
-		// ˆÀ‘S‚ÈêŠ‚Ö‚Æ‚Ç‚Ü‚é
+		// ************* å¤ªå­
+		// å®‰å…¨ãªå ´æ‰€ã¸ã¨ã©ã¾ã‚‹
 		case _KM_TAISHI	:
 		{
-			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// ‘«‚ª‚ ‚éê‡
-				iScore += cBan.CountKiki(KEN_PLAY1, iNo) * 200;	// ‘«‚Ì”‚¾‚¯‰Á“_
-				iScore += cBan.CountKiki(KEN_PLAY3, iNo) *  50;	// ‘«‚Ì”‚¾‚¯‰Á“_
+			if (cBan.CheckKiki(KEN_PLAY1, iNo)) {		// è¶³ãŒã‚ã‚‹å ´åˆ
+				iScore += cBan.CountKiki(KEN_PLAY1, iNo) * 200;	// è¶³ã®æ•°ã ã‘åŠ ç‚¹
+				iScore += cBan.CountKiki(KEN_PLAY3, iNo) *  50;	// è¶³ã®æ•°ã ã‘åŠ ç‚¹
 			} else {
-				iScore -= 1500;			// ‘«‚ª–³‚¢‚È‚çŒ¸“_(‘å•Œ¸“_)
+				iScore -= 1500;			// è¶³ãŒç„¡ã„ãªã‚‰æ¸›ç‚¹(å¤§å¹…æ¸›ç‚¹)
 			}
 			break;
 		}
@@ -3152,56 +3152,56 @@ int	CBrain::PosScoringP3(int iNo)		// ƒ|ƒWƒVƒ‡ƒ“Ì“_ƒTƒu (ƒvƒŒƒCƒ„[I”Õ)
 	return iScore;
 }
 
-void	CBrain::UpperSort(LPPLYBASE lpPly, int iFirst, int iLast)		// èƒ\[ƒgi¸‡j
+void	CBrain::UpperSort(LPPLYBASE lpPly, int iFirst, int iLast)		// æ‰‹ã‚½ãƒ¼ãƒˆï¼ˆæ˜‡é †ï¼‰
 {
-	// sPly[DEPTH_MAX][PLY_MAX].iSortScore‚ÅƒNƒCƒbƒNƒ\[ƒg‚·‚éB
+	// sPly[DEPTH_MAX][PLY_MAX].iSortScoreã§ã‚¯ã‚¤ãƒƒã‚¯ã‚½ãƒ¼ãƒˆã™ã‚‹ã€‚
 
 	PLYBASE	sTemp;
 	int		i, j, iScore;
 
 	iScore = lpPly[(iFirst + iLast) / 2].iSortScore;
 	for (i = iFirst, j = iLast;; i++, j--) {
-		while (lpPly[i].iSortScore < iScore)	i++;	// First‚æ‚è¬‚³‚¢•¨‚ğ’T‚·
-		while (iScore < lpPly[j].iSortScore)	j--;	// Last‚æ‚è‘å‚«‚¢•¨‚ğ’T‚·
-		if (i >= j)		break;							// Œğ·‚µ‚½‚çI—¹
-		sTemp = lpPly[i]; lpPly[i] = lpPly[j]; lpPly[j] = sTemp;	// “ü‚ê‘Ö‚¦
+		while (lpPly[i].iSortScore < iScore)	i++;	// Firstã‚ˆã‚Šå°ã•ã„ç‰©ã‚’æ¢ã™
+		while (iScore < lpPly[j].iSortScore)	j--;	// Lastã‚ˆã‚Šå¤§ãã„ç‰©ã‚’æ¢ã™
+		if (i >= j)		break;							// äº¤å·®ã—ãŸã‚‰çµ‚äº†
+		sTemp = lpPly[i]; lpPly[i] = lpPly[j]; lpPly[j] = sTemp;	// å…¥ã‚Œæ›¿ãˆ
 	}
 
-	if (iFirst < i - 1)	UpperSort(lpPly, iFirst, i - 1);	// Œğ·“_‚æ‚è‘O‚ğƒ\[ƒg
-	if (j + 1  < iLast)	UpperSort(lpPly, j + 1, iLast);		// Œğ·“_‚æ‚èŒã‚ğƒ\[ƒg
+	if (iFirst < i - 1)	UpperSort(lpPly, iFirst, i - 1);	// äº¤å·®ç‚¹ã‚ˆã‚Šå‰ã‚’ã‚½ãƒ¼ãƒˆ
+	if (j + 1  < iLast)	UpperSort(lpPly, j + 1, iLast);		// äº¤å·®ç‚¹ã‚ˆã‚Šå¾Œã‚’ã‚½ãƒ¼ãƒˆ
 }
 
-void	CBrain::DownerSort(LPPLYBASE lpPly, int iFirst, int iLast)	// èƒ\[ƒgi~‡j
+void	CBrain::DownerSort(LPPLYBASE lpPly, int iFirst, int iLast)	// æ‰‹ã‚½ãƒ¼ãƒˆï¼ˆé™é †ï¼‰
 {
-	// sPly[DEPTH_MAX][PLY_MAX].iSortScore‚ÅƒNƒCƒbƒNƒ\[ƒg‚·‚éB
+	// sPly[DEPTH_MAX][PLY_MAX].iSortScoreã§ã‚¯ã‚¤ãƒƒã‚¯ã‚½ãƒ¼ãƒˆã™ã‚‹ã€‚
 
 	PLYBASE	sTemp;
 	int		i, j, iScore;
 
 	iScore = lpPly[(iFirst + iLast) / 2].iSortScore;
 	for (i = iFirst, j = iLast;; i++, j--) {
-		while (lpPly[i].iSortScore > iScore)	i++;	// First‚æ‚è‘å‚«‚¢•¨‚ğ’T‚·
-		while (iScore > lpPly[j].iSortScore)	j--;	// Last‚æ‚è¬‚³‚¢•¨‚ğ’T‚·
-		if (i >= j)		break;							// Œğ·‚µ‚½‚çI—¹
-		sTemp = lpPly[i]; lpPly[i] = lpPly[j]; lpPly[j] = sTemp;	// “ü‚ê‘Ö‚¦
+		while (lpPly[i].iSortScore > iScore)	i++;	// Firstã‚ˆã‚Šå¤§ãã„ç‰©ã‚’æ¢ã™
+		while (iScore > lpPly[j].iSortScore)	j--;	// Lastã‚ˆã‚Šå°ã•ã„ç‰©ã‚’æ¢ã™
+		if (i >= j)		break;							// äº¤å·®ã—ãŸã‚‰çµ‚äº†
+		sTemp = lpPly[i]; lpPly[i] = lpPly[j]; lpPly[j] = sTemp;	// å…¥ã‚Œæ›¿ãˆ
 	}
 
-	if (iFirst < i - 1)	DownerSort(lpPly, iFirst, i - 1);	// Œğ·“_‚æ‚è‘O‚ğƒ\[ƒg
-	if (j + 1  < iLast)	DownerSort(lpPly, j + 1, iLast);		// Œğ·“_‚æ‚èŒã‚ğƒ\[ƒg
+	if (iFirst < i - 1)	DownerSort(lpPly, iFirst, i - 1);	// äº¤å·®ç‚¹ã‚ˆã‚Šå‰ã‚’ã‚½ãƒ¼ãƒˆ
+	if (j + 1  < iLast)	DownerSort(lpPly, j + 1, iLast);		// äº¤å·®ç‚¹ã‚ˆã‚Šå¾Œã‚’ã‚½ãƒ¼ãƒˆ
 }
 
 
-///////////////////////////////////////// ‹H‚¢‹î‚ªˆêè•ªi‚ñ‚¾‚©“ñè•ªi‚ñ‚¾‚©‚Ìƒ`ƒFƒbƒN
-// KLU_????‚ğ•Ô‚·
+///////////////////////////////////////// å±…é£Ÿã„é§’ãŒä¸€æ‰‹åˆ†é€²ã‚“ã ã‹äºŒæ‰‹åˆ†é€²ã‚“ã ã‹ã®ãƒã‚§ãƒƒã‚¯
+// KLU_????ã‚’è¿”ã™
 //int		CBrain::OneStep(LPKBASE lpSrc, LPKBASE lpKoma)
 //{
 //	switch (LOBYTE(lpSrc->iType)) {
-//		case _KM_SHISHI :	// ‚q•¬êi—Ù
+//		case _KM_SHISHI :	// ç…å­ï¼†æˆéº’éºŸ
 //		case _KM_NARIKI :
 //			if (absolute(lpSrc->iPosX - lpKoma->iPosX) <= 1
 //			&&  absolute(lpSrc->iPosY - lpKoma->iPosY) <= 1)	return KLU_SISI;
 //			break;
-//		case _KM_KAKUOH :	// Šp‘é
+//		case _KM_KAKUOH :	// è§’é·¹
 //			if (lpSrc->iPosX == lpKoma->iPosX) {
 //				if (lpSrc->iType & KM_PLAY) {
 //					if (lpSrc->iPosY == lpKoma->iPosY - 1)	return KLU_KAKUOH;
@@ -3210,7 +3210,7 @@ void	CBrain::DownerSort(LPPLYBASE lpPly, int iFirst, int iLast)	// èƒ\[ƒgi~
 //				}
 //			}
 //			break;
-//		case _KM_HIJU :		// ”ò˜h
+//		case _KM_HIJU :		// é£›é·²
 //			if (( (lpSrc->iType & KM_PLAY) && (lpSrc->iPosY == lpKoma->iPosY - 1))
 //			||  (!(lpSrc->iType & KM_PLAY) && (lpSrc->iPosY == lpKoma->iPosY + 1))) {
 //				if		(lpSrc->iPosX == lpKoma->iPosX - 1)	return KLU_HIJU_R;

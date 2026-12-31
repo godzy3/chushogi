@@ -1,7 +1,7 @@
 //-------------------------------------------------------------------------------
 //                     project ACHOO for DirectX & D3Z
 //-------------------------------------------------------------------------------
-//	pz_win.cpp:ÉEÉBÉìÉhÉEÉvÉçÉWÅ[ÉWÉÉ					Godzy	99/12/15 - 
+//	pz_win.cpp:„Ç¶„Ç£„É≥„Éâ„Ç¶„Éó„É≠„Ç∏„Éº„Ç∏„É£					Godzy	99/12/15 - 
 //
 
 #include <windows.h>
@@ -34,7 +34,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR szCmdLine,
 	RegisterClassEx(&wndclass);
 
 	hwnd = CreateWindow(szAppName, 		// window class name
-				"ÉeÉXÉgÇæÅIÉAÉ`ÉáÅ[ÅI",	// window caption
+				"„ÉÜ„Çπ„Éà„Å†ÔºÅ„Ç¢„ÉÅ„Éß„ÉºÔºÅ",	// window caption
  				WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_MAXIMIZEBOX,	// window style
 				CW_USEDEFAULT,			// initial x position
 				CW_USEDEFAULT,			// initial y position
@@ -54,7 +54,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR szCmdLine,
 			TranslateMessage(&msg);
 			DispatchMessage(&msg);
 		} else {
-			;			// ÉÅÉCÉìèàóù
+			;			// „É°„Ç§„É≥Âá¶ÁêÜ
 		}
 	}
 
@@ -62,7 +62,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR szCmdLine,
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-//////////////////////////////////////////////////////////ÉEÉBÉìÉhÉEÉvÉçÉVÅ[ÉWÉÉ
+//////////////////////////////////////////////////////////„Ç¶„Ç£„É≥„Éâ„Ç¶„Éó„É≠„Ç∑„Éº„Ç∏„É£
 LRESULT CALLBACK WndProc(HWND hwnd, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	HDC 		hdc;
@@ -76,13 +76,13 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT iMsg, WPARAM wParam, LPARAM lParam)
 
 			switch (LOWORD(wParam)) {
 				case IDM_BOUHATU	:
-					PostMessage(hwnd, WM_SYSCOMMAND, SC_MAXIMIZE, 0);	// ÉEÉBÉìÉhÉEç≈ëÂâª(ÇµÇƒÇ‡ÇÁÇ§)
+					PostMessage(hwnd, WM_SYSCOMMAND, SC_MAXIMIZE, 0);	// „Ç¶„Ç£„É≥„Éâ„Ç¶ÊúÄÂ§ßÂåñ(„Åó„Å¶„ÇÇ„Çâ„ÅÜ)
 					return 0;
 				case IDM_TAIKYAKU	:
-					PostMessage(hwnd, WM_SYSCOMMAND, SC_MINIMIZE, 0);	// ÉEÉBÉìÉhÉEç≈è¨âª(ÇµÇƒÇ‡ÇÁÇ§)
+					PostMessage(hwnd, WM_SYSCOMMAND, SC_MINIMIZE, 0);	// „Ç¶„Ç£„É≥„Éâ„Ç¶ÊúÄÂ∞èÂåñ(„Åó„Å¶„ÇÇ„Çâ„ÅÜ)
 					return 0;
 				case IDM_BAKUSI		:
-					PostQuitMessage(0);				// èIóπ
+					PostQuitMessage(0);				// ÁµÇ‰∫Ü
 					return 0;
 			}
 			break;
@@ -90,7 +90,7 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT iMsg, WPARAM wParam, LPARAM lParam)
 		case WM_PAINT :
 			hdc = BeginPaint(hwnd, &ps);
 			GetClientRect(hwnd, &rect);
-			DrawText(hdc, "ÉAÉ`ÉáÅ[Å[Å[Å[ÅIÅIÅI", -1, &rect, DT_SINGLELINE | DT_CENTER | DT_VCENTER);
+			DrawText(hdc, "„Ç¢„ÉÅ„Éß„Éº„Éº„Éº„ÉºÔºÅÔºÅÔºÅ", -1, &rect, DT_SINGLELINE | DT_CENTER | DT_VCENTER);
 			EndPaint(hwnd, &ps);
 			return 0;
 
