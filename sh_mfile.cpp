@@ -1,8 +1,8 @@
 // ----------------------------------------------------------------------------
-//	3D action shooting game  �s�o�r�|�w�i�Ă�Ղ炻�΁|�w�j for DirectX & D3Z
+//	3D action shooting game  ＴＰＳ－Ｘ（てんぷらそば－Ｘ） for DirectX & D3Z
 // ----------------------------------------------------------------------------
 //
-//	ts_mfile.cpp:�������t�@�C���N���X(CMemFile)		Godzy	99/7/14 - 
+//	ts_mfile.cpp:メモリファイルクラス(CMemFile)		Godzy	99/7/14 - 
 //
 
 #include	 <stdio.h>
@@ -15,9 +15,9 @@
 #include	"sh_mfile.h"
 
 //****************************************************************
-//************************************* �������t�@�C���I�u�W�F�N�g
+//************************************* メモリファイルオブジェクト
 
-//****************************************** �\�z
+//****************************************** 構築
 CMemFile::CMemFile(LPSTR lpsName)
 {
 	char	lpsAbs[512];
@@ -27,27 +27,27 @@ CMemFile::CMemFile(LPSTR lpsName)
 	int		iFile;
 	LPBYTE	lpData;
 
-	//===================== �t�@�C���ǂݍ���
-	_fullpath(lpsAbs, lpsName, 512);						// ��΃p�X�擾
-	_splitpath(lpsAbs, lpsDrive, lpsPath, lpsFN, lpsExt);	// �p�X����
-	strcat(lpsFN, lpsExt);									// �t�@�C�����Ɗg���q������
+	//===================== ファイル読み込み
+	_fullpath(lpsAbs, lpsName, 512);						// 絶対パス取得
+	_splitpath(lpsAbs, lpsDrive, lpsPath, lpsFN, lpsExt);	// パス分解
+	strcat(lpsFN, lpsExt);									// ファイル名と拡張子を結合
 
-	TRY0(iFile = _open(lpsName, _O_BINARY | _O_RDONLY));				// �t�@�C���Ђ炭		�G���[�Ȃ狭���I���B
-	TRY0((stLM.dSize = _filelength(iFile)) != -1L);						// �t�@�C���T�C�Y�擾	�G���[�Ȃ狭���I���B
-	TRY0(lpData = new unsigned char[(stLM.dSize&0xfffffff0)+0x10]);		// �o�b�t�@�m��(16byte�P��)	�G���[�Ȃ狭���I���B
+	TRY0(iFile = _open(lpsName, _O_BINARY | _O_RDONLY));				// ファイルひらく		エラーなら強制終了。
+	TRY0((stLM.dSize = _filelength(iFile)) != -1L);						// ファイルサイズ取得	エラーなら強制終了。
+	TRY0(lpData = new unsigned char[(stLM.dSize&0xfffffff0)+0x10]);		// バッファ確保(16byte単位)	エラーなら強制終了。
 	stLM.lpMemory = (LPVOID)lpData;
 
-	// ******** �ǂݍ���
+	// ******** 読み込む
 	_read(iFile, (void *)stLM.lpMemory, stLM.dSize);
 
-	// ******** �t�@�C������
+	// ******** ファイル閉じる
 	_close(iFile);
 }
 
-//****************************************** �j��
+//****************************************** 破棄
 CMemFile::~CMemFile()
 {
 	LPBYTE	lpData = (LPBYTE)stLM.lpMemory;
 
-	delete[] lpData;			// �o�b�t�@���
+	delete[] lpData;			// バッファ解放
 }

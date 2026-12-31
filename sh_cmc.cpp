@@ -2,7 +2,7 @@
 //                     project ACHOO for DirectX & D3Z
 // ----------------------------------------------------------------------------
 //
-//	sh_cmc.cpp:ƒƒbƒVƒ…ŠÇ—ƒNƒ‰ƒX(CMeshContainer)		Godzy	99/5/28 - 
+//	sh_cmc.cpp:ãƒ¡ãƒƒã‚·ãƒ¥ç®¡ç†ã‚¯ãƒ©ã‚¹(CMeshContainer)		Godzy	99/5/28 - 
 //
 
 #include	<stdio.h>
@@ -20,66 +20,66 @@
 
 
 //****************************************************************
-//*********************************** ‚wƒtƒ@ƒCƒ‹ƒRƒ“ƒeƒiŠî’êƒNƒ‰ƒX
+//*********************************** ï¼¸ãƒ•ã‚¡ã‚¤ãƒ«ã‚³ãƒ³ãƒ†ãƒŠåŸºåº•ã‚¯ãƒ©ã‚¹
 CXFileContainer::CXFileContainer() {}
 
-CXFileContainer::CXFileContainer(LPSTR* lplpFL)		// ƒtƒ@ƒCƒ‹ƒ[ƒh
+CXFileContainer::CXFileContainer(LPSTR* lplpFL)		// ãƒ•ã‚¡ã‚¤ãƒ«ãƒ­ãƒ¼ãƒ‰
 {
 	int			i;
 
-	//===================== ƒtƒ@ƒCƒ‹”‚¦‚é
+	//===================== ãƒ•ã‚¡ã‚¤ãƒ«æ•°ãˆã‚‹
 	for (i = 0; strcmp(lplpFL[i], "end"); i++) {
-		if (i >= CC_FILES) {			// ƒtƒ@ƒCƒ‹”‚ªãŒÀ‚É’B‚µ‚½B
+		if (i >= CC_FILES) {			// ãƒ•ã‚¡ã‚¤ãƒ«æ•°ãŒä¸Šé™ã«é”ã—ãŸã€‚
 			OutputDebugString("CMeshContainer::InitialLoad Too many files.");
 			break;
 		}
 	}
 	iMax = i;
 
-	//===================== ƒƒ‚ƒŠŠm•Û
-	lplpFile = new LPCMEMFILE[iMax];					// ƒƒbƒVƒ…ƒtƒ@ƒCƒ‹ƒIƒuƒWƒFƒNƒg ƒ|ƒCƒ“ƒ^—ñ
+	//===================== ãƒ¡ãƒ¢ãƒªç¢ºä¿
+	lplpFile = new LPCMEMFILE[iMax];					// ãƒ¡ãƒƒã‚·ãƒ¥ãƒ•ã‚¡ã‚¤ãƒ«ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ ãƒã‚¤ãƒ³ã‚¿åˆ—
 
-	//===================== ƒtƒ@ƒCƒ‹ƒNƒ‰ƒX¶¬
+	//===================== ãƒ•ã‚¡ã‚¤ãƒ«ã‚¯ãƒ©ã‚¹ç”Ÿæˆ
 	for (i = 0; i < iMax; i++) {
-		lplpFile[i] = new CMemFile(lplpFL[i]);								// ƒƒ‚ƒŠƒ[ƒh
-		if (!lplpFile[i]->GetData()) {										// ƒNƒ‰ƒX¶¬¸”s‚Ìê‡‚Í
-			OutputDebugString("CMeshContainer::CMemFile create error.");	// ƒGƒ‰[‚Å–ß‚éB
+		lplpFile[i] = new CMemFile(lplpFL[i]);								// ãƒ¡ãƒ¢ãƒªãƒ­ãƒ¼ãƒ‰
+		if (!lplpFile[i]->GetData()) {										// ã‚¯ãƒ©ã‚¹ç”Ÿæˆå¤±æ•—ã®å ´åˆã¯
+			OutputDebugString("CMeshContainer::CMemFile create error.");	// ã‚¨ãƒ©ãƒ¼ã§æˆ»ã‚‹ã€‚
 //			return 0;
 		}
 	}
 }
 
-CXFileContainer::~CXFileContainer()		// ƒtƒ@ƒCƒ‹ƒNƒ‰ƒX”jŠü
+CXFileContainer::~CXFileContainer()		// ãƒ•ã‚¡ã‚¤ãƒ«ã‚¯ãƒ©ã‚¹ç ´æ£„
 {
 	int	i;
 
 	if (!iMax)	return;
 
-	// ****************** ƒtƒ@ƒCƒ‹ƒNƒ‰ƒX‰ğ•ú
+	// ****************** ãƒ•ã‚¡ã‚¤ãƒ«ã‚¯ãƒ©ã‚¹è§£æ”¾
 	for (i = 0; i < iMax; i++)
 		delete lplpFile[i];
 
-	// ****************** ƒ|ƒCƒ“ƒ^—ñ‰ğ•ú
+	// ****************** ãƒã‚¤ãƒ³ã‚¿åˆ—è§£æ”¾
 	delete [] lplpFile;
 }
 
 
 //****************************************************************
-//********************************************* ƒƒbƒVƒ…ŠÇ—ƒNƒ‰ƒX
+//********************************************* ãƒ¡ãƒƒã‚·ãƒ¥ç®¡ç†ã‚¯ãƒ©ã‚¹
 
-//****************************************** \’z
+//****************************************** æ§‹ç¯‰
 CMeshContainer::CMeshContainer() {}
 
-CMeshContainer::CMeshContainer(LPSTR* lplpFL) : CXFileContainer(lplpFL)		// ‰Šú‰»
+CMeshContainer::CMeshContainer(LPSTR* lplpFL) : CXFileContainer(lplpFL)		// åˆæœŸåŒ–
 {
 	int			i;
 
-	//===================== ƒƒ‚ƒŠŠm•Û
-	lplpMesh = new LPDIRECT3DRMMESH[GetMax()];				// ƒƒbƒVƒ… ƒ|ƒCƒ“ƒ^—ñ
+	//===================== ãƒ¡ãƒ¢ãƒªç¢ºä¿
+	lplpMesh = new LPDIRECT3DRMMESH[GetMax()];				// ãƒ¡ãƒƒã‚·ãƒ¥ ãƒã‚¤ãƒ³ã‚¿åˆ—
 
-	//===================== ƒƒbƒVƒ…¶¬
+	//===================== ãƒ¡ãƒƒã‚·ãƒ¥ç”Ÿæˆ
 	for (i = 0; i < GetMax(); i++) {
-		lplpMesh[i] = NULL;								// ƒNƒŠƒA
+		lplpMesh[i] = NULL;								// ã‚¯ãƒªã‚¢
 		if (!RestoreMesh(i)) {
 			OutputDebugString("CMeshContainer::InitialLoad() RestoreMesh fault.\n");
 			continue;
@@ -87,22 +87,22 @@ CMeshContainer::CMeshContainer(LPSTR* lplpFL) : CXFileContainer(lplpFL)		// ‰Šú
 	}
 }
 
-//****************************************** ”jŠü
+//****************************************** ç ´æ£„
 CMeshContainer::~CMeshContainer()
 {
 	int	i;
 
 	if (!GetMax())	return;
 
-	// ****************** ƒtƒ@ƒCƒ‹ƒNƒ‰ƒXEƒƒbƒVƒ…‰ğ•ú
+	// ****************** ãƒ•ã‚¡ã‚¤ãƒ«ã‚¯ãƒ©ã‚¹ãƒ»ãƒ¡ãƒƒã‚·ãƒ¥è§£æ”¾
 	for (i = 0; i < GetMax(); i++)
 		RELEASE(lplpMesh[i]);
 
-	// ****************** ƒ|ƒCƒ“ƒ^—ñ‰ğ•ú
+	// ****************** ãƒã‚¤ãƒ³ã‚¿åˆ—è§£æ”¾
 	delete [] lplpMesh;
 }
 
-//****************************************** ‚Ü‚Æ‚ß‚ÄƒXƒP[ƒ‹İ’è
+//****************************************** ã¾ã¨ã‚ã¦ã‚¹ã‚±ãƒ¼ãƒ«è¨­å®š
 BOOL	CMeshContainer::SetScaleAll(LPD3DVALUE lpVal)
 {
 	int 		i;
@@ -116,47 +116,47 @@ BOOL	CMeshContainer::SetScaleAll(LPD3DVALUE lpVal)
 	return TRUE;
 }
 
-//****************************************** ƒtƒ@ƒCƒ‹ƒNƒ‰ƒX‚©‚ç‚ÌÄƒ[ƒh
+//****************************************** ãƒ•ã‚¡ã‚¤ãƒ«ã‚¯ãƒ©ã‚¹ã‹ã‚‰ã®å†ãƒ­ãƒ¼ãƒ‰
 BOOL	CMeshContainer::RestoreMesh(int iNo)
 {
 	LPDIRECT3DRMMESHBUILDER3	lpMB;
 	char	lpPath[512];
 
-	TRY(GetFile(iNo));								// lplpFile‚ªƒkƒ‹ƒ|ƒCƒ“ƒ^‚É‚È‚Á‚Ä‚½‚çƒXƒLƒbƒv
-	if (lplpMesh[iNo])	RELEASE(lplpMesh[iNo]);		// ‚·‚Å‚É‘¶İ‚·‚é‚È‚ç”jŠü
+	TRY(GetFile(iNo));								// lplpFileãŒãƒŒãƒ«ãƒã‚¤ãƒ³ã‚¿ã«ãªã£ã¦ãŸã‚‰ã‚¹ã‚­ãƒƒãƒ—
+	if (lplpMesh[iNo])	RELEASE(lplpMesh[iNo]);		// ã™ã§ã«å­˜åœ¨ã™ã‚‹ãªã‚‰ç ´æ£„
 
-	_getcwd(lpPath, 512);					// ƒJƒŒƒ“ƒgƒpƒXæ“¾
-	_chdir(GetFile(iNo)->GetFilePath());	// ƒtƒ@ƒCƒ‹‚Ì‚ ‚éƒpƒX‚ÖˆÚ“®
+	_getcwd(lpPath, 512);					// ã‚«ãƒ¬ãƒ³ãƒˆãƒ‘ã‚¹å–å¾—
+	_chdir(GetFile(iNo)->GetFilePath());	// ãƒ•ã‚¡ã‚¤ãƒ«ã®ã‚ã‚‹ãƒ‘ã‚¹ã¸ç§»å‹•
 
-	TRY_D3DRM(D3Z.lpD3DRM->CreateMeshBuilder(&lpMB));										// ƒƒbƒVƒ…ƒrƒ‹ƒ_[¶¬
-	TRY_D3DRM(lpMB->Load(GetFile(iNo)->GetLM(), NULL, D3DRMLOAD_FROMMEMORY, NULL, NULL));	// ƒƒbƒVƒ…‚Ìƒ[ƒh
-	TRY_D3DRM(lpMB->SetPerspective(TRUE));													// ƒp[ƒXƒyƒNƒeƒBƒuƒRƒŒƒNƒg—LŒø‰»
-	TRY_D3DRM(lpMB->SetQuality(D3DRMSHADE_FLAT | D3DRMLIGHT_ON | D3DRMFILL_SOLID));			// ƒŒƒ“ƒ_ƒŠƒ“ƒOƒIƒvƒVƒ‡ƒ“İ’è
-	TRY_D3DRM(lpMB->CreateMesh(&lplpMesh[iNo]));											// ƒƒbƒVƒ…ì¬
-	RELEASE(lpMB);																			// ƒƒbƒVƒ…ƒrƒ‹ƒ_[‰ğ•ú
+	TRY_D3DRM(D3Z.lpD3DRM->CreateMeshBuilder(&lpMB));										// ãƒ¡ãƒƒã‚·ãƒ¥ãƒ“ãƒ«ãƒ€ãƒ¼ç”Ÿæˆ
+	TRY_D3DRM(lpMB->Load(GetFile(iNo)->GetLM(), NULL, D3DRMLOAD_FROMMEMORY, NULL, NULL));	// ãƒ¡ãƒƒã‚·ãƒ¥ã®ãƒ­ãƒ¼ãƒ‰
+	TRY_D3DRM(lpMB->SetPerspective(TRUE));													// ãƒ‘ãƒ¼ã‚¹ãƒšã‚¯ãƒ†ã‚£ãƒ–ã‚³ãƒ¬ã‚¯ãƒˆæœ‰åŠ¹åŒ–
+	TRY_D3DRM(lpMB->SetQuality(D3DRMSHADE_FLAT | D3DRMLIGHT_ON | D3DRMFILL_SOLID));			// ãƒ¬ãƒ³ãƒ€ãƒªãƒ³ã‚°ã‚ªãƒ—ã‚·ãƒ§ãƒ³è¨­å®š
+	TRY_D3DRM(lpMB->CreateMesh(&lplpMesh[iNo]));											// ãƒ¡ãƒƒã‚·ãƒ¥ä½œæˆ
+	RELEASE(lpMB);																			// ãƒ¡ãƒƒã‚·ãƒ¥ãƒ“ãƒ«ãƒ€ãƒ¼è§£æ”¾
 
-	_chdir(lpPath);							// ƒJƒŒƒ“ƒgƒpƒX–ß‚·
+	_chdir(lpPath);							// ã‚«ãƒ¬ãƒ³ãƒˆãƒ‘ã‚¹æˆ»ã™
 
 	return TRUE;
 }
 
 
 //****************************************************************
-//********************************************* ƒtƒŒ[ƒ€ŠÇ—ƒNƒ‰ƒX
+//********************************************* ãƒ•ãƒ¬ãƒ¼ãƒ ç®¡ç†ã‚¯ãƒ©ã‚¹
 
-//****************************************** \’z
+//****************************************** æ§‹ç¯‰
 CSceneContainer::CSceneContainer() {}
 
-CSceneContainer::CSceneContainer(LPSTR* lplpFL) : CXFileContainer(lplpFL)		// ‰Šú‰»
+CSceneContainer::CSceneContainer(LPSTR* lplpFL) : CXFileContainer(lplpFL)		// åˆæœŸåŒ–
 {
 	int			i;
 
-	//===================== ƒƒ‚ƒŠŠm•Û
-	lplpScene = new LPDIRECT3DRMFRAME3[GetMax()];	// ƒtƒŒ[ƒ€ ƒ|ƒCƒ“ƒ^—ñ
+	//===================== ãƒ¡ãƒ¢ãƒªç¢ºä¿
+	lplpScene = new LPDIRECT3DRMFRAME3[GetMax()];	// ãƒ•ãƒ¬ãƒ¼ãƒ  ãƒã‚¤ãƒ³ã‚¿åˆ—
 
-	//===================== ƒƒbƒVƒ…¶¬
+	//===================== ãƒ¡ãƒƒã‚·ãƒ¥ç”Ÿæˆ
 	for (i = 0; i < GetMax(); i++) {
-		lplpScene[i] = NULL;								// ƒNƒŠƒA
+		lplpScene[i] = NULL;								// ã‚¯ãƒªã‚¢
 		if (!RestoreScene(i)) {
 			OutputDebugString("CSceneContainer::InitialLoad() RestoreScene fault.\n");
 			continue;
@@ -164,22 +164,22 @@ CSceneContainer::CSceneContainer(LPSTR* lplpFL) : CXFileContainer(lplpFL)		// ‰
 	}
 }
 
-//****************************************** ”jŠü
+//****************************************** ç ´æ£„
 CSceneContainer::~CSceneContainer()
 {
 	int	i;
 
 	if (!GetMax())	return;
 
-	// ****************** ƒtƒ@ƒCƒ‹ƒNƒ‰ƒXEƒƒbƒVƒ…‰ğ•ú
+	// ****************** ãƒ•ã‚¡ã‚¤ãƒ«ã‚¯ãƒ©ã‚¹ãƒ»ãƒ¡ãƒƒã‚·ãƒ¥è§£æ”¾
 	for (i = 0; i < GetMax(); i++)
 		RELEASE(lplpScene[i]);
 
-	// ****************** ƒ|ƒCƒ“ƒ^—ñ‰ğ•ú
+	// ****************** ãƒã‚¤ãƒ³ã‚¿åˆ—è§£æ”¾
 	delete [] lplpScene;
 }
 
-//****************************************** ‚Ü‚Æ‚ß‚ÄƒXƒP[ƒ‹İ’è
+//****************************************** ã¾ã¨ã‚ã¦ã‚¹ã‚±ãƒ¼ãƒ«è¨­å®š
 //BOOL	CSceneContainer::SetScaleAll(LPD3DVALUE lpVal)
 //{
 //	int 		i;
@@ -193,79 +193,79 @@ CSceneContainer::~CSceneContainer()
 //	return TRUE;
 //}
 
-//****************************************** ƒtƒ@ƒCƒ‹ƒNƒ‰ƒX‚©‚ç‚ÌÄƒ[ƒh
+//****************************************** ãƒ•ã‚¡ã‚¤ãƒ«ã‚¯ãƒ©ã‚¹ã‹ã‚‰ã®å†ãƒ­ãƒ¼ãƒ‰
 BOOL	CSceneContainer::RestoreScene(int iNo)
 {
 	char	lpPath[512];
 
-	TRY(GetFile(iNo));								// lplpFile‚ªƒkƒ‹ƒ|ƒCƒ“ƒ^‚É‚È‚Á‚Ä‚½‚çƒXƒLƒbƒv
-	if (lplpScene[iNo])	RELEASE(lplpScene[iNo]);	// ‚·‚Å‚É‘¶İ‚·‚é‚È‚ç”jŠü
+	TRY(GetFile(iNo));								// lplpFileãŒãƒŒãƒ«ãƒã‚¤ãƒ³ã‚¿ã«ãªã£ã¦ãŸã‚‰ã‚¹ã‚­ãƒƒãƒ—
+	if (lplpScene[iNo])	RELEASE(lplpScene[iNo]);	// ã™ã§ã«å­˜åœ¨ã™ã‚‹ãªã‚‰ç ´æ£„
 
-	_getcwd(lpPath, 512);					// ƒJƒŒƒ“ƒgƒpƒXæ“¾
-	_chdir(GetFile(iNo)->GetFilePath());	// ƒtƒ@ƒCƒ‹‚Ì‚ ‚éƒpƒX‚ÖˆÚ“®
+	_getcwd(lpPath, 512);					// ã‚«ãƒ¬ãƒ³ãƒˆãƒ‘ã‚¹å–å¾—
+	_chdir(GetFile(iNo)->GetFilePath());	// ãƒ•ã‚¡ã‚¤ãƒ«ã®ã‚ã‚‹ãƒ‘ã‚¹ã¸ç§»å‹•
 
-	TRY_D3DRM(D3Z.lpD3DRM->CreateFrame(NULL, &lplpScene[iNo]));												// ƒtƒŒ[ƒ€¶¬
-	TRY_D3DRM(lplpScene[iNo]->Load(GetFile(iNo)->GetLM(), NULL, D3DRMLOAD_FROMMEMORY, NULL, NULL));		// ƒV[ƒ“‚Ìƒ[ƒh
+	TRY_D3DRM(D3Z.lpD3DRM->CreateFrame(NULL, &lplpScene[iNo]));												// ãƒ•ãƒ¬ãƒ¼ãƒ ç”Ÿæˆ
+	TRY_D3DRM(lplpScene[iNo]->Load(GetFile(iNo)->GetLM(), NULL, D3DRMLOAD_FROMMEMORY, NULL, NULL));		// ã‚·ãƒ¼ãƒ³ã®ãƒ­ãƒ¼ãƒ‰
 
-	_chdir(lpPath);							// ƒJƒŒƒ“ƒgƒpƒX–ß‚·
+	_chdir(lpPath);							// ã‚«ãƒ¬ãƒ³ãƒˆãƒ‘ã‚¹æˆ»ã™
 
 	return TRUE;
 }
 
 
 //****************************************************************
-//*************************************** ƒAƒjƒ[ƒVƒ‡ƒ“ŠÇ—ƒNƒ‰ƒX
+//*************************************** ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ç®¡ç†ã‚¯ãƒ©ã‚¹
 
-//****************************************** \’z
+//****************************************** æ§‹ç¯‰
 CASContainer::CASContainer() {}
 
-CASContainer::CASContainer(LPSTR* lplpFL) : CXFileContainer(lplpFL) 		// ‰Šú‰»
+CASContainer::CASContainer(LPSTR* lplpFL) : CXFileContainer(lplpFL) 		// åˆæœŸåŒ–
 {
 	int			i;
 
-	//===================== ƒƒ‚ƒŠŠm•Û
-	lplpAS = new LPDIRECT3DRMANIMATIONSET2[GetMax()];	// ƒAƒjƒ[ƒVƒ‡ƒ“ ƒ|ƒCƒ“ƒ^—ñ
+	//===================== ãƒ¡ãƒ¢ãƒªç¢ºä¿
+	lplpAS = new LPDIRECT3DRMANIMATIONSET2[GetMax()];	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ ãƒã‚¤ãƒ³ã‚¿åˆ—
 
-	//===================== ƒƒbƒVƒ…¶¬
+	//===================== ãƒ¡ãƒƒã‚·ãƒ¥ç”Ÿæˆ
 	for (i = 0; i < GetMax(); i++) {
-		lplpAS[i] = NULL;								// ƒNƒŠƒA
-//		if (!RestoreAS(i)) {	// ƒtƒŒ[ƒ€w’è‚ª•K—v‚È‚Ì‚ÅƒRƒ“ƒXƒgƒ‰ƒNƒ^‚Å‚Íˆ—‚µ‚È‚¢
+		lplpAS[i] = NULL;								// ã‚¯ãƒªã‚¢
+//		if (!RestoreAS(i)) {	// ãƒ•ãƒ¬ãƒ¼ãƒ æŒ‡å®šãŒå¿…è¦ãªã®ã§ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã§ã¯å‡¦ç†ã—ãªã„
 //			OutputDebugString("CASContainer::InitialLoad() RestoreAS fault.\n");
 //			continue;
 //		}
 	}
 }
 
-//****************************************** ”jŠü
+//****************************************** ç ´æ£„
 CASContainer::~CASContainer()
 {
 	int	i;
 
 	if (!GetMax())	return;
 
-	// ****************** ƒtƒ@ƒCƒ‹ƒNƒ‰ƒXEƒƒbƒVƒ…‰ğ•ú
+	// ****************** ãƒ•ã‚¡ã‚¤ãƒ«ã‚¯ãƒ©ã‚¹ãƒ»ãƒ¡ãƒƒã‚·ãƒ¥è§£æ”¾
 	for (i = 0; i < GetMax(); i++)
 		if (lplpAS[i]) RELEASE(lplpAS[i]);
 
-	// ****************** ƒ|ƒCƒ“ƒ^—ñ‰ğ•ú
+	// ****************** ãƒã‚¤ãƒ³ã‚¿åˆ—è§£æ”¾
 	delete [] lplpAS;
 }
 
-//****************************************** ƒtƒ@ƒCƒ‹ƒNƒ‰ƒX‚©‚ç‚ÌÄƒ[ƒh
+//****************************************** ãƒ•ã‚¡ã‚¤ãƒ«ã‚¯ãƒ©ã‚¹ã‹ã‚‰ã®å†ãƒ­ãƒ¼ãƒ‰
 BOOL	CASContainer::RestoreAS(int iNo, LPDIRECT3DRMFRAME3 lpFrame)
 {
 	char	lpPath[512];
 
-	TRY(GetFile(iNo));								// lplpFile‚ªƒkƒ‹ƒ|ƒCƒ“ƒ^‚É‚È‚Á‚Ä‚½‚çƒXƒLƒbƒv
-	if (lplpAS[iNo])	RELEASE(lplpAS[iNo]);		// ‚·‚Å‚É‘¶İ‚·‚é‚È‚ç”jŠü
+	TRY(GetFile(iNo));								// lplpFileãŒãƒŒãƒ«ãƒã‚¤ãƒ³ã‚¿ã«ãªã£ã¦ãŸã‚‰ã‚¹ã‚­ãƒƒãƒ—
+	if (lplpAS[iNo])	RELEASE(lplpAS[iNo]);		// ã™ã§ã«å­˜åœ¨ã™ã‚‹ãªã‚‰ç ´æ£„
 
-	_getcwd(lpPath, 512);					// ƒJƒŒƒ“ƒgƒpƒXæ“¾
-	_chdir(GetFile(iNo)->GetFilePath());	// ƒtƒ@ƒCƒ‹‚Ì‚ ‚éƒpƒX‚ÖˆÚ“®
+	_getcwd(lpPath, 512);					// ã‚«ãƒ¬ãƒ³ãƒˆãƒ‘ã‚¹å–å¾—
+	_chdir(GetFile(iNo)->GetFilePath());	// ãƒ•ã‚¡ã‚¤ãƒ«ã®ã‚ã‚‹ãƒ‘ã‚¹ã¸ç§»å‹•
 
-	TRY_D3DRM(D3Z.lpD3DRM->CreateAnimationSet(&lplpAS[iNo]));												// ƒAƒjƒ[ƒVƒ‡ƒ“ƒZƒbƒg¶¬
-	TRY_D3DRM(lplpAS[iNo]->Load(GetFile(iNo)->GetLM(), NULL, D3DRMLOAD_FROMMEMORY, NULL, NULL, lpFrame));	// ƒAƒjƒ[ƒVƒ‡ƒ“‚Ìƒ[ƒh
+	TRY_D3DRM(D3Z.lpD3DRM->CreateAnimationSet(&lplpAS[iNo]));												// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚»ãƒƒãƒˆç”Ÿæˆ
+	TRY_D3DRM(lplpAS[iNo]->Load(GetFile(iNo)->GetLM(), NULL, D3DRMLOAD_FROMMEMORY, NULL, NULL, lpFrame));	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®ãƒ­ãƒ¼ãƒ‰
 
-	_chdir(lpPath);							// ƒJƒŒƒ“ƒgƒpƒX–ß‚·
+	_chdir(lpPath);							// ã‚«ãƒ¬ãƒ³ãƒˆãƒ‘ã‚¹æˆ»ã™
 
 	return TRUE;
 }

@@ -13,12 +13,12 @@
 #undef APSTUDIO_READONLY_SYMBOLS
 
 /////////////////////////////////////////////////////////////////////////////
-// ì˙ñ{åÍ resources
+// Êó•Êú¨Ë™û resources
 
 #if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_JPN)
 #ifdef _WIN32
 LANGUAGE LANG_JAPANESE, SUBLANG_DEFAULT
-#pragma code_page(932)
+#pragma code_page(65001)
 #endif //_WIN32
 
 /////////////////////////////////////////////////////////////////////////////
@@ -29,11 +29,11 @@ LANGUAGE LANG_JAPANESE, SUBLANG_DEFAULT
 IDR_MENU1 MENU DISCARDABLE 
 BEGIN
     MENUITEM "",                            65535
-    POPUP "ínçñÇ÷ìÀåÇ(&G)"
+    POPUP "Âú∞ÁçÑ„Å∏Á™ÅÊíÉ(&G)"
     BEGIN
-        MENUITEM "ëﬁãp(&N)",                    IDM_TAIKYAKU
-        MENUITEM "ñ\î≠(&X)",                    IDM_BOUHATU
-        MENUITEM "îöéÄ(&C)",                    IDM_BAKUSI
+        MENUITEM "ÈÄÄÂç¥(&N)",                    IDM_TAIKYAKU
+        MENUITEM "Êö¥Áô∫(&X)",                    IDM_BOUHATU
+        MENUITEM "ÁàÜÊ≠ª(&C)",                    IDM_BAKUSI
     END
 END
 
@@ -72,7 +72,7 @@ END
 // Icon with lowest ID value placed first to ensure application icon
 // remains consistent on all systems.
 IDI_ICON1               ICON    DISCARDABLE     "icon1.ico"
-#endif    // ì˙ñ{åÍ resources
+#endif    // Êó•Êú¨Ë™û resources
 /////////////////////////////////////////////////////////////////////////////
 
 

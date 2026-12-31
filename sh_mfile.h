@@ -2,7 +2,7 @@
 //                     project ACHOO for DirectX & D3Z
 // ----------------------------------------------------------------------------
 //
-//	sh_mfile.h:CMemFile’è‹`						Godzy	99/7/14 - 
+//	sh_mfile.h:CMemFileå®šç¾©						Godzy	99/7/14 - 
 //
 
 #ifndef	__SH_MFILE__
@@ -12,18 +12,18 @@
 
 
 //****************************************************************
-//************************************* ƒƒ‚ƒŠƒtƒ@ƒCƒ‹ƒIƒuƒWƒFƒNƒg
+//************************************* ãƒ¡ãƒ¢ãƒªãƒ•ã‚¡ã‚¤ãƒ«ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
 typedef	class CMemFile*	LPCMEMFILE;
 
 class CMemFile
 {
-	char			lpsFN[256];		// ƒtƒ@ƒCƒ‹–¼
-	char			lpsPath[512];	// ƒtƒ@ƒCƒ‹ƒpƒX
-	D3DRMLOADMEMORY	stLM;			// ƒTƒCƒYEƒtƒ@ƒCƒ‹ƒf[ƒ^ƒAƒhƒŒƒX (D3DRM—p)
+	char			lpsFN[256];		// ãƒ•ã‚¡ã‚¤ãƒ«å
+	char			lpsPath[512];	// ãƒ•ã‚¡ã‚¤ãƒ«ãƒ‘ã‚¹
+	D3DRMLOADMEMORY	stLM;			// ã‚µã‚¤ã‚ºãƒ»ãƒ•ã‚¡ã‚¤ãƒ«ãƒ‡ãƒ¼ã‚¿ã‚¢ãƒ‰ãƒ¬ã‚¹ (D3DRMç”¨)
 
 public:
-	CMemFile(LPSTR lpsName);		// ƒtƒ@ƒCƒ‹“Ç‚İ‚İ
-	~CMemFile();					// ‰ğ•ú
+	CMemFile(LPSTR lpsName);		// ãƒ•ã‚¡ã‚¤ãƒ«èª­ã¿è¾¼ã¿
+	~CMemFile();					// è§£æ”¾
 
 	LPSTR				GetFileName()	{ return lpsFN; }
 	LPSTR				GetFilePath()	{ return lpsPath; }

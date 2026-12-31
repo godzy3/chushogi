@@ -1,7 +1,7 @@
 //-------------------------------------------------------------------------------
 //                     project ACHOO for DirectX & D3Z
 //-------------------------------------------------------------------------------
-//	sh_char.cpp:ƒLƒƒƒ‰ƒ‚[ƒhƒƒCƒ“ˆ—				Godzy	00/2/2 - 
+//	sh_char.cpp:ã‚­ãƒ£ãƒ©ãƒ¢ãƒ¼ãƒ‰ãƒ¡ã‚¤ãƒ³å‡¦ç†				Godzy	00/2/2 - 
 //
 
 
@@ -24,27 +24,27 @@
 
 
 ////////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////// “à•”ŠÖ”ƒvƒƒg
-BOOL	InitData_CHARA();			// ƒf[ƒ^“Ç‚İ‚İ
-BOOL	InitScene_CHARA();		// ƒV[ƒ“‰Šú‰»
-BOOL	InitKD_CHARA();			// ‹î\‘¢‘Ì‰Šú‰»
-BOOL	DestructData_CHARA();		// ‹î\‘¢‘Ì”jŠü
+///////////////////////////////////////////////////////////////// å†…éƒ¨é–¢æ•°ãƒ—ãƒ­ãƒˆ
+BOOL	InitData_CHARA();			// ãƒ‡ãƒ¼ã‚¿èª­ã¿è¾¼ã¿
+BOOL	InitScene_CHARA();		// ã‚·ãƒ¼ãƒ³åˆæœŸåŒ–
+BOOL	InitKD_CHARA();			// é§’æ§‹é€ ä½“åˆæœŸåŒ–
+BOOL	DestructData_CHARA();		// é§’æ§‹é€ ä½“ç ´æ£„
 
 void	TickKoma_CHARA();
 void	TickEffect_CHARA();
 
 
-BOOL	SetRev_CHARA(int iNo, int iType);					// •â³ˆÊ’uİ’è
-BOOL	SetPos_CHARA(int iNo);							// ‹îˆÊ’uİ’èi”Õƒf[ƒ^‚ÌˆÊ’uj
-BOOL	SetFramePos_CHARA(int iNo, D3DVALUE d3dX, D3DVALUE d3dY, D3DVALUE d3dZ);	// ‹îˆÊ’uİ’èi’¼Úİ’èj
+BOOL	SetRev_CHARA(int iNo, int iType);					// è£œæ­£ä½ç½®è¨­å®š
+BOOL	SetPos_CHARA(int iNo);							// é§’ä½ç½®è¨­å®šï¼ˆç›¤ãƒ‡ãƒ¼ã‚¿ã®ä½ç½®ï¼‰
+BOOL	SetFramePos_CHARA(int iNo, D3DVALUE d3dX, D3DVALUE d3dY, D3DVALUE d3dZ);	// é§’ä½ç½®è¨­å®šï¼ˆç›´æ¥è¨­å®šï¼‰
 
 int		KomaMove_CHARA(int iSX, int iSY, int iDX, int iDY);
 
-BOOL	ScopeViewSet_CHARA(LPCKOMALIST lpList, int iNo);				// ÔŠÛ•\¦
-BOOL	ScopeViewSet2_CHARA(LPCKOMALIST lpList, int iNo, int iType);	// ÔŠÛ•\¦ ‹H‚¢‹î‚Qè–Úê—p
+BOOL	ScopeViewSet_CHARA(LPCKOMALIST lpList, int iNo);				// èµ¤ä¸¸è¡¨ç¤º
+BOOL	ScopeViewSet2_CHARA(LPCKOMALIST lpList, int iNo, int iType);	// èµ¤ä¸¸è¡¨ç¤º å±…é£Ÿã„é§’ï¼’æ‰‹ç›®å°‚ç”¨
 
-BOOL	ScopeViewReset_CHARA(LPCKOMALIST lpList);						// ÔŠÛÁ‹
-BOOL	ScopeCheck_CHARA(LPCKOMALIST lpList, int iX, int iY);	// ˆÚ“®‰ÂE•s‰Âƒ`ƒFƒbƒN
+BOOL	ScopeViewReset_CHARA(LPCKOMALIST lpList);						// èµ¤ä¸¸æ¶ˆå»
+BOOL	ScopeCheck_CHARA(LPCKOMALIST lpList, int iX, int iY);	// ç§»å‹•å¯ãƒ»ä¸å¯ãƒã‚§ãƒƒã‚¯
 
 BOOL	ArrowSet_CHARA(LPCKOMALIST lpList, LPDIRECT3DRMFRAME3 *lpFrames, LPDIRECT3DRMMESH *lpMeshes, int iMode, int iX, int iY);
 BOOL	ArrowReset_CHARA(LPCKOMALIST lpList, LPDIRECT3DRMFRAME3 *lpFrames, LPDIRECT3DRMMESH *lpMeshes);
@@ -53,304 +53,304 @@ void	NameAndScale(LPDIRECT3DRMFRAME3 frame, D3DVALUE scale);
 
 
 ////////////////////////////////////////////////////////////////////////////////
-/////////////////////////////////////////////////////////////////////// “à•”•Ï”
+/////////////////////////////////////////////////////////////////////// å†…éƒ¨å¤‰æ•°
 
-///////////////////////////////////// ƒLƒƒƒ‰ƒ‚[ƒh•\¦—p
-LPCXFILECONTAINER	lpCharaXF;				// ƒLƒƒƒ‰—pƒRƒ“ƒeƒi
-LPKDCHAR			lpKDCTable[KA_MAX];		// ƒLƒƒƒ‰—p‹î•\¦ŠÇ—ƒe[ƒuƒ‹		¦‹î”Ô†ƒVƒ“ƒ{ƒ‹‚ÅƒAƒNƒZƒX
-LPDIRECT3DRMFRAME3	frMap;					// ƒ}ƒbƒvƒtƒŒ[ƒ€
+///////////////////////////////////// ã‚­ãƒ£ãƒ©ãƒ¢ãƒ¼ãƒ‰è¡¨ç¤ºç”¨
+LPCXFILECONTAINER	lpCharaXF;				// ã‚­ãƒ£ãƒ©ç”¨ã‚³ãƒ³ãƒ†ãƒŠ
+LPKDCHAR			lpKDCTable[KA_MAX];		// ã‚­ãƒ£ãƒ©ç”¨é§’è¡¨ç¤ºç®¡ç†ãƒ†ãƒ¼ãƒ–ãƒ«		â€»é§’ç•ªå·ã‚·ãƒ³ãƒœãƒ«ã§ã‚¢ã‚¯ã‚»ã‚¹
+LPDIRECT3DRMFRAME3	frMap;					// ãƒãƒƒãƒ—ãƒ•ãƒ¬ãƒ¼ãƒ 
 
-///////////////////////////////////// ‰Šú‰»—pƒf[ƒ^iƒLƒƒƒ‰ƒ‚[ƒhj
-static D3DVALUE iRevicePos[0x20][3] = {		// ‰ŠúˆÊ’u•â³
+///////////////////////////////////// åˆæœŸåŒ–ç”¨ãƒ‡ãƒ¼ã‚¿ï¼ˆã‚­ãƒ£ãƒ©ãƒ¢ãƒ¼ãƒ‰ï¼‰
+static D3DVALUE iRevicePos[0x20][3] = {		// åˆæœŸä½ç½®è£œæ­£
 	{ 0.00F, 0.00F, 0.00F },	
-	{ 0.00F, 0.00F, 0.00F },	// •à•º
-	{ 0.00F, 0.00F, 0.00F },	// ’‡l
-	{ 0.00F, 0.00F, 0.00F },	// “º«
-	{ 0.00F,-0.18F, 0.00F },	// ‹â«
-	{ 0.00F, 0.00F, 0.00F },	// ‹à«
-	{ 0.00F,-0.18F, 0.00F },	// –Ò•^
-	{ 0.00F, 0.00F, 0.00F },	// –ÓŒÕ
-	{ 0.00F, 0.00F, 0.00F },	// êi—Ù
-	{ 0.00F, 0.00F, 0.00F },	// –P™€
-	{ 0.00F, 0.00F,-0.10F },	// Ô
-	{ 0.00F, 0.00F, 0.00F },	// ”½Ô
-	{ 0.00F, 0.00F, 0.00F },	// ’Gs
-	{ 0.00F, 0.00F, 0.00F },	// ‰¡s
-	{ 0.00F, 0.00F, 0.00F },	// Šps
-	{ 0.00F, 0.00F, 0.00F },	// ”òÔ
-	{ 0.00F, 0.00F, 0.00F },	// —´”n
-	{ 0.00F, 0.00F, 0.00F },	// —´‰¤
-	{ 0.00F, 0.00F, 0.00F },	// –z‰¤
-	{ 0.00F, 0.00F, 0.00F },	// ‚q
-	{ 0.00F, 0.00F, 0.00F },	// ŒÛ
-	{ 0.00F,-0.20F, 0.00F },	// ‰¤«
-	{ 0.00F, 0.00F, 0.00F },	// ”’‹î
-	{ 0.00F, 0.00F, 0.00F },	// Œ~éÇ
-	{ 0.00F, 0.00F, 0.00F },	// ”ò­
-	{ 0.00F, 0.00F, 0.00F },	// ”ò‹
-	{ 0.00F, 0.00F, 0.00F },	// –z’–
-	{ 0.00F, 0.00F, 0.00F },	// ”ò˜h
-	{ 0.00F, 0.00F, 0.00F },	// Šp‘é
-	{ 0.00F, 0.00F, 0.00F },	// ‘¾q
+	{ 0.00F, 0.00F, 0.00F },	// æ­©å…µ
+	{ 0.00F, 0.00F, 0.00F },	// ä»²äºº
+	{ 0.00F, 0.00F, 0.00F },	// éŠ…å°†
+	{ 0.00F,-0.18F, 0.00F },	// éŠ€å°†
+	{ 0.00F, 0.00F, 0.00F },	// é‡‘å°†
+	{ 0.00F,-0.18F, 0.00F },	// çŒ›è±¹
+	{ 0.00F, 0.00F, 0.00F },	// ç›²è™
+	{ 0.00F, 0.00F, 0.00F },	// éº’éºŸ
+	{ 0.00F, 0.00F, 0.00F },	// é³³å‡°
+	{ 0.00F, 0.00F,-0.10F },	// é¦™è»Š
+	{ 0.00F, 0.00F, 0.00F },	// åè»Š
+	{ 0.00F, 0.00F, 0.00F },	// ç«ªè¡Œ
+	{ 0.00F, 0.00F, 0.00F },	// æ¨ªè¡Œ
+	{ 0.00F, 0.00F, 0.00F },	// è§’è¡Œ
+	{ 0.00F, 0.00F, 0.00F },	// é£›è»Š
+	{ 0.00F, 0.00F, 0.00F },	// é¾é¦¬
+	{ 0.00F, 0.00F, 0.00F },	// é¾ç‹
+	{ 0.00F, 0.00F, 0.00F },	// å¥”ç‹
+	{ 0.00F, 0.00F, 0.00F },	// ç…å­
+	{ 0.00F, 0.00F, 0.00F },	// é…”è±¡
+	{ 0.00F,-0.20F, 0.00F },	// ç‹å°†
+	{ 0.00F, 0.00F, 0.00F },	// ç™½é§’
+	{ 0.00F, 0.00F, 0.00F },	// é¯¨é¯¢
+	{ 0.00F, 0.00F, 0.00F },	// é£›é¹¿
+	{ 0.00F, 0.00F, 0.00F },	// é£›ç‰›
+	{ 0.00F, 0.00F, 0.00F },	// å¥”çŒª
+	{ 0.00F, 0.00F, 0.00F },	// é£›é·²
+	{ 0.00F, 0.00F, 0.00F },	// è§’é·¹
+	{ 0.00F, 0.00F, 0.00F },	// å¤ªå­
 	{ 0.00F, 0.00F, 0.00F },	
 	{ 0.00F, 0.00F, 0.00F }		
 };
-static	LPSTR	lpCharaList[] = {	// ƒLƒƒƒ‰ƒ‚[ƒh—p ‚wƒtƒ@ƒCƒ‹ƒŠƒXƒg
-	"map\\map.x",	// ƒ}ƒbƒv	KMC_MAP
-	"huh\\huh.x",												// •à•º  	KMC_HUH
-	"huh\\huh.x",	//	•à•º					"chu\\chu.x",	// ’‡l  	KMC_CHU
-	"huh\\huh.x",	//	•à•º					"dou\\dou.x",	// “º«  	KMC_DOU
-	"tai\\tai.x",	//	‘¾q					"gin\\gin.x",	// ‹â«  	KMC_GIN
-	"huh\\huh.x",	//	•à•º					"kin\\kin.x",	// ‹à«  	KMC_KIN
-	"hyo\\hyo.x",												// –Ò•^  	KMC_HYO
-	"huh\\huh.x",	//	•à•º					"mou\\mou.x",	// –ÓŒÕ  	KMC_MOU
-	"huh\\huh.x",	//	•à•º					"kil\\kil.x",	// êi—Ù  	KMC_KIL
-	"huh\\huh.x",	//	•à•º					"hou\\hou.x",	// –P™€  	KMC_HOU
-	"kyo\\kyo.x",												// Ô  	KMC_KYO
-	"hen\\hen.x",												// ”½Ô  	KMC_HEN
-	"huh\\huh.x",	//	•à•º					"dou\\dou.x",	// ’Gs  	KMC_SHU
-	"huh\\huh.x",	//	•à•º					"oug\\oug.x",	// ‰¡s  	KMC_OUG
-	"kak\\kak.x",												// Šps  	KMC_KAK
-	"his\\his.x",												// ”òÔ  	KMC_HIS
-	"hak\\hak.x",	//	”’‹î					"uma\\uma.x",	// —´”n  	KMC_UMA
-	"huh\\huh.x",	//	•à•º					"ryu\\ryu.x",	// —´‰¤  	KMC_RYU
-	"hon\\hon.x",												// –z‰¤  	KMC_HON
-	"huh\\huh.x",	//	•à•º					"lio\\lio.x",	// ‚q  	KMC_LIO
-	"zou\\zou.x",												// ŒÛ  	KMC_ZOU
-	"huh\\huh.x",	//"sho\\sho.x",												// ‰¤«  	KMC_SHO
-	"hak\\hak.x",												// ”’‹î  	KMC_HAK
-	"kei\\kei.x",												// Œ~éÇ  	KMC_KEI
-	"huh\\huh.x",	//	•à•º					"sik\\sik.x",	// ”ò­  	KMC_SIK
-	"huh\\huh.x",	//	•à•º					"usi\\usi.x",	// ”ò‹  	KMC_USI
-	"huh\\huh.x",	//	•à•º					"ino\\ino.x",	// –z’–  	KMC_INO
-	"huh\\huh.x",	//	•à•º					"was\\was.x",	// ”ò˜h  	KMC_WAS
-	"huh\\huh.x",	//	•à•º					"tak\\tak.x",	// Šp‘é  	KMC_TAK
-	"tai\\tai.x",												// ‘¾q  	KMC_TAI
+static	LPSTR	lpCharaList[] = {	// ã‚­ãƒ£ãƒ©ãƒ¢ãƒ¼ãƒ‰ç”¨ ï¼¸ãƒ•ã‚¡ã‚¤ãƒ«ãƒªã‚¹ãƒˆ
+	"map\\map.x",	// ãƒãƒƒãƒ—	KMC_MAP
+	"huh\\huh.x",												// æ­©å…µ  	KMC_HUH
+	"huh\\huh.x",	//	æ­©å…µ					"chu\\chu.x",	// ä»²äºº  	KMC_CHU
+	"huh\\huh.x",	//	æ­©å…µ					"dou\\dou.x",	// éŠ…å°†  	KMC_DOU
+	"tai\\tai.x",	//	å¤ªå­					"gin\\gin.x",	// éŠ€å°†  	KMC_GIN
+	"huh\\huh.x",	//	æ­©å…µ					"kin\\kin.x",	// é‡‘å°†  	KMC_KIN
+	"hyo\\hyo.x",												// çŒ›è±¹  	KMC_HYO
+	"huh\\huh.x",	//	æ­©å…µ					"mou\\mou.x",	// ç›²è™  	KMC_MOU
+	"huh\\huh.x",	//	æ­©å…µ					"kil\\kil.x",	// éº’éºŸ  	KMC_KIL
+	"huh\\huh.x",	//	æ­©å…µ					"hou\\hou.x",	// é³³å‡°  	KMC_HOU
+	"kyo\\kyo.x",												// é¦™è»Š  	KMC_KYO
+	"hen\\hen.x",												// åè»Š  	KMC_HEN
+	"huh\\huh.x",	//	æ­©å…µ					"dou\\dou.x",	// ç«ªè¡Œ  	KMC_SHU
+	"huh\\huh.x",	//	æ­©å…µ					"oug\\oug.x",	// æ¨ªè¡Œ  	KMC_OUG
+	"kak\\kak.x",												// è§’è¡Œ  	KMC_KAK
+	"his\\his.x",												// é£›è»Š  	KMC_HIS
+	"hak\\hak.x",	//	ç™½é§’					"uma\\uma.x",	// é¾é¦¬  	KMC_UMA
+	"huh\\huh.x",	//	æ­©å…µ					"ryu\\ryu.x",	// é¾ç‹  	KMC_RYU
+	"hon\\hon.x",												// å¥”ç‹  	KMC_HON
+	"huh\\huh.x",	//	æ­©å…µ					"lio\\lio.x",	// ç…å­  	KMC_LIO
+	"zou\\zou.x",												// é…”è±¡  	KMC_ZOU
+	"huh\\huh.x",	//"sho\\sho.x",												// ç‹å°†  	KMC_SHO
+	"hak\\hak.x",												// ç™½é§’  	KMC_HAK
+	"kei\\kei.x",												// é¯¨é¯¢  	KMC_KEI
+	"huh\\huh.x",	//	æ­©å…µ					"sik\\sik.x",	// é£›é¹¿  	KMC_SIK
+	"huh\\huh.x",	//	æ­©å…µ					"usi\\usi.x",	// é£›ç‰›  	KMC_USI
+	"huh\\huh.x",	//	æ­©å…µ					"ino\\ino.x",	// å¥”çŒª  	KMC_INO
+	"huh\\huh.x",	//	æ­©å…µ					"was\\was.x",	// é£›é·²  	KMC_WAS
+	"huh\\huh.x",	//	æ­©å…µ					"tak\\tak.x",	// è§’é·¹  	KMC_TAK
+	"tai\\tai.x",												// å¤ªå­  	KMC_TAI
 
 	"end",
 };
 
 #define CHARASCALE_COFF	1.20F
 static	D3DVALUE	lpCharaScale[] = {
-	 1.20F,			// ƒ}ƒbƒv
+	 1.20F,			// ãƒãƒƒãƒ—
 
-	 1.00F * CHARASCALE_COFF,			// •à•º 
-	 1.00F * CHARASCALE_COFF,			// ’‡l
-	 1.00F * CHARASCALE_COFF,			// “º«
-	 1.00F * CHARASCALE_COFF,			// ‹â«
-	 1.00F * CHARASCALE_COFF,			// ‹à«
-	 1.00F * CHARASCALE_COFF,			// –Ò•^
-	 1.00F * CHARASCALE_COFF,			// –ÓŒÕ
-	 1.00F * CHARASCALE_COFF,			// êi—Ù
-	 1.00F * CHARASCALE_COFF,			// –P™€
-	 0.60F * CHARASCALE_COFF,			// Ô
-	 0.50F * CHARASCALE_COFF,			// ”½Ô
-	 1.00F * CHARASCALE_COFF,			// ’Gs
-	 1.00F * CHARASCALE_COFF,			// ‰¡s
-	 0.50F * CHARASCALE_COFF,			// Šps
-	 0.70F * CHARASCALE_COFF,			// ”òÔ
-	 0.60F * CHARASCALE_COFF,			// —´”n
-	 1.00F * CHARASCALE_COFF,			// —´‰¤
-	 1.00F * CHARASCALE_COFF,			// –z‰¤
-	 1.00F * CHARASCALE_COFF,			// ‚q
-	 0.50F * CHARASCALE_COFF,			// ŒÛ
-	 0.70F * CHARASCALE_COFF,			// ‰¤«
-	 0.60F * CHARASCALE_COFF,			// ”’‹î
-	 1.00F * CHARASCALE_COFF,			// Œ~éÇ
-	 1.00F * CHARASCALE_COFF,			// ”ò­
-	 1.00F * CHARASCALE_COFF,			// ”ò‹
-	 1.00F * CHARASCALE_COFF,			// –z’–
-	 1.00F * CHARASCALE_COFF,			// ”ò˜h
-	 1.00F * CHARASCALE_COFF,			// Šp‘é
-	 1.00F * CHARASCALE_COFF,			// ‘¾q
+	 1.00F * CHARASCALE_COFF,			// æ­©å…µ 
+	 1.00F * CHARASCALE_COFF,			// ä»²äºº
+	 1.00F * CHARASCALE_COFF,			// éŠ…å°†
+	 1.00F * CHARASCALE_COFF,			// éŠ€å°†
+	 1.00F * CHARASCALE_COFF,			// é‡‘å°†
+	 1.00F * CHARASCALE_COFF,			// çŒ›è±¹
+	 1.00F * CHARASCALE_COFF,			// ç›²è™
+	 1.00F * CHARASCALE_COFF,			// éº’éºŸ
+	 1.00F * CHARASCALE_COFF,			// é³³å‡°
+	 0.60F * CHARASCALE_COFF,			// é¦™è»Š
+	 0.50F * CHARASCALE_COFF,			// åè»Š
+	 1.00F * CHARASCALE_COFF,			// ç«ªè¡Œ
+	 1.00F * CHARASCALE_COFF,			// æ¨ªè¡Œ
+	 0.50F * CHARASCALE_COFF,			// è§’è¡Œ
+	 0.70F * CHARASCALE_COFF,			// é£›è»Š
+	 0.60F * CHARASCALE_COFF,			// é¾é¦¬
+	 1.00F * CHARASCALE_COFF,			// é¾ç‹
+	 1.00F * CHARASCALE_COFF,			// å¥”ç‹
+	 1.00F * CHARASCALE_COFF,			// ç…å­
+	 0.50F * CHARASCALE_COFF,			// é…”è±¡
+	 0.70F * CHARASCALE_COFF,			// ç‹å°†
+	 0.60F * CHARASCALE_COFF,			// ç™½é§’
+	 1.00F * CHARASCALE_COFF,			// é¯¨é¯¢
+	 1.00F * CHARASCALE_COFF,			// é£›é¹¿
+	 1.00F * CHARASCALE_COFF,			// é£›ç‰›
+	 1.00F * CHARASCALE_COFF,			// å¥”çŒª
+	 1.00F * CHARASCALE_COFF,			// é£›é·²
+	 1.00F * CHARASCALE_COFF,			// è§’é·¹
+	 1.00F * CHARASCALE_COFF,			// å¤ªå­
 	 0.0F
 };
 
-static	LPSTR	lpToolList[] = {	// ƒc[ƒ‹—Ş ‚wƒtƒ@ƒCƒ‹ƒŠƒXƒg
-	"mcursor.x",	// ƒ}ƒEƒXƒJ[ƒ\ƒ‹
-	"cursor.x",		// eƒJ[ƒ\ƒ‹iÂj
-	"cursor2.x",	// eƒJ[ƒ\ƒ‹i…Fj
-	"cursor3.x",	// eƒJ[ƒ\ƒ‹iÔj
-	"ball.x",		// ˆÊ’uw¦ƒ}[ƒNiÔj
-	"ball2.x",		// ˆÊ’uw¦ƒ}[ƒNi”’j
-	"cone.x",		// –îˆói–îæj
-	"arrow.x",		// c‰¡—p –îˆó‚P
-	"ar_2.x",		// c‰¡—p –îˆó‚Q
-	"ar_3.x",		// c‰¡—p –îˆó‚R
-	"ar_4.x",		// c‰¡—p –îˆó‚S
-	"ar_5.x",		// c‰¡—p –îˆó‚T
-	"ar_6.x",		// c‰¡—p –îˆó‚U
-	"ar_7.x",		// c‰¡—p –îˆó‚V
-	"ar_8.x",		// c‰¡—p –îˆó‚W
-	"ar_9.x",		// c‰¡—p –îˆó‚X
-	"ar_10.x",		// c‰¡—p –îˆó‚P‚O
-	"ar_r2.x",		// Î‚ß—p –îˆó‚P
-	"ar_2r2.x",		// Î‚ß—p –îˆó‚Q
-	"ar_3r2.x",		// Î‚ß—p –îˆó‚R
-	"ar_4r2.x",		// Î‚ß—p –îˆó‚S
-	"ar_5r2.x",		// Î‚ß—p –îˆó‚T
-	"ar_6r2.x",		// Î‚ß—p –îˆó‚U
-	"ar_7r2.x",		// Î‚ß—p –îˆó‚V
-	"ar_8r2.x",		// Î‚ß—p –îˆó‚W
-	"ar_9r2.x",		// Î‚ß—p –îˆó‚X
-	"ar_10r2.x",	// Î‚ß—p –îˆó‚P‚O
-	"ar_r3.x",		// ƒiƒCƒgˆÚ“®—p –îˆó
+static	LPSTR	lpToolList[] = {	// ãƒ„ãƒ¼ãƒ«é¡ ï¼¸ãƒ•ã‚¡ã‚¤ãƒ«ãƒªã‚¹ãƒˆ
+	"mcursor.x",	// ãƒã‚¦ã‚¹ã‚«ãƒ¼ã‚½ãƒ«
+	"cursor.x",		// æ¡ã‚«ãƒ¼ã‚½ãƒ«ï¼ˆé’ï¼‰
+	"cursor2.x",	// æ¡ã‚«ãƒ¼ã‚½ãƒ«ï¼ˆæ°´è‰²ï¼‰
+	"cursor3.x",	// æ¡ã‚«ãƒ¼ã‚½ãƒ«ï¼ˆèµ¤ï¼‰
+	"ball.x",		// ä½ç½®æŒ‡ç¤ºãƒãƒ¼ã‚¯ï¼ˆèµ¤ï¼‰
+	"ball2.x",		// ä½ç½®æŒ‡ç¤ºãƒãƒ¼ã‚¯ï¼ˆç™½ï¼‰
+	"cone.x",		// çŸ¢å°ï¼ˆçŸ¢å…ˆï¼‰
+	"arrow.x",		// ç¸¦æ¨ªç”¨ çŸ¢å°ï¼‘
+	"ar_2.x",		// ç¸¦æ¨ªç”¨ çŸ¢å°ï¼’
+	"ar_3.x",		// ç¸¦æ¨ªç”¨ çŸ¢å°ï¼“
+	"ar_4.x",		// ç¸¦æ¨ªç”¨ çŸ¢å°ï¼”
+	"ar_5.x",		// ç¸¦æ¨ªç”¨ çŸ¢å°ï¼•
+	"ar_6.x",		// ç¸¦æ¨ªç”¨ çŸ¢å°ï¼–
+	"ar_7.x",		// ç¸¦æ¨ªç”¨ çŸ¢å°ï¼—
+	"ar_8.x",		// ç¸¦æ¨ªç”¨ çŸ¢å°ï¼˜
+	"ar_9.x",		// ç¸¦æ¨ªç”¨ çŸ¢å°ï¼™
+	"ar_10.x",		// ç¸¦æ¨ªç”¨ çŸ¢å°ï¼‘ï¼
+	"ar_r2.x",		// æ–œã‚ç”¨ çŸ¢å°ï¼‘
+	"ar_2r2.x",		// æ–œã‚ç”¨ çŸ¢å°ï¼’
+	"ar_3r2.x",		// æ–œã‚ç”¨ çŸ¢å°ï¼“
+	"ar_4r2.x",		// æ–œã‚ç”¨ çŸ¢å°ï¼”
+	"ar_5r2.x",		// æ–œã‚ç”¨ çŸ¢å°ï¼•
+	"ar_6r2.x",		// æ–œã‚ç”¨ çŸ¢å°ï¼–
+	"ar_7r2.x",		// æ–œã‚ç”¨ çŸ¢å°ï¼—
+	"ar_8r2.x",		// æ–œã‚ç”¨ çŸ¢å°ï¼˜
+	"ar_9r2.x",		// æ–œã‚ç”¨ çŸ¢å°ï¼™
+	"ar_10r2.x",	// æ–œã‚ç”¨ çŸ¢å°ï¼‘ï¼
+	"ar_r3.x",		// ãƒŠã‚¤ãƒˆç§»å‹•ç”¨ çŸ¢å°
 	"end"
 };
 static	D3DVALUE	lpToolScale[] = {
-	0.070F,			// ƒ}ƒEƒXƒJ[ƒ\ƒ‹
-	0.090F,			// eƒJ[ƒ\ƒ‹iÂj
-	0.089F,			// eƒJ[ƒ\ƒ‹i…Fj
-	0.089F,			// eƒJ[ƒ\ƒ‹iÔj
-	0.050F,			// ˆÊ’uw¦ƒ}[ƒNiÔj
-	0.050F,			// ˆÊ’uw¦ƒ}[ƒNi”’j
-	1.000F,			// –îˆói–îæj
-	1.000F,			// c‰¡—p –îˆó‚P
-	1.000F,			// c‰¡—p –îˆó‚Q
-	1.000F,			// c‰¡—p –îˆó‚R
-	1.000F,			// c‰¡—p –îˆó‚S
-	1.000F,			// c‰¡—p –îˆó‚T
-	1.000F,			// c‰¡—p –îˆó‚U
-	1.000F,			// c‰¡—p –îˆó‚V
-	1.000F,			// c‰¡—p –îˆó‚W
-	1.000F,			// c‰¡—p –îˆó‚X
-	1.000F,			// c‰¡—p –îˆó‚P‚O
-	1.000F,			// Î‚ß—p –îˆó‚P
-	1.000F,			// Î‚ß—p –îˆó‚Q
-	1.000F,			// Î‚ß—p –îˆó‚R
-	1.000F,			// Î‚ß—p –îˆó‚S
-	1.000F,			// Î‚ß—p –îˆó‚T
-	1.000F,			// Î‚ß—p –îˆó‚U
-	1.000F,			// Î‚ß—p –îˆó‚V
-	1.000F,			// Î‚ß—p –îˆó‚W
-	1.000F,			// Î‚ß—p –îˆó‚X
-	1.000F,			// Î‚ß—p –îˆó‚P‚O
-	1.000F,			// ƒiƒCƒgˆÚ“®—p –îˆó
+	0.070F,			// ãƒã‚¦ã‚¹ã‚«ãƒ¼ã‚½ãƒ«
+	0.090F,			// æ¡ã‚«ãƒ¼ã‚½ãƒ«ï¼ˆé’ï¼‰
+	0.089F,			// æ¡ã‚«ãƒ¼ã‚½ãƒ«ï¼ˆæ°´è‰²ï¼‰
+	0.089F,			// æ¡ã‚«ãƒ¼ã‚½ãƒ«ï¼ˆèµ¤ï¼‰
+	0.050F,			// ä½ç½®æŒ‡ç¤ºãƒãƒ¼ã‚¯ï¼ˆèµ¤ï¼‰
+	0.050F,			// ä½ç½®æŒ‡ç¤ºãƒãƒ¼ã‚¯ï¼ˆç™½ï¼‰
+	1.000F,			// çŸ¢å°ï¼ˆçŸ¢å…ˆï¼‰
+	1.000F,			// ç¸¦æ¨ªç”¨ çŸ¢å°ï¼‘
+	1.000F,			// ç¸¦æ¨ªç”¨ çŸ¢å°ï¼’
+	1.000F,			// ç¸¦æ¨ªç”¨ çŸ¢å°ï¼“
+	1.000F,			// ç¸¦æ¨ªç”¨ çŸ¢å°ï¼”
+	1.000F,			// ç¸¦æ¨ªç”¨ çŸ¢å°ï¼•
+	1.000F,			// ç¸¦æ¨ªç”¨ çŸ¢å°ï¼–
+	1.000F,			// ç¸¦æ¨ªç”¨ çŸ¢å°ï¼—
+	1.000F,			// ç¸¦æ¨ªç”¨ çŸ¢å°ï¼˜
+	1.000F,			// ç¸¦æ¨ªç”¨ çŸ¢å°ï¼™
+	1.000F,			// ç¸¦æ¨ªç”¨ çŸ¢å°ï¼‘ï¼
+	1.000F,			// æ–œã‚ç”¨ çŸ¢å°ï¼‘
+	1.000F,			// æ–œã‚ç”¨ çŸ¢å°ï¼’
+	1.000F,			// æ–œã‚ç”¨ çŸ¢å°ï¼“
+	1.000F,			// æ–œã‚ç”¨ çŸ¢å°ï¼”
+	1.000F,			// æ–œã‚ç”¨ çŸ¢å°ï¼•
+	1.000F,			// æ–œã‚ç”¨ çŸ¢å°ï¼–
+	1.000F,			// æ–œã‚ç”¨ çŸ¢å°ï¼—
+	1.000F,			// æ–œã‚ç”¨ çŸ¢å°ï¼˜
+	1.000F,			// æ–œã‚ç”¨ çŸ¢å°ï¼™
+	1.000F,			// æ–œã‚ç”¨ çŸ¢å°ï¼‘ï¼
+	1.000F,			// ãƒŠã‚¤ãƒˆç§»å‹•ç”¨ çŸ¢å°
 	0.0F
 };
 
 ////////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////////// ‰Šú‰»
+///////////////////////////////////////////////////////////////////////// åˆæœŸåŒ–
 BOOL	PlayInit_CHARA()
 {
-	TRY(InitBG_CHARA());					// ‚a‚f‰Šú‰»
-	TRY(CreatePanel());						// ƒpƒlƒ‹ƒEƒBƒ“ƒhƒE‰Šú‰»
+	TRY(InitBG_CHARA());					// ï¼¢ï¼§åˆæœŸåŒ–
+	TRY(CreatePanel());						// ãƒ‘ãƒãƒ«ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦åˆæœŸåŒ–
 
-	if (cOpt.GetPlayType() == 1)	TRY(CreateMsgPanel());	// ƒlƒbƒg‘Îí‚È‚ÍƒƒbƒZ[ƒWƒpƒlƒ‹‰Šú‰»
+	if (cOpt.GetPlayType() == 1)	TRY(CreateMsgPanel());	// ãƒãƒƒãƒˆå¯¾æˆ¦ãªæ™‚ã¯ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒ‘ãƒãƒ«åˆæœŸåŒ–
 
-	TRY(CreateMsgPanel());	// ƒƒbƒZ[ƒWƒpƒlƒ‹‰Šú‰»iƒeƒXƒg—pj
+	TRY(CreateMsgPanel());	// ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒ‘ãƒãƒ«åˆæœŸåŒ–ï¼ˆãƒ†ã‚¹ãƒˆç”¨ï¼‰
 
-	TRY(InitData_CHARA());					// Šeíƒf[ƒ^“Ç‚İ‚İ
-	TRY(InitScene_CHARA());					// ƒV[ƒ“‰Šú‰»
-	TRY(InitKD_CHARA());					// ‹î•\¦\‘¢‘Ì‰Šú‰»
+	TRY(InitData_CHARA());					// å„ç¨®ãƒ‡ãƒ¼ã‚¿èª­ã¿è¾¼ã¿
+	TRY(InitScene_CHARA());					// ã‚·ãƒ¼ãƒ³åˆæœŸåŒ–
+	TRY(InitKD_CHARA());					// é§’è¡¨ç¤ºæ§‹é€ ä½“åˆæœŸåŒ–
 
-	gTai.cBrain.SetLevel(cOpt.GetLevel());	// ƒIƒvƒVƒ‡ƒ“ƒf[ƒ^‚©‚ç‚`‚hƒŒƒxƒ‹‚ğİ’è
+	gTai.cBrain.SetLevel(cOpt.GetLevel());	// ã‚ªãƒ—ã‚·ãƒ§ãƒ³ãƒ‡ãƒ¼ã‚¿ã‹ã‚‰ï¼¡ï¼©ãƒ¬ãƒ™ãƒ«ã‚’è¨­å®š
 
 
-	D3Z_ReadyToRender(TRUE);				// ƒŒƒ“ƒ_ƒŠƒ“ƒO€”õŠ®—¹
+	D3Z_ReadyToRender(TRUE);				// ãƒ¬ãƒ³ãƒ€ãƒªãƒ³ã‚°æº–å‚™å®Œäº†
 
 	return TRUE;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////// ƒƒCƒ“ˆ—
-void	PlayMain_CHARA()	// ƒLƒƒƒ‰ƒ‚[ƒh
+///////////////////////////////////////////////////////////////////// ãƒ¡ã‚¤ãƒ³å‡¦ç†
+void	PlayMain_CHARA()	// ã‚­ãƒ£ãƒ©ãƒ¢ãƒ¼ãƒ‰
 {
 	LPCKOMALIST	lpAPly;
 	LPKBASE		lpFrom, lpTo;
 	int			iRet, i, iLostKoma;
 
-	//************************************ ‚`‚hvlŠJn
-	if (!gTai.cBan.GetTeban()) {	// è”Ô‚ª‚`‚h‚ÉˆÚ‚Á‚½‚çvlŠJn
+	//************************************ ï¼¡ï¼©æ€è€ƒé–‹å§‹
+	if (!gTai.cBan.GetTeban()) {	// æ‰‹ç•ªãŒï¼¡ï¼©ã«ç§»ã£ãŸã‚‰æ€è€ƒé–‹å§‹
 
 		iRet = gTai.cBrain.Think(&gTai.cBan, &lpAPly);
-		if (iRet == MAX_VALUE) {			// ƒvƒŒƒCƒ„[‚ÌŸ‚¿
+		if (iRet == MAX_VALUE) {			// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®å‹ã¡
 
-			// b’èˆ—
-			MessageBox(gVal.hWin, "‚ ‚ñ‚½‚ÌŸ‚¿‚¶‚á", "‚ `‚æ‚©‚Á‚½‚Èô by‰Ô–‰Ô", MB_OK | MB_SYSTEMMODAL);
+			// æš«å®šå‡¦ç†
+			MessageBox(gVal.hWin, "ã‚ã‚“ãŸã®å‹ã¡ã˜ã‚ƒ", "ã‚ï½ã‚ˆã‹ã£ãŸãªâ™ª byèŠ±ï¼ŠèŠ±", MB_OK | MB_SYSTEMMODAL);
 			DestroyWindow(gVal.hWin);
 			return;
 
-		} else if (iRet == -MAX_VALUE) {	// ‚`‚h‚ÌŸ‚¿
+		} else if (iRet == -MAX_VALUE) {	// ï¼¡ï¼©ã®å‹ã¡
 
-			// b’èˆ—
-			MessageBox(gVal.hWin, "‚ ‚ñ‚½‚Ì•‰‚¯‚¶‚á", "Œ¢Œ¢Œ¢Œ¢I by“ÁB", MB_OK | MB_SYSTEMMODAL);
+			// æš«å®šå‡¦ç†
+			MessageBox(gVal.hWin, "ã‚ã‚“ãŸã®è² ã‘ã˜ã‚ƒ", "çŠ¬çŠ¬çŠ¬çŠ¬ï¼ byç‰¹æ’®", MB_OK | MB_SYSTEMMODAL);
 			DestroyWindow(gVal.hWin);
 			return;
 
-		} else {	// ‘±s
+		} else {	// ç¶šè¡Œ
 			lpFrom = lpAPly->GetData(0);
 			for (i = 1; i < lpAPly->GetCount(); i++) {
 				lpTo = lpAPly->GetData(i);
-				if (iLostKoma = gTai.cBan.GetNo(lpTo->iPosX, lpTo->iPosY)) {	// æ‚ç‚ê‚é‹î‚ğÁ‚·B
-//					lpKDCTable[iLostKoma]->frBody->DeleteVisual((LPDIRECT3DRMVISUAL)lpCharaXF->GetMesh(KMC_HUH + (gTai.cBan.GetType(iLostKoma) & 0x1f) - 1));	// ƒƒbƒVƒ…”jŠü
-//					RELEASE(lpKDCTable[iLostKoma]->frBody);	lpKDCTable[iLostKoma]->frBody = NULL;		// ƒtƒŒ[ƒ€”jŠü
-					RELEASE(lpKDCTable[iLostKoma]->frBase);	lpKDCTable[iLostKoma]->frBase = NULL;		// ƒtƒŒ[ƒ€”jŠü
+				if (iLostKoma = gTai.cBan.GetNo(lpTo->iPosX, lpTo->iPosY)) {	// å–ã‚‰ã‚Œã‚‹é§’ã‚’æ¶ˆã™ã€‚
+//					lpKDCTable[iLostKoma]->frBody->DeleteVisual((LPDIRECT3DRMVISUAL)lpCharaXF->GetMesh(KMC_HUH + (gTai.cBan.GetType(iLostKoma) & 0x1f) - 1));	// ãƒ¡ãƒƒã‚·ãƒ¥ç ´æ£„
+//					RELEASE(lpKDCTable[iLostKoma]->frBody);	lpKDCTable[iLostKoma]->frBody = NULL;		// ãƒ•ãƒ¬ãƒ¼ãƒ ç ´æ£„
+					RELEASE(lpKDCTable[iLostKoma]->frBase);	lpKDCTable[iLostKoma]->frBase = NULL;		// ãƒ•ãƒ¬ãƒ¼ãƒ ç ´æ£„
 				}
 				KomaMove_CHARA(lpFrom->iPosX, lpFrom->iPosY, lpTo->iPosX, lpTo->iPosY);
-				SetPos_CHARA(lpFrom->iNo);						// ‹îˆÊ’uİ’èi”Õî•ñ“Ç‚Şj
+				SetPos_CHARA(lpFrom->iNo);						// é§’ä½ç½®è¨­å®šï¼ˆç›¤æƒ…å ±èª­ã‚€ï¼‰
 				lpFrom = lpTo;
 			}
 			
-			gTai.cBan.AddPly();		// è‚ªŠm’è‚µ‚½‚Ì‚Åè”{{
-			gTai.cBan.SetTeban(TRUE);							// ƒvƒŒƒCƒ„[‚Ìè”Ô
-			frMCursor->AddVisual((LPDIRECT3DRMVISUAL)lpToolMC->GetMesh(KMT_MCURSOR));	// ƒ}ƒEƒXƒJ[ƒ\ƒ‹o‚·
+			gTai.cBan.AddPly();		// æ‰‹ãŒç¢ºå®šã—ãŸã®ã§æ‰‹æ•°ï¼‹ï¼‹
+			gTai.cBan.SetTeban(TRUE);							// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®æ‰‹ç•ª
+			frMCursor->AddVisual((LPDIRECT3DRMVISUAL)lpToolMC->GetMesh(KMT_MCURSOR));	// ãƒã‚¦ã‚¹ã‚«ãƒ¼ã‚½ãƒ«å‡ºã™
 		}
 	}
 
 //	else {
 //	}
 
-//	//************************************ ‘Oˆ—
-//	PlayTimer();			// ƒ^ƒCƒ}[ˆ—
+//	//************************************ å‰å‡¦ç†
+//	PlayTimer();			// ã‚¿ã‚¤ãƒãƒ¼å‡¦ç†
 //
-//	//************************************ ‹îˆ—
-//	TickKoma_CHARA();				// ‹îˆ—
-//	TickEffect_CHARA();			// ‘€ìŠÖ˜AƒGƒtƒFƒNƒgˆ—
+//	//************************************ é§’å‡¦ç†
+//	TickKoma_CHARA();				// é§’å‡¦ç†
+//	TickEffect_CHARA();			// æ“ä½œé–¢é€£ã‚¨ãƒ•ã‚§ã‚¯ãƒˆå‡¦ç†
 //
-//	//************************************ Œãˆ—
-//	// ‚ ‚ê‚±‚ê
+//	//************************************ å¾Œå‡¦ç†
+//	// ã‚ã‚Œã“ã‚Œ
 //
-//	//************************************ ‰æ–Ê•`‰æ
-//	DrawBG_CHARA();			// ”wŒi•\¦
-//	RenderD3D();			// ƒLƒƒƒ‰ƒŒƒ“ƒ_ƒŠƒ“ƒO
+//	//************************************ ç”»é¢æç”»
+//	DrawBG_CHARA();			// èƒŒæ™¯è¡¨ç¤º
+//	RenderD3D();			// ã‚­ãƒ£ãƒ©ãƒ¬ãƒ³ãƒ€ãƒªãƒ³ã‚°
 }
 
 
 ////////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////////// ‹îˆ—
+///////////////////////////////////////////////////////////////////////// é§’å‡¦ç†
 void	TickKoma_CHARA()
 {
 	ODS("DUMMY");
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/////////////////////////////////////////////////////////////// ‹îƒGƒtƒFƒNƒgˆ—
+/////////////////////////////////////////////////////////////// é§’ã‚¨ãƒ•ã‚§ã‚¯ãƒˆå‡¦ç†
 void	TickEffect_CHARA()
 {
 	ODS("DUMMY");
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////////// ‹î•\¦
+///////////////////////////////////////////////////////////////////////// é§’è¡¨ç¤º
 
-//////////////////////////// ‹îE”ÕE”wŒiƒƒbƒVƒ…“Ç‚İ‚İ
+//////////////////////////// é§’ãƒ»ç›¤ãƒ»èƒŒæ™¯ãƒ¡ãƒƒã‚·ãƒ¥èª­ã¿è¾¼ã¿
 BOOL	InitData_CHARA()
 {
 	int		i;
 
-	//********** ƒLƒƒƒ‰ƒ‚[ƒh—p ƒtƒ@ƒCƒ‹“Ç‚İ‚İEƒƒbƒVƒ…ƒrƒ‹ƒ_[¶¬
-	TRY(_chdir("CHAR") != -1);							// ƒfƒBƒŒƒNƒgƒŠ•ÏX
-	lpCharaXF = new CXFileContainer(lpCharaList);		// ƒtƒ@ƒCƒ‹“Ç‚İ‚İEƒƒbƒVƒ…¶¬
-//	lpCharaXF->SetScaleAll(lpCharaScale);				// ƒXƒP[ƒ‹İ’è
+	//********** ã‚­ãƒ£ãƒ©ãƒ¢ãƒ¼ãƒ‰ç”¨ ãƒ•ã‚¡ã‚¤ãƒ«èª­ã¿è¾¼ã¿ãƒ»ãƒ¡ãƒƒã‚·ãƒ¥ãƒ“ãƒ«ãƒ€ãƒ¼ç”Ÿæˆ
+	TRY(_chdir("CHAR") != -1);							// ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªå¤‰æ›´
+	lpCharaXF = new CXFileContainer(lpCharaList);		// ãƒ•ã‚¡ã‚¤ãƒ«èª­ã¿è¾¼ã¿ãƒ»ãƒ¡ãƒƒã‚·ãƒ¥ç”Ÿæˆ
+//	lpCharaXF->SetScaleAll(lpCharaScale);				// ã‚¹ã‚±ãƒ¼ãƒ«è¨­å®š
 
-	//********** ƒc[ƒ‹—Ş ƒtƒ@ƒCƒ‹“Ç‚İ‚İEƒƒbƒVƒ…ƒrƒ‹ƒ_[¶¬
-	TRY(_chdir("..\\CTOOL") != -1);						// ƒfƒBƒŒƒNƒgƒŠ•ÏX
-	lpToolMC = new CMeshContainer(lpToolList);				// ƒtƒ@ƒCƒ‹“Ç‚İ‚İEƒƒbƒVƒ…¶¬
-	lpToolMC->SetScaleAll(lpToolScale);						// ƒXƒP[ƒ‹İ’è
-	TRY(_chdir("..\\") != -1);							// ƒfƒBƒŒƒNƒgƒŠ–ß‚·
+	//********** ãƒ„ãƒ¼ãƒ«é¡ ãƒ•ã‚¡ã‚¤ãƒ«èª­ã¿è¾¼ã¿ãƒ»ãƒ¡ãƒƒã‚·ãƒ¥ãƒ“ãƒ«ãƒ€ãƒ¼ç”Ÿæˆ
+	TRY(_chdir("..\\CTOOL") != -1);						// ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªå¤‰æ›´
+	lpToolMC = new CMeshContainer(lpToolList);				// ãƒ•ã‚¡ã‚¤ãƒ«èª­ã¿è¾¼ã¿ãƒ»ãƒ¡ãƒƒã‚·ãƒ¥ç”Ÿæˆ
+	lpToolMC->SetScaleAll(lpToolScale);						// ã‚¹ã‚±ãƒ¼ãƒ«è¨­å®š
+	TRY(_chdir("..\\") != -1);							// ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªæˆ»ã™
 
-	// –îˆó‚ÌƒXƒP[ƒ‹’²®
+	// çŸ¢å°ã®ã‚¹ã‚±ãƒ¼ãƒ«èª¿æ•´
 	lpToolMC->Scale(KMT_CONE,	0.04F, 0.02F, 0.12F);
 	lpToolMC->Scale(KMT_ARROW,	0.04F, 0.02F, 0.15F);
 	lpToolMC->Scale(KMT_AR_2,	0.04F, 0.02F, 0.17F);
@@ -374,16 +374,16 @@ BOOL	InitData_CHARA()
 	lpToolMC->Scale(KMT_AR_10R2,0.04F, 0.02F, 0.17F);
 	lpToolMC->Scale(KMT_AR_R3,  0.04F, 0.02F, 0.17F);
 
-	//********** ƒc[ƒ‹—Ş ƒtƒ@ƒCƒ‹“Ç‚İ‚İEƒƒbƒVƒ…ƒrƒ‹ƒ_[¶¬
-	iPickKoma = 0;		// ‚Â‚Ü‚ñ‚Å‚¢‚é‹î‚Í–³‚¢
+	//********** ãƒ„ãƒ¼ãƒ«é¡ ãƒ•ã‚¡ã‚¤ãƒ«èª­ã¿è¾¼ã¿ãƒ»ãƒ¡ãƒƒã‚·ãƒ¥ãƒ“ãƒ«ãƒ€ãƒ¼ç”Ÿæˆ
+	iPickKoma = 0;		// ã¤ã¾ã‚“ã§ã„ã‚‹é§’ã¯ç„¡ã„
 	fArrow = FALSE;
-	for (i = 0; i < 12*12; i++)	frScope[i] = NULL;						// ƒ|ƒCƒ“ƒ^‰Šú‰»i”O‚Ì‚½‚ßj
-	for (i = 0; i < 16; i++)	frFoot[i] = NULL, meFootMesh[i] = NULL;	// ƒ|ƒCƒ“ƒ^‰Šú‰»i”O‚Ì‚½‚ßj
+	for (i = 0; i < 12*12; i++)	frScope[i] = NULL;						// ãƒã‚¤ãƒ³ã‚¿åˆæœŸåŒ–ï¼ˆå¿µã®ãŸã‚ï¼‰
+	for (i = 0; i < 16; i++)	frFoot[i] = NULL, meFootMesh[i] = NULL;	// ãƒã‚¤ãƒ³ã‚¿åˆæœŸåŒ–ï¼ˆå¿µã®ãŸã‚ï¼‰
 
 	return TRUE;
 }
 
-//////////////////////////// ƒV[ƒ“‰Šú‰»
+//////////////////////////// ã‚·ãƒ¼ãƒ³åˆæœŸåŒ–
 BOOL	InitScene_CHARA()
 {
 	char		lpPath[512];
@@ -392,54 +392,54 @@ BOOL	InitScene_CHARA()
 //	LPDIRECT3DRMTEXTURE3	txBack		= NULL;
 	D3DVALUE	 vScale;
 
-	//********** ƒV[ƒ“‚Ì¶¬
+	//********** ã‚·ãƒ¼ãƒ³ã®ç”Ÿæˆ
 	TRY_D3DRM(D3Z.lpD3DRM->CreateFrame(NULL, &gD3D.frScene));
 
-	//********** ƒJƒƒ‰ƒtƒŒ[ƒ€‚Ì¶¬
+	//********** ã‚«ãƒ¡ãƒ©ãƒ•ãƒ¬ãƒ¼ãƒ ã®ç”Ÿæˆ
 	TRY_D3DRM(D3Z.lpD3DRM->CreateFrame(gD3D.frScene, &gD3D.frCamera));
 	gD3D.frCamera->SetPosition(gD3D.frScene, D3DVAL(0.0), D3DVAL(4.6), D3DVAL(-1.0));
 	gD3D.frCamera->SetOrientation(gD3D.frScene,	D3DVAL(0.0), D3DVAL(-2.2), D3DVAL(0.7),
 												D3DVAL(0.0), D3DVAL( 1.0), D3DVAL(0.0));
 
-	//********** ƒrƒ…[ƒ|[ƒg‚Ìì¬
+	//********** ãƒ“ãƒ¥ãƒ¼ãƒãƒ¼ãƒˆã®ä½œæˆ
 	D3Z_CreateViewport(gD3D.frCamera);
 
-	//********** ŠÂ‹«Œõ‚Ì¶¬
+	//********** ç’°å¢ƒå…‰ã®ç”Ÿæˆ
 	TRY_D3DRM(D3Z.lpD3DRM->CreateLightRGB(D3DRMLIGHT_AMBIENT, D3DVAL(0.3), D3DVAL(0.3), D3DVAL(0.3), &liAmbient));
 	gD3D.frScene->AddLight(liAmbient);
 	liAmbient->Release();
 
-	//********** •½sŒõŒ¹‚Ì¶¬
-	TRY_D3DRM(D3Z.lpD3DRM->CreateFrame(gD3D.frScene, &gD3D.frLight));	// ŒõŒ¹ƒtƒŒ[ƒ€‚Ì¶¬
+	//********** å¹³è¡Œå…‰æºã®ç”Ÿæˆ
+	TRY_D3DRM(D3Z.lpD3DRM->CreateFrame(gD3D.frScene, &gD3D.frLight));	// å…‰æºãƒ•ãƒ¬ãƒ¼ãƒ ã®ç”Ÿæˆ
 	TRY_D3DRM(D3Z.lpD3DRM->CreateLightRGB(D3DRMLIGHT_DIRECTIONAL, D3DVAL(0.8), D3DVAL(0.8), D3DVAL(0.8), &liDirectional));
 	gD3D.frLight->SetOrientation(gD3D.frScene,	D3DVAL(0.0), D3DVAL(-1.0), D3DVAL(0.4),
 												D3DVAL(0.0), D3DVAL( 1.0), D3DVAL(0.0));
 	gD3D.frLight->AddLight(liDirectional);
 	liDirectional->Release();
 
-	//********** ”wŒiİ’è
+	//********** èƒŒæ™¯è¨­å®š
 //	TRY_D3DRM(D3Z.lpD3DRM->LoadTexture("tatami3.bmp", &txBack));
 //	gD3D.frScene->SetSceneBackgroundImage(txBack);
 //	txBack->Release();
 
-	//********** ‰‰oƒtƒŒ[ƒ€¶¬iƒLƒƒƒ‰ƒ‚[ƒhj
-	// ƒ}ƒbƒv ƒtƒŒ[ƒ€‰Šú‰»
+	//********** æ¼”å‡ºãƒ•ãƒ¬ãƒ¼ãƒ ç”Ÿæˆï¼ˆã‚­ãƒ£ãƒ©ãƒ¢ãƒ¼ãƒ‰ï¼‰
+	// ãƒãƒƒãƒ— ãƒ•ãƒ¬ãƒ¼ãƒ åˆæœŸåŒ–
 
-	_getcwd(lpPath, 512);								// ƒJƒŒƒ“ƒgƒpƒXæ“¾
-	_chdir(lpCharaXF->GetFile(KMC_MAP)->GetFilePath());	// ƒtƒ@ƒCƒ‹‚Ì‚ ‚éƒpƒX‚ÖˆÚ“®
+	_getcwd(lpPath, 512);								// ã‚«ãƒ¬ãƒ³ãƒˆãƒ‘ã‚¹å–å¾—
+	_chdir(lpCharaXF->GetFile(KMC_MAP)->GetFilePath());	// ãƒ•ã‚¡ã‚¤ãƒ«ã®ã‚ã‚‹ãƒ‘ã‚¹ã¸ç§»å‹•
 
 	vScale = lpCharaScale[KMC_MAP];
 
-	TRY_D3DRM(D3Z.lpD3DRM->CreateFrame(gD3D.frScene, &frMap));					// ƒtƒŒ[ƒ€¶¬
+	TRY_D3DRM(D3Z.lpD3DRM->CreateFrame(gD3D.frScene, &frMap));					// ãƒ•ãƒ¬ãƒ¼ãƒ ç”Ÿæˆ
 	TRY_D3DRM(frMap->Load(lpCharaXF->GetFile(KMC_MAP)->GetLM(), NULL, D3DRMLOAD_FROMMEMORY, NULL, NULL));
 	TRY_D3DRM(frMap->AddScale(D3DRMCOMBINE_BEFORE, vScale, vScale, vScale));
-	NameAndScale(frMap, vScale);			// ƒtƒŒ[ƒ€–½–¼•ƒXƒP[ƒŠƒ“ƒO
+	NameAndScale(frMap, vScale);			// ãƒ•ãƒ¬ãƒ¼ãƒ å‘½åï¼†ã‚¹ã‚±ãƒ¼ãƒªãƒ³ã‚°
 
-//	frMap->AddVisual((LPDIRECT3DRMVISUAL)lpCharaXF->GetMesh(KMC_MAP));			// ƒƒbƒVƒ…‚ğ‰Â‹‚É‚·‚é
-//	TRY_D3DRM(gD3D.frScene->Clone((LPUNKNOWN)lpCharaXF->GetScene(KMC_MAP), IID_IDirect3DRMFrame3, (LPVOID*)&frMap));	// ƒV[ƒ“ƒRƒ“ƒeƒi‚©‚ç•¡»
-//	TRY_D3DRM(gD3D.frScene->AddChild(frMap));									// eƒtƒŒ[ƒ€‚É’Ç‰Á
+//	frMap->AddVisual((LPDIRECT3DRMVISUAL)lpCharaXF->GetMesh(KMC_MAP));			// ãƒ¡ãƒƒã‚·ãƒ¥ã‚’å¯è¦–ã«ã™ã‚‹
+//	TRY_D3DRM(gD3D.frScene->Clone((LPUNKNOWN)lpCharaXF->GetScene(KMC_MAP), IID_IDirect3DRMFrame3, (LPVOID*)&frMap));	// ã‚·ãƒ¼ãƒ³ã‚³ãƒ³ãƒ†ãƒŠã‹ã‚‰è¤‡è£½
+//	TRY_D3DRM(gD3D.frScene->AddChild(frMap));									// è¦ªãƒ•ãƒ¬ãƒ¼ãƒ ã«è¿½åŠ 
 
-	// ƒ}ƒbƒv ˆÊ’uEˆÚ“®ƒxƒNƒgƒ‹İ’è
+	// ãƒãƒƒãƒ— ä½ç½®ãƒ»ç§»å‹•ãƒ™ã‚¯ãƒˆãƒ«è¨­å®š
 	frMap->SetPosition(gD3D.frScene, D3DVAL(0.0), D3DVAL(1.5), D3DVAL(0.0));
 	frMap->SetVelocity(gD3D.frScene, D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0.0), FALSE);
 	frMap->SetRotation(gD3D.frScene, D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0));
@@ -447,45 +447,45 @@ BOOL	InitScene_CHARA()
 	frMap->SetOrientation(gD3D.frScene,	D3DVAL(0.0), D3DVAL(-0.3), D3DVAL(1.0),
 										D3DVAL(0.0), D3DVAL( 1.0), D3DVAL(0.0));
 
-	_chdir(lpPath);							// ƒJƒŒƒ“ƒgƒpƒX–ß‚·
+	_chdir(lpPath);							// ã‚«ãƒ¬ãƒ³ãƒˆãƒ‘ã‚¹æˆ»ã™
 
 
-	// ƒ}ƒEƒXƒJ[ƒ\ƒ‹‘¼ ‰Šú‰»
-	TRY_D3DRM(D3Z.lpD3DRM->CreateFrame(frMap, &frMCursor));							// ƒtƒŒ[ƒ€¶¬
-	frMCursor->AddVisual((LPDIRECT3DRMVISUAL)lpToolMC->GetMesh(KMT_MCURSOR));		// ƒƒbƒVƒ…‚ğ‰Â‹‚É‚·‚é
+	// ãƒã‚¦ã‚¹ã‚«ãƒ¼ã‚½ãƒ«ä»– åˆæœŸåŒ–
+	TRY_D3DRM(D3Z.lpD3DRM->CreateFrame(frMap, &frMCursor));							// ãƒ•ãƒ¬ãƒ¼ãƒ ç”Ÿæˆ
+	frMCursor->AddVisual((LPDIRECT3DRMVISUAL)lpToolMC->GetMesh(KMT_MCURSOR));		// ãƒ¡ãƒƒã‚·ãƒ¥ã‚’å¯è¦–ã«ã™ã‚‹
 	frMCursor->SetPosition   (frMap, D3DVAL(0.0), D3DVAL(CHARA_YPOS+0.16F), D3DVAL(0.0));
 	frMCursor->SetVelocity   (frMap, D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0.0), FALSE);
 	frMCursor->SetRotation   (frMap, D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0));
 	frMCursor->SetOrientation(gD3D.frScene,	D3DVAL(0.0), D3DVAL(-1.0), D3DVAL(0.0),
 											D3DVAL(-1.0), D3DVAL(0.0), D3DVAL(1.0));
 
-	TRY_D3DRM(D3Z.lpD3DRM->CreateFrame(frMap, &frCursor));						// ƒtƒŒ[ƒ€¶¬
-	frCursor->AddVisual((LPDIRECT3DRMVISUAL)lpToolMC->GetMesh(KMT_CURSOR));		// ƒƒbƒVƒ…‚ğ‰Â‹‚É‚·‚é
+	TRY_D3DRM(D3Z.lpD3DRM->CreateFrame(frMap, &frCursor));						// ãƒ•ãƒ¬ãƒ¼ãƒ ç”Ÿæˆ
+	frCursor->AddVisual((LPDIRECT3DRMVISUAL)lpToolMC->GetMesh(KMT_CURSOR));		// ãƒ¡ãƒƒã‚·ãƒ¥ã‚’å¯è¦–ã«ã™ã‚‹
 	frCursor->SetPosition   (frMap, D3DVAL(0.0), D3DVAL(CHARA_YPOS), D3DVAL(0.0));
 	frCursor->SetVelocity   (frMap, D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0.0), FALSE);
 	frCursor->SetRotation   (frMap, D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0));
 	frCursor->SetOrientation(gD3D.frScene,	D3DVAL(0.0), D3DVAL(0.0), D3DVAL(1.0),
 											D3DVAL(0.0), D3DVAL(1.0), D3DVAL(0.0));
 
-	TRY_D3DRM(D3Z.lpD3DRM->CreateFrame(frMap, &frCursor2));						// ƒtƒŒ[ƒ€¶¬i”ñ•\¦ó‘Ôj
+	TRY_D3DRM(D3Z.lpD3DRM->CreateFrame(frMap, &frCursor2));						// ãƒ•ãƒ¬ãƒ¼ãƒ ç”Ÿæˆï¼ˆéè¡¨ç¤ºçŠ¶æ…‹ï¼‰
 	frCursor2->SetVelocity   (frMap, D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0.0), FALSE);
 	frCursor2->SetRotation   (frMap, D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0));
 	frCursor2->SetOrientation(gD3D.frScene,	D3DVAL(0.0), D3DVAL(0.0), D3DVAL(1.0),
 											D3DVAL(0.0), D3DVAL(1.0), D3DVAL(0.0));
 
-	TRY_D3DRM(D3Z.lpD3DRM->CreateFrame(frMap, &frCursor3));						// ƒtƒŒ[ƒ€¶¬i”ñ•\¦ó‘Ôj
+	TRY_D3DRM(D3Z.lpD3DRM->CreateFrame(frMap, &frCursor3));						// ãƒ•ãƒ¬ãƒ¼ãƒ ç”Ÿæˆï¼ˆéè¡¨ç¤ºçŠ¶æ…‹ï¼‰
 	frCursor3->SetVelocity   (frMap, D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0.0), FALSE);
 	frCursor3->SetRotation   (frMap, D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0));
 	frCursor3->SetOrientation(gD3D.frScene,	D3DVAL(0.0), D3DVAL(0.0), D3DVAL(1.0),
 											D3DVAL(0.0), D3DVAL(1.0), D3DVAL(0.0));
 
-	// ƒV[ƒ“‰Šú‰»Š®—¹
+	// ã‚·ãƒ¼ãƒ³åˆæœŸåŒ–å®Œäº†
 	fSceneInitialized = TRUE;
 
 	return TRUE;
 }
 
-//////////////////////////// ‹î•\¦\‘¢‘Ì‰Šú‰»
+//////////////////////////// é§’è¡¨ç¤ºæ§‹é€ ä½“åˆæœŸåŒ–
 BOOL	InitKD_CHARA()
 {
 	int			i, iType;
@@ -494,38 +494,38 @@ BOOL	InitKD_CHARA()
 	LPDIRECT3DRMFRAMEARRAY	lpChildren;
 	LPDIRECT3DRMFRAME		lpChild;
 
-	//********** ‰Šú‰»ƒ`ƒFƒbƒN
-	TRY(lpCharaXF);		// ‚m‚t‚k‚k‚È‚çƒGƒ‰[
+	//********** åˆæœŸåŒ–ãƒã‚§ãƒƒã‚¯
+	TRY(lpCharaXF);		// ï¼®ï¼µï¼¬ï¼¬ãªã‚‰ã‚¨ãƒ©ãƒ¼
 
-	//********** \‘¢‘Ì¶¬E‰Šú‰»							¦ lpKDCTable[0]‚Í–¢g—p‚Å‚·B
-	_getcwd(lpPath, 512);					// ƒJƒŒƒ“ƒgƒpƒXæ“¾
+	//********** æ§‹é€ ä½“ç”Ÿæˆãƒ»åˆæœŸåŒ–							â€» lpKDCTable[0]ã¯æœªä½¿ç”¨ã§ã™ã€‚
+	_getcwd(lpPath, 512);					// ã‚«ãƒ¬ãƒ³ãƒˆãƒ‘ã‚¹å–å¾—
 
 	for (i = KA_AI; i <= KP_SHOU; i++) {
-		iType = gTai.cBan.GetType(i) & 0x1f;		// ‹îí—Ş
+		iType = gTai.cBan.GetType(i) & 0x1f;		// é§’ç¨®é¡
 		vScale = lpCharaScale[iType];
 
-		TRY(lpKDCTable[i] = new KDCHAR);		// ‚m‚t‚k‚k‚È‚çƒGƒ‰[
-		lpKDCTable[i]->iFlag	= KDF_INIT;		// ƒtƒ‰ƒO
-		lpKDCTable[i]->iJob		= 0;			// “®ì”Ô†
-		lpKDCTable[i]->iDataNo	= iType;		// ƒƒbƒVƒ…”Ô†
-		lpKDCTable[i]->lpProg	= NULL;			// ˆ—ƒvƒƒOƒ‰ƒ€–³‚µ
-		lpKDCTable[i]->frParent = frMap;		// ƒ}ƒbƒv‚ªeƒtƒŒ[ƒ€
+		TRY(lpKDCTable[i] = new KDCHAR);		// ï¼®ï¼µï¼¬ï¼¬ãªã‚‰ã‚¨ãƒ©ãƒ¼
+		lpKDCTable[i]->iFlag	= KDF_INIT;		// ãƒ•ãƒ©ã‚°
+		lpKDCTable[i]->iJob		= 0;			// å‹•ä½œç•ªå·
+		lpKDCTable[i]->iDataNo	= iType;		// ãƒ¡ãƒƒã‚·ãƒ¥ç•ªå·
+		lpKDCTable[i]->lpProg	= NULL;			// å‡¦ç†ãƒ—ãƒ­ã‚°ãƒ©ãƒ ç„¡ã—
+		lpKDCTable[i]->frParent = frMap;		// ãƒãƒƒãƒ—ãŒè¦ªãƒ•ãƒ¬ãƒ¼ãƒ 
 
-		_chdir(lpCharaXF->GetFile(iType)->GetFilePath());	// ƒtƒ@ƒCƒ‹‚Ì‚ ‚éƒpƒX‚ÖˆÚ“®
+		_chdir(lpCharaXF->GetFile(iType)->GetFilePath());	// ãƒ•ã‚¡ã‚¤ãƒ«ã®ã‚ã‚‹ãƒ‘ã‚¹ã¸ç§»å‹•
 
-		TRY_D3DRM(D3Z.lpD3DRM->CreateFrame(frMap, &lpKDCTable[i]->frBase));			// ƒtƒŒ[ƒ€¶¬
-		TRY_D3DRM(lpKDCTable[i]->frBase->Load(lpCharaXF->GetFile(iType)->GetLM(), NULL, D3DRMLOAD_FROMMEMORY, NULL, NULL));			// ƒV[ƒ“‚Ìƒ[ƒh
+		TRY_D3DRM(D3Z.lpD3DRM->CreateFrame(frMap, &lpKDCTable[i]->frBase));			// ãƒ•ãƒ¬ãƒ¼ãƒ ç”Ÿæˆ
+		TRY_D3DRM(lpKDCTable[i]->frBase->Load(lpCharaXF->GetFile(iType)->GetLM(), NULL, D3DRMLOAD_FROMMEMORY, NULL, NULL));			// ã‚·ãƒ¼ãƒ³ã®ãƒ­ãƒ¼ãƒ‰
 		lpKDCTable[i]->frBase->AddScale(D3DRMCOMBINE_REPLACE, vScale, vScale, vScale);
-		NameAndScale(lpKDCTable[i]->frBase, vScale);					// ƒtƒŒ[ƒ€–½–¼•ƒXƒP[ƒŠƒ“ƒO
+		NameAndScale(lpKDCTable[i]->frBase, vScale);					// ãƒ•ãƒ¬ãƒ¼ãƒ å‘½åï¼†ã‚¹ã‚±ãƒ¼ãƒªãƒ³ã‚°
 
-		// frBody‚Éƒ‚ƒfƒ‹ƒtƒŒ[ƒ€æ“ª‚ğƒZƒbƒg
+		// frBodyã«ãƒ¢ãƒ‡ãƒ«ãƒ•ãƒ¬ãƒ¼ãƒ å…ˆé ­ã‚’ã‚»ãƒƒãƒˆ
 		TRY_D3DRM(lpKDCTable[i]->frBase->GetChildren(&lpChildren));
 		TRY_D3DRM(lpChildren->GetElement(0, &lpChild));
 		TRY_D3DRM(lpChild->QueryInterface(IID_IDirect3DRMFrame3,(LPVOID*)&lpKDCTable[i]->frBody));
 		lpChildren->Release();	lpChild->Release();
 
-		TRY(SetRev_CHARA(i, iType));					// •â³ˆÊ’uİ’è
-		TRY(SetPos_CHARA(i));							// ˆÊ’uİ’è
+		TRY(SetRev_CHARA(i, iType));					// è£œæ­£ä½ç½®è¨­å®š
+		TRY(SetPos_CHARA(i));							// ä½ç½®è¨­å®š
 
 		lpKDCTable[i]->frBase->SetVelocity(lpKDCTable[i]->frParent, D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0.0), FALSE);
 		lpKDCTable[i]->frBase->SetRotation(lpKDCTable[i]->frParent, D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0.00));
@@ -533,23 +533,23 @@ BOOL	InitKD_CHARA()
 																		D3DVAL(0.0), D3DVAL(1.0), D3DVAL(0.0));
 		lpKDCTable[i]->frBody->SetVelocity(lpKDCTable[i]->frBase, D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0.0), FALSE);
 		lpKDCTable[i]->frBody->SetRotation(lpKDCTable[i]->frBase, D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0.00));
-		if (gTai.cBan.GetType(i) & KM_PLAY) {		// ‹î‚ÌŒü‚«İ’è
-			lpKDCTable[i]->frBody->SetOrientation(lpKDCTable[i]->frBase,	D3DVAL(0.0), D3DVAL(0.0), D3DVAL(-1.0),		// ƒvƒŒƒCƒ„[‘¤
+		if (gTai.cBan.GetType(i) & KM_PLAY) {		// é§’ã®å‘ãè¨­å®š
+			lpKDCTable[i]->frBody->SetOrientation(lpKDCTable[i]->frBase,	D3DVAL(0.0), D3DVAL(0.0), D3DVAL(-1.0),		// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼å´
 																			D3DVAL(0.0), D3DVAL(1.0), D3DVAL( 0.0));
 		} else {
-			lpKDCTable[i]->frBody->SetOrientation(lpKDCTable[i]->frBase,	D3DVAL(0.0), D3DVAL(0.0), D3DVAL( 1.0),		// ‚`‚h‘¤
+			lpKDCTable[i]->frBody->SetOrientation(lpKDCTable[i]->frBase,	D3DVAL(0.0), D3DVAL(0.0), D3DVAL( 1.0),		// ï¼¡ï¼©å´
 																			D3DVAL(0.0), D3DVAL(1.0), D3DVAL( 0.0));
 		}
 	}
 
-	_chdir(lpPath);							// ƒJƒŒƒ“ƒgƒpƒX–ß‚·
+	_chdir(lpPath);							// ã‚«ãƒ¬ãƒ³ãƒˆãƒ‘ã‚¹æˆ»ã™
 
 	return TRUE;
 }
 
-void	NameAndScale(LPDIRECT3DRMFRAME3 frame, D3DVALUE scale)	// ƒtƒŒ[ƒ€–½–¼•‘S‘ÌƒXƒP[ƒŠƒ“ƒO
+void	NameAndScale(LPDIRECT3DRMFRAME3 frame, D3DVALUE scale)	// ãƒ•ãƒ¬ãƒ¼ãƒ å‘½åï¼†å…¨ä½“ã‚¹ã‚±ãƒ¼ãƒªãƒ³ã‚°
 {
-	static int	id = 0; // ’Ê‚µ”Ô†
+	static int	id = 0; // é€šã—ç•ªå·
 	unsigned int			i;
 	char					str[255];
 	LPDIRECT3DRMFRAMEARRAY	frameArray;
@@ -567,12 +567,12 @@ void	NameAndScale(LPDIRECT3DRMFRAME3 frame, D3DVALUE scale)	// ƒtƒŒ[ƒ€–½–¼•‘S‘
 
 		child->GetVisuals(&varray);
 		varray->GetElement(0, (LPDIRECT3DRMVISUAL*)&mb);
-		mb->Scale(scale, scale, scale);											// Œ`óƒXƒP[ƒŠƒ“ƒO
+		mb->Scale(scale, scale, scale);											// å½¢çŠ¶ã‚¹ã‚±ãƒ¼ãƒªãƒ³ã‚°
 		mb->Release();
 
 		child->QueryInterface(IID_IDirect3DRMFrame3, (LPVOID*)&child3);
 		child3->GetPosition(frame, &vec);
-		child3->SetPosition(frame, vec.x*scale, vec.y*scale, vec.z*scale);		// ˆÊ’uƒXƒP[ƒŠƒ“ƒO
+		child3->SetPosition(frame, vec.x*scale, vec.y*scale, vec.z*scale);		// ä½ç½®ã‚¹ã‚±ãƒ¼ãƒªãƒ³ã‚°
 		NameAndScale(child3, scale);
 		child3->Release();
 	}
@@ -582,13 +582,13 @@ void	NameAndScale(LPDIRECT3DRMFRAME3 frame, D3DVALUE scale)	// ƒtƒŒ[ƒ€–½–¼•‘S‘
 	id++;
 }
 
-//////////////////////////// Šeíƒf[ƒ^”jŠü
+//////////////////////////// å„ç¨®ãƒ‡ãƒ¼ã‚¿ç ´æ£„
 BOOL	DestructData_CHARA()
 {
 	int	i;
 	int	iType;
 
-	//*********** ƒ}ƒbƒv‚Ù‚©
+	//*********** ãƒãƒƒãƒ—ã»ã‹
 	frMCursor->DeleteVisual((LPDIRECT3DRMVISUAL)lpToolMC->GetMesh(KMT_MCURSOR));	// 
 	RELEASE(frMCursor);
 	frCursor2->DeleteVisual((LPDIRECT3DRMVISUAL)lpToolMC->GetMesh(KMT_CURSOR2));	// 
@@ -601,37 +601,37 @@ BOOL	DestructData_CHARA()
 //	frMap->DeleteVisual((LPDIRECT3DRMVISUAL)lpCharaXF->GetMesh(KMC_MAP));	// 
 	RELEASE(frMap);
 
-	//*********** ‹î
+	//*********** é§’
 	for (i = KA_AI; i <= KP_SHOU; i++) {
-		if (lpKDCTable[i]->frBody) {	// •\¦’†‚Ì‹îƒƒbƒVƒ…EƒtƒŒ[ƒ€‚ğ”jŠü
-			iType = gTai.cBan.GetType(i) & 0x1f;		// ‹îí—Ş
-//			lpKDCTable[i]->frBody->DeleteVisual((LPDIRECT3DRMVISUAL)lpCharaXF->GetMesh(KMC_HUH + iType - 1));	// ƒƒbƒVƒ…”jŠü
+		if (lpKDCTable[i]->frBody) {	// è¡¨ç¤ºä¸­ã®é§’ãƒ¡ãƒƒã‚·ãƒ¥ãƒ»ãƒ•ãƒ¬ãƒ¼ãƒ ã‚’ç ´æ£„
+			iType = gTai.cBan.GetType(i) & 0x1f;		// é§’ç¨®é¡
+//			lpKDCTable[i]->frBody->DeleteVisual((LPDIRECT3DRMVISUAL)lpCharaXF->GetMesh(KMC_HUH + iType - 1));	// ãƒ¡ãƒƒã‚·ãƒ¥ç ´æ£„
 //			RELEASE(lpKDCTable[i]->frBody);
-			RELEASE(lpKDCTable[i]->frBase);		// •¡»‚µ‚½ƒtƒŒ[ƒ€‚Ì‚İ‚ğíœ
+			RELEASE(lpKDCTable[i]->frBase);		// è¤‡è£½ã—ãŸãƒ•ãƒ¬ãƒ¼ãƒ ã®ã¿ã‚’å‰Šé™¤
 		}
 		delete lpKDCTable[i];
 	}
 
-	//*********** ƒƒbƒVƒ…ƒRƒ“ƒeƒi
+	//*********** ãƒ¡ãƒƒã‚·ãƒ¥ã‚³ãƒ³ãƒ†ãƒŠ
 	delete lpCharaXF;
 
 	return TRUE;
 }
 
-//////////////////////////// •â³ˆÊ’uİ’è
+//////////////////////////// è£œæ­£ä½ç½®è¨­å®š
 BOOL	SetRev_CHARA(int iNo, int iType)
 {
-	TRY(range(iNo, (int)KA_FU1, (int)KP_SHOU));		// ‹î”Ô†ƒ`ƒFƒbƒN
-	TRY(range(iType, (int)_KM_FU, (int)_KM_OUSHO));	// ‹îí—Şƒ`ƒFƒbƒN
+	TRY(range(iNo, (int)KA_FU1, (int)KP_SHOU));		// é§’ç•ªå·ãƒã‚§ãƒƒã‚¯
+	TRY(range(iType, (int)_KM_FU, (int)_KM_OUSHO));	// é§’ç¨®é¡ãƒã‚§ãƒƒã‚¯
 
 	lpKDCTable[iNo]->frBody->SetPosition(lpKDCTable[iNo]->frBase, iRevicePos[iType][0], iRevicePos[iType][1], iRevicePos[iType][2]);
 	return TRUE;
 }
 
-//////////////////////////// ‹îˆÊ’uİ’èi”Õƒf[ƒ^‚ÌˆÊ’uj
+//////////////////////////// é§’ä½ç½®è¨­å®šï¼ˆç›¤ãƒ‡ãƒ¼ã‚¿ã®ä½ç½®ï¼‰
 BOOL	SetPos_CHARA(int iNo)
 {
-	TRY(range(iNo, (int)KA_FU1, (int)KP_SHOU));	// ‹î”Ô†ƒ`ƒFƒbƒN
+	TRY(range(iNo, (int)KA_FU1, (int)KP_SHOU));	// é§’ç•ªå·ãƒã‚§ãƒƒã‚¯
 
 	lpKDCTable[iNo]->frBase->SetPosition(lpKDCTable[iNo]->frParent,
 		( D3DVAL(gTai.cBan.GetX(iNo)) - 6.5F) / 5.6F + 0.01F, D3DVAL(CHARA_YPOS),
@@ -639,10 +639,10 @@ BOOL	SetPos_CHARA(int iNo)
 	return TRUE;
 }
 
-//////////////////////////// ‹îˆÊ’uİ’èi’¼Úİ’èj
+//////////////////////////// é§’ä½ç½®è¨­å®šï¼ˆç›´æ¥è¨­å®šï¼‰
 BOOL	SetFramePos_CHARA(int iNo, D3DVALUE d3dX, D3DVALUE d3dY, D3DVALUE d3dZ)
 {
-	TRY(range(iNo, (int)KA_FU1, (int)KP_SHOU));	// ‹î”Ô†ƒ`ƒFƒbƒN
+	TRY(range(iNo, (int)KA_FU1, (int)KP_SHOU));	// é§’ç•ªå·ãƒã‚§ãƒƒã‚¯
 
 	lpKDCTable[iNo]->frBase->SetPosition(frMap, d3dX, d3dY, d3dZ);
 	return TRUE;
@@ -650,18 +650,18 @@ BOOL	SetFramePos_CHARA(int iNo, D3DVALUE d3dX, D3DVALUE d3dY, D3DVALUE d3dZ)
 
 
 ////////////////////////////////////////////////////////////////////////////////
-//////////////////////////////////////////////////////////////////// WndProcƒTƒu
+//////////////////////////////////////////////////////////////////// WndProcã‚µãƒ–
 LRESULT CALLBACK WndProcSub_CHARA(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 //	int		i;
 	POINTS	sPos;
 
-	if (!fSceneInitialized) 	return DefWindowProc(hWnd, iMsg, wParam, lParam);	// ƒV[ƒ“‰Šú‰»‘O‚Íˆ—‚µ‚È‚¢B
+	if (!fSceneInitialized) 	return DefWindowProc(hWnd, iMsg, wParam, lParam);	// ã‚·ãƒ¼ãƒ³åˆæœŸåŒ–å‰ã¯å‡¦ç†ã—ãªã„ã€‚
 
-	if (!gTai.cBan.GetTeban())	return DefWindowProc(hWnd, iMsg, wParam, lParam);	// ‚`‚hvl’†‚Íˆ—‚µ‚È‚¢B¦b’è
+	if (!gTai.cBan.GetTeban())	return DefWindowProc(hWnd, iMsg, wParam, lParam);	// ï¼¡ï¼©æ€è€ƒä¸­ã¯å‡¦ç†ã—ãªã„ã€‚â€»æš«å®š
 
 	switch (iMsg) {
-		case WM_MOUSEMOVE :		// ********************************* ƒ}ƒEƒXƒJ[ƒ\ƒ‹ˆÚ“®
+		case WM_MOUSEMOVE :		// ********************************* ãƒã‚¦ã‚¹ã‚«ãƒ¼ã‚½ãƒ«ç§»å‹•
 		{
 			sPos = MAKEPOINTS(lParam);
 
@@ -669,30 +669,30 @@ LRESULT CALLBACK WndProcSub_CHARA(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lP
 			iOldCurY = iCurY;
 			d3vCX =  D3DVAL(sPos.x - 320) / 220;
 			d3vCY = -D3DVAL(sPos.y - 240) / 200;
-			iCurX = limit( (int)(d3vCX * 5.6F + 7.0F), 1, 12);		//‹t•ÏŠ·¨	( D3DVAL(iCurX) - 6.5F) / 5.6F + 0.01F,
-			iCurY = limit(-(int)(d3vCY * 5.6F - 7.0F), 1, 12);		//‹t•ÏŠ·¨	(-D3DVAL(iCurY) + 6.5F) / 5.5F + 0.01F);
+			iCurX = limit( (int)(d3vCX * 5.6F + 7.0F), 1, 12);		//é€†å¤‰æ›â†’	( D3DVAL(iCurX) - 6.5F) / 5.6F + 0.01F,
+			iCurY = limit(-(int)(d3vCY * 5.6F - 7.0F), 1, 12);		//é€†å¤‰æ›â†’	(-D3DVAL(iCurY) + 6.5F) / 5.5F + 0.01F);
 			frCursor->SetPosition(frMap,( D3DVAL(iCurX) - 6.5F) / 5.6F + 0.01F, D3DVAL(CHARA_YPOS),
 										(-D3DVAL(iCurY) + 6.5F) / 5.6F + 0.00F);
 
-			if (iPickKoma) {		// ******* ‹î‚ğ‚Â‚Ü‚ñ‚Å‚¢‚éê‡
+			if (iPickKoma) {		// ******* é§’ã‚’ã¤ã¾ã‚“ã§ã„ã‚‹å ´åˆ
 				if (wParam & MK_LBUTTON) {
 					SetFramePos_CHARA(iPickKoma, d3vCX, D3DVAL(CHARA_YPOS+0.16F), d3vCY);
 					frMCursor->SetPosition(frMap, d3vCX, D3DVAL(CHARA_YPOS+0.21F), d3vCY);
-					if (iCurX != iOldCurX || iCurY != iOldCurY) {	// ƒTƒ|[ƒg•\¦Ø‚è‘Ö‚¦
-						ArrowReset_CHARA(&cFList, frFoot, meFootMesh);	// ‘O‚Ì–îˆóÁ‹
+					if (iCurX != iOldCurX || iCurY != iOldCurY) {	// ã‚µãƒãƒ¼ãƒˆè¡¨ç¤ºåˆ‡ã‚Šæ›¿ãˆ
+						ArrowReset_CHARA(&cFList, frFoot, meFootMesh);	// å‰ã®çŸ¢å°æ¶ˆå»
 						if ((iCurX != iCurX0 || iCurY != iCurY0)
 						&&  ((gTai.cBan.GetType(iCurX, iCurY) ^ gTai.cBan.GetType(iCurX0, iCurY0)) & KM_PLAY)) {
-							ArrowSet_CHARA(&cFList, frFoot, meFootMesh, KLU_SUPPORT, iCurX, iCurY);		// –îˆóÄ•\¦
+							ArrowSet_CHARA(&cFList, frFoot, meFootMesh, KLU_SUPPORT, iCurX, iCurY);		// çŸ¢å°å†è¡¨ç¤º
 							iOldCurX = iCurX;
 							iOldCurY = iCurY;
 						}
 					}
 				} else {
-					PostMessage(hWnd, WM_LBUTTONUP, 0, 0);	// ‚Â‚Ü‚ñ‚Å‚¢‚é”¤‚È‚Ì‚É¶ƒ{ƒ^ƒ“‚ª—£‚³‚ê‚Ä‚¢‚éê‡‚ÍA¶ƒ{ƒ^ƒ“ƒAƒbƒvˆ—‚·‚éB
+					PostMessage(hWnd, WM_LBUTTONUP, 0, 0);	// ã¤ã¾ã‚“ã§ã„ã‚‹ç­ˆãªã®ã«å·¦ãƒœã‚¿ãƒ³ãŒé›¢ã•ã‚Œã¦ã„ã‚‹å ´åˆã¯ã€å·¦ãƒœã‚¿ãƒ³ã‚¢ãƒƒãƒ—å‡¦ç†ã™ã‚‹ã€‚
 				}
-			} else if (fArrow) {	// ******* “–‚½‚è•\¦’†
-				if (iCurX != iOldCurX || iCurY != iOldCurY || !(wParam & MK_RBUTTON)) {		// ƒ{ƒ^ƒ“‚ª—£‚ê‚Ä‚¢‚é‚©ƒJ[ƒ\ƒ‹ˆÚ“®‚µ‚½ê‡
-					PostMessage(hWnd, WM_RBUTTONUP, 0, 0);									// ‰Eƒ{ƒ^ƒ“ƒAƒbƒvˆ—‚·‚éB
+			} else if (fArrow) {	// ******* å½“ãŸã‚Šè¡¨ç¤ºä¸­
+				if (iCurX != iOldCurX || iCurY != iOldCurY || !(wParam & MK_RBUTTON)) {		// ãƒœã‚¿ãƒ³ãŒé›¢ã‚Œã¦ã„ã‚‹ã‹ã‚«ãƒ¼ã‚½ãƒ«ç§»å‹•ã—ãŸå ´åˆ
+					PostMessage(hWnd, WM_RBUTTONUP, 0, 0);									// å³ãƒœã‚¿ãƒ³ã‚¢ãƒƒãƒ—å‡¦ç†ã™ã‚‹ã€‚
 				}
 				frMCursor->SetPosition(frMap, d3vCX, D3DVAL(CHARA_YPOS+0.16F), d3vCY);
 			} else {
@@ -702,43 +702,43 @@ LRESULT CALLBACK WndProcSub_CHARA(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lP
 			return 0L;
 		}
 
-		case WM_LBUTTONUP :		// ********************************* ¶ƒ{ƒ^ƒ“ƒAƒbƒv
-			if (iPickKoma) {	// ******* ‹î‚ğ’u‚­
+		case WM_LBUTTONUP :		// ********************************* å·¦ãƒœã‚¿ãƒ³ã‚¢ãƒƒãƒ—
+			if (iPickKoma) {	// ******* é§’ã‚’ç½®ã
 				int		iLostKoma = 0;
 
 				if (ScopeCheck_CHARA(&cList, iCurX, iCurY) && (iCurX0 != iCurX || iCurY0 != iCurY)) {
 					iLostKoma = gTai.cBan.GetNo(iCurX, iCurY);
 
 					if (iLostKoma && !gTai.cBan.GetSide(iLostKoma)) {
-						// ******* æ‚ç‚ê‚é‹îƒƒbƒVƒ…Á‹
-//						lpKDCTable[iLostKoma]->frBody->DeleteVisual((LPDIRECT3DRMVISUAL)lpCharaXF->GetMesh(KMC_HUH + (gTai.cBan.GetType(iLostKoma) & 0x1f) - 1));	// ƒƒbƒVƒ…”jŠü
-//						RELEASE(lpKDCTable[iLostKoma]->frBody);	lpKDCTable[iLostKoma]->frBody = NULL;		// ƒtƒŒ[ƒ€”jŠü
-						RELEASE(lpKDCTable[iLostKoma]->frBase);	lpKDCTable[iLostKoma]->frBase = NULL;		// ƒtƒŒ[ƒ€”jŠü
+						// ******* å–ã‚‰ã‚Œã‚‹é§’ãƒ¡ãƒƒã‚·ãƒ¥æ¶ˆå»
+//						lpKDCTable[iLostKoma]->frBody->DeleteVisual((LPDIRECT3DRMVISUAL)lpCharaXF->GetMesh(KMC_HUH + (gTai.cBan.GetType(iLostKoma) & 0x1f) - 1));	// ãƒ¡ãƒƒã‚·ãƒ¥ç ´æ£„
+//						RELEASE(lpKDCTable[iLostKoma]->frBody);	lpKDCTable[iLostKoma]->frBody = NULL;		// ãƒ•ãƒ¬ãƒ¼ãƒ ç ´æ£„
+						RELEASE(lpKDCTable[iLostKoma]->frBase);	lpKDCTable[iLostKoma]->frBase = NULL;		// ãƒ•ãƒ¬ãƒ¼ãƒ ç ´æ£„
 					}
 
 					if (fIgui) {
-						// ******* ‹H‚¢‹î‚Qè–ÚŠJnI—¹
-						SetWindowText(gVal.hWin, lpCaption);											// ƒLƒƒƒvƒVƒ‡ƒ“•œ‹A
-						frCursor3->DeleteVisual((LPDIRECT3DRMVISUAL)lpToolMC->GetMesh(KMT_CURSOR3));	// ‚Qè–ÚˆÚ“®Œ³ƒJ[ƒ\ƒ‹Á‚·
+						// ******* å±…é£Ÿã„é§’ï¼’æ‰‹ç›®é–‹å§‹çµ‚äº†
+						SetWindowText(gVal.hWin, lpCaption);											// ã‚­ãƒ£ãƒ—ã‚·ãƒ§ãƒ³å¾©å¸°
+						frCursor3->DeleteVisual((LPDIRECT3DRMVISUAL)lpToolMC->GetMesh(KMT_CURSOR3));	// ï¼’æ‰‹ç›®ç§»å‹•å…ƒã‚«ãƒ¼ã‚½ãƒ«æ¶ˆã™
 						iIguiKoma = 0;
 						fIgui = FALSE;
 					} else if (iLostKoma && !gTai.cBan.GetSide(iLostKoma) && (iIguiType = gTai.cBan.CheckIgui(iPickKoma, iLostKoma))) {
-						// ******* ‹H‚¢‹î‚Qè–ÚŠJnˆ—
-						GetWindowText(gVal.hWin, lpCaption, 256);			// ƒLƒƒƒvƒVƒ‡ƒ“æ“¾
-						SetWindowText(gVal.hWin, "y ‹H‚¢‚Qè–Ú z");		// ƒLƒƒƒvƒVƒ‡ƒ““ü‚ê‘Ö‚¦
-						frCursor3->AddVisual((LPDIRECT3DRMVISUAL)lpToolMC->GetMesh(KMT_CURSOR3));		// ‚Qè–ÚˆÚ“®Œ³ƒJ[ƒ\ƒ‹o‚·
+						// ******* å±…é£Ÿã„é§’ï¼’æ‰‹ç›®é–‹å§‹å‡¦ç†
+						GetWindowText(gVal.hWin, lpCaption, 256);			// ã‚­ãƒ£ãƒ—ã‚·ãƒ§ãƒ³å–å¾—
+						SetWindowText(gVal.hWin, "ã€ å±…é£Ÿã„ï¼’æ‰‹ç›® ã€‘");		// ã‚­ãƒ£ãƒ—ã‚·ãƒ§ãƒ³å…¥ã‚Œæ›¿ãˆ
+						frCursor3->AddVisual((LPDIRECT3DRMVISUAL)lpToolMC->GetMesh(KMT_CURSOR3));		// ï¼’æ‰‹ç›®ç§»å‹•å…ƒã‚«ãƒ¼ã‚½ãƒ«å‡ºã™
 						frCursor3->SetPosition(frMap,( D3DVAL(iCurX) - 6.5F) / 5.6F + 0.01F, D3DVAL(CHARA_YPOS - 0.01F),
 													 (-D3DVAL(iCurY) + 6.5F) / 5.6F + 0.00F);
 						iIguiKoma = iPickKoma;
 						fIgui = TRUE;
 					}
 					if (!fIgui) {
-						// ******* ¬‚èƒ`ƒFƒbƒN•‘I‘ğ
-						// ƒ¬‚éƒ^ƒCƒ~ƒ“ƒO„
-						// ‚PD“Gw‚É“ü‚Á‚½
-						// ‚QD“Gw“à‚©‚ç“G‹î‚ğæ‚Á‚½
-						// ‚RD“Gw“à‚©‚çˆÚ“®‚µ‚½i‚½‚¾‚µ‘O‚Ìè‚Å•s¬‚è‚ğ‘I‚ñ‚¾ê‡‚Íœ‚­j
-//						‚±‚±‚³
+						// ******* æˆã‚Šãƒã‚§ãƒƒã‚¯ï¼†é¸æŠ
+						// ï¼œæˆã‚‹ã‚¿ã‚¤ãƒŸãƒ³ã‚°ï¼
+						// ï¼‘ï¼æ•µé™£ã«å…¥ã£ãŸæ™‚
+						// ï¼’ï¼æ•µé™£å†…ã‹ã‚‰æ•µé§’ã‚’å–ã£ãŸæ™‚
+						// ï¼“ï¼æ•µé™£å†…ã‹ã‚‰ç§»å‹•ã—ãŸæ™‚ï¼ˆãŸã ã—å‰ã®æ‰‹ã§ä¸æˆã‚Šã‚’é¸ã‚“ã å ´åˆã¯é™¤ãï¼‰
+//						ã“ã“ã•
 //						
 //						if (CurY <= 4 && (gTai.cBan.GetType(iPickKoma) & KM_NARU)) {
 //							if (CurY0 <= 4) {
@@ -755,49 +755,49 @@ LRESULT CALLBACK WndProcSub_CHARA(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lP
 //							
 //						}
 
-						// ******* ‘Šè‚Ìè”Ô‚Ö
-						gTai.cBan.AddPly();									// è‚ªŠm’è‚µ‚½‚Ì‚Åè”{{
-						gTai.cBan.SetTeban(FALSE);							// ‚`‚h‚Ìè”Ô
-						frMCursor->DeleteVisual((LPDIRECT3DRMVISUAL)lpToolMC->GetMesh(KMT_MCURSOR));	// ƒ}ƒEƒXƒJ[ƒ\ƒ‹Á‚·
+						// ******* ç›¸æ‰‹ã®æ‰‹ç•ªã¸
+						gTai.cBan.AddPly();									// æ‰‹ãŒç¢ºå®šã—ãŸã®ã§æ‰‹æ•°ï¼‹ï¼‹
+						gTai.cBan.SetTeban(FALSE);							// ï¼¡ï¼©ã®æ‰‹ç•ª
+						frMCursor->DeleteVisual((LPDIRECT3DRMVISUAL)lpToolMC->GetMesh(KMT_MCURSOR));	// ãƒã‚¦ã‚¹ã‚«ãƒ¼ã‚½ãƒ«æ¶ˆã™
 					}
 
-					// ******* ‹îˆÚ“®
+					// ******* é§’ç§»å‹•
 					KomaMove_CHARA(iCurX0, iCurY0, iCurX, iCurY);
 				}
 
-				// ******* •\¦–ß‚·
-				ScopeViewReset_CHARA(&cList);															// ÔŠÛÁ‹
-				ArrowReset_CHARA(&cFList, frFoot, meFootMesh);										// –îˆóÁ‹
-				SetPos_CHARA(iPickKoma);																// ‹î–ß‚·i”Õî•ñ“Ç‚Şj
-				frMCursor->SetPosition(frMap, d3vCX, D3DVAL(CHARA_YPOS+0.16F), d3vCY);						// ƒ}ƒEƒXƒJ[ƒ\ƒ‹‚³‚°‚é
-				frCursor2->DeleteVisual((LPDIRECT3DRMVISUAL)lpToolMC->GetMesh(KMT_CURSOR2));	// ˆÚ“®Œ³ƒJ[ƒ\ƒ‹Á‚·
+				// ******* è¡¨ç¤ºæˆ»ã™
+				ScopeViewReset_CHARA(&cList);															// èµ¤ä¸¸æ¶ˆå»
+				ArrowReset_CHARA(&cFList, frFoot, meFootMesh);										// çŸ¢å°æ¶ˆå»
+				SetPos_CHARA(iPickKoma);																// é§’æˆ»ã™ï¼ˆç›¤æƒ…å ±èª­ã‚€ï¼‰
+				frMCursor->SetPosition(frMap, d3vCX, D3DVAL(CHARA_YPOS+0.16F), d3vCY);						// ãƒã‚¦ã‚¹ã‚«ãƒ¼ã‚½ãƒ«ã•ã’ã‚‹
+				frCursor2->DeleteVisual((LPDIRECT3DRMVISUAL)lpToolMC->GetMesh(KMT_CURSOR2));	// ç§»å‹•å…ƒã‚«ãƒ¼ã‚½ãƒ«æ¶ˆã™
 				iPickKoma = 0;
 			}
 
 			return 0L;
 
-		case WM_LBUTTONDOWN :	// ********************************* ¶ƒ{ƒ^ƒ“ƒ_ƒEƒ“
-			// ******* ‹î‚ğ‚Â‚Ü‚Ş
-			iPickKoma = gTai.cBan.GetNo(iCurX, iCurY);		// ƒNƒŠƒbƒN‚µ‚½i‚Â‚Ü‚ñ‚¾j‹î”Ô†
+		case WM_LBUTTONDOWN :	// ********************************* å·¦ãƒœã‚¿ãƒ³ãƒ€ã‚¦ãƒ³
+			// ******* é§’ã‚’ã¤ã¾ã‚€
+			iPickKoma = gTai.cBan.GetNo(iCurX, iCurY);		// ã‚¯ãƒªãƒƒã‚¯ã—ãŸï¼ˆã¤ã¾ã‚“ã ï¼‰é§’ç•ªå·
 			if (iPickKoma) {
-				if (!gTai.cBan.GetSide(iPickKoma)) {		// ‚`‚h‘¤‚Ì‹î‚Í‚Â‚Ü‚ß‚È‚¢
+				if (!gTai.cBan.GetSide(iPickKoma)) {		// ï¼¡ï¼©å´ã®é§’ã¯ã¤ã¾ã‚ãªã„
 					iPickKoma = 0;
 					return 0L;
 				}
 
 				if (fIgui) {
-					if (iPickKoma != iIguiKoma) {		// ‚Qè–ÚˆÚ“®’†‚Í‘¼‚Ì‹î‚Í‚Â‚Ü‚ß‚È‚¢
+					if (iPickKoma != iIguiKoma) {		// ï¼’æ‰‹ç›®ç§»å‹•ä¸­ã¯ä»–ã®é§’ã¯ã¤ã¾ã‚ãªã„
 						iPickKoma = 0;
 						return 0L;
 					}
-					ScopeViewSet2_CHARA(&cList, iPickKoma, iIguiType);	// ˆÚ“®”ÍˆÍæ‚èo‚µ•ÔŠÛ•\¦
+					ScopeViewSet2_CHARA(&cList, iPickKoma, iIguiType);	// ç§»å‹•ç¯„å›²å–ã‚Šå‡ºã—ï¼†èµ¤ä¸¸è¡¨ç¤º
 				} else {
-					ScopeViewSet_CHARA(&cList, iPickKoma);				// ˆÚ“®”ÍˆÍæ‚èo‚µ•ÔŠÛ•\¦
+					ScopeViewSet_CHARA(&cList, iPickKoma);				// ç§»å‹•ç¯„å›²å–ã‚Šå‡ºã—ï¼†èµ¤ä¸¸è¡¨ç¤º
 				}
 
-				SetFramePos_CHARA(iPickKoma, d3vCX, D3DVAL(CHARA_YPOS+0.16F), d3vCY);			// ‹î•‚‚©‚·
-				frMCursor->SetPosition(frMap, d3vCX, D3DVAL(CHARA_YPOS+0.21F), d3vCY);	// ƒ}ƒEƒXƒJ[ƒ\ƒ‹•‚‚©‚·
-				frCursor2->AddVisual((LPDIRECT3DRMVISUAL)lpToolMC->GetMesh(KMT_CURSOR2));		// ˆÚ“®Œ³ƒJ[ƒ\ƒ‹o‚·
+				SetFramePos_CHARA(iPickKoma, d3vCX, D3DVAL(CHARA_YPOS+0.16F), d3vCY);			// é§’æµ®ã‹ã™
+				frMCursor->SetPosition(frMap, d3vCX, D3DVAL(CHARA_YPOS+0.21F), d3vCY);	// ãƒã‚¦ã‚¹ã‚«ãƒ¼ã‚½ãƒ«æµ®ã‹ã™
+				frCursor2->AddVisual((LPDIRECT3DRMVISUAL)lpToolMC->GetMesh(KMT_CURSOR2));		// ç§»å‹•å…ƒã‚«ãƒ¼ã‚½ãƒ«å‡ºã™
 				frCursor2->SetPosition(frMap,( D3DVAL(iCurX) - 6.5F) / 5.6F + 0.01F, D3DVAL(CHARA_YPOS - 0.01F),
 											 (-D3DVAL(iCurY) + 6.5F) / 5.6F + 0.00F);
 				iCurX0 = iCurX;
@@ -805,48 +805,48 @@ LRESULT CALLBACK WndProcSub_CHARA(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lP
 			}
 			return 0L;
 
-		case WM_RBUTTONUP :		// ********************************* ‰Eƒ{ƒ^ƒ“ƒAƒbƒv
-			// ******* “–‚½‚è‹î•\¦‚ğÁ‚·
-			ArrowReset_CHARA(&cHList, frHit, meHitMesh);	// –îˆóÁ‹
+		case WM_RBUTTONUP :		// ********************************* å³ãƒœã‚¿ãƒ³ã‚¢ãƒƒãƒ—
+			// ******* å½“ãŸã‚Šé§’è¡¨ç¤ºã‚’æ¶ˆã™
+			ArrowReset_CHARA(&cHList, frHit, meHitMesh);	// çŸ¢å°æ¶ˆå»
 			fArrow = FALSE;
 			return 0L;
 
-		case WM_RBUTTONDOWN :	// ********************************* ‰Eƒ{ƒ^ƒ“ƒ_ƒEƒ“
-			// ******* “–‚½‚è‹î•\¦
-			if (!fIgui) {				// ‹H‚¢‚Qè–Ú‚Ì‚Ío‚³‚È‚¢
+		case WM_RBUTTONDOWN :	// ********************************* å³ãƒœã‚¿ãƒ³ãƒ€ã‚¦ãƒ³
+			// ******* å½“ãŸã‚Šé§’è¡¨ç¤º
+			if (!fIgui) {				// å±…é£Ÿã„ï¼’æ‰‹ç›®ã®æ™‚ã¯å‡ºã•ãªã„
 				int	iNoBack, iTypeBack;
 
 gTai.cBan.InfoOut(iCurX, iCurY);
 
-				iNoBack   = gTai.cBan.GetNo(iCurX, iCurY);						// ‹îî•ñƒoƒbƒNƒAƒbƒv
-				iTypeBack = gTai.cBan.GetType(iCurX, iCurY);					// ‹îî•ñƒoƒbƒNƒAƒbƒv
-				gTai.cBan.SetKoma(KA_DUMMY, KM_FU | KM_PLAY, iCurX, iCurY);		// ƒ_ƒ~[‚É’u‚«Š·‚¦
-				ArrowSet_CHARA(&cHList, frHit, meHitMesh, KLU_DUMMY, iCurX, iCurY);	// –îˆó•\¦
-				gTai.cBan.SetKoma(iNoBack, iTypeBack, iCurX, iCurY);			// ‹îî•ñŒ³‚É–ß‚·
-				fArrow = TRUE;	// –îˆó•\¦’†
+				iNoBack   = gTai.cBan.GetNo(iCurX, iCurY);						// é§’æƒ…å ±ãƒãƒƒã‚¯ã‚¢ãƒƒãƒ—
+				iTypeBack = gTai.cBan.GetType(iCurX, iCurY);					// é§’æƒ…å ±ãƒãƒƒã‚¯ã‚¢ãƒƒãƒ—
+				gTai.cBan.SetKoma(KA_DUMMY, KM_FU | KM_PLAY, iCurX, iCurY);		// ãƒ€ãƒŸãƒ¼ã«ç½®ãæ›ãˆ
+				ArrowSet_CHARA(&cHList, frHit, meHitMesh, KLU_DUMMY, iCurX, iCurY);	// çŸ¢å°è¡¨ç¤º
+				gTai.cBan.SetKoma(iNoBack, iTypeBack, iCurX, iCurY);			// é§’æƒ…å ±å…ƒã«æˆ»ã™
+				fArrow = TRUE;	// çŸ¢å°è¡¨ç¤ºä¸­
 			}
 			return 0L;
 
-		case WM_SETFOCUS :		// ********************************* ƒtƒH[ƒJƒXæ“¾
+		case WM_SETFOCUS :		// ********************************* ãƒ•ã‚©ãƒ¼ã‚«ã‚¹å–å¾—
 			break;
 
-		case WM_KILLFOCUS :		// ********************************* ƒtƒH[ƒJƒX‘r¸
+		case WM_KILLFOCUS :		// ********************************* ãƒ•ã‚©ãƒ¼ã‚«ã‚¹å–ªå¤±
 			break;
 
-		case WM_TIMER :			// ********************************* ƒ^ƒCƒ}[ˆ—
-			if (wParam == MAIN_TIMER) {			// ƒ}ƒEƒXƒJ[ƒXƒ‹‚ªŠO‚Éo‚½‚Ìˆ—
+		case WM_TIMER :			// ********************************* ã‚¿ã‚¤ãƒãƒ¼å‡¦ç†
+			if (wParam == MAIN_TIMER) {			// ãƒã‚¦ã‚¹ã‚«ãƒ¼ã‚¹ãƒ«ãŒå¤–ã«å‡ºãŸæ™‚ã®å‡¦ç†
 				POINT	poPoint;
 
 				GetCursorPos(&poPoint);
 				ScreenToClient(hWnd, &poPoint);
 
 				if (poPoint.x < 0 || poPoint.y < 0 || poPoint.x > MAINWIN_W-1 || poPoint.y > MAINWIN_H-1) {
-					if (iPickKoma) {	// ******* ‹î‚ğ‚Â‚Ü‚ñ‚Å‚¢‚éê‡
-						ScopeViewReset_CHARA(&cList);						// ÔŠÛÁ‹
-						ArrowReset_CHARA(&cFList, frFoot, meFootMesh);	// –îˆóÁ‹
-						SetPos_CHARA(iPickKoma);							// ‹î–ß‚·i”Õî•ñ“Ç‚Şj
-						frMCursor->SetPosition(frMap, d3vCX, D3DVAL(CHARA_YPOS+0.16F), d3vCY);						// ƒ}ƒEƒXƒJ[ƒ\ƒ‹‚³‚°‚é
-						frCursor2->DeleteVisual((LPDIRECT3DRMVISUAL)lpToolMC->GetMesh(KMT_CURSOR2));	// ˆÚ“®Œ³ƒJ[ƒ\ƒ‹Á‚·
+					if (iPickKoma) {	// ******* é§’ã‚’ã¤ã¾ã‚“ã§ã„ã‚‹å ´åˆ
+						ScopeViewReset_CHARA(&cList);						// èµ¤ä¸¸æ¶ˆå»
+						ArrowReset_CHARA(&cFList, frFoot, meFootMesh);	// çŸ¢å°æ¶ˆå»
+						SetPos_CHARA(iPickKoma);							// é§’æˆ»ã™ï¼ˆç›¤æƒ…å ±èª­ã‚€ï¼‰
+						frMCursor->SetPosition(frMap, d3vCX, D3DVAL(CHARA_YPOS+0.16F), d3vCY);						// ãƒã‚¦ã‚¹ã‚«ãƒ¼ã‚½ãƒ«ã•ã’ã‚‹
+						frCursor2->DeleteVisual((LPDIRECT3DRMVISUAL)lpToolMC->GetMesh(KMT_CURSOR2));	// ç§»å‹•å…ƒã‚«ãƒ¼ã‚½ãƒ«æ¶ˆã™
 						iPickKoma = 0;
 					}
 				}
@@ -862,34 +862,34 @@ gTai.cBan.InfoOut(iCurX, iCurY);
 	return DefWindowProc(hWnd, iMsg, wParam, lParam);
 }
 
-//////////////////////////// ‹îˆÚ“®ƒTƒu
+//////////////////////////// é§’ç§»å‹•ã‚µãƒ–
 int		KomaMove_CHARA(int iSX, int iSY, int iDX, int iDY)
 {
 	int	iMove, iLost;
 
-	if (iSX == iDX && iSY == iDY)	return 0;	// ‚¨‚©‚µ‚©
+	if (iSX == iDX && iSY == iDY)	return 0;	// ãŠã‹ã—ã‹
 
 	iMove = gTai.cBan.GetNo(iSX, iSY);
 	iLost = gTai.cBan.GetNo(iDX, iDY);
 	gTai.cBan.MoveKoma(iMove, iDX, iDY);
-	gTai.cBan.UpdateKikiAll();				// —˜‚«î•ñ‘S‘ÌXV
+	gTai.cBan.UpdateKikiAll();				// åˆ©ãæƒ…å ±å…¨ä½“æ›´æ–°
 
-	return iLost;	// H‚í‚ê‚½‹î”Ô†‚ğ•Ô‚·
+	return iLost;	// é£Ÿã‚ã‚ŒãŸé§’ç•ªå·ã‚’è¿”ã™
 }
 
-//////////////////////////// ÔŠÛ•\¦ƒTƒu
+//////////////////////////// èµ¤ä¸¸è¡¨ç¤ºã‚µãƒ–
 BOOL	ScopeViewSet_CHARA(LPCKOMALIST lpList, int iNo)
 {
 	int		i;
 	LPKBASE	lpKoma;
 
-	lpList->Reset();	// ‚Ë‚ñ‚Ì‚½‚ß
+	lpList->Reset();	// ã­ã‚“ã®ãŸã‚
 	gTai.cBan.ListUp(KLU_SCOPE, iNo, lpList);
 	for (i = 0; i < lpList->GetCount(); i++) {
-		lpKoma = lpList->GetData(i);									// ‹îî•ñæ“¾
-		TRY_D3DRM(D3Z.lpD3DRM->CreateFrame(frMap, &frScope[i]));	// ƒtƒŒ[ƒ€¶¬
-		if (lpKoma->iNo)	frScope[i]->AddVisual((LPDIRECT3DRMVISUAL)lpToolMC->GetMesh(KMT_BALL));		// ƒƒbƒVƒ…‚ğ‰Â‹‚É‚·‚é
-		else				frScope[i]->AddVisual((LPDIRECT3DRMVISUAL)lpToolMC->GetMesh(KMT_BALL2));	// ƒƒbƒVƒ…‚ğ‰Â‹‚É‚·‚é
+		lpKoma = lpList->GetData(i);									// é§’æƒ…å ±å–å¾—
+		TRY_D3DRM(D3Z.lpD3DRM->CreateFrame(frMap, &frScope[i]));	// ãƒ•ãƒ¬ãƒ¼ãƒ ç”Ÿæˆ
+		if (lpKoma->iNo)	frScope[i]->AddVisual((LPDIRECT3DRMVISUAL)lpToolMC->GetMesh(KMT_BALL));		// ãƒ¡ãƒƒã‚·ãƒ¥ã‚’å¯è¦–ã«ã™ã‚‹
+		else				frScope[i]->AddVisual((LPDIRECT3DRMVISUAL)lpToolMC->GetMesh(KMT_BALL2));	// ãƒ¡ãƒƒã‚·ãƒ¥ã‚’å¯è¦–ã«ã™ã‚‹
 		frScope[i]->SetVelocity   (frMap, D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0.0), FALSE);
 		frScope[i]->SetRotation   (frMap, D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0));
 		frScope[i]->SetOrientation(frMap, D3DVAL(0.0), D3DVAL(0.0), D3DVAL(1.0),
@@ -901,26 +901,26 @@ BOOL	ScopeViewSet_CHARA(LPCKOMALIST lpList, int iNo)
 	return TRUE;
 }
 
-BOOL	ScopeViewSet2_CHARA(LPCKOMALIST lpList, int iNo, int iType)	// ‹H‚¢‹î‚Qè–Úê—p
+BOOL	ScopeViewSet2_CHARA(LPCKOMALIST lpList, int iNo, int iType)	// å±…é£Ÿã„é§’ï¼’æ‰‹ç›®å°‚ç”¨
 {
 	int		i;
 	LPKBASE	lpKoma;
 
-	if (!(gTai.cBan.GetType(iNo) & KM_IGUI))	return FALSE;	// ‹H‚¢‹îˆÈŠO‚Íˆ—‚¹‚¸
-	lpList->Reset();	// ‚Ë‚ñ‚Ì‚½‚ß
+	if (!(gTai.cBan.GetType(iNo) & KM_IGUI))	return FALSE;	// å±…é£Ÿã„é§’ä»¥å¤–ã¯å‡¦ç†ã›ãš
+	lpList->Reset();	// ã­ã‚“ã®ãŸã‚
 	switch (iType) {
-		case 1	: gTai.cBan.ListUp(KLU_SISI_SCOPE  , iNo, lpList);	break;	// ‚q
-		case 2	: gTai.cBan.ListUp(KLU_KAKUOH_SCOPE, iNo, lpList);	break;	// Šp‘é
-		case 3	: gTai.cBan.ListUp(KLU_HIJU_R_SCOPE, iNo, lpList);	break;	// ”ò˜hi‰Ej
-		case 4	: gTai.cBan.ListUp(KLU_HIJU_L_SCOPE, iNo, lpList);	break;	// ”ò˜hi¶j
+		case 1	: gTai.cBan.ListUp(KLU_SISI_SCOPE  , iNo, lpList);	break;	// ç…å­
+		case 2	: gTai.cBan.ListUp(KLU_KAKUOH_SCOPE, iNo, lpList);	break;	// è§’é·¹
+		case 3	: gTai.cBan.ListUp(KLU_HIJU_R_SCOPE, iNo, lpList);	break;	// é£›é·²ï¼ˆå³ï¼‰
+		case 4	: gTai.cBan.ListUp(KLU_HIJU_L_SCOPE, iNo, lpList);	break;	// é£›é·²ï¼ˆå·¦ï¼‰
 		default	: return FALSE;
 	}
 
 	for (i = 0; i < lpList->GetCount(); i++) {
-		lpKoma = lpList->GetData(i);								// ‹îî•ñæ“¾
-		TRY_D3DRM(D3Z.lpD3DRM->CreateFrame(frMap, &frScope[i]));	// ƒtƒŒ[ƒ€¶¬
-		if (lpKoma->iNo)	frScope[i]->AddVisual((LPDIRECT3DRMVISUAL)lpToolMC->GetMesh(KMT_BALL));		// ƒƒbƒVƒ…‚ğ‰Â‹‚É‚·‚é
-		else				frScope[i]->AddVisual((LPDIRECT3DRMVISUAL)lpToolMC->GetMesh(KMT_BALL2));	// ƒƒbƒVƒ…‚ğ‰Â‹‚É‚·‚é
+		lpKoma = lpList->GetData(i);								// é§’æƒ…å ±å–å¾—
+		TRY_D3DRM(D3Z.lpD3DRM->CreateFrame(frMap, &frScope[i]));	// ãƒ•ãƒ¬ãƒ¼ãƒ ç”Ÿæˆ
+		if (lpKoma->iNo)	frScope[i]->AddVisual((LPDIRECT3DRMVISUAL)lpToolMC->GetMesh(KMT_BALL));		// ãƒ¡ãƒƒã‚·ãƒ¥ã‚’å¯è¦–ã«ã™ã‚‹
+		else				frScope[i]->AddVisual((LPDIRECT3DRMVISUAL)lpToolMC->GetMesh(KMT_BALL2));	// ãƒ¡ãƒƒã‚·ãƒ¥ã‚’å¯è¦–ã«ã™ã‚‹
 		frScope[i]->SetVelocity   (frMap, D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0.0), FALSE);
 		frScope[i]->SetRotation   (frMap, D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0));
 		frScope[i]->SetOrientation(frMap, D3DVAL(0.0), D3DVAL(0.0), D3DVAL(1.0),
@@ -932,7 +932,7 @@ BOOL	ScopeViewSet2_CHARA(LPCKOMALIST lpList, int iNo, int iType)	// ‹H‚¢‹î‚Qè
 	return TRUE;
 }
 
-//////////////////////////// ÔŠÛÁ‹ƒTƒu
+//////////////////////////// èµ¤ä¸¸æ¶ˆå»ã‚µãƒ–
 BOOL	ScopeViewReset_CHARA(LPCKOMALIST lpList)
 {
 	int		i;
@@ -940,9 +940,9 @@ BOOL	ScopeViewReset_CHARA(LPCKOMALIST lpList)
 
 	if (lpList->GetCount()) {
 		for (i = 0; i < lpList->GetCount(); i++) {
-			lpKoma = lpList->GetData(i);				// ‹îî•ñæ“¾
-			if (lpKoma->iNo)	frScope[i]->DeleteVisual((LPDIRECT3DRMVISUAL)lpToolMC->GetMesh(KMT_BALL));	// ƒƒbƒVƒ…‚ğ•s‰Â‹‚É‚·‚é
-			else				frScope[i]->DeleteVisual((LPDIRECT3DRMVISUAL)lpToolMC->GetMesh(KMT_BALL2));	// ƒƒbƒVƒ…‚ğ•s‰Â‹‚É‚·‚é
+			lpKoma = lpList->GetData(i);				// é§’æƒ…å ±å–å¾—
+			if (lpKoma->iNo)	frScope[i]->DeleteVisual((LPDIRECT3DRMVISUAL)lpToolMC->GetMesh(KMT_BALL));	// ãƒ¡ãƒƒã‚·ãƒ¥ã‚’ä¸å¯è¦–ã«ã™ã‚‹
+			else				frScope[i]->DeleteVisual((LPDIRECT3DRMVISUAL)lpToolMC->GetMesh(KMT_BALL2));	// ãƒ¡ãƒƒã‚·ãƒ¥ã‚’ä¸å¯è¦–ã«ã™ã‚‹
 			frScope[i]->Release();
 		}
 		lpList->Reset();
@@ -951,21 +951,21 @@ BOOL	ScopeViewReset_CHARA(LPCKOMALIST lpList)
 	return TRUE;
 }
 
-//////////////////////////// ˆÚ“®‰Â”\ƒ`ƒFƒbƒN
+//////////////////////////// ç§»å‹•å¯èƒ½ãƒã‚§ãƒƒã‚¯
 BOOL	ScopeCheck_CHARA(LPCKOMALIST lpList, int iX, int iY)
 {
 	int		i;
 	LPKBASE	lpKoma;
 
 	for (i = 0; i < lpList->GetCount(); i++) {
-		lpKoma = lpList->GetData(i);									// ‹îî•ñæ“¾
-		if (lpKoma->iPosX == iX && lpKoma->iPosY == iY)	return TRUE;	// ˆÚ“®‰Â”\I
+		lpKoma = lpList->GetData(i);									// é§’æƒ…å ±å–å¾—
+		if (lpKoma->iPosX == iX && lpKoma->iPosY == iY)	return TRUE;	// ç§»å‹•å¯èƒ½ï¼
 	}
 
-	return FALSE;	// ˆÚ“®•s‰ÂI
+	return FALSE;	// ç§»å‹•ä¸å¯ï¼
 }
 
-//////////////////////////// –îˆó•\¦ƒTƒu
+//////////////////////////// çŸ¢å°è¡¨ç¤ºã‚µãƒ–
 BOOL	ArrowSet_CHARA(LPCKOMALIST lpList, LPDIRECT3DRMFRAME3 *lpFrames, LPDIRECT3DRMMESH *lpMeshes, int iMode, int iX, int iY)
 {
 	int			i, iTX, iTY;
@@ -973,44 +973,44 @@ BOOL	ArrowSet_CHARA(LPCKOMALIST lpList, LPDIRECT3DRMFRAME3 *lpFrames, LPDIRECT3D
 	LPKBASE		lpKoma, lpTargetKoma;
 	D3DVECTOR	vVec;
 
-	lpList->Reset();	// ‚Ë‚ñ‚Ì‚½‚ß
+	lpList->Reset();	// ã­ã‚“ã®ãŸã‚
 
-	if (!(iKomaNo = gTai.cBan.GetNo(iX, iY)))	return TRUE;	// ƒ^[ƒQƒbƒg‹î”Ô†
-	lpTargetKoma = &gTai.cBan.GetKoma(iKomaNo);					// ƒ^[ƒQƒbƒg‹îî•ñ
+	if (!(iKomaNo = gTai.cBan.GetNo(iX, iY)))	return TRUE;	// ã‚¿ãƒ¼ã‚²ãƒƒãƒˆé§’ç•ªå·
+	lpTargetKoma = &gTai.cBan.GetKoma(iKomaNo);					// ã‚¿ãƒ¼ã‚²ãƒƒãƒˆé§’æƒ…å ±
 
-	gTai.cBan.ListUp(iMode, iKomaNo, lpList);				// ƒŠƒXƒgƒAƒbƒv
+	gTai.cBan.ListUp(iMode, iKomaNo, lpList);				// ãƒªã‚¹ãƒˆã‚¢ãƒƒãƒ—
 
 	if (iMax = lpList->GetCount()) {
 		if (iMax > 16)	iMax = 16;
 		for (i = 0; i < iMax; i++) {
-			lpKoma = lpList->GetData(i);			// ‹îî•ñæ“¾
-			TRY_D3DRM(D3Z.lpD3DRM->CreateFrame(frMap, &lpFrames[i]));		// ƒtƒŒ[ƒ€¶¬
+			lpKoma = lpList->GetData(i);			// é§’æƒ…å ±å–å¾—
+			TRY_D3DRM(D3Z.lpD3DRM->CreateFrame(frMap, &lpFrames[i]));		// ãƒ•ãƒ¬ãƒ¼ãƒ ç”Ÿæˆ
 			iTX = absolute(lpKoma->iPosX - lpTargetKoma->iPosX);
 			iTY = absolute(lpKoma->iPosY - lpTargetKoma->iPosY);
 			if ((iTX == 1 && iTY == 2) || (iTX == 2 && iTY == 1)) {		// knight move
-				lpMeshes[i] = lpToolMC->GetMesh(KMT_AR_R2);			// ƒƒbƒVƒ…ƒAƒhƒŒƒX‹L‰¯iíœ—pj
-			} else {													// ‚O‚P‚Q	_ª^
-				iDir = 0;												// ‚R‚S‚T	©  ¨
-				if		(iTX > 0)	iDir = 2;							// ‚U‚V‚W	^«_
+				lpMeshes[i] = lpToolMC->GetMesh(KMT_AR_R2);			// ãƒ¡ãƒƒã‚·ãƒ¥ã‚¢ãƒ‰ãƒ¬ã‚¹è¨˜æ†¶ï¼ˆå‰Šé™¤ç”¨ï¼‰
+			} else {													// ï¼ï¼‘ï¼’	ï¼¼â†‘ï¼
+				iDir = 0;												// ï¼“ï¼”ï¼•	â†  â†’
+				if		(iTX > 0)	iDir = 2;							// ï¼–ï¼—ï¼˜	ï¼â†“ï¼¼
 				else if	(!iTX)		iDir = 1;
 				if		(iTY > 0)	iDir += 6;
 				else if	(!iTY)		iDir += 3;
 				switch (iDir) {
-					case 1: case 3: case 5: case 7: //********* c‰¡ „©
+					case 1: case 3: case 5: case 7: //********* ç¸¦æ¨ª â”¼
 						if (!iTX)	iLen = absolute(iTY);
 						else		iLen = absolute(iTX);
-						lpMeshes[i] = lpToolMC->GetMesh(KMT_CONE + iLen - 1);	// ƒƒbƒVƒ…ƒAƒhƒŒƒX‹L‰¯iíœ—pj
+						lpMeshes[i] = lpToolMC->GetMesh(KMT_CONE + iLen - 1);	// ãƒ¡ãƒƒã‚·ãƒ¥ã‚¢ãƒ‰ãƒ¬ã‚¹è¨˜æ†¶ï¼ˆå‰Šé™¤ç”¨ï¼‰
 						break;
-					case 0: case 2: case 6: case 8: //********* Î‚ß ‚w
+					case 0: case 2: case 6: case 8: //********* æ–œã‚ ï¼¸
 						iLen = absolute(iTX);
-						if (iLen == 1)	lpMeshes[i] = lpToolMC->GetMesh(KMT_CONE);				// ƒƒbƒVƒ…ƒAƒhƒŒƒX‹L‰¯iíœ—pj
-						else			lpMeshes[i] = lpToolMC->GetMesh(KMT_AR_R2 + iLen - 2);	// ƒƒbƒVƒ…ƒAƒhƒŒƒX‹L‰¯iíœ—pj
+						if (iLen == 1)	lpMeshes[i] = lpToolMC->GetMesh(KMT_CONE);				// ãƒ¡ãƒƒã‚·ãƒ¥ã‚¢ãƒ‰ãƒ¬ã‚¹è¨˜æ†¶ï¼ˆå‰Šé™¤ç”¨ï¼‰
+						else			lpMeshes[i] = lpToolMC->GetMesh(KMT_AR_R2 + iLen - 2);	// ãƒ¡ãƒƒã‚·ãƒ¥ã‚¢ãƒ‰ãƒ¬ã‚¹è¨˜æ†¶ï¼ˆå‰Šé™¤ç”¨ï¼‰
 						break;
 					default :
 						return FALSE;
 				}
 			}
-			lpFrames[i]->AddVisual((LPDIRECT3DRMVISUAL)lpMeshes[i]);	// ƒƒbƒVƒ…‚ğ‰Â‹‚É‚·‚é
+			lpFrames[i]->AddVisual((LPDIRECT3DRMVISUAL)lpMeshes[i]);	// ãƒ¡ãƒƒã‚·ãƒ¥ã‚’å¯è¦–ã«ã™ã‚‹
 			lpFrames[i]->SetVelocity(frMap, D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0.0), FALSE);
 			lpFrames[i]->SetRotation(frMap, D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0));
 			lpFrames[i]->SetPosition(frMap,( D3DVAL(lpKoma->iPosX) - 6.5F) / 5.6F + 0.01F, D3DVAL(CHARA_YPOS + 0.16F),
@@ -1024,7 +1024,7 @@ BOOL	ArrowSet_CHARA(LPCKOMALIST lpList, LPDIRECT3DRMFRAME3 *lpFrames, LPDIRECT3D
 	return TRUE;
 }
 
-//////////////////////////// –îˆóÁ‹ƒTƒu
+//////////////////////////// çŸ¢å°æ¶ˆå»ã‚µãƒ–
 BOOL	ArrowReset_CHARA(LPCKOMALIST lpList, LPDIRECT3DRMFRAME3 *lpFrames, LPDIRECT3DRMMESH *lpMeshes)
 {
 	int		i, iMax;
@@ -1033,11 +1033,11 @@ BOOL	ArrowReset_CHARA(LPCKOMALIST lpList, LPDIRECT3DRMFRAME3 *lpFrames, LPDIRECT
 	if (iMax = lpList->GetCount()) {
 		if (iMax > 16)	iMax = 16;
 		for (i = 0; i < iMax; i++) {
-			lpKoma = lpList->GetData(i);								// ‹îî•ñæ“¾
-			lpFrames[i]->DeleteVisual((LPDIRECT3DRMVISUAL)lpMeshes[i]);	// ƒƒbƒVƒ…‚ğ•s‰Â‹‚É‚·‚é
-			lpFrames[i]->Release();										// ƒtƒŒ[ƒ€‰ğ•ú
+			lpKoma = lpList->GetData(i);								// é§’æƒ…å ±å–å¾—
+			lpFrames[i]->DeleteVisual((LPDIRECT3DRMVISUAL)lpMeshes[i]);	// ãƒ¡ãƒƒã‚·ãƒ¥ã‚’ä¸å¯è¦–ã«ã™ã‚‹
+			lpFrames[i]->Release();										// ãƒ•ãƒ¬ãƒ¼ãƒ è§£æ”¾
 		}
-		lpList->Reset();	// ƒŠƒXƒg‰Šú‰»
+		lpList->Reset();	// ãƒªã‚¹ãƒˆåˆæœŸåŒ–
 	}
 
 	return TRUE;

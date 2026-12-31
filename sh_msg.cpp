@@ -1,7 +1,7 @@
 //-------------------------------------------------------------------------------
 //                     project ACHOO for DirectX & D3Z
 //-------------------------------------------------------------------------------
-//	sh_msg.cpp:ƒƒbƒZ[ƒWƒpƒlƒ‹							Godzy	00/2/13 - 
+//	sh_msg.cpp:ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒ‘ãƒãƒ«							Godzy	00/2/13 - 
 //
 
 
@@ -27,25 +27,25 @@
 #define	MSG_TEST_TIMER	0x2001
 
 ////////////////////////////////////////////////////////////////////////////////
-/////////////////////////////////////////////////////////////////////// ‘åˆæ•Ï”
+/////////////////////////////////////////////////////////////////////// å¤§åŸŸå¤‰æ•°
 
 ////////////////////////////////////////////////////////////////////////////////
-/////////////////////////////////////////////////////////////////////// “à•”•Ï”
-//***** ƒeƒLƒXƒgˆ——p
-static	CMsgText		cmtTopText;				// ƒeƒLƒXƒgæ“ªƒIƒuƒWƒFƒNƒg
+/////////////////////////////////////////////////////////////////////// å†…éƒ¨å¤‰æ•°
+//***** ãƒ†ã‚­ã‚¹ãƒˆå‡¦ç†ç”¨
+static	CMsgText		cmtTopText;				// ãƒ†ã‚­ã‚¹ãƒˆå…ˆé ­ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
 
-//***** “ü—ÍŠÖ˜A
-static	char			lpInputBuffer[1024];			// ‚Æ‚è‚ ‚¦‚¸‚P‚O‚Q‚SƒoƒCƒg
-static	int				iCursorX,iCaretX;				// ƒJ[ƒ\ƒ‹˜_—ˆÊ’uA•\¦ˆÊ’u
-static	int				iDispStart,iDispStart0;			// •\¦ŠJnƒIƒtƒZƒbƒgA‘O‰ñ’l
-static	int				iDispEnd,iDispEnd0;				// •\¦I—¹ƒIƒtƒZƒbƒg
-static	int				iInputCount;					// ƒoƒbƒtƒ@“à‚Ì•¶š”
-static	int				iDispMax;					// “ü—ÍƒEƒBƒ“ƒhƒE‚É•\¦‰Â”\‚È•¶š”
+//***** å…¥åŠ›é–¢é€£
+static	char			lpInputBuffer[1024];			// ã¨ã‚Šã‚ãˆãšï¼‘ï¼ï¼’ï¼”ãƒã‚¤ãƒˆ
+static	int				iCursorX,iCaretX;				// ã‚«ãƒ¼ã‚½ãƒ«è«–ç†ä½ç½®ã€è¡¨ç¤ºä½ç½®
+static	int				iDispStart,iDispStart0;			// è¡¨ç¤ºé–‹å§‹ã‚ªãƒ•ã‚»ãƒƒãƒˆã€å‰å›å€¤
+static	int				iDispEnd,iDispEnd0;				// è¡¨ç¤ºçµ‚äº†ã‚ªãƒ•ã‚»ãƒƒãƒˆ
+static	int				iInputCount;					// ãƒãƒƒãƒ•ã‚¡å†…ã®æ–‡å­—æ•°
+static	int				iDispMax;					// å…¥åŠ›ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã«è¡¨ç¤ºå¯èƒ½ãªæ–‡å­—æ•°
 
-//***** ƒeƒLƒXƒgƒtƒHƒ“ƒgŠÖ˜A
-//static	TEXTMETRIC		tmFont;		// ƒeƒLƒXƒg•`‰æƒtƒHƒ“ƒgiƒtƒHƒ“ƒg‚Oj‚Ìî•ñ
+//***** ãƒ†ã‚­ã‚¹ãƒˆãƒ•ã‚©ãƒ³ãƒˆé–¢é€£
+//static	TEXTMETRIC		tmFont;		// ãƒ†ã‚­ã‚¹ãƒˆæç”»ãƒ•ã‚©ãƒ³ãƒˆï¼ˆãƒ•ã‚©ãƒ³ãƒˆï¼ï¼‰ã®æƒ…å ±
 
-//***** ƒpƒlƒ‹‰æ‘œ
+//***** ãƒ‘ãƒãƒ«ç”»åƒ
 static	LPVOID			lpMsgBmp;
 static	LPVOID			lpMsgBits;
 static	LPBITMAPINFO	lpMsgBmi;
@@ -53,10 +53,10 @@ static	LPSTR	lpsMsgBmpName[2] = {
 	"W_MES.BMP","S_MES.BMP"
 };
 
-//***** ƒeƒXƒg—p
+//***** ãƒ†ã‚¹ãƒˆç”¨
 
 ////////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////// “à•”ŠÖ”ƒvƒƒg
+///////////////////////////////////////////////////////////////// å†…éƒ¨é–¢æ•°ãƒ—ãƒ­ãƒˆ
 LRESULT CALLBACK MsgWndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam);
 BOOL	DrawMsgPanel(HDC hDC);
 BOOL	DrawMsgText(HDC hDC, LPCMSGTEXT lpListTop, int iFontHenght);
@@ -67,9 +67,9 @@ int		CheckStrZenR(LPSTR lpStr, int iIndex);
 BOOL	CheckStrZen2(LPSTR lpStr, int iIndex);
 
 ////////////////////////////////////////////////////////////////////////////////
-/////////////////////////////////////////////////////////// ƒƒbƒZ[ƒWƒpƒlƒ‹ˆ—
+/////////////////////////////////////////////////////////// ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒ‘ãƒãƒ«å‡¦ç†
 
-//////////////////////////// ‰Šú‰»
+//////////////////////////// åˆæœŸåŒ–
 BOOL	CreateMsgPanel()
 {
 	static char szAppName[] = "Advanced CHUSHOGI Message Panel";
@@ -77,7 +77,7 @@ BOOL	CreateMsgPanel()
 	WNDCLASSEX	wndclass;
 	RECT		rcRect;
 
-	//************************************ ƒEƒBƒ“ƒhƒE‰Šú‰»
+	//************************************ ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦åˆæœŸåŒ–
 	wndclass.cbSize 	   = sizeof(wndclass);
 	wndclass.style		   = CS_NOCLOSE | CS_OWNDC;
 	wndclass.lpfnWndProc   = MsgWndProc;
@@ -92,62 +92,62 @@ BOOL	CreateMsgPanel()
 	wndclass.lpszClassName = szAppName;
 	RegisterClassEx(&wndclass);
 
-	GetWindowRect(gVal.hWin, &rcRect);	// ƒƒCƒ“ƒEƒBƒ“ƒhƒE‚ÌˆÊ’uæ“¾
+	GetWindowRect(gVal.hWin, &rcRect);	// ãƒ¡ã‚¤ãƒ³ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®ä½ç½®å–å¾—
 
 	hWnd = CreateWindow(szAppName, 		// window class name
 				"Message Panel",		// window caption
  				WS_OVERLAPPED,			// window style
 				rcRect.left + MAINWIN_W-256,	// initial x position
 				rcRect.top  + 176+ 32,	// initial y position
-				256,					// initial x size (©ƒNƒ‰ƒCƒAƒ“ƒg—Ìˆæ‚ÌƒTƒCƒY:Œã‚Å’²®)
-				176,					// initial y size (©ƒNƒ‰ƒCƒAƒ“ƒg—Ìˆæ‚ÌƒTƒCƒY:Œã‚Å’²®)
+				256,					// initial x size (â†ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆé ˜åŸŸã®ã‚µã‚¤ã‚º:å¾Œã§èª¿æ•´)
+				176,					// initial y size (â†ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆé ˜åŸŸã®ã‚µã‚¤ã‚º:å¾Œã§èª¿æ•´)
 				gVal.hWin,			// parent window handle
 				NULL,					// window menu handle
 				gVal.hAppInstance,	// program instance handle
 				NULL);					// creation parameters
 
-	if (!hWnd)	return FALSE;		// ¸”sI
+	if (!hWnd)	return FALSE;		// å¤±æ•—ï¼
 	gVal.hMsgWin = hWnd;
 
-	//************************************ ƒeƒXƒg—pƒeƒLƒXƒg
-	new CMsgText("SYS>æè ‚U”ª‚q");
-	new CMsgText("SYS>Œãè ‚VŒÜ•à•º");
-	new CMsgText("SYS>æè ‚W”ª•à•º");
-	new CMsgText("SYS>Œãè ‚TŒÜ•à•º");
-	new CMsgText("SYS>æè ‚Uµ‚q");
-	new CMsgText("SYS>Œãè ‚WŒÜ•à•º");
-	new CMsgText("æè>ƒ`ƒƒƒbƒg‚à‚n‚jI");
-	new CMsgText("Œãè>‚¨‚¤I");
+	//************************************ ãƒ†ã‚¹ãƒˆç”¨ãƒ†ã‚­ã‚¹ãƒˆ
+	new CMsgText("SYS>å…ˆæ‰‹ ï¼–å…«ç…å­");
+	new CMsgText("SYS>å¾Œæ‰‹ ï¼—äº”æ­©å…µ");
+	new CMsgText("SYS>å…ˆæ‰‹ ï¼˜å…«æ­©å…µ");
+	new CMsgText("SYS>å¾Œæ‰‹ ï¼•äº”æ­©å…µ");
+	new CMsgText("SYS>å…ˆæ‰‹ ï¼–ä¸ƒç…å­");
+	new CMsgText("SYS>å¾Œæ‰‹ ï¼˜äº”æ­©å…µ");
+	new CMsgText("å…ˆæ‰‹>ãƒãƒ£ãƒƒãƒˆã‚‚ï¼¯ï¼«ï¼");
+	new CMsgText("å¾Œæ‰‹>ãŠã†ï¼");
 
-	//************************************ ƒpƒlƒ‹‰Šú‰»
+	//************************************ ãƒ‘ãƒãƒ«åˆæœŸåŒ–
 	ShowWindow(hWnd, SW_SHOW);
 	UpdateWindow(hWnd);
 
-	//************************************ I—¹
+	//************************************ çµ‚äº†
 	return TRUE;
 }
 
 
 
 
-//////////////////////////// ƒƒbƒZ[ƒWƒpƒlƒ‹WinProc
+//////////////////////////// ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒ‘ãƒãƒ«WinProc
 
 LRESULT CALLBACK MsgWndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	HDC		hDC;
 
 	switch (iMsg) {
-		//************************************ ƒEƒBƒ“ƒhƒE‰Šú‰»
+		//************************************ ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦åˆæœŸåŒ–
 		case WM_CREATE :
 		{
 			int		iFileno,iLen;
 			RECT	rcWin, rcCli;
 
-			//***** ƒfƒBƒŒƒNƒgƒŠ•ÏX
+			//***** ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªå¤‰æ›´
 			TRYWP(_chdir("panel") != -1);
 
-			//******************* ƒpƒlƒ‹ƒrƒbƒgƒ}ƒbƒvƒ[ƒh
-			//***** ƒpƒlƒ‹‰æ‘œ“Ç‚İ‚İ
+			//******************* ãƒ‘ãƒãƒ«ãƒ“ãƒƒãƒˆãƒãƒƒãƒ—ãƒ­ãƒ¼ãƒ‰
+			//***** ãƒ‘ãƒãƒ«ç”»åƒèª­ã¿è¾¼ã¿
 			TRYWP((iFileno = _open(lpsMsgBmpName[BOOLINT(cOpt.GetCharMode())], _O_RDONLY | _O_BINARY)) != -1);
 			TRYWP(lpMsgBmp = malloc(iLen = _filelength(iFileno)));
 			TRYWP(_read(iFileno, lpMsgBmp, iLen) != -1);
@@ -155,7 +155,7 @@ LRESULT CALLBACK MsgWndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam)
 			lpMsgBmi = (LPBITMAPINFO)((ULONG)lpMsgBmp + sizeof(BITMAPFILEHEADER));
 			lpMsgBits = (LPVOID)(&lpMsgBmi->bmiColors[0]);
 
-			//******************* ƒEƒBƒ“ƒhƒEƒTƒCƒY’²®
+			//******************* ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚µã‚¤ã‚ºèª¿æ•´
 			GetWindowRect(hWnd, &rcWin);
 			GetClientRect(hWnd, &rcCli);
 			SetWindowPos(hWnd, HWND_TOP, 0, 0,
@@ -163,11 +163,11 @@ LRESULT CALLBACK MsgWndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam)
 				(rcWin.bottom - rcWin.top) * 2 - (rcCli.bottom - rcCli.top),
 				SWP_NOMOVE | SWP_SHOWWINDOW);
 
-			//******************* ƒlƒbƒgƒ[ƒN‰Šú‰»
-			//‚¢‚ë‚¢‚ë
-			//‚ß‚ñ‚Ç‚­‚³‚¢
+			//******************* ãƒãƒƒãƒˆãƒ¯ãƒ¼ã‚¯åˆæœŸåŒ–
+			//ã„ã‚ã„ã‚
+			//ã‚ã‚“ã©ãã•ã„
 
-			//******************* ƒeƒXƒg—pƒeƒLƒXƒgƒZƒbƒgƒAƒbƒv
+			//******************* ãƒ†ã‚¹ãƒˆç”¨ãƒ†ã‚­ã‚¹ãƒˆã‚»ãƒƒãƒˆã‚¢ãƒƒãƒ—
 			iDispMax = (INPUTWIN_W-INPUTWIN_WM*2) / gVal.tmFont[2].tmAveCharWidth;	// 
 
 			iInputCount =
@@ -175,58 +175,58 @@ LRESULT CALLBACK MsgWndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam)
 			iDispEnd   = iDispEnd0	 =
 			iCursorX   = iCaretX	 = 0;
 
-			//***** ƒfƒBƒŒƒNƒgƒŠ–ß‚·
+			//***** ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªæˆ»ã™
 			TRYWP(_chdir("..\\") != -1);
 
 			break;
 		}
 
-		//************************************ ƒEƒBƒ“ƒhƒE•`‰æ
+		//************************************ ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦æç”»
 		case WM_PAINT :
 		{
 			PAINTSTRUCT		psPaint;
 			COLORREF		clBack;
 
-			TRYWP(hDC = BeginPaint(hWnd, &psPaint));	// •`‰æŠJn
+			TRYWP(hDC = BeginPaint(hWnd, &psPaint));	// æç”»é–‹å§‹
 
-			//***************** •`‰æFİ’è
+			//***************** æç”»è‰²è¨­å®š
 			clBack = GetTextColor(hDC);
 			if (cOpt.GetCharMode())	SetTextColor(hDC, 0x00f0f0f0);
 			else					SetTextColor(hDC, 0x00080808);
 
-			//******* ƒƒbƒZ[ƒW•”
-			SelectObject(hDC, gVal.hFont[0]);		// ƒtƒHƒ“ƒg‚O‘I‘ğ
-			PanelFontSetup(hDC);				// ƒtƒHƒ“ƒg‰Šúİ’è
-			TRYWP(DrawMsgPanel(hDC));			// ”wŒiƒrƒbƒgƒ}ƒbƒv
-			TRYWP(SetTextAlign(hDC, TA_TOP | TA_LEFT) != GDI_ERROR);		// ƒeƒLƒXƒg”z’uİ’è
-			TRYWP(DrawMsgText(hDC, &cmtTopText, gVal.tmFont[0].tmHeight));		// ƒeƒLƒXƒgo—Í
+			//******* ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸éƒ¨
+			SelectObject(hDC, gVal.hFont[0]);		// ãƒ•ã‚©ãƒ³ãƒˆï¼é¸æŠ
+			PanelFontSetup(hDC);				// ãƒ•ã‚©ãƒ³ãƒˆåˆæœŸè¨­å®š
+			TRYWP(DrawMsgPanel(hDC));			// èƒŒæ™¯ãƒ“ãƒƒãƒˆãƒãƒƒãƒ—
+			TRYWP(SetTextAlign(hDC, TA_TOP | TA_LEFT) != GDI_ERROR);		// ãƒ†ã‚­ã‚¹ãƒˆé…ç½®è¨­å®š
+			TRYWP(DrawMsgText(hDC, &cmtTopText, gVal.tmFont[0].tmHeight));		// ãƒ†ã‚­ã‚¹ãƒˆå‡ºåŠ›
 
-			//******* “ü—Í•”
-			SelectObject(hDC, gVal.hFont[2]);		// ƒtƒHƒ“ƒg‚Q‘I‘ğ
-			PanelFontSetup(hDC);				// ƒtƒHƒ“ƒg‰Šúİ’è
-			TRYWP(DrawInputPanel(hDC));			// ”wŒiƒrƒbƒgƒ}ƒbƒv
-			DrawInputText(hDC);					// ƒeƒLƒXƒgo—Í••\¦ŠJnƒAƒhƒŒƒXæ“¾
+			//******* å…¥åŠ›éƒ¨
+			SelectObject(hDC, gVal.hFont[2]);		// ãƒ•ã‚©ãƒ³ãƒˆï¼’é¸æŠ
+			PanelFontSetup(hDC);				// ãƒ•ã‚©ãƒ³ãƒˆåˆæœŸè¨­å®š
+			TRYWP(DrawInputPanel(hDC));			// èƒŒæ™¯ãƒ“ãƒƒãƒˆãƒãƒƒãƒ—
+			DrawInputText(hDC);					// ãƒ†ã‚­ã‚¹ãƒˆå‡ºåŠ›ï¼†è¡¨ç¤ºé–‹å§‹ã‚¢ãƒ‰ãƒ¬ã‚¹å–å¾—
 
-			//***************** •`‰æF–ß‚·
+			//***************** æç”»è‰²æˆ»ã™
 			SetTextColor(hDC, clBack);
 
-			EndPaint(hWnd, &psPaint);			// •`‰æI—¹
+			EndPaint(hWnd, &psPaint);			// æç”»çµ‚äº†
 			return 0L;
 		}
 
-		//************************************ ƒ{ƒ^ƒ“‰Ÿ‚µ‚½
+		//************************************ ãƒœã‚¿ãƒ³æŠ¼ã—ãŸ
 		case WM_LBUTTONDOWN :
 			break;
 
-		//************************************ ƒ{ƒ^ƒ“—£‚µ‚½
+		//************************************ ãƒœã‚¿ãƒ³é›¢ã—ãŸ
 		case WM_LBUTTONUP :
 			break;
 
-		//************************************ ƒ^ƒCƒ}[ˆ—
+		//************************************ ã‚¿ã‚¤ãƒãƒ¼å‡¦ç†
 		case WM_TIMER :
 			break;
 
-		//************************************ ƒL[“ü—Íˆ—i‚Pj
+		//************************************ ã‚­ãƒ¼å…¥åŠ›å‡¦ç†ï¼ˆï¼‘ï¼‰
 		case WM_KEYDOWN :
 		{
 			int		i;
@@ -260,7 +260,7 @@ LRESULT CALLBACK MsgWndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam)
 					if (CheckStrZen2(lpInputBuffer, iDispStart))	iDispStart++;
 					break;
 
-				case VK_LEFT : //******************************* ©
+				case VK_LEFT : //******************************* â†
 					HideCaret(hWnd);
 					if (iCursorX) {
 						if ((iCursorX <= iDispStart) && iDispStart) {
@@ -275,7 +275,7 @@ LRESULT CALLBACK MsgWndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam)
 					}
 					break;
 
-				case VK_RIGHT : //******************************* ¨
+				case VK_RIGHT : //******************************* â†’
 					HideCaret(hWnd);
 					if (iCursorX < iInputCount) {
 						if ((iCursorX >= iDispEnd) && (iDispEnd < iInputCount)) {
@@ -293,41 +293,41 @@ LRESULT CALLBACK MsgWndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam)
 					if (iCursorX < iInputCount) {
 						int	iCS;
 
-						if (iInputCount > 1 && _ismbclegal((lpInputBuffer[iCursorX]<<8) + lpInputBuffer[iCursorX+1]))	iCS = 2;	// íœ‚·‚é•¶š‚ª‘SŠp
-						else																							iCS = 1;	// íœ‚·‚é•¶š‚ª”¼Šp
+						if (iInputCount > 1 && _ismbclegal((lpInputBuffer[iCursorX]<<8) + lpInputBuffer[iCursorX+1]))	iCS = 2;	// å‰Šé™¤ã™ã‚‹æ–‡å­—ãŒå…¨è§’
+						else																							iCS = 1;	// å‰Šé™¤ã™ã‚‹æ–‡å­—ãŒåŠè§’
 
-						for (i = iCursorX; i < iInputCount - iCS; i++) {	// ƒVƒtƒgˆ—
+						for (i = iCursorX; i < iInputCount - iCS; i++) {	// ã‚·ãƒ•ãƒˆå‡¦ç†
 							lpInputBuffer[i] = lpInputBuffer[i + iCS];
 						}
 						lpInputBuffer[i] = 0;	// NULL
 
-						iInputCount -= iCS;		// •¶š”|
-						if (iInputCount - iDispStart <= iDispMax)	iDispEnd = iInputCount;	// ‰E’[’²®
+						iInputCount -= iCS;		// æ–‡å­—æ•°ï¼
+						if (iInputCount - iDispStart <= iDispMax)	iDispEnd = iInputCount;	// å³ç«¯èª¿æ•´
 						else										iDispEnd = CheckStrZen(lpInputBuffer, iDispStart + iDispMax);
 
-						iDispStart0--;			// XVƒ}[ƒN
+						iDispStart0--;			// æ›´æ–°ãƒãƒ¼ã‚¯
 					}
 					break;
 
 				case VK_BACK : //******************************* BS
 					if (iCursorX) {
-						SendMessage(hWnd, WM_KEYDOWN, VK_LEFT, 1L);		// ©
+						SendMessage(hWnd, WM_KEYDOWN, VK_LEFT, 1L);		// â†
 						SendMessage(hWnd, WM_KEYDOWN, VK_DELETE, 1L);	// DEL
 					}
 					return 0L;
 
 				case VK_RETURN : //******************************* ENTER
-					if (iInputCount) {		// ƒeƒLƒXƒg’Ç‰ÁiƒeƒXƒgj
-						//******** ƒeƒLƒXƒg’Ç‰Á
+					if (iInputCount) {		// ãƒ†ã‚­ã‚¹ãƒˆè¿½åŠ ï¼ˆãƒ†ã‚¹ãƒˆï¼‰
+						//******** ãƒ†ã‚­ã‚¹ãƒˆè¿½åŠ 
 						new CMsgText(lpInputBuffer);
-						//******** ƒ‰ƒCƒ“ƒoƒbƒtƒ@‰Šú‰»
+						//******** ãƒ©ã‚¤ãƒ³ãƒãƒƒãƒ•ã‚¡åˆæœŸåŒ–
 						lpInputBuffer[0] = NULL;
 						iInputCount =
 						iDispStart = iDispStart0 =
 						iDispEnd   = iDispEnd0	 =
 						iCursorX   = iCaretX	 = 0;
 						SetCaretPos(iCaretX * gVal.tmFont[2].tmAveCharWidth + INPUTWIN_WM, MSGWIN_H + INPUTWIN_HM);
-						RedrawWindow(hWnd, NULL, NULL, RDW_INTERNALPAINT | RDW_INVALIDATE);		// •`‰æ
+						RedrawWindow(hWnd, NULL, NULL, RDW_INTERNALPAINT | RDW_INVALIDATE);		// æç”»
 						return 0L;
 					}
 					break;
@@ -336,58 +336,58 @@ LRESULT CALLBACK MsgWndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam)
 					return DefWindowProc(hWnd, iMsg, wParam, lParam);
 			}
 
-			//******* “ü—Í•”•`‰æ
+			//******* å…¥åŠ›éƒ¨æç”»
 			if (iDispStart != iDispStart0 || iDispEnd != iDispEnd0) {
 				TRYWP(hDC = GetDC(hWnd));
 
-				//***************** •`‰æFİ’è
+				//***************** æç”»è‰²è¨­å®š
 				clBack = GetTextColor(hDC);
 				if (cOpt.GetCharMode())	SetTextColor(hDC, 0x00f0f0f0);
 				else					SetTextColor(hDC, 0x00080808);
 
-				//***************** •`‰æ
-				SelectObject(hDC, gVal.hFont[2]);	// ƒtƒHƒ“ƒg‚Q‘I‘ğ
-				PanelFontSetup(hDC);				// ƒtƒHƒ“ƒg‰Šúİ’è
-				TRYWP(DrawInputPanel(hDC));			// ”wŒiƒrƒbƒgƒ}ƒbƒv
-				DrawInputText(hDC);					// ƒeƒLƒXƒgo—Í••\¦ŠJnƒAƒhƒŒƒXæ“¾
+				//***************** æç”»
+				SelectObject(hDC, gVal.hFont[2]);	// ãƒ•ã‚©ãƒ³ãƒˆï¼’é¸æŠ
+				PanelFontSetup(hDC);				// ãƒ•ã‚©ãƒ³ãƒˆåˆæœŸè¨­å®š
+				TRYWP(DrawInputPanel(hDC));			// èƒŒæ™¯ãƒ“ãƒƒãƒˆãƒãƒƒãƒ—
+				DrawInputText(hDC);					// ãƒ†ã‚­ã‚¹ãƒˆå‡ºåŠ›ï¼†è¡¨ç¤ºé–‹å§‹ã‚¢ãƒ‰ãƒ¬ã‚¹å–å¾—
 				ReleaseDC(hWnd, hDC);
 
-				//***************** •`‰æF–ß‚·
+				//***************** æç”»è‰²æˆ»ã™
 				SetTextColor(hDC, clBack);
 			}
 
-			//******* ƒJ[ƒ\ƒ‹•\¦
+			//******* ã‚«ãƒ¼ã‚½ãƒ«è¡¨ç¤º
 			SetCaretPos(iCaretX * gVal.tmFont[2].tmAveCharWidth + INPUTWIN_WM, MSGWIN_H + INPUTWIN_HM);
 			ShowCaret(hWnd);
 
 			return 0L;
 		}
-		//************************************ ƒL[“ü—Íˆ—i‚Qj
+		//************************************ ã‚­ãƒ¼å…¥åŠ›å‡¦ç†ï¼ˆï¼’ï¼‰
 		case WM_CHAR :
 		{
 			int	i, iLW;
 
-			for (i = 0, iLW = LOWORD(lParam); i < iLW; i++) {	// ƒŠƒs[ƒg
+			for (i = 0, iLW = LOWORD(lParam); i < iLW; i++) {	// ãƒªãƒ”ãƒ¼ãƒˆ
 				switch (wParam) {
 					case '\t' : //******************************* TAB
-						SendMessage(hWnd, WM_CHAR, ' ', 8L);	// ƒXƒy[ƒX‚W‚Â
+						SendMessage(hWnd, WM_CHAR, ' ', 8L);	// ã‚¹ãƒšãƒ¼ã‚¹ï¼˜ã¤
 						break;
 
-					default :  //******************************* •¶š“ü—Í
+					default :  //******************************* æ–‡å­—å…¥åŠ›
 						if (wParam >= ' ') {
 							int	i;
 
-							if (iCursorX == iInputCount) {				//************ ƒJ[ƒ\ƒ‹‚ª––’[‚Ìê‡
-								if (iInputCount >= 1023)	return 0L;	// ––’[‘SŠpƒ`ƒFƒbƒN‚Í¡‚Ì‚Æ‚±‚ë‚µ‚Ä‚¢‚È‚¢B
+							if (iCursorX == iInputCount) {				//************ ã‚«ãƒ¼ã‚½ãƒ«ãŒæœ«ç«¯ã®å ´åˆ
+								if (iInputCount >= 1023)	return 0L;	// æœ«ç«¯å…¨è§’ãƒã‚§ãƒƒã‚¯ã¯ä»Šã®ã¨ã“ã‚ã—ã¦ã„ãªã„ã€‚
 								lpInputBuffer[iInputCount  ] = wParam;
 								lpInputBuffer[iInputCount+1] = NULL;
 								iInputCount++;
 								iCursorX++;
 								iDispEnd = iInputCount;
-							} else if (GetKeyState(VK_INSERT) & 0x01) {	//************ ã‘‚«ƒ‚[ƒh
+							} else if (GetKeyState(VK_INSERT) & 0x01) {	//************ ä¸Šæ›¸ããƒ¢ãƒ¼ãƒ‰
 								lpInputBuffer[iCursorX] = wParam;
 								iCursorX++;
-							} else {									//************ ‘}“üƒ‚[ƒh
+							} else {									//************ æŒ¿å…¥ãƒ¢ãƒ¼ãƒ‰
 								if (iInputCount >= 1023)	return 0L;
 								for (i = iInputCount + 1; i > iCursorX; i--)	lpInputBuffer[i] = lpInputBuffer[i - 1];
 								lpInputBuffer[iCursorX] = wParam;
@@ -405,11 +405,11 @@ LRESULT CALLBACK MsgWndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam)
 				}
 			}
 			SetCaretPos(iCaretX * gVal.tmFont[2].tmAveCharWidth + INPUTWIN_WM, MSGWIN_H + INPUTWIN_HM);
-			RedrawWindow(hWnd, NULL, NULL, RDW_INTERNALPAINT | RDW_INVALIDATE);		// •`‰æ
+			RedrawWindow(hWnd, NULL, NULL, RDW_INTERNALPAINT | RDW_INVALIDATE);		// æç”»
 			return 0L;
 		}
 
-		//************************************ “ü—ÍƒtƒH[ƒJƒXæ“¾
+		//************************************ å…¥åŠ›ãƒ•ã‚©ãƒ¼ã‚«ã‚¹å–å¾—
 		case WM_SETFOCUS :
 		{
 			TRYWP(CreateCaret(hWnd, NULL, gVal.tmFont[2].tmAveCharWidth / 3, gVal.tmFont[2].tmHeight));
@@ -418,7 +418,7 @@ LRESULT CALLBACK MsgWndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam)
 			return 0L;
 		}
 
-		//************************************ “ü—ÍƒtƒH[ƒJƒX‘r¸
+		//************************************ å…¥åŠ›ãƒ•ã‚©ãƒ¼ã‚«ã‚¹å–ªå¤±
 		case WM_KILLFOCUS :
 		{
 			HideCaret(hWnd);
@@ -426,8 +426,8 @@ LRESULT CALLBACK MsgWndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam)
 			return 0L;
 		}
 
-		//************************************ ƒvƒƒOƒ‰ƒ€I—¹
-		case WM_DESTROY :		// I—¹ˆ—
+		//************************************ ãƒ—ãƒ­ã‚°ãƒ©ãƒ çµ‚äº†
+		case WM_DESTROY :		// çµ‚äº†å‡¦ç†
 			{
 				LPCMSGTEXT	lpPtr;
 
@@ -449,37 +449,37 @@ LRESULT CALLBACK MsgWndProc(HWND hWnd, UINT iMsg, WPARAM wParam, LPARAM lParam)
 	return DefWindowProc(hWnd, iMsg, wParam, lParam);
 }
 
-//////////////////// ƒƒbƒZ[ƒWƒpƒlƒ‹•`‰æƒTƒu
+//////////////////// ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒ‘ãƒãƒ«æç”»ã‚µãƒ–
 BOOL	DrawMsgPanel(HDC hDC)
 {
 	return (SetDIBitsToDevice(hDC, 0,   0, 256, 128, 0, 175, 127, 178, lpMsgBits, lpMsgBmi, DIB_RGB_COLORS)) ? TRUE : FALSE;
 }
 
-//////////////////// ƒƒbƒZ[ƒW•\¦ƒTƒu
-// ¦ SetTextAlignİ’èÏ‚İ—vB
+//////////////////// ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸è¡¨ç¤ºã‚µãƒ–
+// â€» SetTextAlignè¨­å®šæ¸ˆã¿è¦ã€‚
 
-//‚PD––’[‚Ü‚Å‚Ì‚s•ª‚ğƒsƒbƒNƒAƒbƒv
-//‚QD‰¡•‚É“ü‚é•¶š”‚ğƒ`ƒFƒbƒN
-//‚RD‹æØ‚è‚ğ‹L˜^
-//‚SD‚QE‚R‚ÌŒJ‚è•Ô‚µ‚ÅÅI“I‚É‰½ƒ‰ƒCƒ“‚É‚È‚é‚©’²‚×‚é
-//‚TD‰º‚©‚ç‚s•ª‚ğ•`‰æ
+//ï¼‘ï¼æœ«ç«¯ã¾ã§ã®ï½è¡Œåˆ†ã‚’ãƒ”ãƒƒã‚¯ã‚¢ãƒƒãƒ—
+//ï¼’ï¼æ¨ªå¹…ã«å…¥ã‚‹æ–‡å­—æ•°ã‚’ãƒã‚§ãƒƒã‚¯
+//ï¼“ï¼åŒºåˆ‡ã‚Šã‚’è¨˜éŒ²
+//ï¼”ï¼ï¼’ãƒ»ï¼“ã®ç¹°ã‚Šè¿”ã—ã§æœ€çµ‚çš„ã«ä½•ãƒ©ã‚¤ãƒ³ã«ãªã‚‹ã‹èª¿ã¹ã‚‹
+//ï¼•ï¼ä¸‹ã‹ã‚‰ï½è¡Œåˆ†ã‚’æç”»
 
 BOOL	DrawMsgText(HDC hDC, LPCMSGTEXT lpListTop, int iFontHenght)
 {
 	int			i;
 	int			iPosY,iLine;
 	int			iIndexA,iIndexB;
-	int			iDrawLines = 0;		// ÅI“I‚É‰½s‚É‚È‚Á‚½‚©
+	int			iDrawLines = 0;		// æœ€çµ‚çš„ã«ä½•è¡Œã«ãªã£ãŸã‹
 	SIZE		szSize;
 
-	LPCMSGTEXT	lpList;			// ƒŠƒXƒgƒ|ƒCƒ“ƒ^
-	LPSTR		lpTxt;			// •¶š—ñƒ|ƒCƒ“ƒ^
+	LPCMSGTEXT	lpList;			// ãƒªã‚¹ãƒˆãƒã‚¤ãƒ³ã‚¿
+	LPSTR		lpTxt;			// æ–‡å­—åˆ—ãƒã‚¤ãƒ³ã‚¿
 
-	LPSTR		lppTextPP[256];	// •¶š—ñƒ|ƒCƒ“ƒ^—ñ		‚¢‚¿‚¨‚¤‚Q‚T‚Us•ª‚Æ‚Á‚Ä‚¨‚­
-	int			iStrLen[256];	// o—Í•¶š”			“¯ã
+	LPSTR		lppTextPP[256];	// æ–‡å­—åˆ—ãƒã‚¤ãƒ³ã‚¿åˆ—		ã„ã¡ãŠã†ï¼’ï¼•ï¼–è¡Œåˆ†ã¨ã£ã¦ãŠã
+	int			iStrLen[256];	// å‡ºåŠ›æ–‡å­—æ•°			åŒä¸Š
 
 	iLine = (MSGWIN_H-MSGWIN_HM*2) / iFontHenght;
-	lpList = lpListTop->GetBottom()->GetRelative(-(iLine-1));	// ––’[‚©‚ç•\¦s”•ª‚³‚©‚Ì‚Ú‚éB
+	lpList = lpListTop->GetBottom()->GetRelative(-(iLine-1));	// æœ«ç«¯ã‹ã‚‰è¡¨ç¤ºè¡Œæ•°åˆ†ã•ã‹ã®ã¼ã‚‹ã€‚
 
 	for (i = 0; i < iLine; i++) {
 		lpTxt = lpList->GetText();
@@ -487,7 +487,7 @@ BOOL	DrawMsgText(HDC hDC, LPCMSGTEXT lpListTop, int iFontHenght)
 			iIndexA = strlen(lpTxt);
 			if (iIndexA) {
 
-				// ‰¡•ƒ`ƒFƒbƒN
+				// æ¨ªå¹…ãƒã‚§ãƒƒã‚¯
 				TRY(GetTextExtentPoint32(hDC, lpTxt, iIndexA, &szSize));
 				while (szSize.cx > MSGWIN_W-MSGWIN_WM*2) {
 					iIndexA = 0;
@@ -497,20 +497,20 @@ BOOL	DrawMsgText(HDC hDC, LPCMSGTEXT lpListTop, int iFontHenght)
 						if (szSize.cx < MSGWIN_W-MSGWIN_WM*2)	iIndexA = (iIndexA + iIndexB) / 2;
 						else									iIndexB = (iIndexA + iIndexB) / 2;
 					} while ((iIndexB - iIndexA) > 1);
-					iIndexA = CheckStrZen(lpTxt, iIndexB);		// ¬‚³‚¢‚Ù‚¤	// Ü‚è•Ô‚µ‚É‘SŠp•¶š‚ª‚©‚©‚Á‚Ä‚È‚¢‚©ƒ`ƒFƒbƒN
+					iIndexA = CheckStrZen(lpTxt, iIndexB);		// å°ã•ã„ã»ã†	// æŠ˜ã‚Šè¿”ã—ã«å…¨è§’æ–‡å­—ãŒã‹ã‹ã£ã¦ãªã„ã‹ãƒã‚§ãƒƒã‚¯
 
-					// ‹L˜^
+					// è¨˜éŒ²
 					lppTextPP[iDrawLines]	= lpTxt;
 					iStrLen[iDrawLines]		= iIndexA;
 					iDrawLines++;
 
-					// Ä“x‰¡•ƒ`ƒFƒbƒN
+					// å†åº¦æ¨ªå¹…ãƒã‚§ãƒƒã‚¯
 					lpTxt = &lpTxt[iIndexA];
 					iIndexA = strlen(lpTxt);
 					TRY(GetTextExtentPoint32(hDC, lpTxt, iIndexA, &szSize));
 				}
 
-				// ‹L˜^
+				// è¨˜éŒ²
 				lppTextPP[iDrawLines]	= lpTxt;
 				iStrLen[iDrawLines]		= iIndexA;
 				iDrawLines++;
@@ -520,7 +520,7 @@ BOOL	DrawMsgText(HDC hDC, LPCMSGTEXT lpListTop, int iFontHenght)
 		if (!lpList)	break;
 	}
 
-	// ƒeƒLƒXƒgo—Í
+	// ãƒ†ã‚­ã‚¹ãƒˆå‡ºåŠ›
 	if (iDrawLines) {
 		iPosY = MSGWIN_HM;
 		if (iDrawLines < iLine)	i = 0;
@@ -535,19 +535,19 @@ BOOL	DrawMsgText(HDC hDC, LPCMSGTEXT lpListTop, int iFontHenght)
 }
 
 
-//////////////////// “ü—Íƒpƒlƒ‹•`‰æƒTƒu
+//////////////////// å…¥åŠ›ãƒ‘ãƒãƒ«æç”»ã‚µãƒ–
 BOOL	DrawInputPanel(HDC hDC)
 {
 	return (SetDIBitsToDevice(hDC, 0, 128, 256,  48, 0, 175, 175,  48, lpMsgBits, lpMsgBmi, DIB_RGB_COLORS)) ? TRUE : FALSE;
 }
 
-//////////////////// “ü—ÍƒƒbƒZ[ƒW•\¦ƒTƒu
+//////////////////// å…¥åŠ›ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸è¡¨ç¤ºã‚µãƒ–
 void	DrawInputText(HDC hDC)
 {
 	TextOut(hDC, INPUTWIN_WM, MSGWIN_H+INPUTWIN_HM, &lpInputBuffer[iDispStart], iDispEnd - iDispStart);
 }
 
-//////////////////// ‘SŠp•¶š‹«ŠEƒ`ƒFƒbƒN
+//////////////////// å…¨è§’æ–‡å­—å¢ƒç•Œãƒã‚§ãƒƒã‚¯
 int	CheckStrZen(LPSTR lpStr, int iIndex)
 {
 	int	i,b;
@@ -557,12 +557,12 @@ int	CheckStrZen(LPSTR lpStr, int iIndex)
 		if (_ismbclegal((lpStr[i]<<8) + lpStr[i+1]))	i += 2;
 		else											i++;
 	}
-	if (i > iIndex)	iIndex = b;	// ‚©‚©‚Á‚Ä‚¢‚é‚È‚ç‚P•¶š–ß‚é
+	if (i > iIndex)	iIndex = b;	// ã‹ã‹ã£ã¦ã„ã‚‹ãªã‚‰ï¼‘æ–‡å­—æˆ»ã‚‹
 
 	return iIndex;
 }
 
-int	CheckStrZenR(LPSTR lpStr, int iIndex)	// ‹tƒo[ƒWƒ‡ƒ“
+int	CheckStrZenR(LPSTR lpStr, int iIndex)	// é€†ãƒãƒ¼ã‚¸ãƒ§ãƒ³
 {
 	int	i,b,l;
 
@@ -572,12 +572,12 @@ int	CheckStrZenR(LPSTR lpStr, int iIndex)	// ‹tƒo[ƒWƒ‡ƒ“
 		if (_ismbclegal((lpStr[i]<<8) + lpStr[i+1]))	i -= 2;
 		else											i--;
 	}
-	if (i < iIndex)	iIndex = b;	// ‚©‚©‚Á‚Ä‚¢‚é‚È‚ç‚P•¶š–ß‚é
+	if (i < iIndex)	iIndex = b;	// ã‹ã‹ã£ã¦ã„ã‚‹ãªã‚‰ï¼‘æ–‡å­—æˆ»ã‚‹
 
 	return iIndex;
 }
 
-BOOL	CheckStrZen2(LPSTR lpStr, int iIndex)	// ‚a‚n‚n‚k‚Å•Ô‚·”Å
+BOOL	CheckStrZen2(LPSTR lpStr, int iIndex)	// ï¼¢ï¼¯ï¼¯ï¼¬ã§è¿”ã™ç‰ˆ
 {
 	int	i,b;
 
@@ -586,116 +586,116 @@ BOOL	CheckStrZen2(LPSTR lpStr, int iIndex)	// ‚a‚n‚n‚k‚Å•Ô‚·”Å
 		if (_ismbclegal((lpStr[i]<<8) + lpStr[i+1]))	i += 2;
 		else											i++;
 	}
-	if (i > iIndex)	return TRUE;	// ‚©‚©‚Á‚Ä‚¢‚é‚È‚ç‚s‚q‚t‚d
-	else			return FALSE;	// ‚©‚©‚Á‚Ä‚È‚¢‚È‚ç‚e‚`‚k‚r‚d
+	if (i > iIndex)	return TRUE;	// ã‹ã‹ã£ã¦ã„ã‚‹ãªã‚‰ï¼´ï¼²ï¼µï¼¥
+	else			return FALSE;	// ã‹ã‹ã£ã¦ãªã„ãªã‚‰ï¼¦ï¼¡ï¼¬ï¼³ï¼¥
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/////////////////////////////////////////////////////////// ƒeƒLƒXƒgƒŠƒXƒgƒNƒ‰ƒX
+/////////////////////////////////////////////////////////// ãƒ†ã‚­ã‚¹ãƒˆãƒªã‚¹ãƒˆã‚¯ãƒ©ã‚¹
 
-///////////////////////// Ã“Iƒƒ“ƒo‰Šú‰»
-LPCMSGTEXT	CMsgText::lpTop		= NULL;		// í‚ÉŠî’êƒIƒuƒWƒFƒNƒgƒAƒhƒŒƒX
-LPCMSGTEXT	CMsgText::lpBottom	= NULL;		// ––’[ƒIƒuƒWƒFƒNƒgƒAƒhƒŒƒX
-int			CMsgText::iDataCount = 0;		// ƒf[ƒ^ƒJƒEƒ“ƒ^
+///////////////////////// é™çš„ãƒ¡ãƒ³ãƒåˆæœŸåŒ–
+LPCMSGTEXT	CMsgText::lpTop		= NULL;		// å¸¸ã«åŸºåº•ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚¢ãƒ‰ãƒ¬ã‚¹
+LPCMSGTEXT	CMsgText::lpBottom	= NULL;		// æœ«ç«¯ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚¢ãƒ‰ãƒ¬ã‚¹
+int			CMsgText::iDataCount = 0;		// ãƒ‡ãƒ¼ã‚¿ã‚«ã‚¦ãƒ³ã‚¿
 
-///////////////////////// ƒRƒ“ƒXƒgƒ‰ƒNƒ^iƒeƒLƒXƒg–³‚µj
+///////////////////////// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ï¼ˆãƒ†ã‚­ã‚¹ãƒˆç„¡ã—ï¼‰
 CMsgText::CMsgText()
 {
 	InitPtr();
-	lpText = NULL;			// ƒeƒLƒXƒg–³‚µ
+	lpText = NULL;			// ãƒ†ã‚­ã‚¹ãƒˆç„¡ã—
 	iDataCount++;
 }
 
-///////////////////////// ƒRƒ“ƒXƒgƒ‰ƒNƒ^iƒeƒLƒXƒg—L‚èj
+///////////////////////// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ï¼ˆãƒ†ã‚­ã‚¹ãƒˆæœ‰ã‚Šï¼‰
 CMsgText::CMsgText(LPSTR lpNewText)
 {
 	InitPtr();
-	lpText = NULL;			// ƒeƒLƒXƒg–³‚µ
-	if (lpNewText) NewText(lpNewText);		// ƒ|ƒCƒ“ƒ^‚ªNULL‚Ì‚Í–³‹
+	lpText = NULL;			// ãƒ†ã‚­ã‚¹ãƒˆç„¡ã—
+	if (lpNewText) NewText(lpNewText);		// ãƒã‚¤ãƒ³ã‚¿ãŒNULLã®æ™‚ã¯ç„¡è¦–
 	iDataCount++;
 }
 
-///////////////////////// ƒRƒ“ƒXƒgƒ‰ƒNƒ^i‘}“üEƒeƒLƒXƒg—L‚èj
+///////////////////////// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ï¼ˆæŒ¿å…¥ãƒ»ãƒ†ã‚­ã‚¹ãƒˆæœ‰ã‚Šï¼‰
 CMsgText::CMsgText(LPSTR lpNewText, LPCMSGTEXT lpIns)
 {
-	if (!lpIns)	lpIns = lpBottom;		// NULL‚Í––’[‚ÆŒ©‚È‚·B
+	if (!lpIns)	lpIns = lpBottom;		// NULLã¯æœ«ç«¯ã¨è¦‹ãªã™ã€‚
 
-	if (lpIns == lpBottom) {			// ‘}“üæ‚ª––’[‚Ìê‡‚Í’Êí‚Ì––’[’Ç‰Áˆ—
+	if (lpIns == lpBottom) {			// æŒ¿å…¥å…ˆãŒæœ«ç«¯ã®å ´åˆã¯é€šå¸¸ã®æœ«ç«¯è¿½åŠ å‡¦ç†
 		InitPtr();
 	} else {							// 
-		if (!lpTop) {					// ‘}“üæ‚ª–³‚¢iƒIƒuƒWƒFƒNƒg‚ªÅ‰‚Ì‚PŒÂ–Új‚Ìê‡
+		if (!lpTop) {					// æŒ¿å…¥å…ˆãŒç„¡ã„ï¼ˆã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆãŒæœ€åˆã®ï¼‘å€‹ç›®ï¼‰ã®å ´åˆ
 			lpPrev = lpNext = NULL;
-			lpTop  = lpBottom = this;	// æ“ª––’[Šî’êƒIƒuƒWƒFƒNƒg
-		} else {						// ‘}“üˆ—
-			lpIns->lpNext->lpPrev = this;	lpNext = lpIns->lpNext;		// ŸƒIƒuƒWƒFƒNƒg‚ÆŒq‚®
-			lpIns->lpNext		  = this;	lpPrev = lpIns;				// ‘OƒIƒuƒWƒFƒNƒg‚ÆŒq‚®
+			lpTop  = lpBottom = this;	// å…ˆé ­ï¼æœ«ç«¯ï¼åŸºåº•ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
+		} else {						// æŒ¿å…¥å‡¦ç†
+			lpIns->lpNext->lpPrev = this;	lpNext = lpIns->lpNext;		// æ¬¡ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã¨ç¹‹ã
+			lpIns->lpNext		  = this;	lpPrev = lpIns;				// å‰ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã¨ç¹‹ã
 		}
 	}
-	lpText = NULL;			// ƒeƒLƒXƒg–³‚µ
+	lpText = NULL;			// ãƒ†ã‚­ã‚¹ãƒˆç„¡ã—
 	NewText(lpNewText);
 	iDataCount++;
 }
 
-///////////////////////// ƒRƒ“ƒXƒgƒ‰ƒNƒ^—p‰Šú‰»ƒTƒu
-void	CMsgText::InitPtr()		// ******* ƒ|ƒ“ƒ^‰Šú‰»ƒTƒu
+///////////////////////// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ç”¨åˆæœŸåŒ–ã‚µãƒ–
+void	CMsgText::InitPtr()		// ******* ãƒãƒ³ã‚¿åˆæœŸåŒ–ã‚µãƒ–
 {
-	if (!lpTop) {					// Šî’êƒIƒuƒWƒFƒNƒgiÅ‰‚ÌˆêŒÂ–Új‚Ì‚İ‚Ìˆ—
-		lpPrev   = NULL;			// ‘O‚ÌƒIƒuƒWƒFƒNƒg‚Í–³‚¢
-		lpTop    = lpBottom = this;	// æ“ª––’[Šî’êƒIƒuƒWƒFƒNƒg
-	} else {						// Šî’êƒIƒuƒWƒFƒNƒgˆÈŠO
-		lpPrev   = lpBottom;		// ‚»‚ê‚Ü‚Å‚Ì––’[‚ª‘O‚ÌƒIƒuƒWƒFƒNƒg‚É
-		lpBottom->lpNext = this;	// ‘O‚ÌƒIƒuƒWƒFƒNƒg‚ÌŸƒ|ƒCƒ“ƒ^İ’è
-		lpBottom = this;			// ––’[‚Éİ’èB
+	if (!lpTop) {					// åŸºåº•ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆï¼ˆæœ€åˆã®ä¸€å€‹ç›®ï¼‰ã®ã¿ã®å‡¦ç†
+		lpPrev   = NULL;			// å‰ã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã¯ç„¡ã„
+		lpTop    = lpBottom = this;	// å…ˆé ­ï¼æœ«ç«¯ï¼åŸºåº•ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
+	} else {						// åŸºåº•ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆä»¥å¤–
+		lpPrev   = lpBottom;		// ãã‚Œã¾ã§ã®æœ«ç«¯ãŒå‰ã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã«
+		lpBottom->lpNext = this;	// å‰ã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®æ¬¡ãƒã‚¤ãƒ³ã‚¿è¨­å®š
+		lpBottom = this;			// æœ«ç«¯ã«è¨­å®šã€‚
 	}
-	lpNext = NULL;					// Ÿ‚Í–³‚¢
+	lpNext = NULL;					// æ¬¡ã¯ç„¡ã„
 }
 
-///////////////////////// ƒfƒXƒgƒ‰ƒNƒ^
+///////////////////////// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 CMsgText::~CMsgText()
 {
-	if (lpNext)	lpNext->lpPrev = lpPrev;	// ŸƒIƒuƒWƒFƒNƒg‚©‚ç‘OƒIƒuƒWƒFƒNƒg‚ÖŒq‚®
-	else		lpBottom = lpPrev;			// Ÿ‚ª–³‚¢ê‡‚Í‘OƒIƒuƒWƒFƒNƒg‚ª––’[‚É‚È‚é
-	if (lpPrev)	lpPrev->lpNext = lpNext;	// ‘OƒIƒuƒWƒFƒNƒg‚©‚çŸƒIƒuƒWƒFƒNƒg‚ÖŒq‚®iŸ‚ª–³‚¢ê‡‚ÍNULLj
+	if (lpNext)	lpNext->lpPrev = lpPrev;	// æ¬¡ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‹ã‚‰å‰ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã¸ç¹‹ã
+	else		lpBottom = lpPrev;			// æ¬¡ãŒç„¡ã„å ´åˆã¯å‰ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆãŒæœ«ç«¯ã«ãªã‚‹
+	if (lpPrev)	lpPrev->lpNext = lpNext;	// å‰ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‹ã‚‰æ¬¡ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã¸ç¹‹ãï¼ˆæ¬¡ãŒç„¡ã„å ´åˆã¯NULLï¼‰
 
-	if (lpText)	delete[] lpText;	// ƒeƒLƒXƒg”jŠü
+	if (lpText)	delete[] lpText;	// ãƒ†ã‚­ã‚¹ãƒˆç ´æ£„
 
 	iDataCount--;
 }
 
-///////////////////////// V‹KƒeƒLƒXƒg“o˜^
+///////////////////////// æ–°è¦ãƒ†ã‚­ã‚¹ãƒˆç™»éŒ²
 void	CMsgText::NewText(LPSTR lpNewText)
 {
-	if (lpText) delete[] lpText;			// ‚·‚Å‚É‘¶İ‚·‚éƒeƒLƒXƒg‚Í”jŠü
-	lpText = new char[strlen(lpNewText)+1];	// ƒeƒLƒXƒg‚Ìƒƒ‚ƒŠŠm•Û
-	if (lpText)	strcpy(lpText, lpNewText);	// ƒeƒLƒXƒg‚ğƒRƒs[
-	else		ODS("CMsgText::NewText Memory allocaton error.");	// ƒƒ‚ƒŠŠm•ÛƒGƒ‰[
+	if (lpText) delete[] lpText;			// ã™ã§ã«å­˜åœ¨ã™ã‚‹ãƒ†ã‚­ã‚¹ãƒˆã¯ç ´æ£„
+	lpText = new char[strlen(lpNewText)+1];	// ãƒ†ã‚­ã‚¹ãƒˆã®ãƒ¡ãƒ¢ãƒªç¢ºä¿
+	if (lpText)	strcpy(lpText, lpNewText);	// ãƒ†ã‚­ã‚¹ãƒˆã‚’ã‚³ãƒ”ãƒ¼
+	else		ODS("CMsgText::NewText Memory allocaton error.");	// ãƒ¡ãƒ¢ãƒªç¢ºä¿ã‚¨ãƒ©ãƒ¼
 }
 
-///////////////////////// ƒeƒLƒXƒg”jŠü
+///////////////////////// ãƒ†ã‚­ã‚¹ãƒˆç ´æ£„
 void	CMsgText::ClearText()
 {
 	if (lpText) {
-		delete[] lpText;			// ƒeƒLƒXƒg”jŠü
+		delete[] lpText;			// ãƒ†ã‚­ã‚¹ãƒˆç ´æ£„
 		lpText = NULL;
 	}
 }
 
-///////////////////////// ‘Š‘ÎƒAƒhƒŒƒXæ“¾
+///////////////////////// ç›¸å¯¾ã‚¢ãƒ‰ãƒ¬ã‚¹å–å¾—
 LPCMSGTEXT	CMsgText::GetRelative(int iNo)
 {
 	int			i;
 	LPCMSGTEXT	lpPtr;
 
-	if (!iNo) return this;		// ‚O‚È‚ç–{‘ÌB
+	if (!iNo) return this;		// ï¼ãªã‚‰æœ¬ä½“ã€‚
 
 	lpPtr = this;
-	if (iNo > 0) {				// „‚O‚È‚çi‚ß‚é
+	if (iNo > 0) {				// ï¼ï¼ãªã‚‰é€²ã‚ã‚‹
 		if (lpPtr == lpBottom) return lpBottom;
 		for (i = 0; i < iNo; i++) {
 			if (lpPtr == lpBottom) return lpBottom;
 			lpPtr = lpPtr->lpNext;
 		}
-	} else {					// ƒ‚O‚È‚çŸè‚é
+	} else {					// ï¼œï¼ãªã‚‰æº¯ã‚‹
 		if (lpPtr == lpTop) return lpTop;
 		iNo = -iNo;
 		for (i = 0; i < iNo; i++) {

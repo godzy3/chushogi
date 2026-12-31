@@ -1,7 +1,7 @@
 //-------------------------------------------------------------------------------
 //                     project ACHOO for DirectX & D3Z
 //-------------------------------------------------------------------------------
-//	sh_tai.h:‘Î‹ÇŠî‘bƒ‹[ƒ`ƒ“ƒwƒbƒ_					Godzy	00/3/17 - 
+//	sh_tai.h:å¯¾å±€åŸºç¤ãƒ«ãƒ¼ãƒãƒ³ãƒ˜ãƒƒãƒ€					Godzy	00/3/17 - 
 //
 
 #ifndef	__SH_TAI__
@@ -11,467 +11,467 @@
 #include	"sh_cmc.h"
 
 ////////////////////////////////////////////////////////////////////////////////
-/////////////////////////////////////////////////////////////////////////// ’è”
+/////////////////////////////////////////////////////////////////////////// å®šæ•°
 
-/////////////////////////////////////////////////////////// ‹îí—Ş(iType)
-// LOBYTE(iType) ‚Å‹îí—Ş‚ªæ“¾‚Å‚«‚é
-
-enum {
-	KM_NULL		= 0x0000,					// (‹ó‚«)	—ëE”ñ—ë‚É‚æ‚éƒ`ƒFƒbƒNŒÂŠ‚ ‚èB•K‚¸0x0000‚Ì–B
-	KM_OUT		= 0xffff,					// (˜gŠO)
-
-	// ‹î‘®«iƒrƒbƒgƒ}ƒXƒNj
-	KM_NARI		= 0x00000020,				// ¬‚èƒtƒ‰ƒO	’ˆÓF‹îí—Ş‚ÉŠÜ‚Ü‚ê‚é‚Ì‚Å 0x20ŒÅ’èII
-	KM_NARU		= 0x00000100,				// ¬‚ê‚é‹î
-	KM_SLOW		= 0x00000200,				// üˆÍ‚Pƒ}ƒXˆÈã“®‚¯‚È‚¢‹î
-	KM_VERT		= 0x00000400,				// c•ûŒü‚É‚µ‚©“®‚¯‚È‚¢‹î
-	KM_RUN		= 0x00000800,				// ‘–‚è‹î
-	KM_IGUI		= 0x00001000,				// ‹H‚¢‚·‚é‹î
-	KM_LION		= 0x00002000,				// ‚qˆÚ“®‚·‚é‹î
-	KM_PLAY		= 0x00004000,				// ƒvƒŒƒCƒ„[‚Ì‹î
-	KM_LOST		= 0x00008000,				// æ‚ç‚ê‚½ƒtƒ‰ƒOiw‚µèƒXƒ^ƒbƒN—pj
-	KM_HUNARI	= 0x00010000,				// •s¬ƒtƒ‰ƒOiŸ‚Ìè‚Å¬‚ê‚È‚¢ƒtƒ‰ƒOj
-	KM_HUOK		= 0x00020000,				// •s¬‚ª—LŒø‚È‹î  ¦‚`‚h‚Åg—p
-
-	// ‹îí—Şƒx[ƒX
-	_KM_FU		= 0x0001,					// •à•º
-	_KM_CHUNIN	= 0x0002,					// ’‡l
-	_KM_DOUSHO	= 0x0003,					// “º«
-	_KM_GINSHO	= 0x0004,					// ‹â«
-	_KM_KINSHO	= 0x0005,					// ‹à«
-	_KM_MOUHYO	= 0x0006,					// –Ò•^
-	_KM_MOUKO	= 0x0007,					// –ÓŒÕ
-	_KM_KILIN	= 0x0008,					// êi—Ù
-	_KM_HOUOU	= 0x0009,					// –P™€
-	_KM_KYOUSHA	= 0x000a,					// Ô
-	_KM_HENSHA	= 0x000b,					// ”½Ô
-	_KM_SHUGYO	= 0x000c,					// ’Gs
-	_KM_OUGYO	= 0x000d,					// ‰¡s
-	_KM_KAKU	= 0x000e,					// Šps
-	_KM_HISHA	= 0x000f,					// ”òÔ
-	_KM_RYUME	= 0x0010,					// —´”n
-	_KM_RYUOH	= 0x0011,					// —´‰¤
-	_KM_HONOH	= 0x0012,					// –z‰¤
-	_KM_SHISHI	= 0x0013,					// ‚q
-	_KM_SUIZO	= 0x0014,					// ŒÛ
-	_KM_OUSHO	= 0x0015,					// ‹Ê«
-
-	_KM_TOKIN	= (_KM_FU	  |KM_NARI),	// ‚Æ‹à(¬•à•º)
-	_KM_NARICHU	= (_KM_CHUNIN |KM_NARI),	// ŒÛ(¬’‡l)
-	_KM_NARIDO	= (_KM_DOUSHO |KM_NARI),	// ‰¡s(¬“º«)
-	_KM_NARIGIN	= (_KM_GINSHO |KM_NARI),	// ’Gs(¬‹â«)
-	_KM_NARIKIN	= (_KM_KINSHO |KM_NARI),	// ”òÔ(¬‹à«)
-	_KM_NARIHYO	= (_KM_MOUHYO |KM_NARI),	// Šps(¬–Ò•^)
-	_KM_NARIKI	= (_KM_KILIN  |KM_NARI),	// ‚q(¬êi—Ù)
-	_KM_NARIHO	= (_KM_HOUOU  |KM_NARI),	// –z‰¤(¬–P™€)
-	_KM_HIROKU	= (_KM_MOUKO  |KM_NARI),	// ”ò­(¬–ÓŒÕ)
-	_KM_TAISHI	= (_KM_SUIZO  |KM_NARI),	// ‘¾q(¬ŒÛ)
-	_KM_HAKUKU	= (_KM_KYOUSHA|KM_NARI),	// ”’‹î(¬Ô)
-	_KM_KEIGEI	= (_KM_HENSHA |KM_NARI),	// Œ~éÇ(¬”½Ô)
-	_KM_HIGYU	= (_KM_SHUGYO |KM_NARI),	// ”ò‹(¬’Gs)
-	_KM_HONCHO	= (_KM_OUGYO  |KM_NARI),	// –z’–(¬‰¡s)
-	_KM_NARIKAKU= (_KM_KAKU   |KM_NARI),	// —´”n(¬Šps)
-	_KM_NARIHI	= (_KM_HISHA  |KM_NARI),	// —´‰¤(¬”òÔ)
-	_KM_KAKUOH	= (_KM_RYUME  |KM_NARI),	// Šp‘é(¬—´”n)
-	_KM_HIJU 	= (_KM_RYUOH  |KM_NARI),	// ”ò˜h(¬—´‰¤)
-
-	// ‹î’è‹`
-	KM_FU		= (_KM_FU		|KM_NARU|KM_SLOW|KM_VERT),	// •à•º
-	KM_CHUNIN	= (_KM_CHUNIN	|KM_NARU|KM_SLOW|KM_VERT),	// ’‡l
-	KM_DOUSHO	= (_KM_DOUSHO	|KM_NARU|KM_SLOW),			// “º«
-	KM_GINSHO	= (_KM_GINSHO	|KM_NARU|KM_SLOW),			// ‹â«
-	KM_KINSHO	= (_KM_KINSHO	|KM_NARU|KM_SLOW),			// ‹à«
-	KM_MOUHYO	= (_KM_MOUHYO	|KM_NARU|KM_SLOW),			// –Ò•^
-	KM_MOUKO	= (_KM_MOUKO	|KM_NARU|KM_SLOW),			// –ÓŒÕ
-	KM_KILIN	= (_KM_KILIN	|KM_NARU		),			// êi—Ù
-	KM_HOUOU	= (_KM_HOUOU	|KM_NARU		),			// –P™€
-	KM_KYOUSHA	= (_KM_KYOUSHA	|KM_NARU|KM_RUN |KM_VERT),	// Ô
-	KM_HENSHA	= (_KM_HENSHA	|KM_NARU|KM_RUN |KM_VERT),	// ”½Ô
-	KM_SHUGYO	= (_KM_SHUGYO	|KM_NARU|KM_RUN ),			// ’Gs
-	KM_OUGYO	= (_KM_OUGYO	|KM_NARU|KM_RUN ),			// ‰¡s
-	KM_KAKU 	= (_KM_KAKU 	|KM_NARU|KM_RUN ),			// Šps
-	KM_HISHA	= (_KM_HISHA	|KM_NARU|KM_RUN ),			// ”òÔ
-	KM_RYUME	= (_KM_RYUME	|KM_NARU|KM_RUN ),			// —´”n
-	KM_RYUOH	= (_KM_RYUOH	|KM_NARU|KM_RUN ),			// —´‰¤
-	KM_HONOH	= (_KM_HONOH			|KM_RUN ),			// –z‰¤
-	KM_SHISHI	= (_KM_SHISHI			|KM_IGUI|KM_LION),	// ‚q
-	KM_SUIZO	= (_KM_SUIZO	|KM_NARU|KM_SLOW),			// ŒÛ
-	KM_OUSHO	= (_KM_OUSHO			|KM_SLOW),			// ‹Ê«
-	KM_TOKIN	= (_KM_TOKIN			|KM_SLOW),			// ‚Æ‹à(¬•à•º)
-	KM_NARICHU	= (_KM_NARICHU			|KM_SLOW),			// ŒÛ(¬’‡l)
-	KM_NARIDO	= (_KM_NARIDO			|KM_RUN ),			// ‰¡s(¬“º«)
-	KM_NARIGIN	= (_KM_NARIGIN			|KM_RUN ),			// ’Gs(¬‹â«)
-	KM_NARIKIN	= (_KM_NARIKIN			|KM_RUN ),			// ”òÔ(¬‹à«)
-	KM_NARIHYO	= (_KM_NARIHYO			|KM_RUN ),			// Šps(¬–Ò•^)
-	KM_NARIKI	= (_KM_NARIKI			|KM_IGUI|KM_LION),	// ‚q(¬êi—Ù)
-	KM_NARIHO	= (_KM_NARIHO			|KM_RUN ),			// –z‰¤(¬–P™€)
-	KM_HIROKU	= (_KM_HIROKU			|KM_RUN ),			// ”ò­(¬–ÓŒÕ)
-	KM_TAISHI	= (_KM_TAISHI			|KM_SLOW),			// ‘¾q(¬ŒÛ)
-	KM_HAKUKU	= (_KM_HAKUKU			|KM_RUN ),			// ”’‹î(¬Ô)
-	KM_KEIGEI	= (_KM_KEIGEI			|KM_RUN ),			// Œ~éÇ(¬”½Ô)
-	KM_HIGYU	= (_KM_HIGYU			|KM_RUN ),			// ”ò‹(¬’Gs)
-	KM_HONCHO	= (_KM_HONCHO			|KM_RUN ),			// –z’–(¬‰¡s)
-	KM_NARIKAKU = (_KM_NARIKAKU 		|KM_RUN ),			// —´”n(¬Šps)
-	KM_NARIHI	= (_KM_NARIHI			|KM_RUN ),			// —´‰¤(¬”òÔ)
-	KM_KAKUOH	= (_KM_KAKUOH			|KM_RUN |KM_IGUI),	// Šp‘é(¬—´”n)
-	KM_HIJU 	= (_KM_HIJU 			|KM_RUN |KM_IGUI)	// ”ò˜h(¬—´‰¤)
-};
-
-/////////////////////////////////////////////////////////// ‹î”Ô†(iNo)
-enum {
-	KA_NULL = 0x00,	// ‹ó‚«E˜gŠO
-	KA_DUMMY,		// ƒ_ƒ~[
-	KA_NARI,		// ƒ_ƒ~[i¬‚èƒf[ƒ^j
-
-	KA_AI,			// ‚`‚h‘¤‹î‚Ìæ“ª		0x03
-	KA_FU1 = KA_AI,	// •à•º‚P				0x03
-	KA_FU2,			// •à•º‚Q				0x04
-	KA_FU3,			// •à•º‚R				0x05
-	KA_FU4,			// •à•º‚S				0x06
-	KA_FU5,			// •à•º‚T				0x07
-	KA_FU6,			// •à•º‚U				0x08
-	KA_FU7,			// •à•º‚V				0x09
-	KA_FU8,			// •à•º‚W				0x0a
-	KA_FU9,			// •à•º‚X				0x0b
-	KA_FU10,		// •à•º‚P‚O				0x0c
-	KA_FU11,		// •à•º‚P‚P				0x0d
-	KA_FU12,		// •à•º‚P‚Q				0x0e
-	KA_CHU1,		// ’‡l‚P				0x0f
-	KA_CHU2,		// ’‡l‚Q				0x10
-	KA_DOU1,		// “º«‚P				0x11
-	KA_DOU2,		// “º«‚Q				0x12
-	KA_GIN1,		// ‹â«‚P				0x13
-	KA_GIN2,		// ‹â«‚Q				0x14
-	KA_KIN1,		// ‹à«‚P				0x15
-	KA_KIN2,		// ‹à«‚Q				0x16
-	KA_HYO1,		// –Ò•^‚P				0x17
-	KA_HYO2,		// –Ò•^‚Q				0x18
-	KA_MOU1,		// –ÓŒÕ‚P				0x19
-	KA_MOU2,		// –ÓŒÕ‚Q				0x1a
-	KA_KYO1,		// Ô‚P				0x1b
-	KA_KYO2,		// Ô‚Q				0x1c
-	KA_HEN1,		// ”½Ô‚P				0x1d
-	KA_HEN2,		// ”½Ô‚Q				0x1e
-	KA_OU1,			// ‰¡s‚P				0x1f
-	KA_OU2,			// ‰¡s‚Q				0x20
-	KA_SHU1,		// ’Gs‚P				0x21
-	KA_SHU2,		// ’Gs‚Q				0x22
-	KA_KK1,			// Šps‚P				0x23
-	KA_KK2,			// Šps‚Q				0x24
-	KA_HI1,			// ”òÔ‚P				0x25
-	KA_HI2,			// ”òÔ‚Q				0x26
-	KA_UMA1,		// —´”n‚P				0x27
-	KA_UMA2,		// —´”n‚Q				0x28
-	KA_RYU1,		// —´‰¤‚P				0x29
-	KA_RYU2,		// —´‰¤‚Q				0x2a
-	KA_KILI,		// êi—Ù					0x2b
-	KA_HOU,			// –P™€					0x2c
-	KA_SHI,			// ‚q					0x2d
-	KA_HON,			// –z‰¤					0x2e
-	KA_ZOU,			// ŒÛ					0x2f
-	KA_SHOU,		// ‰¤«					0x30
-
-	KA_PLAY,		// ƒvƒŒƒCƒ„[‘¤‹î‚Ìæ“ª	0x31
-	KP_FU1 = KA_PLAY,	// •à•º‚P			0x31
-	KP_FU2,			// •à•º‚Q				0x32
-	KP_FU3,			// •à•º‚R				0x33
-	KP_FU4,			// •à•º‚S				0x34
-	KP_FU5,			// •à•º‚T				0x35
-	KP_FU6,			// •à•º‚U				0x36
-	KP_FU7,			// •à•º‚V				0x37
-	KP_FU8,			// •à•º‚W				0x38
-	KP_FU9,			// •à•º‚X				0x39
-	KP_FU10,		// •à•º‚P				0x3a
-	KP_FU11,		// •à•º‚P				0x3b
-	KP_FU12,		// •à•º‚P				0x3c
-	KP_CHU1,		// ’‡l‚P				0x3d
-	KP_CHU2,		// ’‡l‚Q				0x3e
-	KP_DOU1,		// “º«‚P				0x3f
-	KP_DOU2,		// “º«‚Q				0x40
-	KP_GIN1,		// ‹â«‚P				0x41
-	KP_GIN2,		// ‹â«‚Q				0x42
-	KP_KIN1,		// ‹à«‚P				0x43
-	KP_KIN2,		// ‹à«‚Q				0x44
-	KP_HYO1,		// –Ò•^‚P				0x45
-	KP_HYO2,		// –Ò•^‚Q				0x46
-	KP_MOU1,		// –ÓŒÕ‚P				0x47
-	KP_MOU2,		// –ÓŒÕ‚Q				0x48
-	KP_KYO1,		// Ô‚P				0x49
-	KP_KYO2,		// Ô‚Q				0x4a
-	KP_HEN1,		// ”½Ô‚P				0x4b
-	KP_HEN2,		// ”½Ô‚Q				0x4c
-	KP_OU1,			// ‰¡s‚P				0x4d
-	KP_OU2,			// ‰¡s‚Q				0x4e
-	KP_SHU1,		// ’Gs‚P				0x4f
-	KP_SHU2,		// ’Gs‚Q				0x50
-	KP_KK1,			// Šps‚P				0x51
-	KP_KK2,			// Šps‚Q				0x52
-	KP_HI1,			// ”òÔ‚P				0x53
-	KP_HI2,			// ”òÔ‚Q				0x54
-	KP_UMA1,		// —´”n‚P				0x55
-	KP_UMA2,		// —´”n‚Q				0x56
-	KP_RYU1,		// —´‰¤‚P				0x57
-	KP_RYU2,		// —´‰¤‚Q				0x58
-	KP_KILI,		// êi—Ù					0x59
-	KP_HOU,			// –P™€					0x5a
-	KP_SHI,			// ‚q					0x5b
-	KP_HON,			// –z‰¤					0x5c
-	KP_ZOU,			// ŒÛ					0x5d
-	KP_SHOU,		// ‰¤«					0x5e
-
-	KA_MAX			// ÅŒã					0x5f
-};
-
-/////////////////////////////////////////////////////////// ‹î—˜‚«î•ñ—pƒrƒbƒgƒ}ƒXƒN
-enum {
-	// lKomaKiki[y][x][0], lKomaKiki[y][x][2] —p
-	KI_FU1  = 0x00000001,		// •à•º‚P
-	KI_FU2  = 0x00000002,		// •à•º‚Q
-	KI_FU3  = 0x00000004,		// •à•º‚R
-	KI_FU4  = 0x00000008,		// •à•º‚S
-	KI_FU5  = 0x00000010,		// •à•º‚T
-	KI_FU6  = 0x00000020,		// •à•º‚U
-	KI_FU7  = 0x00000040,		// •à•º‚V
-	KI_FU8  = 0x00000080,		// •à•º‚W
-	KI_FU9  = 0x00000100,		// •à•º‚X
-	KI_FU10 = 0x00000200,		// •à•º‚P‚O
-	KI_FU11 = 0x00000400,		// •à•º‚P‚P
-	KI_FU12 = 0x00000800,		// •à•º‚P‚Q
-	KI_CHU1 = 0x00001000,		// ’‡l‚P
-	KI_CHU2 = 0x00002000,		// ’‡l‚Q
-	KI_DOU1 = 0x00004000,		// “º«‚P
-	KI_DOU2 = 0x00008000,		// “º«‚Q
-	KI_GIN1 = 0x00010000,		// ‹â«‚P
-	KI_GIN2 = 0x00020000,		// ‹â«‚Q
-	KI_KIN1 = 0x00040000,		// ‹à«‚P
-	KI_KIN2 = 0x00080000,		// ‹à«‚Q
-	KI_HYO1 = 0x00100000,		// –Ò•^‚P
-	KI_HYO2 = 0x00200000,		// –Ò•^‚Q
-	KI_MOU1 = 0x00400000,		// –ÓŒÕ‚P
-	KI_MOU2 = 0x00800000,		// –ÓŒÕ‚Q
-	KI_KYO1 = 0x01000000,		// Ô‚P
-	KI_KYO2 = 0x02000000,		// Ô‚Q
-	KI_HEN1 = 0x04000000,		// ”½Ô‚P
-	KI_HEN2 = 0x08000000,		// ”½Ô‚Q
-	KI_OU1  = 0x10000000,		// ‰¡s‚P
-	KI_OU2  = 0x20000000,		// ‰¡s‚Q
-	KI_SHU1 = 0x40000000,		// ’Gs‚P
-	KI_SHU2 = 0x80000000,		// ’Gs‚Q
-
-	// lKomaKiki[y][x][1], lKomaKiki[y][x][3] —p
-	KI_KK1  = 0x00000001,		// Šps‚P
-	KI_KK2  = 0x00000002,		// Šps‚Q
-	KI_HI1  = 0x00000004,		// ”òÔ‚P
-	KI_HI2  = 0x00000008,		// ”òÔ‚Q
-	KI_UMA1 = 0x00000010,		// —´”n‚P
-	KI_UMA2 = 0x00000020,		// —´”n‚Q
-	KI_RYU1 = 0x00000040,		// —´‰¤‚P
-	KI_RYU2 = 0x00000080,		// —´‰¤‚Q
-	KI_KILI = 0x00000100,		// êi—Ù
-	KI_HOU  = 0x00000200,		// –P™€
-	KI_SHI  = 0x00000400,		// ‚q
-	KI_HON  = 0x00000800,		// –z‰¤
-	KI_ZOU  = 0x00001000,		// ŒÛ
-	KI_SHOU = 0x00002000,		// ‰¤«
-};
-
-
-/////////////////////////////////////////////////////////// ‹îˆÚ“®‘®«ƒrƒbƒgƒ}ƒXƒN
-
-enum {		// ‚`‚hE’ÊM‘Šè—p
-	KSA_MAE		= 0x00000001,	// ‘O•û
-	KSA_NMAE	= 0x00000002,	// Î‚ß‘O•û
-	KSA_YOKO	= 0x00000004,	// ‰¡
-	KSA_ATO		= 0x00000008,	// Œã•û
-	KSA_NATO	= 0x00000010,	// Î‚ßŒã•û
-	KSA_TYT		= 0x00000020,	// c‰¡”ò‚Ñ
-	KSA_ZT		= 0x00000040,	// ‘O•û”ò‚Ñ
-	KSA_KT		= 0x00000080,	// Œã•û”ò‚Ñ
-	KSA_NZT		= 0x00000100,	// Î‚ß‘O•û”ò‚Ñ
-	KSA_NKT		= 0x00000200,	// Î‚ßŒã•û”ò‚Ñ
-	KSA_ZB		= 0x00000400,	// ‘O•û‘–‚è
-	KSA_NZB		= 0x00000800,	// Î‚ß‘O•û‘–‚è
-	KSA_YB		= 0x00001000,	// ‰¡‘–‚è
-	KSA_KB		= 0x00002000,	// Œã•û‘–‚è
-	KSA_NKB		= 0x00004000,	// Î‚ßŒã•û‘–‚è
-	KSA_RS		= 0x00008000,	// ‰EÎ‚ß‘OŒã
-	KSA_LS		= 0x00010000,	// ¶Î‚ß‘OŒã
-	KSA_SISI	= 0x00020000	// ‚q
-};
-
-enum {		// ƒvƒŒƒCƒ„[—piã‰º‹t“]j
-	KSP_MAE		= KSA_ATO,	// ‘O•û
-	KSP_NMAE	= KSA_NATO,	// Î‚ß‘O•û
-	KSP_YOKO	= KSA_YOKO,	// ‰¡
-	KSP_ATO		= KSA_MAE,	// Œã•û
-	KSP_NATO	= KSA_NMAE,	// Î‚ßŒã•û
-	KSP_TYT		= KSA_TYT,	// c‰¡”ò‚Ñ
-	KSP_ZT		= KSA_KT,	// ‘O•û”ò‚Ñ
-	KSP_KT		= KSA_ZT,	// Œã•û”ò‚Ñ
-	KSP_NZT		= KSA_NKT,	// Î‚ß‘O•û”ò‚Ñ
-	KSP_NKT		= KSA_NZT,	// Î‚ßŒã•û”ò‚Ñ
-	KSP_ZB		= KSA_KB,	// ‘O•û‘–‚è
-	KSP_NZB		= KSA_NKB,	// Î‚ß‘O•û‘–‚è
-	KSP_YB		= KSA_YB,	// ‰¡‘–‚è
-	KSP_KB		= KSA_ZB,	// Œã•û‘–‚è
-	KSP_NKB		= KSA_NZB,  // Î‚ßŒã•û‘–‚è
-	KSP_RS		= KSA_LS,	// ‰EÎ‚ß‘OŒã
-	KSP_LS		= KSA_RS,	// ¶Î‚ß‘OŒã
-	KSP_SISI	= KSA_SISI	// ‚q
-};
-
-/////////////////////////////////////////////////////////// ListUp—pƒVƒ“ƒ{ƒ‹
-enum {
-	KLU_SCOPE,		// ˆÚ“®”ÍˆÍ
-	KLU_TARGET,		// æ‚ê‚é‹î
-	KLU_SUPPORT,	// ƒTƒ|[ƒg‹î
-	KLU_DANGER,		// æ‚è‚É‚­‚é‹î
-	KLU_DUMMY,		// ƒ_ƒ~[ŒŸo
-	KLU_SISI_SCOPE, 		// ˆÚ“®”ÍˆÍ:‚q
-	KLU_KAKUOH_SCOPE,		// ˆÚ“®”ÍˆÍ:Šp‘é
-	KLU_HIJU_R_SCOPE,		// ˆÚ“®”ÍˆÍ:”ò˜hi‰Ej
-	KLU_HIJU_L_SCOPE,		// ˆÚ“®”ÍˆÍ:”ò˜hi¶j
-	KLU_SISI_TARGET, 		// æ‚ê‚é‹î:‚q
-	KLU_KAKUOH_TARGET,	 	// æ‚ê‚é‹î:Šp‘é
-	KLU_HIJU_R_TARGET,	 	// æ‚ê‚é‹î:”ò˜hi‰Ej
-	KLU_HIJU_L_TARGET	 	// æ‚ê‚é‹î:”ò˜hi¶j
-};
+/////////////////////////////////////////////////////////// é§’ç¨®é¡(iType)
+// LOBYTE(iType) ã§é§’ç¨®é¡ãŒå–å¾—ã§ãã‚‹
 
 enum {
-	KLUS_SCOPE,		// ‹îˆÚ“®‰Â”\”ÍˆÍƒŠƒXƒgƒAƒbƒv
-	KLUS_TARGET,	// æ‚ê‚é“G‹îƒŠƒXƒgƒAƒbƒv
-	KLUS_SUPPORT,	// ƒTƒ|[ƒg(‚µ‚Ä‚¢‚é)‹îƒŠƒXƒgƒAƒbƒv
-	KLUS_DUMMY		// ƒ_ƒ~[ŒŸo
+	KM_NULL		= 0x0000,					// (ç©ºã)	é›¶ãƒ»éé›¶ã«ã‚ˆã‚‹ãƒã‚§ãƒƒã‚¯å€‹æ‰€ã‚ã‚Šã€‚å¿…ãš0x0000ã®äº‹ã€‚
+	KM_OUT		= 0xffff,					// (æ å¤–)
+
+	// é§’å±æ€§ï¼ˆãƒ“ãƒƒãƒˆãƒã‚¹ã‚¯ï¼‰
+	KM_NARI		= 0x00000020,				// æˆã‚Šãƒ•ãƒ©ã‚°	æ³¨æ„ï¼šé§’ç¨®é¡ã«å«ã¾ã‚Œã‚‹ã®ã§ 0x20å›ºå®šï¼ï¼
+	KM_NARU		= 0x00000100,				// æˆã‚Œã‚‹é§’
+	KM_SLOW		= 0x00000200,				// å‘¨å›²ï¼‘ãƒã‚¹ä»¥ä¸Šå‹•ã‘ãªã„é§’
+	KM_VERT		= 0x00000400,				// ç¸¦æ–¹å‘ã«ã—ã‹å‹•ã‘ãªã„é§’
+	KM_RUN		= 0x00000800,				// èµ°ã‚Šé§’
+	KM_IGUI		= 0x00001000,				// å±…é£Ÿã„ã™ã‚‹é§’
+	KM_LION		= 0x00002000,				// ç…å­ç§»å‹•ã™ã‚‹é§’
+	KM_PLAY		= 0x00004000,				// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®é§’
+	KM_LOST		= 0x00008000,				// å–ã‚‰ã‚ŒãŸãƒ•ãƒ©ã‚°ï¼ˆæŒ‡ã—æ‰‹ã‚¹ã‚¿ãƒƒã‚¯ç”¨ï¼‰
+	KM_HUNARI	= 0x00010000,				// ä¸æˆãƒ•ãƒ©ã‚°ï¼ˆæ¬¡ã®æ‰‹ã§æˆã‚Œãªã„ãƒ•ãƒ©ã‚°ï¼‰
+	KM_HUOK		= 0x00020000,				// ä¸æˆãŒæœ‰åŠ¹ãªé§’  â€»ï¼¡ï¼©ã§ä½¿ç”¨
+
+	// é§’ç¨®é¡ãƒ™ãƒ¼ã‚¹
+	_KM_FU		= 0x0001,					// æ­©å…µ
+	_KM_CHUNIN	= 0x0002,					// ä»²äºº
+	_KM_DOUSHO	= 0x0003,					// éŠ…å°†
+	_KM_GINSHO	= 0x0004,					// éŠ€å°†
+	_KM_KINSHO	= 0x0005,					// é‡‘å°†
+	_KM_MOUHYO	= 0x0006,					// çŒ›è±¹
+	_KM_MOUKO	= 0x0007,					// ç›²è™
+	_KM_KILIN	= 0x0008,					// éº’éºŸ
+	_KM_HOUOU	= 0x0009,					// é³³å‡°
+	_KM_KYOUSHA	= 0x000a,					// é¦™è»Š
+	_KM_HENSHA	= 0x000b,					// åè»Š
+	_KM_SHUGYO	= 0x000c,					// ç«ªè¡Œ
+	_KM_OUGYO	= 0x000d,					// æ¨ªè¡Œ
+	_KM_KAKU	= 0x000e,					// è§’è¡Œ
+	_KM_HISHA	= 0x000f,					// é£›è»Š
+	_KM_RYUME	= 0x0010,					// é¾é¦¬
+	_KM_RYUOH	= 0x0011,					// é¾ç‹
+	_KM_HONOH	= 0x0012,					// å¥”ç‹
+	_KM_SHISHI	= 0x0013,					// ç…å­
+	_KM_SUIZO	= 0x0014,					// é…”è±¡
+	_KM_OUSHO	= 0x0015,					// ç‰å°†
+
+	_KM_TOKIN	= (_KM_FU	  |KM_NARI),	// ã¨é‡‘(æˆæ­©å…µ)
+	_KM_NARICHU	= (_KM_CHUNIN |KM_NARI),	// é…”è±¡(æˆä»²äºº)
+	_KM_NARIDO	= (_KM_DOUSHO |KM_NARI),	// æ¨ªè¡Œ(æˆéŠ…å°†)
+	_KM_NARIGIN	= (_KM_GINSHO |KM_NARI),	// ç«ªè¡Œ(æˆéŠ€å°†)
+	_KM_NARIKIN	= (_KM_KINSHO |KM_NARI),	// é£›è»Š(æˆé‡‘å°†)
+	_KM_NARIHYO	= (_KM_MOUHYO |KM_NARI),	// è§’è¡Œ(æˆçŒ›è±¹)
+	_KM_NARIKI	= (_KM_KILIN  |KM_NARI),	// ç…å­(æˆéº’éºŸ)
+	_KM_NARIHO	= (_KM_HOUOU  |KM_NARI),	// å¥”ç‹(æˆé³³å‡°)
+	_KM_HIROKU	= (_KM_MOUKO  |KM_NARI),	// é£›é¹¿(æˆç›²è™)
+	_KM_TAISHI	= (_KM_SUIZO  |KM_NARI),	// å¤ªå­(æˆé…”è±¡)
+	_KM_HAKUKU	= (_KM_KYOUSHA|KM_NARI),	// ç™½é§’(æˆé¦™è»Š)
+	_KM_KEIGEI	= (_KM_HENSHA |KM_NARI),	// é¯¨é¯¢(æˆåè»Š)
+	_KM_HIGYU	= (_KM_SHUGYO |KM_NARI),	// é£›ç‰›(æˆç«ªè¡Œ)
+	_KM_HONCHO	= (_KM_OUGYO  |KM_NARI),	// å¥”çŒª(æˆæ¨ªè¡Œ)
+	_KM_NARIKAKU= (_KM_KAKU   |KM_NARI),	// é¾é¦¬(æˆè§’è¡Œ)
+	_KM_NARIHI	= (_KM_HISHA  |KM_NARI),	// é¾ç‹(æˆé£›è»Š)
+	_KM_KAKUOH	= (_KM_RYUME  |KM_NARI),	// è§’é·¹(æˆé¾é¦¬)
+	_KM_HIJU 	= (_KM_RYUOH  |KM_NARI),	// é£›é·²(æˆé¾ç‹)
+
+	// é§’å®šç¾©
+	KM_FU		= (_KM_FU		|KM_NARU|KM_SLOW|KM_VERT),	// æ­©å…µ
+	KM_CHUNIN	= (_KM_CHUNIN	|KM_NARU|KM_SLOW|KM_VERT),	// ä»²äºº
+	KM_DOUSHO	= (_KM_DOUSHO	|KM_NARU|KM_SLOW),			// éŠ…å°†
+	KM_GINSHO	= (_KM_GINSHO	|KM_NARU|KM_SLOW),			// éŠ€å°†
+	KM_KINSHO	= (_KM_KINSHO	|KM_NARU|KM_SLOW),			// é‡‘å°†
+	KM_MOUHYO	= (_KM_MOUHYO	|KM_NARU|KM_SLOW),			// çŒ›è±¹
+	KM_MOUKO	= (_KM_MOUKO	|KM_NARU|KM_SLOW),			// ç›²è™
+	KM_KILIN	= (_KM_KILIN	|KM_NARU		),			// éº’éºŸ
+	KM_HOUOU	= (_KM_HOUOU	|KM_NARU		),			// é³³å‡°
+	KM_KYOUSHA	= (_KM_KYOUSHA	|KM_NARU|KM_RUN |KM_VERT),	// é¦™è»Š
+	KM_HENSHA	= (_KM_HENSHA	|KM_NARU|KM_RUN |KM_VERT),	// åè»Š
+	KM_SHUGYO	= (_KM_SHUGYO	|KM_NARU|KM_RUN ),			// ç«ªè¡Œ
+	KM_OUGYO	= (_KM_OUGYO	|KM_NARU|KM_RUN ),			// æ¨ªè¡Œ
+	KM_KAKU 	= (_KM_KAKU 	|KM_NARU|KM_RUN ),			// è§’è¡Œ
+	KM_HISHA	= (_KM_HISHA	|KM_NARU|KM_RUN ),			// é£›è»Š
+	KM_RYUME	= (_KM_RYUME	|KM_NARU|KM_RUN ),			// é¾é¦¬
+	KM_RYUOH	= (_KM_RYUOH	|KM_NARU|KM_RUN ),			// é¾ç‹
+	KM_HONOH	= (_KM_HONOH			|KM_RUN ),			// å¥”ç‹
+	KM_SHISHI	= (_KM_SHISHI			|KM_IGUI|KM_LION),	// ç…å­
+	KM_SUIZO	= (_KM_SUIZO	|KM_NARU|KM_SLOW),			// é…”è±¡
+	KM_OUSHO	= (_KM_OUSHO			|KM_SLOW),			// ç‰å°†
+	KM_TOKIN	= (_KM_TOKIN			|KM_SLOW),			// ã¨é‡‘(æˆæ­©å…µ)
+	KM_NARICHU	= (_KM_NARICHU			|KM_SLOW),			// é…”è±¡(æˆä»²äºº)
+	KM_NARIDO	= (_KM_NARIDO			|KM_RUN ),			// æ¨ªè¡Œ(æˆéŠ…å°†)
+	KM_NARIGIN	= (_KM_NARIGIN			|KM_RUN ),			// ç«ªè¡Œ(æˆéŠ€å°†)
+	KM_NARIKIN	= (_KM_NARIKIN			|KM_RUN ),			// é£›è»Š(æˆé‡‘å°†)
+	KM_NARIHYO	= (_KM_NARIHYO			|KM_RUN ),			// è§’è¡Œ(æˆçŒ›è±¹)
+	KM_NARIKI	= (_KM_NARIKI			|KM_IGUI|KM_LION),	// ç…å­(æˆéº’éºŸ)
+	KM_NARIHO	= (_KM_NARIHO			|KM_RUN ),			// å¥”ç‹(æˆé³³å‡°)
+	KM_HIROKU	= (_KM_HIROKU			|KM_RUN ),			// é£›é¹¿(æˆç›²è™)
+	KM_TAISHI	= (_KM_TAISHI			|KM_SLOW),			// å¤ªå­(æˆé…”è±¡)
+	KM_HAKUKU	= (_KM_HAKUKU			|KM_RUN ),			// ç™½é§’(æˆé¦™è»Š)
+	KM_KEIGEI	= (_KM_KEIGEI			|KM_RUN ),			// é¯¨é¯¢(æˆåè»Š)
+	KM_HIGYU	= (_KM_HIGYU			|KM_RUN ),			// é£›ç‰›(æˆç«ªè¡Œ)
+	KM_HONCHO	= (_KM_HONCHO			|KM_RUN ),			// å¥”çŒª(æˆæ¨ªè¡Œ)
+	KM_NARIKAKU = (_KM_NARIKAKU 		|KM_RUN ),			// é¾é¦¬(æˆè§’è¡Œ)
+	KM_NARIHI	= (_KM_NARIHI			|KM_RUN ),			// é¾ç‹(æˆé£›è»Š)
+	KM_KAKUOH	= (_KM_KAKUOH			|KM_RUN |KM_IGUI),	// è§’é·¹(æˆé¾é¦¬)
+	KM_HIJU 	= (_KM_HIJU 			|KM_RUN |KM_IGUI)	// é£›é·²(æˆé¾ç‹)
 };
 
-///////////////////////////////////////////////////// ƒƒbƒVƒ…ƒRƒ“ƒeƒi—pƒVƒ“ƒ{ƒ‹
-// ¦ sh_norm.cpp‚Æsh_char.cpp‚Å‹¤’Ê‚Ì•ª
+/////////////////////////////////////////////////////////// é§’ç•ªå·(iNo)
+enum {
+	KA_NULL = 0x00,	// ç©ºããƒ»æ å¤–
+	KA_DUMMY,		// ãƒ€ãƒŸãƒ¼
+	KA_NARI,		// ãƒ€ãƒŸãƒ¼ï¼ˆæˆã‚Šãƒ‡ãƒ¼ã‚¿ï¼‰
+
+	KA_AI,			// ï¼¡ï¼©å´é§’ã®å…ˆé ­		0x03
+	KA_FU1 = KA_AI,	// æ­©å…µï¼‘				0x03
+	KA_FU2,			// æ­©å…µï¼’				0x04
+	KA_FU3,			// æ­©å…µï¼“				0x05
+	KA_FU4,			// æ­©å…µï¼”				0x06
+	KA_FU5,			// æ­©å…µï¼•				0x07
+	KA_FU6,			// æ­©å…µï¼–				0x08
+	KA_FU7,			// æ­©å…µï¼—				0x09
+	KA_FU8,			// æ­©å…µï¼˜				0x0a
+	KA_FU9,			// æ­©å…µï¼™				0x0b
+	KA_FU10,		// æ­©å…µï¼‘ï¼				0x0c
+	KA_FU11,		// æ­©å…µï¼‘ï¼‘				0x0d
+	KA_FU12,		// æ­©å…µï¼‘ï¼’				0x0e
+	KA_CHU1,		// ä»²äººï¼‘				0x0f
+	KA_CHU2,		// ä»²äººï¼’				0x10
+	KA_DOU1,		// éŠ…å°†ï¼‘				0x11
+	KA_DOU2,		// éŠ…å°†ï¼’				0x12
+	KA_GIN1,		// éŠ€å°†ï¼‘				0x13
+	KA_GIN2,		// éŠ€å°†ï¼’				0x14
+	KA_KIN1,		// é‡‘å°†ï¼‘				0x15
+	KA_KIN2,		// é‡‘å°†ï¼’				0x16
+	KA_HYO1,		// çŒ›è±¹ï¼‘				0x17
+	KA_HYO2,		// çŒ›è±¹ï¼’				0x18
+	KA_MOU1,		// ç›²è™ï¼‘				0x19
+	KA_MOU2,		// ç›²è™ï¼’				0x1a
+	KA_KYO1,		// é¦™è»Šï¼‘				0x1b
+	KA_KYO2,		// é¦™è»Šï¼’				0x1c
+	KA_HEN1,		// åè»Šï¼‘				0x1d
+	KA_HEN2,		// åè»Šï¼’				0x1e
+	KA_OU1,			// æ¨ªè¡Œï¼‘				0x1f
+	KA_OU2,			// æ¨ªè¡Œï¼’				0x20
+	KA_SHU1,		// ç«ªè¡Œï¼‘				0x21
+	KA_SHU2,		// ç«ªè¡Œï¼’				0x22
+	KA_KK1,			// è§’è¡Œï¼‘				0x23
+	KA_KK2,			// è§’è¡Œï¼’				0x24
+	KA_HI1,			// é£›è»Šï¼‘				0x25
+	KA_HI2,			// é£›è»Šï¼’				0x26
+	KA_UMA1,		// é¾é¦¬ï¼‘				0x27
+	KA_UMA2,		// é¾é¦¬ï¼’				0x28
+	KA_RYU1,		// é¾ç‹ï¼‘				0x29
+	KA_RYU2,		// é¾ç‹ï¼’				0x2a
+	KA_KILI,		// éº’éºŸ					0x2b
+	KA_HOU,			// é³³å‡°					0x2c
+	KA_SHI,			// ç…å­					0x2d
+	KA_HON,			// å¥”ç‹					0x2e
+	KA_ZOU,			// é…”è±¡					0x2f
+	KA_SHOU,		// ç‹å°†					0x30
+
+	KA_PLAY,		// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼å´é§’ã®å…ˆé ­	0x31
+	KP_FU1 = KA_PLAY,	// æ­©å…µï¼‘			0x31
+	KP_FU2,			// æ­©å…µï¼’				0x32
+	KP_FU3,			// æ­©å…µï¼“				0x33
+	KP_FU4,			// æ­©å…µï¼”				0x34
+	KP_FU5,			// æ­©å…µï¼•				0x35
+	KP_FU6,			// æ­©å…µï¼–				0x36
+	KP_FU7,			// æ­©å…µï¼—				0x37
+	KP_FU8,			// æ­©å…µï¼˜				0x38
+	KP_FU9,			// æ­©å…µï¼™				0x39
+	KP_FU10,		// æ­©å…µï¼‘				0x3a
+	KP_FU11,		// æ­©å…µï¼‘				0x3b
+	KP_FU12,		// æ­©å…µï¼‘				0x3c
+	KP_CHU1,		// ä»²äººï¼‘				0x3d
+	KP_CHU2,		// ä»²äººï¼’				0x3e
+	KP_DOU1,		// éŠ…å°†ï¼‘				0x3f
+	KP_DOU2,		// éŠ…å°†ï¼’				0x40
+	KP_GIN1,		// éŠ€å°†ï¼‘				0x41
+	KP_GIN2,		// éŠ€å°†ï¼’				0x42
+	KP_KIN1,		// é‡‘å°†ï¼‘				0x43
+	KP_KIN2,		// é‡‘å°†ï¼’				0x44
+	KP_HYO1,		// çŒ›è±¹ï¼‘				0x45
+	KP_HYO2,		// çŒ›è±¹ï¼’				0x46
+	KP_MOU1,		// ç›²è™ï¼‘				0x47
+	KP_MOU2,		// ç›²è™ï¼’				0x48
+	KP_KYO1,		// é¦™è»Šï¼‘				0x49
+	KP_KYO2,		// é¦™è»Šï¼’				0x4a
+	KP_HEN1,		// åè»Šï¼‘				0x4b
+	KP_HEN2,		// åè»Šï¼’				0x4c
+	KP_OU1,			// æ¨ªè¡Œï¼‘				0x4d
+	KP_OU2,			// æ¨ªè¡Œï¼’				0x4e
+	KP_SHU1,		// ç«ªè¡Œï¼‘				0x4f
+	KP_SHU2,		// ç«ªè¡Œï¼’				0x50
+	KP_KK1,			// è§’è¡Œï¼‘				0x51
+	KP_KK2,			// è§’è¡Œï¼’				0x52
+	KP_HI1,			// é£›è»Šï¼‘				0x53
+	KP_HI2,			// é£›è»Šï¼’				0x54
+	KP_UMA1,		// é¾é¦¬ï¼‘				0x55
+	KP_UMA2,		// é¾é¦¬ï¼’				0x56
+	KP_RYU1,		// é¾ç‹ï¼‘				0x57
+	KP_RYU2,		// é¾ç‹ï¼’				0x58
+	KP_KILI,		// éº’éºŸ					0x59
+	KP_HOU,			// é³³å‡°					0x5a
+	KP_SHI,			// ç…å­					0x5b
+	KP_HON,			// å¥”ç‹					0x5c
+	KP_ZOU,			// é…”è±¡					0x5d
+	KP_SHOU,		// ç‹å°†					0x5e
+
+	KA_MAX			// æœ€å¾Œ					0x5f
+};
+
+/////////////////////////////////////////////////////////// é§’åˆ©ãæƒ…å ±ç”¨ãƒ“ãƒƒãƒˆãƒã‚¹ã‚¯
+enum {
+	// lKomaKiki[y][x][0], lKomaKiki[y][x][2] ç”¨
+	KI_FU1  = 0x00000001,		// æ­©å…µï¼‘
+	KI_FU2  = 0x00000002,		// æ­©å…µï¼’
+	KI_FU3  = 0x00000004,		// æ­©å…µï¼“
+	KI_FU4  = 0x00000008,		// æ­©å…µï¼”
+	KI_FU5  = 0x00000010,		// æ­©å…µï¼•
+	KI_FU6  = 0x00000020,		// æ­©å…µï¼–
+	KI_FU7  = 0x00000040,		// æ­©å…µï¼—
+	KI_FU8  = 0x00000080,		// æ­©å…µï¼˜
+	KI_FU9  = 0x00000100,		// æ­©å…µï¼™
+	KI_FU10 = 0x00000200,		// æ­©å…µï¼‘ï¼
+	KI_FU11 = 0x00000400,		// æ­©å…µï¼‘ï¼‘
+	KI_FU12 = 0x00000800,		// æ­©å…µï¼‘ï¼’
+	KI_CHU1 = 0x00001000,		// ä»²äººï¼‘
+	KI_CHU2 = 0x00002000,		// ä»²äººï¼’
+	KI_DOU1 = 0x00004000,		// éŠ…å°†ï¼‘
+	KI_DOU2 = 0x00008000,		// éŠ…å°†ï¼’
+	KI_GIN1 = 0x00010000,		// éŠ€å°†ï¼‘
+	KI_GIN2 = 0x00020000,		// éŠ€å°†ï¼’
+	KI_KIN1 = 0x00040000,		// é‡‘å°†ï¼‘
+	KI_KIN2 = 0x00080000,		// é‡‘å°†ï¼’
+	KI_HYO1 = 0x00100000,		// çŒ›è±¹ï¼‘
+	KI_HYO2 = 0x00200000,		// çŒ›è±¹ï¼’
+	KI_MOU1 = 0x00400000,		// ç›²è™ï¼‘
+	KI_MOU2 = 0x00800000,		// ç›²è™ï¼’
+	KI_KYO1 = 0x01000000,		// é¦™è»Šï¼‘
+	KI_KYO2 = 0x02000000,		// é¦™è»Šï¼’
+	KI_HEN1 = 0x04000000,		// åè»Šï¼‘
+	KI_HEN2 = 0x08000000,		// åè»Šï¼’
+	KI_OU1  = 0x10000000,		// æ¨ªè¡Œï¼‘
+	KI_OU2  = 0x20000000,		// æ¨ªè¡Œï¼’
+	KI_SHU1 = 0x40000000,		// ç«ªè¡Œï¼‘
+	KI_SHU2 = 0x80000000,		// ç«ªè¡Œï¼’
+
+	// lKomaKiki[y][x][1], lKomaKiki[y][x][3] ç”¨
+	KI_KK1  = 0x00000001,		// è§’è¡Œï¼‘
+	KI_KK2  = 0x00000002,		// è§’è¡Œï¼’
+	KI_HI1  = 0x00000004,		// é£›è»Šï¼‘
+	KI_HI2  = 0x00000008,		// é£›è»Šï¼’
+	KI_UMA1 = 0x00000010,		// é¾é¦¬ï¼‘
+	KI_UMA2 = 0x00000020,		// é¾é¦¬ï¼’
+	KI_RYU1 = 0x00000040,		// é¾ç‹ï¼‘
+	KI_RYU2 = 0x00000080,		// é¾ç‹ï¼’
+	KI_KILI = 0x00000100,		// éº’éºŸ
+	KI_HOU  = 0x00000200,		// é³³å‡°
+	KI_SHI  = 0x00000400,		// ç…å­
+	KI_HON  = 0x00000800,		// å¥”ç‹
+	KI_ZOU  = 0x00001000,		// é…”è±¡
+	KI_SHOU = 0x00002000,		// ç‹å°†
+};
+
+
+/////////////////////////////////////////////////////////// é§’ç§»å‹•å±æ€§ãƒ“ãƒƒãƒˆãƒã‚¹ã‚¯
+
+enum {		// ï¼¡ï¼©ãƒ»é€šä¿¡ç›¸æ‰‹ç”¨
+	KSA_MAE		= 0x00000001,	// å‰æ–¹
+	KSA_NMAE	= 0x00000002,	// æ–œã‚å‰æ–¹
+	KSA_YOKO	= 0x00000004,	// æ¨ª
+	KSA_ATO		= 0x00000008,	// å¾Œæ–¹
+	KSA_NATO	= 0x00000010,	// æ–œã‚å¾Œæ–¹
+	KSA_TYT		= 0x00000020,	// ç¸¦æ¨ªé£›ã³
+	KSA_ZT		= 0x00000040,	// å‰æ–¹é£›ã³
+	KSA_KT		= 0x00000080,	// å¾Œæ–¹é£›ã³
+	KSA_NZT		= 0x00000100,	// æ–œã‚å‰æ–¹é£›ã³
+	KSA_NKT		= 0x00000200,	// æ–œã‚å¾Œæ–¹é£›ã³
+	KSA_ZB		= 0x00000400,	// å‰æ–¹èµ°ã‚Š
+	KSA_NZB		= 0x00000800,	// æ–œã‚å‰æ–¹èµ°ã‚Š
+	KSA_YB		= 0x00001000,	// æ¨ªèµ°ã‚Š
+	KSA_KB		= 0x00002000,	// å¾Œæ–¹èµ°ã‚Š
+	KSA_NKB		= 0x00004000,	// æ–œã‚å¾Œæ–¹èµ°ã‚Š
+	KSA_RS		= 0x00008000,	// å³æ–œã‚å‰å¾Œ
+	KSA_LS		= 0x00010000,	// å·¦æ–œã‚å‰å¾Œ
+	KSA_SISI	= 0x00020000	// ç…å­
+};
+
+enum {		// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ç”¨ï¼ˆä¸Šä¸‹é€†è»¢ï¼‰
+	KSP_MAE		= KSA_ATO,	// å‰æ–¹
+	KSP_NMAE	= KSA_NATO,	// æ–œã‚å‰æ–¹
+	KSP_YOKO	= KSA_YOKO,	// æ¨ª
+	KSP_ATO		= KSA_MAE,	// å¾Œæ–¹
+	KSP_NATO	= KSA_NMAE,	// æ–œã‚å¾Œæ–¹
+	KSP_TYT		= KSA_TYT,	// ç¸¦æ¨ªé£›ã³
+	KSP_ZT		= KSA_KT,	// å‰æ–¹é£›ã³
+	KSP_KT		= KSA_ZT,	// å¾Œæ–¹é£›ã³
+	KSP_NZT		= KSA_NKT,	// æ–œã‚å‰æ–¹é£›ã³
+	KSP_NKT		= KSA_NZT,	// æ–œã‚å¾Œæ–¹é£›ã³
+	KSP_ZB		= KSA_KB,	// å‰æ–¹èµ°ã‚Š
+	KSP_NZB		= KSA_NKB,	// æ–œã‚å‰æ–¹èµ°ã‚Š
+	KSP_YB		= KSA_YB,	// æ¨ªèµ°ã‚Š
+	KSP_KB		= KSA_ZB,	// å¾Œæ–¹èµ°ã‚Š
+	KSP_NKB		= KSA_NZB,  // æ–œã‚å¾Œæ–¹èµ°ã‚Š
+	KSP_RS		= KSA_LS,	// å³æ–œã‚å‰å¾Œ
+	KSP_LS		= KSA_RS,	// å·¦æ–œã‚å‰å¾Œ
+	KSP_SISI	= KSA_SISI	// ç…å­
+};
+
+/////////////////////////////////////////////////////////// ListUpç”¨ã‚·ãƒ³ãƒœãƒ«
+enum {
+	KLU_SCOPE,		// ç§»å‹•ç¯„å›²
+	KLU_TARGET,		// å–ã‚Œã‚‹é§’
+	KLU_SUPPORT,	// ã‚µãƒãƒ¼ãƒˆé§’
+	KLU_DANGER,		// å–ã‚Šã«ãã‚‹é§’
+	KLU_DUMMY,		// ãƒ€ãƒŸãƒ¼æ¤œå‡º
+	KLU_SISI_SCOPE, 		// ç§»å‹•ç¯„å›²:ç…å­
+	KLU_KAKUOH_SCOPE,		// ç§»å‹•ç¯„å›²:è§’é·¹
+	KLU_HIJU_R_SCOPE,		// ç§»å‹•ç¯„å›²:é£›é·²ï¼ˆå³ï¼‰
+	KLU_HIJU_L_SCOPE,		// ç§»å‹•ç¯„å›²:é£›é·²ï¼ˆå·¦ï¼‰
+	KLU_SISI_TARGET, 		// å–ã‚Œã‚‹é§’:ç…å­
+	KLU_KAKUOH_TARGET,	 	// å–ã‚Œã‚‹é§’:è§’é·¹
+	KLU_HIJU_R_TARGET,	 	// å–ã‚Œã‚‹é§’:é£›é·²ï¼ˆå³ï¼‰
+	KLU_HIJU_L_TARGET	 	// å–ã‚Œã‚‹é§’:é£›é·²ï¼ˆå·¦ï¼‰
+};
 
 enum {
-	KMT_MCURSOR,		// "mcursor.x",		// ƒ}ƒEƒXƒJ[ƒ\ƒ‹
-	KMT_CURSOR,			// "cursor.x",		// eƒJ[ƒ\ƒ‹iÂj
-	KMT_CURSOR2,		// "cursor2.x",		// eƒJ[ƒ\ƒ‹i…Fj
-	KMT_CURSOR3,		// "cursor3.x",		// eƒJ[ƒ\ƒ‹iÔj
-	KMT_BALL,			// "ball.x",		// ˆÊ’uw¦ƒ}[ƒNiÔj
-	KMT_BALL2,			// "ball2.x",		// ˆÊ’uw¦ƒ}[ƒNi”’j
-	KMT_CONE,			// "cone.x",		// –îˆói–îæj
-	KMT_ARROW,			// "arrow.x",		// c‰¡—p –îˆó‚P
-	KMT_AR_2,			// "ar_2.x",		// c‰¡—p –îˆó‚Q
-	KMT_AR_3,			// "ar_3.x",		// c‰¡—p –îˆó‚R
-	KMT_AR_4,			// "ar_4.x",		// c‰¡—p –îˆó‚S
-	KMT_AR_5,			// "ar_5.x",		// c‰¡—p –îˆó‚T
-	KMT_AR_6,			// "ar_6.x",		// c‰¡—p –îˆó‚U
-	KMT_AR_7,			// "ar_7.x",		// c‰¡—p –îˆó‚V
-	KMT_AR_8,			// "ar_8.x",		// c‰¡—p –îˆó‚W
-	KMT_AR_9,			// "ar_9.x",		// c‰¡—p –îˆó‚X
-	KMT_AR_10,			// "ar_10.x",		// c‰¡—p –îˆó‚P‚O
-	KMT_AR_R2,			// "ar_r2.x",		// Î‚ß—p –îˆó‚P
-	KMT_AR_2R2,			// "ar_2r2.x",		// Î‚ß—p –îˆó‚Q
-	KMT_AR_3R2,			// "ar_3r2.x",		// Î‚ß—p –îˆó‚R
-	KMT_AR_4R2,			// "ar_4r2.x",		// Î‚ß—p –îˆó‚S
-	KMT_AR_5R2,			// "ar_5r2.x",		// Î‚ß—p –îˆó‚T
-	KMT_AR_6R2,			// "ar_6r2.x",		// Î‚ß—p –îˆó‚U
-	KMT_AR_7R2,			// "ar_7r2.x",		// Î‚ß—p –îˆó‚V
-	KMT_AR_8R2,			// "ar_8r2.x",		// Î‚ß—p –îˆó‚W
-	KMT_AR_9R2,			// "ar_9r2.x",		// Î‚ß—p –îˆó‚X
-	KMT_AR_10R2,		// "ar_10r2.x",		// Î‚ß—p –îˆó‚P‚O
-	KMT_AR_R3,			// "ar_r3.x",		// ƒiƒCƒgˆÚ“®—p –îˆó
+	KLUS_SCOPE,		// é§’ç§»å‹•å¯èƒ½ç¯„å›²ãƒªã‚¹ãƒˆã‚¢ãƒƒãƒ—
+	KLUS_TARGET,	// å–ã‚Œã‚‹æ•µé§’ãƒªã‚¹ãƒˆã‚¢ãƒƒãƒ—
+	KLUS_SUPPORT,	// ã‚µãƒãƒ¼ãƒˆ(ã—ã¦ã„ã‚‹)é§’ãƒªã‚¹ãƒˆã‚¢ãƒƒãƒ—
+	KLUS_DUMMY		// ãƒ€ãƒŸãƒ¼æ¤œå‡º
 };
 
-/////////////////////////////////////////////////////////// ‹î•\¦\‘¢‘Ìƒtƒ‰ƒO
+///////////////////////////////////////////////////// ãƒ¡ãƒƒã‚·ãƒ¥ã‚³ãƒ³ãƒ†ãƒŠç”¨ã‚·ãƒ³ãƒœãƒ«
+// â€» sh_norm.cppã¨sh_char.cppã§å…±é€šã®åˆ†
+
+enum {
+	KMT_MCURSOR,		// "mcursor.x",		// ãƒã‚¦ã‚¹ã‚«ãƒ¼ã‚½ãƒ«
+	KMT_CURSOR,			// "cursor.x",		// æ¡ã‚«ãƒ¼ã‚½ãƒ«ï¼ˆé’ï¼‰
+	KMT_CURSOR2,		// "cursor2.x",		// æ¡ã‚«ãƒ¼ã‚½ãƒ«ï¼ˆæ°´è‰²ï¼‰
+	KMT_CURSOR3,		// "cursor3.x",		// æ¡ã‚«ãƒ¼ã‚½ãƒ«ï¼ˆèµ¤ï¼‰
+	KMT_BALL,			// "ball.x",		// ä½ç½®æŒ‡ç¤ºãƒãƒ¼ã‚¯ï¼ˆèµ¤ï¼‰
+	KMT_BALL2,			// "ball2.x",		// ä½ç½®æŒ‡ç¤ºãƒãƒ¼ã‚¯ï¼ˆç™½ï¼‰
+	KMT_CONE,			// "cone.x",		// çŸ¢å°ï¼ˆçŸ¢å…ˆï¼‰
+	KMT_ARROW,			// "arrow.x",		// ç¸¦æ¨ªç”¨ çŸ¢å°ï¼‘
+	KMT_AR_2,			// "ar_2.x",		// ç¸¦æ¨ªç”¨ çŸ¢å°ï¼’
+	KMT_AR_3,			// "ar_3.x",		// ç¸¦æ¨ªç”¨ çŸ¢å°ï¼“
+	KMT_AR_4,			// "ar_4.x",		// ç¸¦æ¨ªç”¨ çŸ¢å°ï¼”
+	KMT_AR_5,			// "ar_5.x",		// ç¸¦æ¨ªç”¨ çŸ¢å°ï¼•
+	KMT_AR_6,			// "ar_6.x",		// ç¸¦æ¨ªç”¨ çŸ¢å°ï¼–
+	KMT_AR_7,			// "ar_7.x",		// ç¸¦æ¨ªç”¨ çŸ¢å°ï¼—
+	KMT_AR_8,			// "ar_8.x",		// ç¸¦æ¨ªç”¨ çŸ¢å°ï¼˜
+	KMT_AR_9,			// "ar_9.x",		// ç¸¦æ¨ªç”¨ çŸ¢å°ï¼™
+	KMT_AR_10,			// "ar_10.x",		// ç¸¦æ¨ªç”¨ çŸ¢å°ï¼‘ï¼
+	KMT_AR_R2,			// "ar_r2.x",		// æ–œã‚ç”¨ çŸ¢å°ï¼‘
+	KMT_AR_2R2,			// "ar_2r2.x",		// æ–œã‚ç”¨ çŸ¢å°ï¼’
+	KMT_AR_3R2,			// "ar_3r2.x",		// æ–œã‚ç”¨ çŸ¢å°ï¼“
+	KMT_AR_4R2,			// "ar_4r2.x",		// æ–œã‚ç”¨ çŸ¢å°ï¼”
+	KMT_AR_5R2,			// "ar_5r2.x",		// æ–œã‚ç”¨ çŸ¢å°ï¼•
+	KMT_AR_6R2,			// "ar_6r2.x",		// æ–œã‚ç”¨ çŸ¢å°ï¼–
+	KMT_AR_7R2,			// "ar_7r2.x",		// æ–œã‚ç”¨ çŸ¢å°ï¼—
+	KMT_AR_8R2,			// "ar_8r2.x",		// æ–œã‚ç”¨ çŸ¢å°ï¼˜
+	KMT_AR_9R2,			// "ar_9r2.x",		// æ–œã‚ç”¨ çŸ¢å°ï¼™
+	KMT_AR_10R2,		// "ar_10r2.x",		// æ–œã‚ç”¨ çŸ¢å°ï¼‘ï¼
+	KMT_AR_R3,			// "ar_r3.x",		// ãƒŠã‚¤ãƒˆç§»å‹•ç”¨ çŸ¢å°
+};
+
+/////////////////////////////////////////////////////////// é§’è¡¨ç¤ºæ§‹é€ ä½“ãƒ•ãƒ©ã‚°
 enum {
 	KDF_INIT = 0x0001,
 	KDF_DISP = 0x0002
 };
 
 
-/////////////////////////////////////////////////////////// —˜‚«ŠÖŒW(CBan::EnumKiki)(CBan::GetKiki) ˆ—”Ô†
+/////////////////////////////////////////////////////////// åˆ©ãé–¢ä¿‚(CBan::EnumKiki)(CBan::GetKiki) å‡¦ç†ç•ªå·
 enum {
-	KEN_AI1, KEN_PLAY1,	 	// ‚»‚Ìƒ}ƒX‚Ö’¼Ú—˜‚«‚ğ•t‚¯‚Ä‚¢‚é‹îî•ñ
-	KEN_AI2, KEN_PLAY2,		// ‚»‚Ìƒ}ƒX‚Ì‹î‚ª’¼Ú—˜‚«‚ğ•t‚¯‚Ä‚¢‚é‹îî•ñ
-	KEN_AI3, KEN_PLAY3,		// ‚»‚Ìƒ}ƒX‚ÖŠÔÚ—˜‚«‚ğ•t‚¯‚Ä‚¢‚é‹îî•ñ
-	KEN_AI4, KEN_PLAY4		// ‚»‚Ìƒ}ƒX‚Ì‹î‚ªŠÔÚ—˜‚«‚ğ•t‚¯‚Ä‚¢‚é‹îî•ñ
+	KEN_AI1, KEN_PLAY1,	 	// ãã®ãƒã‚¹ã¸ç›´æ¥åˆ©ãã‚’ä»˜ã‘ã¦ã„ã‚‹é§’æƒ…å ±
+	KEN_AI2, KEN_PLAY2,		// ãã®ãƒã‚¹ã®é§’ãŒç›´æ¥åˆ©ãã‚’ä»˜ã‘ã¦ã„ã‚‹é§’æƒ…å ±
+	KEN_AI3, KEN_PLAY3,		// ãã®ãƒã‚¹ã¸é–“æ¥åˆ©ãã‚’ä»˜ã‘ã¦ã„ã‚‹é§’æƒ…å ±
+	KEN_AI4, KEN_PLAY4		// ãã®ãƒã‚¹ã®é§’ãŒé–“æ¥åˆ©ãã‚’ä»˜ã‘ã¦ã„ã‚‹é§’æƒ…å ±
 };
 
 ///////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////// ƒ|ƒCƒ“ƒ^’è‹`
-typedef	class CBrain*		LPCBRAIN;		// CBrain’è‹`->sh_ai.h
+///////////////////////////////////////////////////// ãƒã‚¤ãƒ³ã‚¿å®šç¾©
+typedef	class CBrain*		LPCBRAIN;		// CBrainå®šç¾©->sh_ai.h
 typedef	class CKomaList*	LPCKOMALIST;
 typedef	class CKomaList&	RFCKOMALIST;
 
-///////////////////////////////////////////////////// ‹îŠî‘bî•ñ
+///////////////////////////////////////////////////// é§’åŸºç¤æƒ…å ±
 typedef	struct tagKBASE
 {
-	int		iNo;			// ‹î”Ô†
-	int		iType;			// ‹îí—Ş
-	int		iPosX;			// ‚wˆÊ’u(1-12)
-	int		iPosY;			// ‚xˆÊ’u(1-12)
+	int		iNo;			// é§’ç•ªå·
+	int		iType;			// é§’ç¨®é¡
+	int		iPosX;			// ï¼¸ä½ç½®(1-12)
+	int		iPosY;			// ï¼¹ä½ç½®(1-12)
 } KBASE, *LPKBASE, &RFKBASE;
 
-///////////////////////////////////////////////////// ”Õƒf[ƒ^ƒNƒ‰ƒX
-// •\¦—p‚Æ‚`‚h—p‚Å•Ê‚Ég‚¤‚Ì‚ÅƒNƒ‰ƒX‰»
+///////////////////////////////////////////////////// ç›¤ãƒ‡ãƒ¼ã‚¿ã‚¯ãƒ©ã‚¹
+// è¡¨ç¤ºç”¨ã¨ï¼¡ï¼©ç”¨ã§åˆ¥ã«ä½¿ã†ã®ã§ã‚¯ãƒ©ã‚¹åŒ–
 typedef	class CBan*			LPCBAN;
 typedef	class CBan&			RFCBAN;
 
 class	CBan
 {
-	// ********************** Ã“Iƒf[ƒ^
-	static	ULONG	iMask[2][64];				// ‹îƒŠƒXƒgƒAƒbƒv—pƒf[ƒ^
-	static	int		iDefaultKomaNo[16][16];		// ‰Šú”Õ–Ê ‹î”Ô†
-	static	int		iDefaultKomaType[16][16];	// ‰Šú”Õ–Ê ‹îí—Ş
-	static	ULONG	iBits[KA_MAX+1];			// —˜‚«î•ñƒ}ƒXƒN
-	static	int		iPrice[64];					// ‹î‚Ì‰¿’li‹Ç–ÊÌ“_—pj
+	// ********************** é™çš„ãƒ‡ãƒ¼ã‚¿
+	static	ULONG	iMask[2][64];				// é§’ãƒªã‚¹ãƒˆã‚¢ãƒƒãƒ—ç”¨ãƒ‡ãƒ¼ã‚¿
+	static	int		iDefaultKomaNo[16][16];		// åˆæœŸç›¤é¢ é§’ç•ªå·
+	static	int		iDefaultKomaType[16][16];	// åˆæœŸç›¤é¢ é§’ç¨®é¡
+	static	ULONG	iBits[KA_MAX+1];			// åˆ©ãæƒ…å ±ãƒã‚¹ã‚¯
+	static	int		iPrice[64];					// é§’ã®ä¾¡å€¤ï¼ˆå±€é¢æ¡ç‚¹ç”¨ï¼‰
 
-	// ********************** “à•”ƒf[ƒ^
-	KBASE		sKomaTable[KA_MAX+1];			// ‹îî•ñƒe[ƒuƒ‹		¦‹î”Ô†ƒVƒ“ƒ{ƒ‹‚ÅƒAƒNƒZƒX
-	int			iKomaNo[16][16];				// ”Õ–Êi‹î”Ô†j
-	int			iKomaType[16][16];				// ”Õ–Êi‹îí—Şj
+	// ********************** å†…éƒ¨ãƒ‡ãƒ¼ã‚¿
+	KBASE		sKomaTable[KA_MAX+1];			// é§’æƒ…å ±ãƒ†ãƒ¼ãƒ–ãƒ«		â€»é§’ç•ªå·ã‚·ãƒ³ãƒœãƒ«ã§ã‚¢ã‚¯ã‚»ã‚¹
+	int			iKomaNo[16][16];				// ç›¤é¢ï¼ˆé§’ç•ªå·ï¼‰
+	int			iKomaType[16][16];				// ç›¤é¢ï¼ˆé§’ç¨®é¡ï¼‰
 
-//	ULONG		iKomaKiki [16][16][4];			// ‹î‚Ì—˜‚«î•ñi—˜‚¢‚Ä‚¢‚é‹îî•ñj			[0][1]:‚`‚h  [2][3]:ƒvƒŒƒCƒ„[
-//	ULONG		iKomaKiki2[16][16][4];			// ‹î‚Ì—˜‚«î•ñi—˜‚«‚ğ‚Â‚¯‚Ä‚¢‚é‹îî•ñj	[0][1]:‚`‚h  [2][3]:ƒvƒŒƒCƒ„[
-//	ULONG		iKomaKiki3[16][16][4];			// ŠÔÚ—˜‚«î•ñi—˜‚¢‚Ä‚¢‚é‹îî•ñj			[0][1]:‚`‚h  [2][3]:ƒvƒŒƒCƒ„[
-//	ULONG		iKomaKiki4[16][16][4];			// ŠÔÚ—˜‚«î•ñi—˜‚«‚ğ‚Â‚¯‚Ä‚¢‚é‹îî•ñj	[0][1]:‚`‚h  [2][3]:ƒvƒŒƒCƒ„[
-//‚Ü‚Æ‚ß‚½«
+//	ULONG		iKomaKiki [16][16][4];			// é§’ã®åˆ©ãæƒ…å ±ï¼ˆåˆ©ã„ã¦ã„ã‚‹é§’æƒ…å ±ï¼‰			[0][1]:ï¼¡ï¼©  [2][3]:ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
+//	ULONG		iKomaKiki2[16][16][4];			// é§’ã®åˆ©ãæƒ…å ±ï¼ˆåˆ©ãã‚’ã¤ã‘ã¦ã„ã‚‹é§’æƒ…å ±ï¼‰	[0][1]:ï¼¡ï¼©  [2][3]:ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
+//	ULONG		iKomaKiki3[16][16][4];			// é–“æ¥åˆ©ãæƒ…å ±ï¼ˆåˆ©ã„ã¦ã„ã‚‹é§’æƒ…å ±ï¼‰			[0][1]:ï¼¡ï¼©  [2][3]:ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
+//	ULONG		iKomaKiki4[16][16][4];			// é–“æ¥åˆ©ãæƒ…å ±ï¼ˆåˆ©ãã‚’ã¤ã‘ã¦ã„ã‚‹é§’æƒ…å ±ï¼‰	[0][1]:ï¼¡ï¼©  [2][3]:ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
+//ã¾ã¨ã‚ãŸâ†“
 
-	ULONG		iKomaKiki[4][16][16][4];		// ‹î‚Ì—˜‚«î•ñ			[0][1]:‚`‚h  [2][3]:ƒvƒŒƒCƒ„[
-	ULONG		iKikiWork[4][16][16][4];		// ‘O‚Ì‹î‚Ì—˜‚«î•ñiæ‚è‡‚¢•]‰¿—pj
-	int			iPriceWork[16][16];				// æ‚è‡‚¢•]‰¿’l
+	ULONG		iKomaKiki[4][16][16][4];		// é§’ã®åˆ©ãæƒ…å ±			[0][1]:ï¼¡ï¼©  [2][3]:ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
+	ULONG		iKikiWork[4][16][16][4];		// å‰ã®é§’ã®åˆ©ãæƒ…å ±ï¼ˆå–ã‚Šåˆã„è©•ä¾¡ç”¨ï¼‰
+	int			iPriceWork[16][16];				// å–ã‚Šåˆã„è©•ä¾¡å€¤
 
-	int			iStackIndex;					// ‹îî•ñƒXƒ^ƒbƒNƒCƒ“ƒfƒbƒNƒX
-	KBASE		sSasiteStack[512];				// ‹îî•ñƒXƒ^ƒbƒNiÅ‘å‚T‚P‚QŒÂj
+	int			iStackIndex;					// é§’æƒ…å ±ã‚¹ã‚¿ãƒƒã‚¯ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
+	KBASE		sSasiteStack[512];				// é§’æƒ…å ±ã‚¹ã‚¿ãƒƒã‚¯ï¼ˆæœ€å¤§ï¼•ï¼‘ï¼’å€‹ï¼‰
 
-	int			iListIndex;						// w‚µèƒXƒ^ƒbƒNƒCƒ“ƒfƒbƒNƒX
-	LPCKOMALIST	lpListStack[256];				// w‚µèƒXƒ^ƒbƒNiÅ‘å‚Q‚T‚Uèj
+	int			iListIndex;						// æŒ‡ã—æ‰‹ã‚¹ã‚¿ãƒƒã‚¯ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
+	LPCKOMALIST	lpListStack[256];				// æŒ‡ã—æ‰‹ã‚¹ã‚¿ãƒƒã‚¯ï¼ˆæœ€å¤§ï¼’ï¼•ï¼–æ‰‹ï¼‰
 
-	// ********************** “à•”ƒf[ƒ^(‚Q)
-	int			iPly;							// è”  ‚P`
-	BOOL		fTeban;							// è”Ô  FALSE:‚`‚h  TRUE:ƒvƒŒƒCƒ„[
-	BOOL		fTaishi[2];						// ‰¤‚Æ‘¾q   FALSE:‚PŒÂ  TRUE:‚QŒÂ   [0]:‚`‚h‘¤  [1]:ƒvƒŒƒCƒ„[‘¤
-	int			iNariCount[2];					// ¬‚è‹î‚Ì”   [0]:‚`‚h‘¤  [1]:ƒvƒŒƒCƒ„[‘¤
-	int			iTimer[2];						// æè^Œãè c‚èŠÔ
+	// ********************** å†…éƒ¨ãƒ‡ãƒ¼ã‚¿(ï¼’)
+	int			iPly;							// æ‰‹æ•°  ï¼‘ï½
+	BOOL		fTeban;							// æ‰‹ç•ª  FALSE:ï¼¡ï¼©  TRUE:ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
+	BOOL		fTaishi[2];						// ç‹ã¨å¤ªå­   FALSE:ï¼‘å€‹  TRUE:ï¼’å€‹   [0]:ï¼¡ï¼©å´  [1]:ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼å´
+	int			iNariCount[2];					// æˆã‚Šé§’ã®æ•°   [0]:ï¼¡ï¼©å´  [1]:ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼å´
+	int			iTimer[2];						// å…ˆæ‰‹ï¼å¾Œæ‰‹ æ®‹ã‚Šæ™‚é–“
 
-	// ********************** “à•”ƒf[ƒ^(debug)
+	// ********************** å†…éƒ¨ãƒ‡ãƒ¼ã‚¿(debug)
 	int			iDebugCount[16];
 
-	// ********************** “à•”ŠÖ”
-	int			TM(int iType1, int iType2)	{ return ((iType1)^(iType2)) & KM_PLAY; }				// “G‹î”»•Êƒ}ƒNƒ
-	int			TM2(int iNo1, int iNo2)		{ return (GetType(iNo1)^GetType(iNo2)) & KM_PLAY; }		// “G‹î”»•Êƒ}ƒNƒ
+	// ********************** å†…éƒ¨é–¢æ•°
+	int			TM(int iType1, int iType2)	{ return ((iType1)^(iType2)) & KM_PLAY; }				// æ•µé§’åˆ¤åˆ¥ãƒã‚¯ãƒ­
+	int			TM2(int iNo1, int iNo2)		{ return (GetType(iNo1)^GetType(iNo2)) & KM_PLAY; }		// æ•µé§’åˆ¤åˆ¥ãƒã‚¯ãƒ­
 
-	BOOL		InitBanmen();					// ”Õ–Ê‰Šú‰»
-	BOOL		DestBanmen();					// ”Õ–ÊŠÖ˜AƒfƒXƒgƒ‰ƒNƒgˆ—
+	BOOL		InitBanmen();					// ç›¤é¢åˆæœŸåŒ–
+	BOOL		DestBanmen();					// ç›¤é¢é–¢é€£ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ãƒˆå‡¦ç†
 
-	BOOL		SetKoma0(int iNo, int iType, int iX, int iY);		// ‹îî•ñİ’èƒTƒu
-	BOOL		ClearKoma0(int iNo);								// ‹îÁ‹ƒTƒu
+	BOOL		SetKoma0(int iNo, int iType, int iX, int iY);		// é§’æƒ…å ±è¨­å®šã‚µãƒ–
+	BOOL		ClearKoma0(int iNo);								// é§’æ¶ˆå»ã‚µãƒ–
 
-	// ƒŠƒXƒgƒAƒbƒvŠÖ˜A
-	void		CheckSubS(int iX, int iY, RFKBASE cK, RFCKOMALIST cL);		// ˆÚ“®”ÍˆÍ
-	void		CheckSubE(int iX, int iY, RFKBASE cK, RFCKOMALIST cL);		// “G‹î
-	void		CheckSubF(int iX, int iY, RFKBASE cK, RFCKOMALIST cL);		// –¡•û‹î
-	void		CheckSubD(int iX, int iY, RFKBASE cK, RFCKOMALIST cL);		// ƒ_ƒ~[’Šo
-	BOOL		CheckSubRS(int iX, int iY, RFKBASE cK, RFCKOMALIST cL);		// ˆÚ“®”ÍˆÍi‘–‚è‹îj
-	BOOL		CheckSubRE(int iX, int iY, RFKBASE cK, RFCKOMALIST cL);		// “G‹îi‘–‚è‹îj
-	BOOL		CheckSubRF(int iX, int iY, RFKBASE cK, RFCKOMALIST cL);		// –¡•û‹îi‘–‚è‹îj
-	BOOL		CheckSubRD(int iX, int iY, RFKBASE cK, RFCKOMALIST cL);		// ƒ_ƒ~[’Šoi‘–‚è‹îj
+	// ãƒªã‚¹ãƒˆã‚¢ãƒƒãƒ—é–¢é€£
+	void		CheckSubS(int iX, int iY, RFKBASE cK, RFCKOMALIST cL);		// ç§»å‹•ç¯„å›²
+	void		CheckSubE(int iX, int iY, RFKBASE cK, RFCKOMALIST cL);		// æ•µé§’
+	void		CheckSubF(int iX, int iY, RFKBASE cK, RFCKOMALIST cL);		// å‘³æ–¹é§’
+	void		CheckSubD(int iX, int iY, RFKBASE cK, RFCKOMALIST cL);		// ãƒ€ãƒŸãƒ¼æŠ½å‡º
+	BOOL		CheckSubRS(int iX, int iY, RFKBASE cK, RFCKOMALIST cL);		// ç§»å‹•ç¯„å›²ï¼ˆèµ°ã‚Šé§’ï¼‰
+	BOOL		CheckSubRE(int iX, int iY, RFKBASE cK, RFCKOMALIST cL);		// æ•µé§’ï¼ˆèµ°ã‚Šé§’ï¼‰
+	BOOL		CheckSubRF(int iX, int iY, RFKBASE cK, RFCKOMALIST cL);		// å‘³æ–¹é§’ï¼ˆèµ°ã‚Šé§’ï¼‰
+	BOOL		CheckSubRD(int iX, int iY, RFKBASE cK, RFCKOMALIST cL);		// ãƒ€ãƒŸãƒ¼æŠ½å‡ºï¼ˆèµ°ã‚Šé§’ï¼‰
 
 	void		CheckMAE  (int iNo, RFCKOMALIST cL);
 	void		CheckMAE2 (int iNo, RFCKOMALIST cL);
@@ -542,7 +542,7 @@ class	CBan
 	void		CheckLS   (int iNo, RFCKOMALIST cL);
 	void		CheckLS2  (int iNo, RFCKOMALIST cL);
 
-	// —˜‚«ƒf[ƒ^ŠÖ˜A
+	// åˆ©ããƒ‡ãƒ¼ã‚¿é–¢é€£
 	int			IndexGen(int iNo)	{ if (iNo <= KA_SHU2) return 0; else if (iNo <= KA_SHOU) return 1; else if (iNo <= KP_SHU2) return 2; return 3; }
 	ULONG		MaskGen(int iNo)	{ return iBits[iNo]; }
 
@@ -555,10 +555,10 @@ class	CBan
 	void		SKiki4(int iX, int iY, int iIndex, ULONG iMask)	{ iKomaKiki[3][iY][iX][iIndex] |= iMask; }
 	void		CKiki4(int iX, int iY, int iIndex, ULONG iMask)	{ iKomaKiki[3][iY][iX][iIndex] &= iMask; }
 
-	void		SKikiSub(int iX, int iY, RFKBASE cK, int iIndex, ULONG iMask);				// —˜‚«İ’èƒTƒu
-	void		CKikiSub(int iX, int iY, RFKBASE cK, int iIndex, ULONG iMask);				// —˜‚«ƒNƒŠƒAƒTƒu
-	int			SKikiSubR(int iX, int iY, RFKBASE cK, int iIndex, ULONG iMask, int iMode);	// —˜‚«İ’èƒTƒui‘–‚è‹î—pj
-	int			CKikiSubR(int iX, int iY, RFKBASE cK, int iIndex, ULONG iMask, int iMode);	// —˜‚«ƒNƒŠƒAƒTƒui‘–‚è‹î—pj
+	void		SKikiSub(int iX, int iY, RFKBASE cK, int iIndex, ULONG iMask);				// åˆ©ãè¨­å®šã‚µãƒ–
+	void		CKikiSub(int iX, int iY, RFKBASE cK, int iIndex, ULONG iMask);				// åˆ©ãã‚¯ãƒªã‚¢ã‚µãƒ–
+	int			SKikiSubR(int iX, int iY, RFKBASE cK, int iIndex, ULONG iMask, int iMode);	// åˆ©ãè¨­å®šã‚µãƒ–ï¼ˆèµ°ã‚Šé§’ç”¨ï¼‰
+	int			CKikiSubR(int iX, int iY, RFKBASE cK, int iIndex, ULONG iMask, int iMode);	// åˆ©ãã‚¯ãƒªã‚¢ã‚µãƒ–ï¼ˆèµ°ã‚Šé§’ç”¨ï¼‰
 
 	void		SKikiMAE (int iNo, int iIndex, ULONG iMask);
 	void		SKikiNMAE(int iNo, int iIndex, ULONG iMask);
@@ -597,189 +597,189 @@ class	CBan
 	void		CKikiRS  (int iNo, int iIndex, ULONG iMask);
 	void		CKikiLS  (int iNo, int iIndex, ULONG iMask);
 
-	int			LAGSub_A(int iX, int iY, int iLAG);						// ‚`‚h‹îˆÚ“®
-	int			LAGSub_P(int iX, int iY, int iLAG);						// ƒvƒŒƒCƒ„[‹îˆÚ“®
+	int			LAGSub_A(int iX, int iY, int iLAG);						// ï¼¡ï¼©é§’ç§»å‹•
+	int			LAGSub_P(int iX, int iY, int iLAG);						// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼é§’ç§»å‹•
 
 public:
-	// ********************** \’zE”jŠü
+	// ********************** æ§‹ç¯‰ãƒ»ç ´æ£„
 	CBan();
 	CBan(LPCBAN lpSrc);
 	~CBan();
 
-	// ********************** ”ÕƒAƒNƒZƒXŠÖ”
-	void		GetAll(LPCBAN lpSrcBan);								// ”Õƒf[ƒ^Eƒe[ƒuƒ‹ƒRƒs[
+	// ********************** ç›¤ã‚¢ã‚¯ã‚»ã‚¹é–¢æ•°
+	void		GetAll(LPCBAN lpSrcBan);								// ç›¤ãƒ‡ãƒ¼ã‚¿ãƒ»ãƒ†ãƒ¼ãƒ–ãƒ«ã‚³ãƒ”ãƒ¼
 
-	BOOL		SetKoma(int iNo, int iType, int iX, int iY);			// ‹îî•ñİ’èi‚w‚xC‚s‚™‚‚…j
-	BOOL		SetKoma(int iNo, int iX, int iY);						// ‹îî•ñİ’èi‚w‚xj
-	BOOL		SetKoma(RFKBASE sKoma);									// ‹îî•ñİ’èi\‘¢‘ÌQÆj
-	BOOL		SetType(int iNo, int iType);							// ‹îí—Şİ’è
-	BOOL		BitSetType(int iNo, int iTypeBit);						// ‹îí—Ş ƒrƒbƒgƒZƒbƒg
-	BOOL		BitResetType(int iNo, int iTypeBit);					// ‹îí—Ş ƒrƒbƒgƒŠƒZƒbƒg
+	BOOL		SetKoma(int iNo, int iType, int iX, int iY);			// é§’æƒ…å ±è¨­å®šï¼ˆï¼¸ï¼¹ï¼Œï¼´ï½™ï½ï½…ï¼‰
+	BOOL		SetKoma(int iNo, int iX, int iY);						// é§’æƒ…å ±è¨­å®šï¼ˆï¼¸ï¼¹ï¼‰
+	BOOL		SetKoma(RFKBASE sKoma);									// é§’æƒ…å ±è¨­å®šï¼ˆæ§‹é€ ä½“å‚ç…§ï¼‰
+	BOOL		SetType(int iNo, int iType);							// é§’ç¨®é¡è¨­å®š
+	BOOL		BitSetType(int iNo, int iTypeBit);						// é§’ç¨®é¡ ãƒ“ãƒƒãƒˆã‚»ãƒƒãƒˆ
+	BOOL		BitResetType(int iNo, int iTypeBit);					// é§’ç¨®é¡ ãƒ“ãƒƒãƒˆãƒªã‚»ãƒƒãƒˆ
 
-	BOOL		MoveKoma(int iEater, int iX, int iY);					// ‹îˆÚ“®iíœj‰º‚É’u‚«Š·‚¦‚é–
-	BOOL		MoveKoma(LPCKOMALIST lpList);							// ‹îˆÚ“®
+	BOOL		MoveKoma(int iEater, int iX, int iY);					// é§’ç§»å‹•ï¼ˆå‰Šé™¤ï¼‰ä¸‹ã«ç½®ãæ›ãˆã‚‹äº‹
+	BOOL		MoveKoma(LPCKOMALIST lpList);							// é§’ç§»å‹•
 
-	BOOL		MoveAndPush(LPCKOMALIST lpList, BOOL fKiki);			// w‚µè‚ğƒXƒ^ƒbƒN‚ÉÏ‚ñ‚Å‹îˆÚ“®	‚`‚h—p
-	BOOL		Pop(BOOL fKiki);										// ƒXƒ^ƒbƒN‚©‚çw‚µè‚ğ–ß‚·			‚`‚h—p
-	BOOL		MoveAndPush(LPCKOMALIST lpList)	{ return MoveAndPush(lpList, TRUE); }	// w‚µè‚ğƒXƒ^ƒbƒN‚ÉÏ‚ñ‚Å‹îˆÚ“®	‚`‚h—p
-	BOOL		Pop()							{ return Pop(TRUE); }					// ƒXƒ^ƒbƒN‚©‚çw‚µè‚ğ–ß‚·			‚`‚h—p
+	BOOL		MoveAndPush(LPCKOMALIST lpList, BOOL fKiki);			// æŒ‡ã—æ‰‹ã‚’ã‚¹ã‚¿ãƒƒã‚¯ã«ç©ã‚“ã§é§’ç§»å‹•	ï¼¡ï¼©ç”¨
+	BOOL		Pop(BOOL fKiki);										// ã‚¹ã‚¿ãƒƒã‚¯ã‹ã‚‰æŒ‡ã—æ‰‹ã‚’æˆ»ã™			ï¼¡ï¼©ç”¨
+	BOOL		MoveAndPush(LPCKOMALIST lpList)	{ return MoveAndPush(lpList, TRUE); }	// æŒ‡ã—æ‰‹ã‚’ã‚¹ã‚¿ãƒƒã‚¯ã«ç©ã‚“ã§é§’ç§»å‹•	ï¼¡ï¼©ç”¨
+	BOOL		Pop()							{ return Pop(TRUE); }					// ã‚¹ã‚¿ãƒƒã‚¯ã‹ã‚‰æŒ‡ã—æ‰‹ã‚’æˆ»ã™			ï¼¡ï¼©ç”¨
 
-	BOOL		MoveAndPush2(LPCKOMALIST lpList);						// w‚µè‚ğƒXƒ^ƒbƒN‚ÉÏ‚ñ‚Å‹îˆÚ“®	–¡•û—˜‚«•t‚¯ƒ`ƒFƒbƒN—p
+	BOOL		MoveAndPush2(LPCKOMALIST lpList);						// æŒ‡ã—æ‰‹ã‚’ã‚¹ã‚¿ãƒƒã‚¯ã«ç©ã‚“ã§é§’ç§»å‹•	å‘³æ–¹åˆ©ãä»˜ã‘ãƒã‚§ãƒƒã‚¯ç”¨
 
-	BOOL		LAD(int iNo)			{ return sKomaTable[iNo].iNo ? TRUE : FALSE; }	// ¶‘¶ƒ`ƒFƒbƒN
+	BOOL		LAD(int iNo)			{ return sKomaTable[iNo].iNo ? TRUE : FALSE; }	// ç”Ÿå­˜ãƒã‚§ãƒƒã‚¯
 
-	RFKBASE		GetKoma(int iNo)		{ return sKomaTable[iNo]; }				// ‹îî•ñæ“¾
-	BOOL		GetKoma(int iNo, LPKBASE lpKoma) { *lpKoma = sKomaTable[iNo]; return TRUE; }		// ‹îî•ñæ“¾iƒRƒs[j
-	int			GetNo(int iX, int iY)	{ return iKomaNo[iY][iX];		}		// ‹î”Ô†æ“¾
-	int			GetType(int iX, int iY)	{ return iKomaType[iY][iX];		}		// ‹îí—Şæ“¾
-	int			GetType(int iNo)		{ return sKomaTable[iNo].iType;	}		// ‹îí—Şæ“¾
-	int			GetX(int iNo)			{ return sKomaTable[iNo].iPosX;	}		// ‚wˆÊ’uæ“¾
-	int			GetY(int iNo)			{ return sKomaTable[iNo].iPosY;	}		// ‚xˆÊ’uæ“¾
-	BOOL		GetSide(int iNo)		{ if (GetType(iNo) & KM_PLAY) return TRUE; return FALSE; }	// ‚`‚h^ƒvƒŒƒCƒ„[ 
+	RFKBASE		GetKoma(int iNo)		{ return sKomaTable[iNo]; }				// é§’æƒ…å ±å–å¾—
+	BOOL		GetKoma(int iNo, LPKBASE lpKoma) { *lpKoma = sKomaTable[iNo]; return TRUE; }		// é§’æƒ…å ±å–å¾—ï¼ˆã‚³ãƒ”ãƒ¼ï¼‰
+	int			GetNo(int iX, int iY)	{ return iKomaNo[iY][iX];		}		// é§’ç•ªå·å–å¾—
+	int			GetType(int iX, int iY)	{ return iKomaType[iY][iX];		}		// é§’ç¨®é¡å–å¾—
+	int			GetType(int iNo)		{ return sKomaTable[iNo].iType;	}		// é§’ç¨®é¡å–å¾—
+	int			GetX(int iNo)			{ return sKomaTable[iNo].iPosX;	}		// ï¼¸ä½ç½®å–å¾—
+	int			GetY(int iNo)			{ return sKomaTable[iNo].iPosY;	}		// ï¼¹ä½ç½®å–å¾—
+	BOOL		GetSide(int iNo)		{ if (GetType(iNo) & KM_PLAY) return TRUE; return FALSE; }	// ï¼¡ï¼©ï¼ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ 
 
-	BOOL		ClearKoma(int iNo);										// ‹îÁ‹
+	BOOL		ClearKoma(int iNo);										// é§’æ¶ˆå»
 
-	BOOL		CheckTerritory(int iNo, int iX, int iY);				// —˜‚«”ÍˆÍ‚ÌŠÈˆÕ”»’èi¬‹î^‚q^‘–‚èj
-	void		ListUp(int iJob, int iNo, LPCKOMALIST lpList);			// ‹îƒŠƒXƒgƒAƒbƒvƒ‹[ƒ`ƒ“
-	void		ListUpSub(int iJob, int iNo, BOOL fSide, LPCKOMALIST lpList);	// ŠeíƒŠƒXƒgƒAƒbƒv
-	void		ListUpSub(int iJob, int iNo, LPCKOMALIST lpList) { ListUpSub(iJob, iNo, (GetType(iNo) & KM_PLAY) ? TRUE : FALSE, lpList); }	// ŠeíƒŠƒXƒgƒAƒbƒv
+	BOOL		CheckTerritory(int iNo, int iX, int iY);				// åˆ©ãç¯„å›²ã®ç°¡æ˜“åˆ¤å®šï¼ˆå°é§’ï¼ç…å­ï¼èµ°ã‚Šï¼‰
+	void		ListUp(int iJob, int iNo, LPCKOMALIST lpList);			// é§’ãƒªã‚¹ãƒˆã‚¢ãƒƒãƒ—ãƒ«ãƒ¼ãƒãƒ³
+	void		ListUpSub(int iJob, int iNo, BOOL fSide, LPCKOMALIST lpList);	// å„ç¨®ãƒªã‚¹ãƒˆã‚¢ãƒƒãƒ—
+	void		ListUpSub(int iJob, int iNo, LPCKOMALIST lpList) { ListUpSub(iJob, iNo, (GetType(iNo) & KM_PLAY) ? TRUE : FALSE, lpList); }	// å„ç¨®ãƒªã‚¹ãƒˆã‚¢ãƒƒãƒ—
 
-//	BOOL		TsumiCheck(int iNo);									// ‹l‚İ‚©‚Ç‚¤‚©ƒ`ƒFƒbƒN‚·‚éB
-//	BOOL		OhteCheck(int iNo);										// ‰¤è‚ª‚©‚©‚Á‚Ä‚¢‚é‚©ƒ`ƒFƒbƒN‚·‚éB
-//	BOOL		NariCheck(int iNo, int iDX, int iDY);					// ¬‚èƒ`ƒFƒbƒN
+//	BOOL		TsumiCheck(int iNo);									// è©°ã¿ã‹ã©ã†ã‹ãƒã‚§ãƒƒã‚¯ã™ã‚‹ã€‚
+//	BOOL		OhteCheck(int iNo);										// ç‹æ‰‹ãŒã‹ã‹ã£ã¦ã„ã‚‹ã‹ãƒã‚§ãƒƒã‚¯ã™ã‚‹ã€‚
+//	BOOL		NariCheck(int iNo, int iDX, int iDY);					// æˆã‚Šãƒã‚§ãƒƒã‚¯
 
-	int			CheckIgui(int iIgui, int iEsa);							// ‹H‚¢‰Â”\‚©ƒ`ƒFƒbƒN
-	int			CheckIndirectKiki(int iKoma, int iGuard);				// ŠÔÚ—˜‚«ƒ`ƒFƒbƒN
+	int			CheckIgui(int iIgui, int iEsa);							// å±…é£Ÿã„å¯èƒ½ã‹ãƒã‚§ãƒƒã‚¯
+	int			CheckIndirectKiki(int iKoma, int iGuard);				// é–“æ¥åˆ©ããƒã‚§ãƒƒã‚¯
 
-	int			Kikitsuke(int iMover, int iX, int iY, LPCKOMALIST lpList);			// —˜‚«•t‚¯ƒŠƒXƒgƒAƒbƒv
-	int			Kikitsuke(int iMover, int iTarget, LPCKOMALIST lpList)	{ return Kikitsuke(iMover, GetX(iTarget), GetY(iTarget), lpList); }		// —˜‚«•t‚¯ƒŠƒXƒgƒAƒbƒv
+	int			Kikitsuke(int iMover, int iX, int iY, LPCKOMALIST lpList);			// åˆ©ãä»˜ã‘ãƒªã‚¹ãƒˆã‚¢ãƒƒãƒ—
+	int			Kikitsuke(int iMover, int iTarget, LPCKOMALIST lpList)	{ return Kikitsuke(iMover, GetX(iTarget), GetY(iTarget), lpList); }		// åˆ©ãä»˜ã‘ãƒªã‚¹ãƒˆã‚¢ãƒƒãƒ—
 
-	void		SetNioh(int iSide, BOOL fFlag)	{ if (!iSide || iSide==1) fTaishi[iSide] = fFlag; }				// ‰¤‚Ìl”ƒtƒ‰ƒOİ’è
-	BOOL		CheckNioh(int iSide)	{ if (!iSide || iSide==1) return fTaishi[iSide]; else return FALSE; }	// ‰¤‚Ìl”ƒtƒ‰ƒOƒ`ƒFƒbƒN
-	int			GetNari(int iSide)		{ if (!iSide || iSide==1) return iNariCount[iSide]; else return 0; }	// ¬‚è‹î”•Ô‚·
-	void		AddNari(int iSide)	{ if (!iSide || iSide==1) iNariCount[iSide]++; }	// ¬‚è‹î”{‚P
+	void		SetNioh(int iSide, BOOL fFlag)	{ if (!iSide || iSide==1) fTaishi[iSide] = fFlag; }				// ç‹ã®äººæ•°ãƒ•ãƒ©ã‚°è¨­å®š
+	BOOL		CheckNioh(int iSide)	{ if (!iSide || iSide==1) return fTaishi[iSide]; else return FALSE; }	// ç‹ã®äººæ•°ãƒ•ãƒ©ã‚°ãƒã‚§ãƒƒã‚¯
+	int			GetNari(int iSide)		{ if (!iSide || iSide==1) return iNariCount[iSide]; else return 0; }	// æˆã‚Šé§’æ•°è¿”ã™
+	void		AddNari(int iSide)	{ if (!iSide || iSide==1) iNariCount[iSide]++; }	// æˆã‚Šé§’æ•°ï¼‹ï¼‘
 
-	void		AddPly()			{ iPly++; }							// è”{‚P
-	void		SubPly()			{ iPly--; }							// è”|‚P	¦‚`‚h—p
-	int			GetPly()			{ return iPly; }					// ‰½è–Ú‚©H
-	void		SetTeban(BOOL fTe)	{ fTeban = fTe; }					// è”Ôİ’è
-	BOOL		GetTeban()			{ return fTeban; }					// è”ÔŠm”F
+	void		AddPly()			{ iPly++; }							// æ‰‹æ•°ï¼‹ï¼‘
+	void		SubPly()			{ iPly--; }							// æ‰‹æ•°ï¼ï¼‘	â€»ï¼¡ï¼©ç”¨
+	int			GetPly()			{ return iPly; }					// ä½•æ‰‹ç›®ã‹ï¼Ÿ
+	void		SetTeban(BOOL fTe)	{ fTeban = fTe; }					// æ‰‹ç•ªè¨­å®š
+	BOOL		GetTeban()			{ return fTeban; }					// æ‰‹ç•ªç¢ºèª
 
-	void		SetTimer(int iSide, int iTime)	{ if (!iSide || iSide==1) iTimer[iSide] = iTime; }					// ƒ^ƒCƒ}[İ’è
-	int			GetTimer(int iSide)				{ if (!iSide || iSide==1) return iTimer[iSide]; else return 0; }	// ƒ^ƒCƒ}[æ“¾
-	void		TimerJob()						{ if (iTimer[fTeban]) iTimer[fTeban]--; }		// ƒ^ƒCƒ}[ˆ—
+	void		SetTimer(int iSide, int iTime)	{ if (!iSide || iSide==1) iTimer[iSide] = iTime; }					// ã‚¿ã‚¤ãƒãƒ¼è¨­å®š
+	int			GetTimer(int iSide)				{ if (!iSide || iSide==1) return iTimer[iSide]; else return 0; }	// ã‚¿ã‚¤ãƒãƒ¼å–å¾—
+	void		TimerJob()						{ if (iTimer[fTeban]) iTimer[fTeban]--; }		// ã‚¿ã‚¤ãƒãƒ¼å‡¦ç†
 
 	int			GetIndex(int iNo)	{ return IndexGen(iNo) & 1; }
 	ULONG		GetMask(int iNo)	{ return iBits[iNo]; }
 
-	BOOL		UpdateKikiAll();										// —˜‚«î•ñ‘S‘ÌXV
-	BOOL		SetKiki(int iNo);										// —˜‚«î•ñİ’è
-	BOOL		ClearKiki(int iNo);										// —˜‚«î•ñÁ‹
-	BOOL		SetKikiIndirect(int iNo);								// —˜‚«î•ñİ’è(—˜‚¢‚Ä‚¢‚é‹î)
-	BOOL		ClearKikiIndirect(int iNo);								// —˜‚«î•ñÁ‹(—˜‚¢‚Ä‚¢‚é‹î)
-	ULONG*		GetKiki(int iMode, int iNo);							// —˜‚«ƒf[ƒ^ƒAƒhƒŒƒXæ“¾
-	ULONG*		GetKiki(int iMode, int iX, int iY);						// —˜‚«ƒf[ƒ^ƒAƒhƒŒƒXæ“¾
-	BOOL		CheckKiki(int iMode, int iNo);							// —˜‚«ƒ`ƒFƒbƒN
-	BOOL		CheckKiki(int iMode, int iX, int iY);					// —˜‚«ƒ`ƒFƒbƒN
-	int			EnumKiki(int iMode, int iNo, int *iBuff);				// —˜‚«‹î”Ô†ƒŠƒXƒgƒAƒbƒv
-	int			EnumKiki(int iMode, int iX, int iY, int *iBuff);		// —˜‚«‹î”Ô†ƒŠƒXƒgƒAƒbƒv
-	int			CountKiki(int iMode, int iNo);							// —˜‚«”ƒJƒEƒ“ƒg
-	int			CountKiki(int iMode, int iX, int iY);					// —˜‚«”ƒJƒEƒ“ƒg
+	BOOL		UpdateKikiAll();										// åˆ©ãæƒ…å ±å…¨ä½“æ›´æ–°
+	BOOL		SetKiki(int iNo);										// åˆ©ãæƒ…å ±è¨­å®š
+	BOOL		ClearKiki(int iNo);										// åˆ©ãæƒ…å ±æ¶ˆå»
+	BOOL		SetKikiIndirect(int iNo);								// åˆ©ãæƒ…å ±è¨­å®š(åˆ©ã„ã¦ã„ã‚‹é§’)
+	BOOL		ClearKikiIndirect(int iNo);								// åˆ©ãæƒ…å ±æ¶ˆå»(åˆ©ã„ã¦ã„ã‚‹é§’)
+	ULONG*		GetKiki(int iMode, int iNo);							// åˆ©ããƒ‡ãƒ¼ã‚¿ã‚¢ãƒ‰ãƒ¬ã‚¹å–å¾—
+	ULONG*		GetKiki(int iMode, int iX, int iY);						// åˆ©ããƒ‡ãƒ¼ã‚¿ã‚¢ãƒ‰ãƒ¬ã‚¹å–å¾—
+	BOOL		CheckKiki(int iMode, int iNo);							// åˆ©ããƒã‚§ãƒƒã‚¯
+	BOOL		CheckKiki(int iMode, int iX, int iY);					// åˆ©ããƒã‚§ãƒƒã‚¯
+	int			EnumKiki(int iMode, int iNo, int *iBuff);				// åˆ©ãé§’ç•ªå·ãƒªã‚¹ãƒˆã‚¢ãƒƒãƒ—
+	int			EnumKiki(int iMode, int iX, int iY, int *iBuff);		// åˆ©ãé§’ç•ªå·ãƒªã‚¹ãƒˆã‚¢ãƒƒãƒ—
+	int			CountKiki(int iMode, int iNo);							// åˆ©ãæ•°ã‚«ã‚¦ãƒ³ãƒˆ
+	int			CountKiki(int iMode, int iX, int iY);					// åˆ©ãæ•°ã‚«ã‚¦ãƒ³ãƒˆ
 
-	int			GetPrice(int iNo) { return iPrice[LOBYTE(GetType(iNo))]; }	// ‹î‰¿’læ“¾
+	int			GetPrice(int iNo) { return iPrice[LOBYTE(GetType(iNo))]; }	// é§’ä¾¡å€¤å–å¾—
 
-//	int			ScrambleCheck(int iNo);									// —˜‚«‚Ì”
-//	int			ScrambleAppraise(int iNo);								// ‹î‚Ì‘¹“¾ ŠÈˆÕ”»’è
+//	int			ScrambleCheck(int iNo);									// åˆ©ãã®æ•°
+//	int			ScrambleAppraise(int iNo);								// é§’ã®æå¾— ç°¡æ˜“åˆ¤å®š
 
-	int			LAG(int iNo);											// ˆÊ’u‚Ì‘¹“¾‰¿’l
-	int			LAG(int iX, int iY, BOOL fSide);						// ˆÊ’u‚Ì‘¹“¾‰¿’l
+	int			LAG(int iNo);											// ä½ç½®ã®æå¾—ä¾¡å€¤
+	int			LAG(int iX, int iY, BOOL fSide);						// ä½ç½®ã®æå¾—ä¾¡å€¤
 
-	// ******************* ƒfƒoƒbƒOƒ‹[ƒ`ƒ“
-	void		BanOut();												// ”Õ‚ÌƒfƒoƒbƒOo—Í
-	void		InfoOut(int iX, int iY);								// ”Õ‚Ìî•ño—Í
-	BOOL		KikiOut(int iNo);										// —˜‚«‚ÌƒfƒoƒbƒOo—Í
-	BOOL		KikiDBG(int iNo);										// —˜‚«ƒrƒbƒg‚ª‘¶İ‚·‚é‚©ƒ`ƒFƒbƒN
+	// ******************* ãƒ‡ãƒãƒƒã‚°ãƒ«ãƒ¼ãƒãƒ³
+	void		BanOut();												// ç›¤ã®ãƒ‡ãƒãƒƒã‚°å‡ºåŠ›
+	void		InfoOut(int iX, int iY);								// ç›¤ã®æƒ…å ±å‡ºåŠ›
+	BOOL		KikiOut(int iNo);										// åˆ©ãã®ãƒ‡ãƒãƒƒã‚°å‡ºåŠ›
+	BOOL		KikiDBG(int iNo);										// åˆ©ããƒ“ãƒƒãƒˆãŒå­˜åœ¨ã™ã‚‹ã‹ãƒã‚§ãƒƒã‚¯
 
-	void		InitDebugCount(int iNo)	{ if (iNo < 16) iDebugCount[iNo] = 0; }					// ƒfƒoƒbƒOƒJƒEƒ“ƒ^‰Šú‰»
-	void		AddDebugCount(int iNo)	{ if (iNo < 16) iDebugCount[iNo]++; }					// ƒfƒoƒbƒOƒJƒEƒ“ƒ^{{
-	int			GetDebugCount(int iNo)	{ if (iNo < 16) return iDebugCount[iNo]; return 0; }	// ƒfƒoƒbƒOƒJƒEƒ“ƒ^æ“¾
+	void		InitDebugCount(int iNo)	{ if (iNo < 16) iDebugCount[iNo] = 0; }					// ãƒ‡ãƒãƒƒã‚°ã‚«ã‚¦ãƒ³ã‚¿åˆæœŸåŒ–
+	void		AddDebugCount(int iNo)	{ if (iNo < 16) iDebugCount[iNo]++; }					// ãƒ‡ãƒãƒƒã‚°ã‚«ã‚¦ãƒ³ã‚¿ï¼‹ï¼‹
+	int			GetDebugCount(int iNo)	{ if (iNo < 16) return iDebugCount[iNo]; return 0; }	// ãƒ‡ãƒãƒƒã‚°ã‚«ã‚¦ãƒ³ã‚¿å–å¾—
 };
 
-///////////////////////////////////////////////////// ˆÚ“®‰Â”\ˆÊ’uƒŠƒXƒgƒNƒ‰ƒX
-// “Á’è‚Ì‹îW‡‚ğƒŠƒXƒgƒAƒbƒv‚·‚éˆ×‚Ég‚¤B
-#define	KL_MAX	48		// ƒfƒtƒHƒ‹ƒg‚Í‚S‚WŒÂ•ª
+///////////////////////////////////////////////////// ç§»å‹•å¯èƒ½ä½ç½®ãƒªã‚¹ãƒˆã‚¯ãƒ©ã‚¹
+// ç‰¹å®šã®é§’é›†åˆã‚’ãƒªã‚¹ãƒˆã‚¢ãƒƒãƒ—ã™ã‚‹ç‚ºã«ä½¿ã†ã€‚
+#define	KL_MAX	48		// ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã¯ï¼”ï¼˜å€‹åˆ†
 
 class	CKomaList
 {
-	// ********************** “à•”•Ï”
+	// ********************** å†…éƒ¨å¤‰æ•°
 	int			iCount;
 	int			iMax;
 	LPKBASE		lpKBASE;
 
-	// ********************** “à•”ŠÖ”
+	// ********************** å†…éƒ¨é–¢æ•°
 	int			GetMax()			{ return iMax; }
 
 public:
-	// ********************** \’zE”jŠü
+	// ********************** æ§‹ç¯‰ãƒ»ç ´æ£„
 	CKomaList();
 	CKomaList(int iM);
 	CKomaList(LPCKOMALIST lpParent);
 	~CKomaList();
 
-	// ********************** ŠÖ”
-	void		Reset()				{ iCount = 0; }												// ƒJƒEƒ“ƒ^‰Šú‰»
-	int			GetCount()			{ return iCount; }											// ƒIƒuƒWƒFƒNƒg”æ“¾
-	LPKBASE		GetData(int iNo)	{ if (iNo < iMax) return lpKBASE + iNo; else return NULL; }	// ƒIƒuƒWƒFƒNƒgƒAƒhƒŒƒXæ“¾
-	BOOL		SubData()			{ if (iCount) iCount--; return TRUE; }						// ÅŒã‚É’Ç‰Á‚µ‚½ƒf[ƒ^‚ğíœ
+	// ********************** é–¢æ•°
+	void		Reset()				{ iCount = 0; }												// ã‚«ã‚¦ãƒ³ã‚¿åˆæœŸåŒ–
+	int			GetCount()			{ return iCount; }											// ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆæ•°å–å¾—
+	LPKBASE		GetData(int iNo)	{ if (iNo < iMax) return lpKBASE + iNo; else return NULL; }	// ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚¢ãƒ‰ãƒ¬ã‚¹å–å¾—
+	BOOL		SubData()			{ if (iCount) iCount--; return TRUE; }						// æœ€å¾Œã«è¿½åŠ ã—ãŸãƒ‡ãƒ¼ã‚¿ã‚’å‰Šé™¤
 
-	BOOL		AddData(LPKBASE lpData);						// ƒf[ƒ^’Ç‰Á
-	BOOL		AddData(int iN, int iT, int iX, int iY);		// ƒf[ƒ^’Ç‰Á
-	BOOL		AddData(int iX, int iY);						// ƒf[ƒ^’Ç‰Á
+	BOOL		AddData(LPKBASE lpData);						// ãƒ‡ãƒ¼ã‚¿è¿½åŠ 
+	BOOL		AddData(int iN, int iT, int iX, int iY);		// ãƒ‡ãƒ¼ã‚¿è¿½åŠ 
+	BOOL		AddData(int iX, int iY);						// ãƒ‡ãƒ¼ã‚¿è¿½åŠ 
 
-	BOOL		ChangeData(int iNo, LPKBASE lpData);					// ƒf[ƒ^•ÏX
-	BOOL		ChangeData(int iNo, int iN, int iT, int iX, int iY);	// ƒf[ƒ^•ÏX
-	BOOL		ChangeData(int iNo, int iX, int iY);					// ƒf[ƒ^•ÏX
+	BOOL		ChangeData(int iNo, LPKBASE lpData);					// ãƒ‡ãƒ¼ã‚¿å¤‰æ›´
+	BOOL		ChangeData(int iNo, int iN, int iT, int iX, int iY);	// ãƒ‡ãƒ¼ã‚¿å¤‰æ›´
+	BOOL		ChangeData(int iNo, int iX, int iY);					// ãƒ‡ãƒ¼ã‚¿å¤‰æ›´
 };
 
 ////////////////////////////////////////////////////////////////////////////////
-/////////////////////////////////////////////////////////////////////////// •Ï”
+/////////////////////////////////////////////////////////////////////////// å¤‰æ•°
 
-/////////////////////////////////////////////////////////// ‹¤’Ê
-extern LPCMESHCONTAINER		lpToolMC;				// ƒc[ƒ‹—pƒƒbƒVƒ…ƒRƒ“ƒeƒi
-extern int					iPickKoma;				// ‚Â‚Ü‚ñ‚Å‚¢‚é‹î”Ô†
-extern BOOL					fArrow;					// –îˆó•\¦’†
+/////////////////////////////////////////////////////////// å…±é€š
+extern LPCMESHCONTAINER		lpToolMC;				// ãƒ„ãƒ¼ãƒ«ç”¨ãƒ¡ãƒƒã‚·ãƒ¥ã‚³ãƒ³ãƒ†ãƒŠ
+extern int					iPickKoma;				// ã¤ã¾ã‚“ã§ã„ã‚‹é§’ç•ªå·
+extern BOOL					fArrow;					// çŸ¢å°è¡¨ç¤ºä¸­
 
-extern int					iIguiKoma;				// ‹H‚¢‚QèˆÚ“®‹î”Ô†
-extern int					iIguiType;				// ‹H‚¢ƒ^ƒCƒv  1:‚q 2:Šp‘é 3:”ò˜h(‰E) 4:”ò˜h(¶)
-extern BOOL					fIgui;					// ‹H‚¢‹î‚Qè–Úƒtƒ‰ƒO
+extern int					iIguiKoma;				// å±…é£Ÿã„ï¼’æ‰‹ç§»å‹•é§’ç•ªå·
+extern int					iIguiType;				// å±…é£Ÿã„ã‚¿ã‚¤ãƒ—  1:ç…å­ 2:è§’é·¹ 3:é£›é·²(å³) 4:é£›é·²(å·¦)
+extern BOOL					fIgui;					// å±…é£Ÿã„é§’ï¼’æ‰‹ç›®ãƒ•ãƒ©ã‚°
 
-extern char					lpCaption[256];			// ƒ^ƒCƒgƒ‹ƒo[ƒeƒLƒXƒg‘Ò”ğƒoƒbƒtƒ@
+extern char					lpCaption[256];			// ã‚¿ã‚¤ãƒˆãƒ«ãƒãƒ¼ãƒ†ã‚­ã‚¹ãƒˆå¾…é¿ãƒãƒƒãƒ•ã‚¡
 
-extern BOOL					fSceneInitialized;		// ƒV[ƒ“‰Šú‰»ƒtƒ‰ƒO
+extern BOOL					fSceneInitialized;		// ã‚·ãƒ¼ãƒ³åˆæœŸåŒ–ãƒ•ãƒ©ã‚°
 
-extern LPDIRECT3DRMFRAME3	frCursor;				// ƒJ[ƒ\ƒ‹ƒtƒŒ[ƒ€
-extern LPDIRECT3DRMFRAME3	frCursor2;				// ƒJ[ƒ\ƒ‹ƒtƒŒ[ƒ€iˆÚ“®Œ³j
-extern LPDIRECT3DRMFRAME3	frCursor3;				// ƒJ[ƒ\ƒ‹ƒtƒŒ[ƒ€i‚q‚Qè–Új
-extern LPDIRECT3DRMFRAME3	frMCursor;				// ƒ}ƒEƒXƒJ[ƒ\ƒ‹ƒtƒŒ[ƒ€
+extern LPDIRECT3DRMFRAME3	frCursor;				// ã‚«ãƒ¼ã‚½ãƒ«ãƒ•ãƒ¬ãƒ¼ãƒ 
+extern LPDIRECT3DRMFRAME3	frCursor2;				// ã‚«ãƒ¼ã‚½ãƒ«ãƒ•ãƒ¬ãƒ¼ãƒ ï¼ˆç§»å‹•å…ƒï¼‰
+extern LPDIRECT3DRMFRAME3	frCursor3;				// ã‚«ãƒ¼ã‚½ãƒ«ãƒ•ãƒ¬ãƒ¼ãƒ ï¼ˆç…å­ï¼’æ‰‹ç›®ï¼‰
+extern LPDIRECT3DRMFRAME3	frMCursor;				// ãƒã‚¦ã‚¹ã‚«ãƒ¼ã‚½ãƒ«ãƒ•ãƒ¬ãƒ¼ãƒ 
 
-extern int					iCurX, iCurY;			// ƒJ[ƒ\ƒ‹ˆÊ’ui‚P`‚P‚Qj
-extern int					iCurX0, iCurY0;			// ƒJ[ƒ\ƒ‹ˆÊ’uiˆÚ“®Œ³j
-extern int					iOldCurX, iOldCurY;		// ƒJ[ƒ\ƒ‹ˆÊ’ui‘O‚Ì’lj
-extern D3DVALUE				d3vCX, d3vCY;			// ƒ}ƒEƒXƒJ[ƒ\ƒ‹ˆÊ’u
+extern int					iCurX, iCurY;			// ã‚«ãƒ¼ã‚½ãƒ«ä½ç½®ï¼ˆï¼‘ï½ï¼‘ï¼’ï¼‰
+extern int					iCurX0, iCurY0;			// ã‚«ãƒ¼ã‚½ãƒ«ä½ç½®ï¼ˆç§»å‹•å…ƒï¼‰
+extern int					iOldCurX, iOldCurY;		// ã‚«ãƒ¼ã‚½ãƒ«ä½ç½®ï¼ˆå‰ã®å€¤ï¼‰
+extern D3DVALUE				d3vCX, d3vCY;			// ãƒã‚¦ã‚¹ã‚«ãƒ¼ã‚½ãƒ«ä½ç½®
 
-extern CKomaList			cList;					// ˆÚ“®‰Â”\”ÍˆÍ ‹îƒŠƒXƒg
-extern LPDIRECT3DRMFRAME3	frScope[12*12];			// ˆÚ“®‰Â”\”ÍˆÍ }¦—p ƒtƒŒ[ƒ€
+extern CKomaList			cList;					// ç§»å‹•å¯èƒ½ç¯„å›² é§’ãƒªã‚¹ãƒˆ
+extern LPDIRECT3DRMFRAME3	frScope[12*12];			// ç§»å‹•å¯èƒ½ç¯„å›² å›³ç¤ºç”¨ ãƒ•ãƒ¬ãƒ¼ãƒ 
 
-extern CKomaList			cFList;					// ƒTƒ|[ƒg‹î ‹îƒŠƒXƒg
-extern LPDIRECT3DRMFRAME3	frFoot[16];				// ƒTƒ|[ƒg‹î }¦—p ƒtƒŒ[ƒ€
-extern LPDIRECT3DRMMESH		meFootMesh[16];			// ƒTƒ|[ƒg‹î }¦—p ƒƒbƒVƒ…
+extern CKomaList			cFList;					// ã‚µãƒãƒ¼ãƒˆé§’ é§’ãƒªã‚¹ãƒˆ
+extern LPDIRECT3DRMFRAME3	frFoot[16];				// ã‚µãƒãƒ¼ãƒˆé§’ å›³ç¤ºç”¨ ãƒ•ãƒ¬ãƒ¼ãƒ 
+extern LPDIRECT3DRMMESH		meFootMesh[16];			// ã‚µãƒãƒ¼ãƒˆé§’ å›³ç¤ºç”¨ ãƒ¡ãƒƒã‚·ãƒ¥
 
-extern CKomaList			cHList;					// “–‚½‚è‹î ‹îƒŠƒXƒg
-extern LPDIRECT3DRMFRAME3	frHit[16];				// “–‚½‚è‹î }¦—p ƒtƒŒ[ƒ€
-extern LPDIRECT3DRMMESH		meHitMesh[16];			// “–‚½‚è‹î }¦—p ƒƒbƒVƒ…
+extern CKomaList			cHList;					// å½“ãŸã‚Šé§’ é§’ãƒªã‚¹ãƒˆ
+extern LPDIRECT3DRMFRAME3	frHit[16];				// å½“ãŸã‚Šé§’ å›³ç¤ºç”¨ ãƒ•ãƒ¬ãƒ¼ãƒ 
+extern LPDIRECT3DRMMESH		meHitMesh[16];			// å½“ãŸã‚Šé§’ å›³ç¤ºç”¨ ãƒ¡ãƒƒã‚·ãƒ¥
 
 ////////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////// ŠÖ”ƒvƒƒg
+///////////////////////////////////////////////////////////////////// é–¢æ•°ãƒ—ãƒ­ãƒˆ
 //extern	BOOL	InitBanmen();
 //extern	BOOL	DestBanmen();
 

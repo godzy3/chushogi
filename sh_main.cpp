@@ -1,7 +1,7 @@
 //-------------------------------------------------------------------------------
 //                     project ACHOO for DirectX & D3Z
 //-------------------------------------------------------------------------------
-//	sh_main.cpp:ƒƒCƒ“ƒvƒƒOƒ‰ƒ€Šî’ê•”					Godzy	99/12/16 - 
+//	sh_main.cpp:ãƒ¡ã‚¤ãƒ³ãƒ—ãƒ­ã‚°ãƒ©ãƒ åŸºåº•éƒ¨					Godzy	99/12/16 - 
 //
 
 #include	<direct.h>
@@ -22,12 +22,12 @@
 
 
 ////////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////// “à•”ŠÖ”ƒvƒƒg
+///////////////////////////////////////////////////////////////// å†…éƒ¨é–¢æ•°ãƒ—ãƒ­ãƒˆ
 BOOL	InitFont();
 
 ////////////////////////////////////////////////////////////////////////////////
-/////////////////////////////////////////////////////////////// ƒQ[ƒ€‹N“®‰Šú‰»
-BOOL	GameInit()	// ƒQ[ƒ€‹N“®‰Šú‰»
+/////////////////////////////////////////////////////////////// ã‚²ãƒ¼ãƒ èµ·å‹•åˆæœŸåŒ–
+BOOL	GameInit()	// ã‚²ãƒ¼ãƒ èµ·å‹•åˆæœŸåŒ–
 {
 
 
@@ -35,22 +35,22 @@ BOOL	GameInit()	// ƒQ[ƒ€‹N“®‰Šú‰»
 	return TRUE;
 }
 
-BOOL	TestInit()	// ƒQ[ƒ€‹N“®‰Šú‰»iƒeƒXƒg—pİ’èj
+BOOL	TestInit()	// ã‚²ãƒ¼ãƒ èµ·å‹•åˆæœŸåŒ–ï¼ˆãƒ†ã‚¹ãƒˆç”¨è¨­å®šï¼‰
 {
-	gVal.iGeneralJob = GJ_PLAY;		// ˆ—”Ô†ƒQ[ƒ€–{‘Ì
+	gVal.iGeneralJob = GJ_PLAY;		// å‡¦ç†ç•ªå·ï¼ã‚²ãƒ¼ãƒ æœ¬ä½“
 
-	TRY(InitFont());				// ƒtƒHƒ“ƒg‰Šú‰»
-	TRY(InitD3D());					// Direct3D‰Šú‰»
-	TRY(PlayInit());				// ƒvƒŒƒCƒƒCƒ“‰Šú‰»
+	TRY(InitFont());				// ãƒ•ã‚©ãƒ³ãƒˆåˆæœŸåŒ–
+	TRY(InitD3D());					// Direct3DåˆæœŸåŒ–
+	TRY(PlayInit());				// ãƒ—ãƒ¬ã‚¤ãƒ¡ã‚¤ãƒ³åˆæœŸåŒ–
 
 	return TRUE;
 }
 
-BOOL	InitFont()		// ƒtƒHƒ“ƒg‰Šú‰»
+BOOL	InitFont()		// ãƒ•ã‚©ãƒ³ãƒˆåˆæœŸåŒ–
 {
 	LOGFONT	lgfFont;
 
-	// ************ ƒƒbƒZ[ƒWƒeƒLƒXƒg—p
+	// ************ ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒ†ã‚­ã‚¹ãƒˆç”¨
 	lgfFont.lfHeight = 12;
 	lgfFont.lfWidth = 5;
 	lgfFont.lfEscapement = 0;
@@ -60,21 +60,21 @@ BOOL	InitFont()		// ƒtƒHƒ“ƒg‰Šú‰»
 	lgfFont.lfUnderline = FALSE;
 	lgfFont.lfStrikeOut = FALSE;
 	lgfFont.lfCharSet = SHIFTJIS_CHARSET;
-	lgfFont.lfOutPrecision = OUT_TT_PRECIS;			// TrueType—Dæ
+	lgfFont.lfOutPrecision = OUT_TT_PRECIS;			// TrueTypeå„ªå…ˆ
 	lgfFont.lfClipPrecision = CLIP_DEFAULT_PRECIS;
 	lgfFont.lfQuality = DEFAULT_QUALITY;
 	lgfFont.lfPitchAndFamily = FF_DONTCARE;
 	lgfFont.lfFaceName[0] = NULL;
 	gVal.hFont[0] = CreateFontIndirect(&lgfFont);
 
-	// ************ ƒ^ƒCƒ}[—p
+	// ************ ã‚¿ã‚¤ãƒãƒ¼ç”¨
 	lgfFont.lfHeight = 16;
 	lgfFont.lfWidth = 8;
 	lgfFont.lfWeight = FW_BOLD;
 	gVal.hFont[1] = CreateFontIndirect(&lgfFont);
 
-	// ************ ƒƒbƒZ[ƒWƒeƒLƒXƒg“ü—Í—p
-	lgfFont.lfPitchAndFamily = FF_DONTCARE | FIXED_PITCH;	// ŒÅ’èƒsƒbƒ`
+	// ************ ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒ†ã‚­ã‚¹ãƒˆå…¥åŠ›ç”¨
+	lgfFont.lfPitchAndFamily = FF_DONTCARE | FIXED_PITCH;	// å›ºå®šãƒ”ãƒƒãƒ
 	lgfFont.lfWeight = FW_NORMAL;
 	lgfFont.lfHeight = 12;
 	lgfFont.lfWidth = 6;
@@ -89,44 +89,44 @@ BOOL	InitFont()		// ƒtƒHƒ“ƒg‰Šú‰»
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////// ƒƒCƒ“ƒvƒƒOƒ‰ƒ€Šî’ê•”
+///////////////////////////////////////////////////////// ãƒ¡ã‚¤ãƒ³ãƒ—ãƒ­ã‚°ãƒ©ãƒ åŸºåº•éƒ¨
 
-///////////////////////////////////////// •ªŠò
+///////////////////////////////////////// åˆ†å²
 void GameMain()
 {
-	PlayMain();			// ƒQ[ƒ€–{‘Ì(ƒeƒXƒg)			sh_play.cpp	,sh_play.h
+	PlayMain();			// ã‚²ãƒ¼ãƒ æœ¬ä½“(ãƒ†ã‚¹ãƒˆ)			sh_play.cpp	,sh_play.h
 
-//	switch (gVal.iGeneralJob) {								// <ˆ—>				<‘Î‰‚·‚éƒ\[ƒX>
-//		case GJ_LOGO	:	Logo();			break;		// ƒƒS					sh_logo.cpp	,sh_logo.h
-//		case GJ_TITLE	:	Title();		break;		// ƒ^ƒCƒgƒ‹				sh_title.cpp,sh_title.h
-//		case GJ_OPTION	:	Option();		break;		// ƒIƒvƒVƒ‡ƒ“ƒ‚[ƒh		sh_opt.cpp	,sh_opt.h
-//		case GJ_PLAY	:	PlayMain();		break;		// ƒQ[ƒ€–{‘Ì			sh_play.cpp	,sh_play.h
-//		case GJ_DEMO	:	Demo();			break;		// Šeíƒfƒ‚				sh_demo.cpp	,sh_demo.h
+//	switch (gVal.iGeneralJob) {								// <å‡¦ç†>				<å¯¾å¿œã™ã‚‹ã‚½ãƒ¼ã‚¹>
+//		case GJ_LOGO	:	Logo();			break;		// ãƒ­ã‚´					sh_logo.cpp	,sh_logo.h
+//		case GJ_TITLE	:	Title();		break;		// ã‚¿ã‚¤ãƒˆãƒ«				sh_title.cpp,sh_title.h
+//		case GJ_OPTION	:	Option();		break;		// ã‚ªãƒ—ã‚·ãƒ§ãƒ³ãƒ¢ãƒ¼ãƒ‰		sh_opt.cpp	,sh_opt.h
+//		case GJ_PLAY	:	PlayMain();		break;		// ã‚²ãƒ¼ãƒ æœ¬ä½“			sh_play.cpp	,sh_play.h
+//		case GJ_DEMO	:	Demo();			break;		// å„ç¨®ãƒ‡ãƒ¢				sh_demo.cpp	,sh_demo.h
 //		default			:					break;
 //	}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////// DirectDraw,Direct3D ‰Šú‰»
+///////////////////////////////////////////////////// DirectDraw,Direct3D åˆæœŸåŒ–
 BOOL InitD3D()
 {
-	// Direct3Z‚Ì‰Šú‰»
+	// Direct3Zã®åˆæœŸåŒ–
 	D3Z_Initialize();
 
-	// ƒEƒBƒ“ƒhƒEƒ‚[ƒh (ŒÅ’è)
-	TRY(D3Z_CreateDirectDrawWin(gVal.hWin));	// DD¶¬
-	TRY(D3Z_CreateDirect3DRM());			// D3DRM¶¬
+	// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒ¢ãƒ¼ãƒ‰ (å›ºå®š)
+	TRY(D3Z_CreateDirectDrawWin(gVal.hWin));	// DDç”Ÿæˆ
+	TRY(D3Z_CreateDirect3DRM());			// D3DRMç”Ÿæˆ
 
 	return TRUE;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////// ‚R‚c‹óŠÔ‚ğƒŒƒ“ƒ_ƒŠƒ“ƒOA•\¦‚·‚éB
+///////////////////////////////////////////// ï¼“ï¼¤ç©ºé–“ã‚’ãƒ¬ãƒ³ãƒ€ãƒªãƒ³ã‚°ã€è¡¨ç¤ºã™ã‚‹ã€‚
 BOOL RenderD3D()
 {
-	if (!D3Z.bUseWindow) return FALSE;	// ƒEƒBƒ“ƒhƒEƒ‚[ƒhŒÅ’èB
+	if (!D3Z.bUseWindow) return FALSE;	// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒ¢ãƒ¼ãƒ‰å›ºå®šã€‚
 
-	if (D3Z.bInitialized) {	// ƒAƒvƒŠƒP[ƒVƒ‡ƒ“‚ªƒAƒNƒeƒBƒu‚Èê‡
+	if (D3Z.bInitialized) {	// ã‚¢ãƒ—ãƒªã‚±ãƒ¼ã‚·ãƒ§ãƒ³ãŒã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãªå ´åˆ
 		// Rendering
 		D3Z_IfLostThenRestore();
 		TRY_D3DRM(gD3D.frScene->Move(DEFAULT_DELTA));		//
@@ -139,7 +139,7 @@ BOOL RenderD3D()
 
 
 ////////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////// ƒeƒXƒg—p‰Šú‰»
+///////////////////////////////////////////////////////////////// ãƒ†ã‚¹ãƒˆç”¨åˆæœŸåŒ–
 BOOL	TestScene()
 {
 #if 0
@@ -148,47 +148,47 @@ BOOL	TestScene()
 	LPDIRECT3DRMFRAME3	frLight			= NULL;
 	LPDIRECT3DRMTEXTURE3	txBack		= NULL;
 
-	//***** ƒfƒBƒŒƒNƒgƒŠ•ÏX
+	//***** ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªå¤‰æ›´
 	TRY(_chdir("KOMATEST") != -1);
 
-	//***** ƒV[ƒ“‚Ì¶¬ *****
+	//***** ã‚·ãƒ¼ãƒ³ã®ç”Ÿæˆ *****
 	TRY_D3DRM(D3Z.lpD3DRM->CreateFrame(NULL, &frScene));
 
-	//***** ƒƒbƒVƒ…ƒrƒ‹ƒ_[‚É‚wƒtƒ@ƒCƒ‹‚ğ“Ç‚İ‚Ş *****
+	//***** ãƒ¡ãƒƒã‚·ãƒ¥ãƒ“ãƒ«ãƒ€ãƒ¼ã«ï¼¸ãƒ•ã‚¡ã‚¤ãƒ«ã‚’èª­ã¿è¾¼ã‚€ *****
 	TRY_D3DRM(D3Z.lpD3DRM->CreateMeshBuilder(&mbTest));
 	TRY_D3DRM(mbTest->Load("ban.x", NULL, D3DRMLOAD_FROMFILE, NULL, NULL));
 
-	//***** ƒƒbƒVƒ…ì¬ *****
+	//***** ãƒ¡ãƒƒã‚·ãƒ¥ä½œæˆ *****
 	TRY_D3DRM(D3Z.lpD3DRM->CreateFrame(frScene, &frTest));
-	frTest->AddVisual((LPDIRECT3DRMVISUAL)mbTest);				// ƒƒbƒVƒ…‚ğ‰Â‹‚É‚·‚é
+	frTest->AddVisual((LPDIRECT3DRMVISUAL)mbTest);				// ãƒ¡ãƒƒã‚·ãƒ¥ã‚’å¯è¦–ã«ã™ã‚‹
 
-	// ˆÊ’uEˆÚ“®ƒxƒNƒgƒ‹İ’è
+	// ä½ç½®ãƒ»ç§»å‹•ãƒ™ã‚¯ãƒˆãƒ«è¨­å®š
 	frTest->SetPosition(frScene, D3DVAL(0.0), D3DVAL(-1.0), D3DVAL(0.0));
 	frTest->SetVelocity(frScene, D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0.0), FALSE);
 	frTest->SetRotation(frScene, D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0.0), D3DVAL(0.00));
 	frTest->SetOrientation(frScene,	D3DVAL(1.0), D3DVAL(0.0), D3DVAL(0.0),
 									D3DVAL(0.0), D3DVAL(1.0), D3DVAL(0.0));
 
-	//***** ƒJƒƒ‰ƒtƒŒ[ƒ€‚Ì¶¬ *****
+	//***** ã‚«ãƒ¡ãƒ©ãƒ•ãƒ¬ãƒ¼ãƒ ã®ç”Ÿæˆ *****
 	TRY_D3DRM(D3Z.lpD3DRM->CreateFrame(frScene, &frCamera));
 
-	//***** ƒJƒƒ‰ˆÊ’uEp¨‚Ìİ’è *****
+	//***** ã‚«ãƒ¡ãƒ©ä½ç½®ãƒ»å§¿å‹¢ã®è¨­å®š *****
 	frCamera->SetPosition(frScene, D3DVAL(0.0), D3DVAL(2.7), D3DVAL(-1.8));
 //	frCamera->LookAt(frTest, frScene, D3DRMCONSTRAIN_Z);
 	frCamera->SetOrientation(frScene,
 		D3DVAL(0.0), D3DVAL(-1.2), D3DVAL(0.7),
 		D3DVAL(0.0), D3DVAL( 1.0), D3DVAL(0.0));
 
-	//***** ƒrƒ…[ƒ|[ƒg‚Ìì¬ *****
+	//***** ãƒ“ãƒ¥ãƒ¼ãƒãƒ¼ãƒˆã®ä½œæˆ *****
 	D3Z_CreateViewport(frCamera);
 
-	//***** ŠÂ‹«Œõ‚Ì¶¬ *****
+	//***** ç’°å¢ƒå…‰ã®ç”Ÿæˆ *****
 	TRY_D3DRM(D3Z.lpD3DRM->CreateLightRGB(D3DRMLIGHT_AMBIENT, D3DVAL(0.01), D3DVAL(0.01), D3DVAL(0.01), &liAmbient));
 	frScene->AddLight(liAmbient);
 	liAmbient->Release();
 
-	//***** •½sŒõŒ¹‚Ì¶¬ *****
-	TRY_D3DRM(D3Z.lpD3DRM->CreateFrame(frScene, &frLight));	// ŒõŒ¹ƒtƒŒ[ƒ€‚Ì¶¬
+	//***** å¹³è¡Œå…‰æºã®ç”Ÿæˆ *****
+	TRY_D3DRM(D3Z.lpD3DRM->CreateFrame(frScene, &frLight));	// å…‰æºãƒ•ãƒ¬ãƒ¼ãƒ ã®ç”Ÿæˆ
 	TRY_D3DRM(D3Z.lpD3DRM->CreateLightRGB(D3DRMLIGHT_DIRECTIONAL, D3DVAL(0.5), D3DVAL(0.5), D3DVAL(0.5), &liDirectional));
 	frLight->SetOrientation(frScene,
 		D3DVAL(0.0), D3DVAL(-1.0), D3DVAL(0.4),
@@ -197,15 +197,15 @@ BOOL	TestScene()
 	liDirectional->Release();
 	frLight->Release();
 
-	//***** ”wŒiİ’è *****
+	//***** èƒŒæ™¯è¨­å®š *****
 	TRY_D3DRM(D3Z.lpD3DRM->LoadTexture("tatami3.bmp", &txBack));
 	frScene->SetSceneBackgroundImage(txBack);
 	txBack->Release();
 
-	//***** ƒŒƒ“ƒ_ƒŠƒ“ƒO€”õŠ®—¹ *****
+	//***** ãƒ¬ãƒ³ãƒ€ãƒªãƒ³ã‚°æº–å‚™å®Œäº† *****
 	D3Z_ReadyToRender(TRUE);
 
-	//***** ƒfƒBƒŒƒNƒgƒŠ–ß‚·
+	//***** ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªæˆ»ã™
 	TRY(_chdir("..\\") != -1);
 
 #endif
@@ -213,47 +213,47 @@ BOOL	TestScene()
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/////////////////////////////////////////////////////////////////////// I—¹ˆ—
+/////////////////////////////////////////////////////////////////////// çµ‚äº†å‡¦ç†
 void	Finish()
 {
-	//////////////////// ƒeƒXƒg—pI—¹ˆ—
+	//////////////////// ãƒ†ã‚¹ãƒˆç”¨çµ‚äº†å‡¦ç†
 	DeleteObject(gVal.hFont[0]);
 	DeleteObject(gVal.hFont[1]);
 	DeleteObject(gVal.hFont[2]);
 	DeleteObject(gVal.hFont[3]);
 
-//	frTest->DeleteVisual((LPDIRECT3DRMVISUAL)mbTest);	// ƒƒbƒVƒ…‚ğ•s‰Â‹‚É‚·‚é
+//	frTest->DeleteVisual((LPDIRECT3DRMVISUAL)mbTest);	// ãƒ¡ãƒƒã‚·ãƒ¥ã‚’ä¸å¯è¦–ã«ã™ã‚‹
 //	RELEASE(frTest);
 //	RELEASE(mbTest);
 	RELEASE(gD3D.frScene);
 	RELEASE(gD3D.frCamera);
 
-	//////////////////// ‚c‚R‚yI—¹ˆ—
+	//////////////////// ï¼¤ï¼“ï¼ºçµ‚äº†å‡¦ç†
 	D3Z_Cleanup();
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/////////////////////////////////////////////////////////////// ƒfƒoƒbƒO‘åˆæŠÖ”
+/////////////////////////////////////////////////////////////// ãƒ‡ãƒãƒƒã‚°å¤§åŸŸé–¢æ•°
 
 //******************************************
 //  OutputDebugString2
-//  ˆø”•t‚«ƒfƒoƒbƒO•\¦
+//  å¼•æ•°ä»˜ããƒ‡ãƒãƒƒã‚°è¡¨ç¤º
 //******************************************
-#define	ODS2_BUFSIZE	512			// •¶š—ñƒoƒbƒtƒ@‚ÌƒTƒCƒY
+#define	ODS2_BUFSIZE	512			// æ–‡å­—åˆ—ãƒãƒƒãƒ•ã‚¡ã®ã‚µã‚¤ã‚º
 
 void	OutputDebugString2(char *lpszMsg, ...)
 {
-	LPSTR	lpbuf;	// •¶š—ñƒoƒbƒtƒ@ƒ|ƒCƒ“ƒ^
-	va_list	ap;		// ˆø”ƒ|ƒCƒ“ƒ^
+	LPSTR	lpbuf;	// æ–‡å­—åˆ—ãƒãƒƒãƒ•ã‚¡ãƒã‚¤ãƒ³ã‚¿
+	va_list	ap;		// å¼•æ•°ãƒã‚¤ãƒ³ã‚¿
 
-	lpbuf = new char[ODS2_BUFSIZE];					// •¶š—ñƒoƒbƒtƒ@Šm•Û
+	lpbuf = new char[ODS2_BUFSIZE];					// æ–‡å­—åˆ—ãƒãƒƒãƒ•ã‚¡ç¢ºä¿
 
-	va_start(ap, lpszMsg);							// ˆø”ƒ|ƒCƒ“ƒ^‰Šú‰»
-	_vsnprintf(lpbuf, ODS2_BUFSIZE, lpszMsg, ap);	// lpbuf‚Ö‘®•t‚«o—Í
-	va_end(ap);										// ˆø”ƒ|ƒCƒ“ƒ^ƒNƒŠ[ƒ“ƒAƒbƒv
+	va_start(ap, lpszMsg);							// å¼•æ•°ãƒã‚¤ãƒ³ã‚¿åˆæœŸåŒ–
+	_vsnprintf(lpbuf, ODS2_BUFSIZE, lpszMsg, ap);	// lpbufã¸æ›¸å¼ä»˜ãå‡ºåŠ›
+	va_end(ap);										// å¼•æ•°ãƒã‚¤ãƒ³ã‚¿ã‚¯ãƒªãƒ¼ãƒ³ã‚¢ãƒƒãƒ—
 
-	OutputDebugString(lpbuf);						// lpbuf‚ğƒfƒoƒbƒOo—Í
+	OutputDebugString(lpbuf);						// lpbufã‚’ãƒ‡ãƒãƒƒã‚°å‡ºåŠ›
 
-	delete lpbuf;									// ƒoƒbƒtƒ@‰ğ•ú
+	delete lpbuf;									// ãƒãƒƒãƒ•ã‚¡è§£æ”¾
 }
 

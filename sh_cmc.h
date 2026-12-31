@@ -2,7 +2,7 @@
 //                     project ACHOO for DirectX & D3Z
 // ----------------------------------------------------------------------------
 //
-//	sh_cmc.h:CMeshContainer’è‹`						Godzy	99/5/28 - 
+//	sh_cmc.h:CMeshContainerå®šç¾©						Godzy	99/5/28 - 
 //
 
 #ifndef	__SH_CMC__
@@ -12,103 +12,103 @@
 #include	"sh_mfile.h"
 
 //****************************************************************
-//*********************************** ‚wƒtƒ@ƒCƒ‹ƒRƒ“ƒeƒiŠî’êƒNƒ‰ƒX
-#define	CC_FILES	96		// ƒtƒ@ƒCƒ‹ãŒÀ
+//*********************************** ï¼¸ãƒ•ã‚¡ã‚¤ãƒ«ã‚³ãƒ³ãƒ†ãƒŠåŸºåº•ã‚¯ãƒ©ã‚¹
+#define	CC_FILES	96		// ãƒ•ã‚¡ã‚¤ãƒ«ä¸Šé™
 
 typedef	class CXFileContainer*	LPCXFILECONTAINER;
 
 class CXFileContainer
 {
-	// ------------ ”ñŒöŠJƒƒ“ƒo
-	int			iMax;			// Šm•Û”
-	LPCMEMFILE	*lplpFile;		// ƒtƒ@ƒCƒ‹ƒIƒuƒWƒFƒNƒgƒ|ƒCƒ“ƒ^—ñ
+	// ------------ éžå…¬é–‹ãƒ¡ãƒ³ãƒ
+	int			iMax;			// ç¢ºä¿æ•°
+	LPCMEMFILE	*lplpFile;		// ãƒ•ã‚¡ã‚¤ãƒ«ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆãƒã‚¤ãƒ³ã‚¿åˆ—
 
 public:
-	// ------------ ŒöŠJƒƒ“ƒo
-	// ****************** ƒRƒ“ƒXƒgƒ‰ƒNƒ^EƒfƒXƒgƒ‰ƒNƒ^
+	// ------------ å…¬é–‹ãƒ¡ãƒ³ãƒ
+	// ****************** ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ãƒ»ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	CXFileContainer();
 	CXFileContainer(LPSTR* lplpFL);
 	~CXFileContainer();
 
-	// ****************** ŠÖ”
-	int			GetMax()			{ return iMax;			}	// ƒtƒ@ƒCƒ‹”‚ÌŽæ“¾
-	LPCMEMFILE	GetFile(int no)		{ return lplpFile[no];	}	// ƒtƒ@ƒCƒ‹ƒAƒhƒŒƒX‚ÌŽæ“¾
+	// ****************** é–¢æ•°
+	int			GetMax()			{ return iMax;			}	// ãƒ•ã‚¡ã‚¤ãƒ«æ•°ã®å–å¾—
+	LPCMEMFILE	GetFile(int no)		{ return lplpFile[no];	}	// ãƒ•ã‚¡ã‚¤ãƒ«ã‚¢ãƒ‰ãƒ¬ã‚¹ã®å–å¾—
 };
 
 
 
 //****************************************************************
-//********************************************* ƒƒbƒVƒ…ŠÇ—ƒNƒ‰ƒX
+//********************************************* ãƒ¡ãƒƒã‚·ãƒ¥ç®¡ç†ã‚¯ãƒ©ã‚¹
 typedef	class CMeshContainer*	LPCMESHCONTAINER;
 
 class CMeshContainer : public CXFileContainer
 {
-	// ------------ ”ñŒöŠJƒƒ“ƒo
-	LPDIRECT3DRMMESH	*lplpMesh;			// ƒƒbƒVƒ…ƒ|ƒCƒ“ƒ^—ñ
+	// ------------ éžå…¬é–‹ãƒ¡ãƒ³ãƒ
+	LPDIRECT3DRMMESH	*lplpMesh;			// ãƒ¡ãƒƒã‚·ãƒ¥ãƒã‚¤ãƒ³ã‚¿åˆ—
 
 public:
-	// ------------ ŒöŠJƒƒ“ƒo
-	// ****************** ƒRƒ“ƒXƒgƒ‰ƒNƒ^EƒfƒXƒgƒ‰ƒNƒ^
+	// ------------ å…¬é–‹ãƒ¡ãƒ³ãƒ
+	// ****************** ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ãƒ»ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	CMeshContainer();
 	CMeshContainer(LPSTR* lplpFL);
 	~CMeshContainer();
 
-	// ****************** ŠÖ”
-	// ƒƒbƒVƒ…ŠÖ˜A
-	LPDIRECT3DRMMESH	GetMesh(int no) { return lplpMesh[no]; }		// Žw’èƒƒbƒVƒ…‚ÌŽæ“¾
-	BOOL	RestoreMesh(int iNo);										// ƒtƒ@ƒCƒ‹ƒNƒ‰ƒX‚©‚ç‚ÌÄƒ[ƒh(ƒŠƒXƒgƒA)
+	// ****************** é–¢æ•°
+	// ãƒ¡ãƒƒã‚·ãƒ¥é–¢é€£
+	LPDIRECT3DRMMESH	GetMesh(int no) { return lplpMesh[no]; }		// æŒ‡å®šãƒ¡ãƒƒã‚·ãƒ¥ã®å–å¾—
+	BOOL	RestoreMesh(int iNo);										// ãƒ•ã‚¡ã‚¤ãƒ«ã‚¯ãƒ©ã‚¹ã‹ã‚‰ã®å†ãƒ­ãƒ¼ãƒ‰(ãƒªã‚¹ãƒˆã‚¢)
 
-	// ƒXƒP[ƒ‹
+	// ã‚¹ã‚±ãƒ¼ãƒ«
 	BOOL	Scale(int no, D3DVALUE x, D3DVALUE y, D3DVALUE z) { if (lplpMesh[no]->Scale(x, y, z) == D3DRM_OK) return TRUE; else return FALSE; }
 	BOOL	SetScaleAll(LPD3DVALUE lpVal);
 };
 
 //****************************************************************
-//********************************************* ƒtƒŒ[ƒ€ŠÇ—ƒNƒ‰ƒX
+//********************************************* ãƒ•ãƒ¬ãƒ¼ãƒ ç®¡ç†ã‚¯ãƒ©ã‚¹
 typedef	class CSceneContainer*	LPCSCENECONTAINER;
 
 class CSceneContainer : public CXFileContainer
 {
-	// ------------ ”ñŒöŠJƒƒ“ƒo
-	LPDIRECT3DRMFRAME3	*lplpScene;			// ƒtƒŒ[ƒ€ƒ|ƒCƒ“ƒ^—ñ
+	// ------------ éžå…¬é–‹ãƒ¡ãƒ³ãƒ
+	LPDIRECT3DRMFRAME3	*lplpScene;			// ãƒ•ãƒ¬ãƒ¼ãƒ ãƒã‚¤ãƒ³ã‚¿åˆ—
 
 public:
-	// ------------ ŒöŠJƒƒ“ƒo
-	// ****************** ƒRƒ“ƒXƒgƒ‰ƒNƒ^EƒfƒXƒgƒ‰ƒNƒ^
+	// ------------ å…¬é–‹ãƒ¡ãƒ³ãƒ
+	// ****************** ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ãƒ»ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	CSceneContainer();
 	CSceneContainer(LPSTR* lplpFL);
 	~CSceneContainer();
 
-	// ****************** ŠÖ”
-	// ƒtƒŒ[ƒ€ŠÖ˜A
-	LPDIRECT3DRMFRAME3	GetScene(int no) { return lplpScene[no]; }		// Žw’èƒtƒŒ[ƒ€‚ÌŽæ“¾
-	BOOL	RestoreScene(int iNo);										// ƒtƒ@ƒCƒ‹ƒNƒ‰ƒX‚©‚ç‚ÌÄƒ[ƒh(ƒŠƒXƒgƒA)
+	// ****************** é–¢æ•°
+	// ãƒ•ãƒ¬ãƒ¼ãƒ é–¢é€£
+	LPDIRECT3DRMFRAME3	GetScene(int no) { return lplpScene[no]; }		// æŒ‡å®šãƒ•ãƒ¬ãƒ¼ãƒ ã®å–å¾—
+	BOOL	RestoreScene(int iNo);										// ãƒ•ã‚¡ã‚¤ãƒ«ã‚¯ãƒ©ã‚¹ã‹ã‚‰ã®å†ãƒ­ãƒ¼ãƒ‰(ãƒªã‚¹ãƒˆã‚¢)
 
-	// ƒXƒP[ƒ‹
+	// ã‚¹ã‚±ãƒ¼ãƒ«
 	BOOL	Scale(int no, D3DVALUE x, D3DVALUE y, D3DVALUE z) { if (lplpScene[no]->AddScale(D3DRMCOMBINE_BEFORE, x, y, z) == D3DRM_OK) return TRUE; else return FALSE; }
 };
 
 
 //****************************************************************
-//*************************************** ƒAƒjƒ[ƒVƒ‡ƒ“ŠÇ—ƒNƒ‰ƒX
+//*************************************** ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ç®¡ç†ã‚¯ãƒ©ã‚¹
 typedef	class CASContainer*	LPCASCONTAINER;
 
 class CASContainer : public CXFileContainer
 {
-	// ------------ ”ñŒöŠJƒƒ“ƒo
-	LPDIRECT3DRMANIMATIONSET2	*lplpAS;			// ƒAƒjƒ[ƒVƒ‡ƒ“ƒZƒbƒgƒ|ƒCƒ“ƒ^—ñ
+	// ------------ éžå…¬é–‹ãƒ¡ãƒ³ãƒ
+	LPDIRECT3DRMANIMATIONSET2	*lplpAS;			// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚»ãƒƒãƒˆãƒã‚¤ãƒ³ã‚¿åˆ—
 
 public:
-	// ------------ ŒöŠJƒƒ“ƒo
-	// ****************** ƒRƒ“ƒXƒgƒ‰ƒNƒ^EƒfƒXƒgƒ‰ƒNƒ^
+	// ------------ å…¬é–‹ãƒ¡ãƒ³ãƒ
+	// ****************** ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ãƒ»ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	CASContainer();
 	CASContainer(LPSTR* lplpFL);
 	~CASContainer();
 
-	// ****************** ŠÖ”
-	// ƒtƒŒ[ƒ€ŠÖ˜A
-	LPDIRECT3DRMANIMATIONSET2	GetAS(int no) { return lplpAS[no]; }	// Žw’èƒAƒjƒ[ƒVƒ‡ƒ“ƒZƒbƒg‚ÌŽæ“¾
-	BOOL	RestoreAS(int iNo, LPDIRECT3DRMFRAME3 lpFrame);				// ƒtƒ@ƒCƒ‹ƒNƒ‰ƒX‚©‚ç‚ÌÄƒ[ƒh(ƒŠƒXƒgƒA)
+	// ****************** é–¢æ•°
+	// ãƒ•ãƒ¬ãƒ¼ãƒ é–¢é€£
+	LPDIRECT3DRMANIMATIONSET2	GetAS(int no) { return lplpAS[no]; }	// æŒ‡å®šã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚»ãƒƒãƒˆã®å–å¾—
+	BOOL	RestoreAS(int iNo, LPDIRECT3DRMFRAME3 lpFrame);				// ãƒ•ã‚¡ã‚¤ãƒ«ã‚¯ãƒ©ã‚¹ã‹ã‚‰ã®å†ãƒ­ãƒ¼ãƒ‰(ãƒªã‚¹ãƒˆã‚¢)
 };
 
 

@@ -1,15 +1,15 @@
 /*//////////////////////////////////////////////////////////////////////
 	Direct3Z	a nucleus of DirectDraw and Direct3D programing
-				‹É‚ß‚Ä‚¢‚¢‰ÁŒ¸‚ÈDirectDraw/3D—pŒä•‚¯ƒ‹[ƒ`‚ñƒY
+				æ¥µã‚ã¦ã„ã„åŠ æ¸›ãªDirectDraw/3Dç”¨å¾¡åŠ©ã‘ãƒ«ãƒ¼ãƒã‚“ã‚º
 					Copryright 1997 Ryo Shi-3z
 //////////////////////////////////////////////////////////////////////*/
 
 
 
 // Project ACHOO
-// “K“–‚ÉC³’†B
+// é©å½“ã«ä¿®æ­£ä¸­ã€‚
 // ---------------------
-// D3DRM3‚É‘Î‰(00.4.23)
+// D3DRM3ã«å¯¾å¿œ(00.4.23)
 
 
 #define D3Z_CODE
@@ -42,16 +42,16 @@
 
 // Globals....
 
-D3Zvars	D3Z; // D3Z\‘¢‘Ì
+D3Zvars	D3Z; // D3Zæ§‹é€ ä½“
 
 static LPDIRECTDRAWSURFACE lpTextureSurf;
 static D3DTEXTUREHANDLE	TextureHandle;
 static LPDIRECT3DTEXTURE	lpTexture;
 
 
-static BOOL bFoundHardwareDevice = FALSE; // ƒn[ƒhƒEƒFƒAƒfƒoƒCƒX‚ªŒ©‚Â‚©‚Á‚½‚©H
+static BOOL bFoundHardwareDevice = FALSE; // ãƒãƒ¼ãƒ‰ã‚¦ã‚§ã‚¢ãƒ‡ãƒã‚¤ã‚¹ãŒè¦‹ã¤ã‹ã£ãŸã‹ï¼Ÿ
 
-// ‚ ‚è‚»‚¤‚ÈƒXƒNƒŠ[ƒ“ƒ‚[ƒh‚Ìƒf[ƒ^”z—ñ
+// ã‚ã‚Šãã†ãªã‚¹ã‚¯ãƒªãƒ¼ãƒ³ãƒ¢ãƒ¼ãƒ‰ã®ãƒ‡ãƒ¼ã‚¿é…åˆ—
 static struct{
 	int	x,y;
 	int	bpp;
@@ -60,9 +60,9 @@ static int numTryMode = 6;
 
 
 ///////////////////
-// ŠÖ”ƒvƒƒgƒ^ƒCƒv
+// é–¢æ•°ãƒ—ãƒ­ãƒˆã‚¿ã‚¤ãƒ—
 
-	//“à•”ˆ—ŒnŠÖ”
+	//å†…éƒ¨å‡¦ç†ç³»é–¢æ•°
 
 static BOOL FAR PASCAL D3Z_DDEnumCallback(GUID FAR* lpGUID, 
 			LPSTR lpDriverDesc, LPSTR lpDriverName, LPVOID lpContext);
@@ -95,7 +95,7 @@ static void D3Z_IReleaseAllTextures(void);
 
 //////////////////////////////////////////////////
 //
-//	Direct3Z ƒ‰ƒCƒuƒ‰ƒŠ‚Ì‰Šú‰»
+//	Direct3Z ãƒ©ã‚¤ãƒ–ãƒ©ãƒªã®åˆæœŸåŒ–
 //
 //////////////////////////////////////////////////
 BOOL D3Z_Initialize()
@@ -104,7 +104,7 @@ BOOL D3Z_Initialize()
 
 	ZeroMemory( &D3Z, sizeof( D3Z ) );
 	
-	// ƒfƒtƒHƒ‹ƒg’l‚ğİ’è
+	// ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆå€¤ã‚’è¨­å®š
 	
 	// Z-buffer capabilities
 	D3Z.dwZBufferBitDepth = 16;
@@ -133,48 +133,48 @@ BOOL D3Z_Initialize()
 }
 //////////////////////////////////////////////////
 //
-//	Direct3Z‚Ö‚Ì‰ğ‘œ“xİ’è
+//	Direct3Zã¸ã®è§£åƒåº¦è¨­å®š
 //
-//	‚±‚ÌŠÖ”‚ÍADirect3Z‚Ì“à•”•Ï”‚É‘Î‚µ‚Ä‚Ì‚İì—p‚·‚éB
-//@‚µ‚½‚ª‚Á‚ÄAˆê“x‰Šú‰»‚µ‚½DirectDraw‚Ìƒ‚[ƒh‚ğØ‚è‘Ö‚¦‚é‚í‚¯‚Å‚Í‚È‚¢B
+//	ã“ã®é–¢æ•°ã¯ã€Direct3Zã®å†…éƒ¨å¤‰æ•°ã«å¯¾ã—ã¦ã®ã¿ä½œç”¨ã™ã‚‹ã€‚
+//ã€€ã—ãŸãŒã£ã¦ã€ä¸€åº¦åˆæœŸåŒ–ã—ãŸDirectDrawã®ãƒ¢ãƒ¼ãƒ‰ã‚’åˆ‡ã‚Šæ›¿ãˆã‚‹ã‚ã‘ã§ã¯ãªã„ã€‚
 //////////////////////////////////////////////////
 BOOL D3Z_InitScreenMode(int w,int h,int bpp)
 {
 	D3Z.ScreenW = w;
 	D3Z.ScreenH = h;
 	D3Z.BPP = bpp;
-	D3Z.bCustomScreenMode = TRUE; // ƒ†[ƒU‚ªƒXƒNƒŠ[ƒ“ƒ‚[ƒh‚ğİ’è‚µ‚½‚Æ‚¢‚¤ƒtƒ‰ƒO
+	D3Z.bCustomScreenMode = TRUE; // ãƒ¦ãƒ¼ã‚¶ãŒã‚¹ã‚¯ãƒªãƒ¼ãƒ³ãƒ¢ãƒ¼ãƒ‰ã‚’è¨­å®šã—ãŸã¨ã„ã†ãƒ•ãƒ©ã‚°
 	return TRUE;
 }
 
 //////////////////////////////////////////////////
 //
-//	Direct3Z‚Ö‚ÌHEL‹­§g—pİ’è
+//	Direct3Zã¸ã®HELå¼·åˆ¶ä½¿ç”¨è¨­å®š
 //
-//	‚±‚ÌŠÖ”‚ÍADirect3Z‚Ì“à•”•Ï”‚É‘Î‚µ‚Ä‚Ì‚İì—p‚·‚éB
-//@‚µ‚½‚ª‚Á‚ÄAˆê“x‰Šú‰»‚µ‚½DirectDraw‚Ìƒ‚[ƒh‚ğØ‚è‘Ö‚¦‚é‚í‚¯‚Å‚Í‚È‚¢B
+//	ã“ã®é–¢æ•°ã¯ã€Direct3Zã®å†…éƒ¨å¤‰æ•°ã«å¯¾ã—ã¦ã®ã¿ä½œç”¨ã™ã‚‹ã€‚
+//ã€€ã—ãŸãŒã£ã¦ã€ä¸€åº¦åˆæœŸåŒ–ã—ãŸDirectDrawã®ãƒ¢ãƒ¼ãƒ‰ã‚’åˆ‡ã‚Šæ›¿ãˆã‚‹ã‚ã‘ã§ã¯ãªã„ã€‚
 //////////////////////////////////////////////////
 BOOL D3Z_InitUseHEL(BOOL m)
 {
-	D3Z.bUseHEL = m; // TRUE‚Ì‚Æ‚«AHEL‹­§g—pƒ‚[ƒh
+	D3Z.bUseHEL = m; // TRUEã®ã¨ãã€HELå¼·åˆ¶ä½¿ç”¨ãƒ¢ãƒ¼ãƒ‰
 	return TRUE;
 }
 //////////////////////////////////////////////////
 //
-//	Direct3Z‚Ö‚ÌRGBƒ‚ƒfƒ‹‹­§g—pİ’è
+//	Direct3Zã¸ã®RGBãƒ¢ãƒ‡ãƒ«å¼·åˆ¶ä½¿ç”¨è¨­å®š
 //
-//	‚±‚ÌŠÖ”‚ÍADirect3Z‚Ì“à•”•Ï”‚É‘Î‚µ‚Ä‚Ì‚İì—p‚·‚éB
-//@‚µ‚½‚ª‚Á‚ÄAˆê“x‰Šú‰»‚µ‚½DirectDraw‚Ìƒ‚[ƒh‚ğØ‚è‘Ö‚¦‚é‚í‚¯‚Å‚Í‚È‚¢B
+//	ã“ã®é–¢æ•°ã¯ã€Direct3Zã®å†…éƒ¨å¤‰æ•°ã«å¯¾ã—ã¦ã®ã¿ä½œç”¨ã™ã‚‹ã€‚
+//ã€€ã—ãŸãŒã£ã¦ã€ä¸€åº¦åˆæœŸåŒ–ã—ãŸDirectDrawã®ãƒ¢ãƒ¼ãƒ‰ã‚’åˆ‡ã‚Šæ›¿ãˆã‚‹ã‚ã‘ã§ã¯ãªã„ã€‚
 //////////////////////////////////////////////////
 BOOL D3Z_InitUseRGB(BOOL m)
 {
-	D3Z.bUseRGB = m; // TRUE‚Ì‚Æ‚«ARGBƒ‚ƒfƒ‹‹­§g—pƒ‚[ƒh
+	D3Z.bUseRGB = m; // TRUEã®ã¨ãã€RGBãƒ¢ãƒ‡ãƒ«å¼·åˆ¶ä½¿ç”¨ãƒ¢ãƒ¼ãƒ‰
 	return TRUE;
 }
 
 //////////////////////////////////////////////////
 //
-//	Direct3Z ƒIƒuƒWƒFƒNƒg‚ÌƒNƒŠ[ƒ“ƒAƒbƒv
+//	Direct3Z ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ã‚¯ãƒªãƒ¼ãƒ³ã‚¢ãƒƒãƒ—
 //
 //////////////////////////////////////////////////
 BOOL D3Z_Cleanup()
@@ -192,7 +192,7 @@ BOOL D3Z_Cleanup()
 
 //////////////////////////////////////////////////
 //
-//	DirectDraw ƒfƒoƒCƒX‚Ì—ñ‹“‚Æ‘I’è
+//	DirectDraw ãƒ‡ãƒã‚¤ã‚¹ã®åˆ—æŒ™ã¨é¸å®š
 //
 //////////////////////////////////////////////////
 
@@ -204,10 +204,10 @@ static BOOL FAR PASCAL D3Z_DDEnumCallback(GUID FAR* lpGUID, LPSTR lpDriverDesc, 
 	ODSsz("Enumlate driver:%s", lpDriverName);
 	
 	if (lpGUID) {
-		// DirectDraw ƒIƒuƒWƒFƒNƒg‚ğŒ±“I‚É¶¬‚·‚é
+		// DirectDraw ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’è©¦é¨“çš„ã«ç”Ÿæˆã™ã‚‹
 		if ( DirectDrawCreate(lpGUID, &lpDD, NULL) != DD_OK ) return FALSE;
     
-		// DirectDraw‚Ì”\—Í‚ğæ“¾
+		// DirectDrawã®èƒ½åŠ›ã‚’å–å¾—
 		memset(&DriverCaps, 0, sizeof(DDCAPS));
 		DriverCaps.dwSize = sizeof(DDCAPS);
     
@@ -216,8 +216,8 @@ static BOOL FAR PASCAL D3Z_DDEnumCallback(GUID FAR* lpGUID, LPSTR lpDriverDesc, 
     
 		if ( lpDD->GetCaps(&DriverCaps, &HELCaps) != DD_OK ) return FALSE;
 
-		if (DriverCaps.dwCaps & DDCAPS_3D) {								// ƒn[ƒhƒEƒFƒA3Dx‰‡‚ªŠú‘Ò‚Å‚«‚éê‡
-			if ( DriverCaps.ddsCaps.dwCaps & DDSCAPS_TEXTURE ) {			// ‚È‚¨‚©‚ÂƒeƒNƒXƒ`ƒƒ‚ªg—p‚Å‚«‚éê‡A‚»‚ê‚ğg‚¤
+		if (DriverCaps.dwCaps & DDCAPS_3D) {								// ãƒãƒ¼ãƒ‰ã‚¦ã‚§ã‚¢3Dæ”¯æ´ãŒæœŸå¾…ã§ãã‚‹å ´åˆ
+			if ( DriverCaps.ddsCaps.dwCaps & DDSCAPS_TEXTURE ) {			// ãªãŠã‹ã¤ãƒ†ã‚¯ã‚¹ãƒãƒ£ãŒä½¿ç”¨ã§ãã‚‹å ´åˆã€ãã‚Œã‚’ä½¿ã†
 				*(LPDIRECTDRAW*)lpContext = lpDD;
 				D3Z.bHardware3D = TRUE;
 
@@ -229,7 +229,7 @@ static BOOL FAR PASCAL D3Z_DDEnumCallback(GUID FAR* lpGUID, LPSTR lpDriverDesc, 
 				return DDENUMRET_CANCEL;
 			}
 		}
-		// ‚±‚Ìƒhƒ‰ƒCƒo‚¶‚á‘Ê–Ú‚È‚Ì‚ÅŸ‚ğ‚½‚ß‚»‚¤
+		// ã“ã®ãƒ‰ãƒ©ã‚¤ãƒã˜ã‚ƒé§„ç›®ãªã®ã§æ¬¡ã‚’ãŸã‚ãã†
 		*(LPDIRECTDRAW*)lpContext = NULL;
 		lpDD->Release();
 	}
@@ -239,7 +239,7 @@ static BOOL FAR PASCAL D3Z_DDEnumCallback(GUID FAR* lpGUID, LPSTR lpDriverDesc, 
 
 //////////////////////////////////////////////////
 //
-//	DirectDrawƒIƒuƒWƒFƒNƒg‚ğì¬‚·‚é(ƒtƒ‹ƒXƒNƒŠ[ƒ“)
+//	DirectDrawã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’ä½œæˆã™ã‚‹(ãƒ•ãƒ«ã‚¹ã‚¯ãƒªãƒ¼ãƒ³)
 //
 //////////////////////////////////////////////////
 BOOL D3Z_CreateDirectDraw(HWND hwnd)
@@ -249,18 +249,18 @@ BOOL D3Z_CreateDirectDraw(HWND hwnd)
 
 	D3Z.hwnd = hwnd;
 
-	// Šù‚É lpDD ‚ªŠm•Û‚µ‚Ä‚ ‚éê‡AŠÖ˜A‚·‚éƒIƒuƒWƒFƒNƒg‚ğ”jŠü
+	// æ—¢ã« lpDD ãŒç¢ºä¿ã—ã¦ã‚ã‚‹å ´åˆã€é–¢é€£ã™ã‚‹ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’ç ´æ£„
 	D3Z_Cleanup();
 	
-	// DirectDrawƒhƒ‰ƒCƒo‚ğ—ñ‹“‚·‚é
+	// DirectDrawãƒ‰ãƒ©ã‚¤ãƒã‚’åˆ—æŒ™ã™ã‚‹
 	if(!D3Z.bUseHEL)
 		ddrval = DirectDrawEnumerate(D3Z_DDEnumCallback, &D3Z.lpDD);
 	
-	// —ñ‹“‚É‚æ‚Á‚ÄDirectDrawƒhƒ‰ƒCƒo‚ªŒˆ’è‚µ‚È‚©‚Á‚½ê‡AHEL‚ğ—p‚¢‚é
+	// åˆ—æŒ™ã«ã‚ˆã£ã¦DirectDrawãƒ‰ãƒ©ã‚¤ãƒãŒæ±ºå®šã—ãªã‹ã£ãŸå ´åˆã€HELã‚’ç”¨ã„ã‚‹
 	if (!D3Z.lpDD)
 		TRY_DD(DirectDrawCreate(NULL, &D3Z.lpDD, NULL));
 
-	// DirectDrawƒn[ƒhƒEƒFƒA”\—Í‚ğæ“¾
+	// DirectDrawãƒãƒ¼ãƒ‰ã‚¦ã‚§ã‚¢èƒ½åŠ›ã‚’å–å¾—
 	
 	memset(&DriverCaps, 0, sizeof(DDCAPS));
 	DriverCaps.dwSize = sizeof(DDCAPS);
@@ -270,20 +270,20 @@ BOOL D3Z_CreateDirectDraw(HWND hwnd)
 
 	D3Z.lpDD->GetCaps(&DriverCaps, &HELCaps);
 	
-	// ƒJƒ‰[ƒ‚ƒfƒ‹Œˆ’è
+	// ã‚«ãƒ©ãƒ¼ãƒ¢ãƒ‡ãƒ«æ±ºå®š
 	if(!D3Z.bUseRGB)
-		D3Z.model = D3DCOLOR_MONO; // ƒfƒtƒHƒ‹ƒg‚Å‚Í‚‘¬‚ÈMONO(RAMP)ƒ‚ƒfƒ‹
+		D3Z.model = D3DCOLOR_MONO; // ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã§ã¯é«˜é€ŸãªMONO(RAMP)ãƒ¢ãƒ‡ãƒ«
 	else
-		D3Z.model = D3DCOLOR_RGB; // RGBƒ‚ƒfƒ‹‚Ì‘I‘ğ‚à‰Â”\
+		D3Z.model = D3DCOLOR_RGB; // RGBãƒ¢ãƒ‡ãƒ«ã®é¸æŠã‚‚å¯èƒ½
 	if(!D3Z.bUseHEL){
 		if (DriverCaps.dwCaps & DDCAPS_3D && 
 			DriverCaps.ddsCaps.dwCaps & DDSCAPS_TEXTURE ) {
-			// 3Dƒn[ƒhƒEƒFƒAx‰‡{ƒeƒNƒXƒ`ƒƒ”\—Í—L‚è‚Ìê‡‚Ì‚İARGBƒ‚ƒfƒ‹‚É
+			// 3Dãƒãƒ¼ãƒ‰ã‚¦ã‚§ã‚¢æ”¯æ´ï¼‹ãƒ†ã‚¯ã‚¹ãƒãƒ£èƒ½åŠ›æœ‰ã‚Šã®å ´åˆã®ã¿ã€RGBãƒ¢ãƒ‡ãƒ«ã«
 			D3Z.model = D3DCOLOR_RGB;
 		}
 	}
 
-	// ‰æ–Êè—Lƒ‚[ƒh
+	// ç”»é¢å æœ‰ãƒ¢ãƒ¼ãƒ‰
 	// full screen
 	if(D3Z.lpDD->SetCooperativeLevel( hwnd, 
 			DDSCL_EXCLUSIVE | DDSCL_FULLSCREEN | DDSCL_ALLOWMODEX )!=DD_OK){
@@ -295,11 +295,11 @@ BOOL D3Z_CreateDirectDraw(HWND hwnd)
 	}
 
 
-	// ƒfƒBƒXƒvƒŒƒCƒ‚[ƒhİ’è
+	// ãƒ‡ã‚£ã‚¹ãƒ—ãƒ¬ã‚¤ãƒ¢ãƒ¼ãƒ‰è¨­å®š
 	if(D3Z.lpDD->SetDisplayMode( D3Z.ScreenW, D3Z.ScreenH, D3Z.BPP ) != DD_OK){
 		if(!D3Z.bCustomScreenMode){
-			// ƒfƒtƒHƒ‹ƒg‚Ì‰ğ‘œ“x‚Å‰Šú‰»‚Å‚«‚È‚©‚Á‚½ê‡A“TŒ^“I‚ÈƒfƒBƒXƒvƒŒƒCƒ‚[ƒh‚ğ
-			// ‡Ÿ‚µ‚Ä‚¢‚­B
+			// ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã®è§£åƒåº¦ã§åˆæœŸåŒ–ã§ããªã‹ã£ãŸå ´åˆã€å…¸å‹çš„ãªãƒ‡ã‚£ã‚¹ãƒ—ãƒ¬ã‚¤ãƒ¢ãƒ¼ãƒ‰ã‚’
+			// é †æ¬¡è©¦ã—ã¦ã„ãã€‚
 			for(int i=0; i < numTryMode ; i++){
 				char str[200];
 				sprintf(str,"D3Z:Try %d %d %d\n",TryMode[i].x,TryMode[i].y,TryMode[i].bpp);
@@ -319,16 +319,16 @@ BOOL D3Z_CreateDirectDraw(HWND hwnd)
 				OutputDebugString("D3Z:Error: failed to Set Display Mode!\n");
 				OutputDebugString("D3Z:I'll try to run at Window mode");
 
-				// ‘S‚Ä‚Ì‰ğ‘œ“x‚É¸”s‚µ‚½ê‡Ad•û‚È‚¢‚Ì‚ÅWindowƒ‚[ƒh‚Å‚ÌÀs‚ğ‚İ‚éB
+				// å…¨ã¦ã®è§£åƒåº¦ã«å¤±æ•—ã—ãŸå ´åˆã€ä»•æ–¹ãªã„ã®ã§Windowãƒ¢ãƒ¼ãƒ‰ã§ã®å®Ÿè¡Œã‚’è©¦ã¿ã‚‹ã€‚
 				D3Z_Cleanup();
 				return D3Z_CreateDirectDrawWin(hwnd);
 			}
-		}else{//ƒ†[ƒUw’è‚Ì‰ğ‘œ“x‚Å‰Šú‰»‚Å‚«‚È‚©‚Á‚½ê‡AWindowƒ‚[ƒh‚Å‚ÌÀs‚ğ‚İ‚éB
+		}else{//ãƒ¦ãƒ¼ã‚¶æŒ‡å®šã®è§£åƒåº¦ã§åˆæœŸåŒ–ã§ããªã‹ã£ãŸå ´åˆã€Windowãƒ¢ãƒ¼ãƒ‰ã§ã®å®Ÿè¡Œã‚’è©¦ã¿ã‚‹ã€‚
 			OutputDebugString("D3Z:Error: failed to Set Display Mode!\n");
 			OutputDebugString("D3Z:custom display mode can not use!\n");
 			OutputDebugString("D3Z:I'll try to run at Window mode");
 
-			// ‘S‚Ä‚Ì‰ğ‘œ“x‚É¸”s‚µ‚½ê‡Ad•û‚È‚¢‚Ì‚ÅWindowƒ‚[ƒh‚Å‚ÌÀs‚ğ‚İ‚éB
+			// å…¨ã¦ã®è§£åƒåº¦ã«å¤±æ•—ã—ãŸå ´åˆã€ä»•æ–¹ãªã„ã®ã§Windowãƒ¢ãƒ¼ãƒ‰ã§ã®å®Ÿè¡Œã‚’è©¦ã¿ã‚‹ã€‚
 			D3Z_Cleanup();
 //			return D3Z_CreateDirectDrawWin(hwnd);
 		}
@@ -340,8 +340,8 @@ BOOL D3Z_CreateDirectDraw(HWND hwnd)
 
 	
 	
-	// ƒT[ƒtƒFƒX¶¬
-	DDSURFACEDESC ddsd;	//ƒT[ƒtƒFƒX‹Lqq
+	// ã‚µãƒ¼ãƒ•ã‚§ã‚¹ç”Ÿæˆ
+	DDSURFACEDESC ddsd;	//ã‚µãƒ¼ãƒ•ã‚§ã‚¹è¨˜è¿°å­
 	
 	ZeroMemory( &ddsd, sizeof( ddsd ) );
 	ddsd.dwSize = sizeof( ddsd );
@@ -350,23 +350,23 @@ BOOL D3Z_CreateDirectDraw(HWND hwnd)
 							DDSCAPS_COMPLEX | DDSCAPS_3DDEVICE;
 	ddsd.dwBackBufferCount = 1;
 
-	// ƒvƒ‰ƒCƒ}ƒŠƒT[ƒtƒFƒX‚ğ¶¬
+	// ãƒ—ãƒ©ã‚¤ãƒãƒªã‚µãƒ¼ãƒ•ã‚§ã‚¹ã‚’ç”Ÿæˆ
 	TRY_DD(D3Z.lpDD->CreateSurface( &ddsd, &D3Z.lpPrimary, NULL ));
 	
-	// ƒoƒbƒNƒoƒbƒtƒ@‚Ö‚ÌƒCƒ“ƒ^[ƒtƒF[ƒX‚ğæ“¾
+	// ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡ã¸ã®ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹ã‚’å–å¾—
 	DDSCAPS ddscaps;
 	
 	ddscaps.dwCaps = DDSCAPS_BACKBUFFER;
 	ddrval = D3Z.lpPrimary->GetAttachedSurface( &ddscaps, &D3Z.lpBackBuffer );
 	
-	// ‰Šú‰»Ï‚İƒtƒ‰ƒO‚ğ—§‚Ä‚é
+	// åˆæœŸåŒ–æ¸ˆã¿ãƒ•ãƒ©ã‚°ã‚’ç«‹ã¦ã‚‹
 	D3Z.bInitialized = TRUE;
 	
 	return TRUE;
 }
 //////////////////////////////////////////////////
 //
-//	DirectDrawƒIƒuƒWƒFƒNƒg‚ğì¬‚·‚é(ƒEƒBƒ“ƒhƒE)
+//	DirectDrawã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’ä½œæˆã™ã‚‹(ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦)
 //
 //////////////////////////////////////////////////
 BOOL D3Z_CreateDirectDrawWin(HWND hwnd)
@@ -379,10 +379,10 @@ BOOL D3Z_CreateDirectDrawWin(HWND hwnd)
 
 	OutputDebugString("D3Z:CreateDirectDrawWin\n");
 
-	// Šù‚É lpDD ‚ªŠm•Û‚µ‚Ä‚ ‚éê‡AŠÖ˜A‚·‚éƒIƒuƒWƒFƒNƒg‚ğ”jŠü
+	// æ—¢ã« lpDD ãŒç¢ºä¿ã—ã¦ã‚ã‚‹å ´åˆã€é–¢é€£ã™ã‚‹ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’ç ´æ£„
 	D3Z_Cleanup();
 
-	// BPP‚ğæ“¾
+	// BPPã‚’å–å¾—
 	dc = GetDC(hwnd);
 	D3Z.BPP = GetDeviceCaps(dc, BITSPIXEL);
     ReleaseDC(hwnd, dc);
@@ -396,58 +396,58 @@ BOOL D3Z_CreateDirectDrawWin(HWND hwnd)
 	D3Z.ScreenH = D3Z.rcClient.bottom - D3Z.rcClient.top;
 
 
-	// DirectDrawƒhƒ‰ƒCƒo‚ğ¶¬‚·‚é
+	// DirectDrawãƒ‰ãƒ©ã‚¤ãƒã‚’ç”Ÿæˆã™ã‚‹
 
-	// ƒEƒBƒ“ƒhƒEEƒ‚[ƒh‚Å‚Íƒvƒ‰ƒCƒ}ƒŠƒhƒ‰ƒCƒo(NULL‚É‚æ‚éƒfƒtƒHƒ‹ƒgj‚ğg‚¤	¨ƒEƒBƒ“ƒhƒEƒ‚[ƒh‚Å‚Íƒvƒ‰ƒCƒ}ƒŠƒhƒ‰ƒCƒoˆÈŠO‚Íg—p•s‰ÂB
+	// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒ»ãƒ¢ãƒ¼ãƒ‰ã§ã¯ãƒ—ãƒ©ã‚¤ãƒãƒªãƒ‰ãƒ©ã‚¤ãƒ(NULLã«ã‚ˆã‚‹ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆï¼‰ã‚’ä½¿ã†	â†’ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒ¢ãƒ¼ãƒ‰ã§ã¯ãƒ—ãƒ©ã‚¤ãƒãƒªãƒ‰ãƒ©ã‚¤ãƒä»¥å¤–ã¯ä½¿ç”¨ä¸å¯ã€‚
 	TRY_DD(DirectDrawCreate(NULL, &D3Z.lpDD, NULL));
 
-//	// DirectDrawƒhƒ‰ƒCƒo‚ğ—ñ‹“‚·‚é
+//	// DirectDrawãƒ‰ãƒ©ã‚¤ãƒã‚’åˆ—æŒ™ã™ã‚‹
 //	if (!D3Z.bUseHEL)		TRY_DD(DirectDrawEnumerate(D3Z_DDEnumCallback, &D3Z.lpDD));
 //
-//	// —ñ‹“‚É‚æ‚Á‚ÄDirectDrawƒhƒ‰ƒCƒo‚ªŒˆ’è‚µ‚È‚©‚Á‚½ê‡AHEL‚ğ—p‚¢‚é
+//	// åˆ—æŒ™ã«ã‚ˆã£ã¦DirectDrawãƒ‰ãƒ©ã‚¤ãƒãŒæ±ºå®šã—ãªã‹ã£ãŸå ´åˆã€HELã‚’ç”¨ã„ã‚‹
 //	if (!D3Z.lpDD) {
 //		TRY_DD(DirectDrawCreate(NULL, &D3Z.lpDD, NULL));
-////		D3Z.bUseHEL = TRUE;			// ‚g‚d‚kg‚¤
-////		D3Z.bHardware3D = FALSE;	// ƒn[ƒhƒEƒFƒAg‚í‚È‚¢
+////		D3Z.bUseHEL = TRUE;			// ï¼¨ï¼¥ï¼¬ä½¿ã†
+////		D3Z.bHardware3D = FALSE;	// ãƒãƒ¼ãƒ‰ã‚¦ã‚§ã‚¢ä½¿ã‚ãªã„
 //	}
 
-	// DirectDrawƒn[ƒhƒEƒFƒA”\—Í‚ğæ“¾
+	// DirectDrawãƒãƒ¼ãƒ‰ã‚¦ã‚§ã‚¢èƒ½åŠ›ã‚’å–å¾—
 	memset(&DriverCaps, 0, sizeof(DDCAPS));
 	DriverCaps.dwSize = sizeof(DDCAPS);
 	memset(&HELCaps, 0, sizeof(DDCAPS));
 	HELCaps.dwSize = sizeof(DDCAPS);
 	D3Z.lpDD->GetCaps(&DriverCaps, &HELCaps);
-	if (DriverCaps.dwCaps & DDCAPS_NOHARDWARE) {	// ƒn[ƒhƒEƒFƒA‚ª–³‚¢‚æ‚¤‚¾‚ÈB
-		D3Z.bUseHEL = TRUE;			// ‚g‚d‚kg‚¤
-		D3Z.bHardware3D = FALSE;	// ƒn[ƒhƒEƒFƒAg‚í‚È‚¢
-		D3Z.bUseRGB = FALSE;		// ‚l‚n‚m‚nƒ‚ƒfƒ‹
+	if (DriverCaps.dwCaps & DDCAPS_NOHARDWARE) {	// ãƒãƒ¼ãƒ‰ã‚¦ã‚§ã‚¢ãŒç„¡ã„ã‚ˆã†ã ãªã€‚
+		D3Z.bUseHEL = TRUE;			// ï¼¨ï¼¥ï¼¬ä½¿ã†
+		D3Z.bHardware3D = FALSE;	// ãƒãƒ¼ãƒ‰ã‚¦ã‚§ã‚¢ä½¿ã‚ãªã„
+		D3Z.bUseRGB = FALSE;		// ï¼­ï¼¯ï¼®ï¼¯ãƒ¢ãƒ‡ãƒ«
 	}
 
-	// ƒJƒ‰[ƒ‚ƒfƒ‹Œˆ’è
-	if(!D3Z.bUseRGB)	D3Z.model = D3DCOLOR_MONO;	// ƒfƒtƒHƒ‹ƒg‚Å‚Í‚‘¬‚ÈMONO(RAMP)ƒ‚ƒfƒ‹
-	else				D3Z.model = D3DCOLOR_RGB;	// RGBƒ‚ƒfƒ‹‚Ì‘I‘ğ‚à‰Â”\
+	// ã‚«ãƒ©ãƒ¼ãƒ¢ãƒ‡ãƒ«æ±ºå®š
+	if(!D3Z.bUseRGB)	D3Z.model = D3DCOLOR_MONO;	// ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã§ã¯é«˜é€ŸãªMONO(RAMP)ãƒ¢ãƒ‡ãƒ«
+	else				D3Z.model = D3DCOLOR_RGB;	// RGBãƒ¢ãƒ‡ãƒ«ã®é¸æŠã‚‚å¯èƒ½
 
 	if(!D3Z.bUseHEL){
 		if (DriverCaps.dwCaps & DDCAPS_3D && 
 			DriverCaps.ddsCaps.dwCaps & DDSCAPS_TEXTURE ) {
-			// 3Dƒn[ƒhƒEƒFƒAx‰‡{ƒeƒNƒXƒ`ƒƒ”\—Í—L‚è‚Ìê‡‚Ì‚İARGBƒ‚ƒfƒ‹‚É
+			// 3Dãƒãƒ¼ãƒ‰ã‚¦ã‚§ã‚¢æ”¯æ´ï¼‹ãƒ†ã‚¯ã‚¹ãƒãƒ£èƒ½åŠ›æœ‰ã‚Šã®å ´åˆã®ã¿ã€RGBãƒ¢ãƒ‡ãƒ«ã«
 			D3Z.model = D3DCOLOR_RGB;
 		}
 	}
 
-	// ‹¦’²ƒŒƒxƒ‹İ’è
+	// å”èª¿ãƒ¬ãƒ™ãƒ«è¨­å®š
 	TRY_DD(D3Z.lpDD->SetCooperativeLevel( hwnd, DDSCL_NORMAL));
 
-	// ƒT[ƒtƒFƒX¶¬
-	DDSURFACEDESC ddsd;	//ƒT[ƒtƒFƒX‹Lqq
+	// ã‚µãƒ¼ãƒ•ã‚§ã‚¹ç”Ÿæˆ
+	DDSURFACEDESC ddsd;	//ã‚µãƒ¼ãƒ•ã‚§ã‚¹è¨˜è¿°å­
 
 	ZeroMemory( &ddsd, sizeof( ddsd ) );
 	ddsd.dwSize = sizeof( ddsd );
 	ddsd.dwFlags = DDSD_CAPS;
-	ddsd.ddsCaps.dwCaps =	DDSCAPS_PRIMARYSURFACE;		// ƒvƒ‰ƒCƒ}ƒŠƒT[ƒtƒFƒX‚ğ¶¬
+	ddsd.ddsCaps.dwCaps =	DDSCAPS_PRIMARYSURFACE;		// ãƒ—ãƒ©ã‚¤ãƒãƒªã‚µãƒ¼ãƒ•ã‚§ã‚¹ã‚’ç”Ÿæˆ
 	TRY_DD(D3Z.lpDD->CreateSurface( &ddsd, &D3Z.lpPrimary, NULL ));
 
-	// ƒoƒbƒNƒoƒbƒtƒ@‚ğ‚Â‚­‚é
+	// ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡ã‚’ã¤ãã‚‹
     ddsd.dwFlags = DDSD_WIDTH | DDSD_HEIGHT | DDSD_CAPS;
     ddsd.dwWidth = D3Z.ScreenW;
     ddsd.dwHeight = D3Z.ScreenH;
@@ -458,7 +458,7 @@ BOOL D3Z_CreateDirectDrawWin(HWND hwnd)
 
 	TRY_DD(D3Z.lpDD->CreateSurface( &ddsd, &D3Z.lpBackBuffer, NULL ));
 
-	// ƒNƒŠƒbƒp[‚ğ‰Šú‰»EƒAƒ^ƒbƒ`
+	// ã‚¯ãƒªãƒƒãƒ‘ãƒ¼ã‚’åˆæœŸåŒ–ãƒ»ã‚¢ã‚¿ãƒƒãƒ
 	TRY_DD(D3Z.lpDD->CreateClipper(0,&D3Z.lpClipper,NULL));
 	TRY_DD(D3Z.lpClipper->SetHWnd(0,hwnd));
     TRY_DD(D3Z.lpPrimary->SetClipper(D3Z.lpClipper));
@@ -471,7 +471,7 @@ BOOL D3Z_CreateDirectDrawWin(HWND hwnd)
 
 //////////////////////////////////////////////////
 //
-//	Direct3DƒfƒoƒCƒX—ñ‹“ƒR[ƒ‹ƒoƒbƒN
+//	Direct3Dãƒ‡ãƒã‚¤ã‚¹åˆ—æŒ™ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯
 //
 //////////////////////////////////////////////////
 struct D3DDeviceInfo {
@@ -485,26 +485,26 @@ static HRESULT WINAPI D3Z_D3DEnumDeviceCallBack(
 	LPGUID lpGuid, LPSTR lpDeviceDescription, LPSTR lpDeviceName, 
 	LPD3DDEVICEDESC lpHWDesc, LPD3DDEVICEDESC lpHELDesc, LPVOID lpContext) 
 {
-	if (bFoundHardwareDevice) return D3DENUMRET_OK;		// ‚·‚Å‚ÉŒ©‚Â‚©‚Á‚Ä‚¢‚é‚È‚ç’T‚·•K—v‚Í‚È‚¢ /
+	if (bFoundHardwareDevice) return D3DENUMRET_OK;		// ã™ã§ã«è¦‹ã¤ã‹ã£ã¦ã„ã‚‹ãªã‚‰æ¢ã™å¿…è¦ã¯ãªã„ /
 
 	ODSsz("Enumlate device:%s ", lpDeviceName);
 
 	D3DDeviceInfo* pInfo = (D3DDeviceInfo *)lpContext;
-	if ( !D3Z.bUseHEL ) {								// ƒn[ƒhƒEƒFƒAd—l‚Éw’èƒJƒ‰[ƒ‚ƒfƒ‹‚ª‚ ‚é‚È‚ç /
-		if (lpHWDesc->dcmColorModel & pInfo->cm) {		// Zƒoƒbƒtƒ@‚ªg‚¦‚é‚©‚Ç‚¤‚©Šm”F‚·‚é /
+	if ( !D3Z.bUseHEL ) {								// ãƒãƒ¼ãƒ‰ã‚¦ã‚§ã‚¢ä»•æ§˜ã«æŒ‡å®šã‚«ãƒ©ãƒ¼ãƒ¢ãƒ‡ãƒ«ãŒã‚ã‚‹ãªã‚‰ /
+		if (lpHWDesc->dcmColorModel & pInfo->cm) {		// Zãƒãƒƒãƒ•ã‚¡ãŒä½¿ãˆã‚‹ã‹ã©ã†ã‹ç¢ºèªã™ã‚‹ /
 			if ((lpHWDesc->dwDeviceZBufferBitDepth & DDBD_16) ||
 				(lpHWDesc->dwDeviceZBufferBitDepth & DDBD_24) ||
 				(lpHWDesc->dwDeviceZBufferBitDepth & DDBD_32)) {
 
-				// OK, ‚ ‚Æ‚Åg‚¤‚½‚ß‚ÉHAL‚Ìd—l‚ğ‹L˜^‚·‚é /
+				// OK, ã‚ã¨ã§ä½¿ã†ãŸã‚ã«HALã®ä»•æ§˜ã‚’è¨˜éŒ²ã™ã‚‹ /
 				memcpy(&pInfo->HWDeviceDesc, lpHWDesc, sizeof(D3DDEVICEDESC));
 				D3Z.lpDeviceName = (LPSTR)malloc(sizeof(lpDeviceName));
 				memcpy(D3Z.lpDeviceName,lpDeviceName,sizeof(lpDeviceName));
 
-				// GUID‚à‹L˜^ /
+				// GUIDã‚‚è¨˜éŒ² /
 				pInfo->lpHWGuid = lpGuid;
 
-				// Œ©‚Â‚©‚Á‚½‚Ì‚Å‚à‚¤’T‚·•K—v‚Í‚È‚¢ /
+				// è¦‹ã¤ã‹ã£ãŸã®ã§ã‚‚ã†æ¢ã™å¿…è¦ã¯ãªã„ /
 				bFoundHardwareDevice = TRUE;
 				D3Z.bHardware3D = TRUE;
 
@@ -514,13 +514,13 @@ static HRESULT WINAPI D3Z_D3DEnumDeviceCallBack(
 		}
 	}
 
-	// ƒ\ƒtƒgƒEƒFƒAd—l‚Éw’èƒJƒ‰[ƒ‚ƒfƒ‹‚ª‚ ‚é‚È‚ç /
+	// ã‚½ãƒ•ãƒˆã‚¦ã‚§ã‚¢ä»•æ§˜ã«æŒ‡å®šã‚«ãƒ©ãƒ¼ãƒ¢ãƒ‡ãƒ«ãŒã‚ã‚‹ãªã‚‰ /
 	if (lpHELDesc->dcmColorModel & pInfo->cm) {
 		if ( !pInfo->lpSWGuid ) {
-			// HEL‚Ìd—l‚ğ‹L˜^‚·‚é /
+			// HELã®ä»•æ§˜ã‚’è¨˜éŒ²ã™ã‚‹ /
 			memcpy(&pInfo->SWDeviceDesc, lpHELDesc, sizeof(D3DDEVICEDESC));
 
-			// GUID‚à‹L˜^ /
+			// GUIDã‚‚è¨˜éŒ² /
 			pInfo->lpSWGuid = lpGuid;
 
 			ODSsz("Selected device:%s ", lpDeviceName);
@@ -554,7 +554,7 @@ static DWORD bppToddbd(int bpp)
 
 //////////////////////////////////////////////////
 //
-//	ƒJƒ‰[ƒ‚ƒfƒ‹‚É‡’v‚µ‚½ƒfƒoƒCƒX‚ğŒŸõ‚·‚é
+//	ã‚«ãƒ©ãƒ¼ãƒ¢ãƒ‡ãƒ«ã«åˆè‡´ã—ãŸãƒ‡ãƒã‚¤ã‚¹ã‚’æ¤œç´¢ã™ã‚‹
 //
 //////////////////////////////////////////////////
 static LPGUID D3Z_FindD3DDevice(D3DCOLORMODEL cm) 
@@ -563,8 +563,8 @@ static LPGUID D3Z_FindD3DDevice(D3DCOLORMODEL cm)
 	static GUID guidOk;
 	HRESULT error;
 	DWORD dwZBufferMemType, dwZBufferBitDepth;
-	D3DDeviceInfo deviceInfo;      // 3D deviceî•ñ
-	LPGUID lpD3DDeviceGuid = NULL; // 3D device‚ÌGUID
+	D3DDeviceInfo deviceInfo;      // 3D deviceæƒ…å ±
+	LPGUID lpD3DDeviceGuid = NULL; // 3D deviceã®GUID
 	memset(&deviceInfo, 0, sizeof(D3DDeviceInfo));
 	deviceInfo.cm = cm;
 
@@ -576,16 +576,16 @@ static LPGUID D3Z_FindD3DDevice(D3DCOLORMODEL cm)
 	}
 
 	// Enumerate the drivers
-	bFoundHardwareDevice = FALSE; // ƒtƒ‰ƒO‚ğƒŠƒZƒbƒg
+	bFoundHardwareDevice = FALSE; // ãƒ•ãƒ©ã‚°ã‚’ãƒªã‚»ãƒƒãƒˆ
 	error = D3Z.lpD3D->EnumDevices(D3Z_D3DEnumDeviceCallBack, &deviceInfo);
 
-	// ƒn[ƒhƒEƒFƒAƒfƒoƒCƒX‚ªŒ©‚Â‚©‚Á‚½‚©‚Ç‚¤‚© /
+	// ãƒãƒ¼ãƒ‰ã‚¦ã‚§ã‚¢ãƒ‡ãƒã‚¤ã‚¹ãŒè¦‹ã¤ã‹ã£ãŸã‹ã©ã†ã‹ /
 //	if (  (deviceInfo.lpHWGuid) && (!D3Z.bUseWindow)) {
 	if (  (deviceInfo.lpHWGuid) ) {
-		// ‚ ‚é‚Ì‚ÅAZƒoƒbƒtƒ@‚ÍƒrƒfƒIƒƒ‚ƒŠ‚É’u‚­ /
+		// ã‚ã‚‹ã®ã§ã€Zãƒãƒƒãƒ•ã‚¡ã¯ãƒ“ãƒ‡ã‚ªãƒ¡ãƒ¢ãƒªã«ç½®ã /
 		dwZBufferMemType = DDSCAPS_VIDEOMEMORY;
 
-		// 16bit‚©‚ç‡‚É‰Â”\‚ÈZƒoƒbƒtƒ@‚Ì[‚³‚ğ’²‚×Aİ’è‚·‚é /
+		// 16bitã‹ã‚‰é †ã«å¯èƒ½ãªZãƒãƒƒãƒ•ã‚¡ã®æ·±ã•ã‚’èª¿ã¹ã€è¨­å®šã™ã‚‹ /
 		if (deviceInfo.HWDeviceDesc.dwDeviceZBufferBitDepth & DDBD_16) {
 			dwZBufferBitDepth = 16;
 		} else if (deviceInfo.HWDeviceDesc.dwDeviceZBufferBitDepth & DDBD_24) {
@@ -596,18 +596,18 @@ static LPGUID D3Z_FindD3DDevice(D3DCOLORMODEL cm)
 			dwZBufferBitDepth = 0;
 		}
     
-		// ƒn[ƒhƒEƒFƒAƒfƒoƒCƒX‚ÌGUID‚ğİ’è /
+		// ãƒãƒ¼ãƒ‰ã‚¦ã‚§ã‚¢ãƒ‡ãƒã‚¤ã‚¹ã®GUIDã‚’è¨­å®š /
 		guidOk = *deviceInfo.lpHWGuid;
 		lpD3DDeviceGuid = &guidOk;
 		OutputDebugString("D3Z:I'll use HAL\n");
 	} else {
-		// ƒn[ƒhƒEƒFƒAƒfƒoƒCƒX‚ª‚È‚¢‚Ì‚ÅAZƒoƒbƒtƒ@‚ÍƒVƒXƒeƒ€ƒƒ‚ƒŠ‚Ö /
+		// ãƒãƒ¼ãƒ‰ã‚¦ã‚§ã‚¢ãƒ‡ãƒã‚¤ã‚¹ãŒãªã„ã®ã§ã€Zãƒãƒƒãƒ•ã‚¡ã¯ã‚·ã‚¹ãƒ†ãƒ ãƒ¡ãƒ¢ãƒªã¸ /
 		dwZBufferMemType = DDSCAPS_SYSTEMMEMORY;
 
-		// Zƒoƒbƒtƒ@‚Ì[‚³‚Í16ƒrƒbƒg /
+		// Zãƒãƒƒãƒ•ã‚¡ã®æ·±ã•ã¯16ãƒ“ãƒƒãƒˆ /
 		dwZBufferBitDepth = 16;
 
-		// ƒ\ƒtƒgƒEƒFƒAƒfƒoƒCƒX‚ÌGUID‚ğw’è /
+		// ã‚½ãƒ•ãƒˆã‚¦ã‚§ã‚¢ãƒ‡ãƒã‚¤ã‚¹ã®GUIDã‚’æŒ‡å®š /
 		guidOk = *deviceInfo.lpSWGuid;
 		lpD3DDeviceGuid = &guidOk;
 		OutputDebugString("D3Z:I'll use HEL\n");
@@ -618,7 +618,7 @@ static LPGUID D3Z_FindD3DDevice(D3DCOLORMODEL cm)
 	OutputDebugString(str);
 
 
-	// Zƒoƒbƒtƒ@‚Ìì¬ /
+	// Zãƒãƒƒãƒ•ã‚¡ã®ä½œæˆ /
 	if ( dwZBufferBitDepth ) {
 		DDSURFACEDESC ddsd;
 		ZeroMemory( &ddsd, sizeof( ddsd ) );
@@ -639,7 +639,7 @@ static LPGUID D3Z_FindD3DDevice(D3DCOLORMODEL cm)
 
 //////////////////////////////////////////////////
 //
-//	Direct3D RM‚ÌƒZƒbƒgƒAƒbƒv
+//	Direct3D RMã®ã‚»ãƒƒãƒˆã‚¢ãƒƒãƒ—
 //
 //////////////////////////////////////////////////
 BOOL D3Z_SetupDirect3DRM()
@@ -647,14 +647,14 @@ BOOL D3Z_SetupDirect3DRM()
 	
 	OutputDebugString("D3Z:CreateD3DRM\n");
 
-	// Direct3DRMƒIƒuƒWƒFƒNƒg¶¬
+	// Direct3DRMã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆç”Ÿæˆ
 	if(D3Z.lpD3DRM == 0){
 		if(Direct3DRMCreate(&D3Z.lpOldD3DRM) != D3DRM_OK){
 			D3Z_Cleanup();
 			return FALSE;
 		
 		}
-		// V‚µ‚¢Direct3DRMƒIƒuƒWƒFƒNƒg‚Ö‚ÌƒCƒ“ƒ^[ƒtƒF[ƒX‚ğæ“¾
+		// æ–°ã—ã„Direct3DRMã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã¸ã®ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹ã‚’å–å¾—
 		if( D3Z.lpOldD3DRM->QueryInterface(IID_IDirect3DRM3, 
 											(void **)&D3Z.lpD3DRM) != D3DRM_OK)
 		{
@@ -670,7 +670,7 @@ BOOL D3Z_SetupDirect3DRM()
 
 		OutputDebugString("D3Z:palettized \n");
 
-		// 256Fƒ‚[ƒh‚Ìê‡AƒpƒŒƒbƒg‚ğ¶¬‚µAŠ„‚è“–‚Ä‚é
+		// 256è‰²ãƒ¢ãƒ¼ãƒ‰ã®å ´åˆã€ãƒ‘ãƒ¬ãƒƒãƒˆã‚’ç”Ÿæˆã—ã€å‰²ã‚Šå½“ã¦ã‚‹
         /*
          * Get the current palette.
          */
@@ -696,12 +696,12 @@ BOOL D3Z_SetupDirect3DRM()
 	}
 	
 	if( D3Z.lpD3DDevice == 0 ){
-		// Direct3DƒfƒoƒCƒX‚ğ¶¬‚·‚é
+		// Direct3Dãƒ‡ãƒã‚¤ã‚¹ã‚’ç”Ÿæˆã™ã‚‹
 		
 		LPGUID guid ;
 
 		guid = FALSE;
-		guid = D3Z_FindD3DDevice(D3Z.model); //ƒfƒoƒCƒX‚ğ’T‚·
+		guid = D3Z_FindD3DDevice(D3Z.model); //ãƒ‡ãƒã‚¤ã‚¹ã‚’æ¢ã™
 		if(!guid){ D3Z_Cleanup(); OutputDebugString("D3Z:Error:Fail to Direct3D create \n ");return FALSE;}
 
 		if( D3Z.lpD3D->CreateDevice(*(LPGUID)guid,D3Z.lpBackBuffer, &D3Z.lpD3DDevice) != D3D_OK) {
@@ -709,12 +709,12 @@ BOOL D3Z_SetupDirect3DRM()
 			D3Z_Cleanup();return FALSE;
 		}
 
-		// D3D-RMƒfƒoƒCƒX¶¬
+		// D3D-RMãƒ‡ãƒã‚¤ã‚¹ç”Ÿæˆ
 		TRY_D3DRM(D3Z.lpD3DRM->CreateDeviceFromD3D(D3Z.lpD3D, D3Z.lpD3DDevice,&D3Z.lpD3DRMDevice));
 		D3Z.lpD3DRMDevice->SetBufferCount(2);
 
-		D3Z.lpD3DRMDevice->SetStateChangeOptions(D3DRMSTATECHANGE_RENDER, 0, D3DRMSTATECHANGE_NONVOLATILE);		// ƒŒƒ“ƒ_ƒŠƒ“ƒOó‘Ô•ÏXƒ`ƒFƒbƒN‚n‚m
-		D3Z.lpD3DRMDevice->SetStateChangeOptions(D3DRMSTATECHANGE_LIGHT,  0, D3DRMSTATECHANGE_NONVOLATILE);		// ƒ‰ƒCƒeƒBƒ“ƒOó‘Ô•ÏXƒ`ƒFƒbƒN‚n‚m
+		D3Z.lpD3DRMDevice->SetStateChangeOptions(D3DRMSTATECHANGE_RENDER, 0, D3DRMSTATECHANGE_NONVOLATILE);		// ãƒ¬ãƒ³ãƒ€ãƒªãƒ³ã‚°çŠ¶æ…‹å¤‰æ›´ãƒã‚§ãƒƒã‚¯ï¼¯ï¼®
+		D3Z.lpD3DRMDevice->SetStateChangeOptions(D3DRMSTATECHANGE_LIGHT,  0, D3DRMSTATECHANGE_NONVOLATILE);		// ãƒ©ã‚¤ãƒ†ã‚£ãƒ³ã‚°çŠ¶æ…‹å¤‰æ›´ãƒã‚§ãƒƒã‚¯ï¼¯ï¼®
 
 		if(D3Z.BPP == 8){
 			D3Z.lpD3DRMDevice->SetDither(FALSE);
@@ -736,7 +736,7 @@ BOOL D3Z_SetupDirect3DRM()
 
 //////////////////////////////////////////////////
 //
-//	Direct3D RM‚ÌƒZƒbƒgƒAƒbƒv(ŠO•”ŒÄo—p)
+//	Direct3D RMã®ã‚»ãƒƒãƒˆã‚¢ãƒƒãƒ—(å¤–éƒ¨å‘¼å‡ºç”¨)
 //
 //////////////////////////////////////////////////
 BOOL D3Z_CreateDirect3DRM()
@@ -746,7 +746,7 @@ BOOL D3Z_CreateDirect3DRM()
 
 //////////////////////////////////////////////////
 //
-//	Às‚Éƒtƒ‹ƒXƒNƒŠ[ƒ“/ƒEƒBƒ“ƒhƒEƒ‚[ƒh‚ğØ‚è‘Ö‚¦‚é
+//	å®Ÿè¡Œæ™‚ã«ãƒ•ãƒ«ã‚¹ã‚¯ãƒªãƒ¼ãƒ³/ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒ¢ãƒ¼ãƒ‰ã‚’åˆ‡ã‚Šæ›¿ãˆã‚‹
 //
 //////////////////////////////////////////////////
 BOOL D3Z_ChangeDisplayMode(int t)
@@ -756,7 +756,7 @@ BOOL D3Z_ChangeDisplayMode(int t)
 	POINT pAdj;
 	BOOL Is3D;
 	HWND	hwnd;
-	DDSURFACEDESC ddsd;	//ƒT[ƒtƒFƒX‹Lqq
+	DDSURFACEDESC ddsd;	//ã‚µãƒ¼ãƒ•ã‚§ã‚¹è¨˜è¿°å­
 
 	hwnd = D3Z.hwnd;
 
@@ -784,15 +784,15 @@ BOOL D3Z_ChangeDisplayMode(int t)
 
 	switch(t){
 		case 1: // Change to Fullscreen mode
-			// DirectDrawƒhƒ‰ƒCƒo‚ğ—ñ‹“‚·‚é
+			// DirectDrawãƒ‰ãƒ©ã‚¤ãƒã‚’åˆ—æŒ™ã™ã‚‹
 			if(!D3Z.bUseHEL)
 				DirectDrawEnumerate(D3Z_DDEnumCallback, &D3Z.lpDD);
 			
-			// —ñ‹“‚É‚æ‚Á‚ÄDirectDrawƒhƒ‰ƒCƒo‚ªŒˆ’è‚µ‚È‚©‚Á‚½ê‡AHEL‚ğ—p‚¢‚é
+			// åˆ—æŒ™ã«ã‚ˆã£ã¦DirectDrawãƒ‰ãƒ©ã‚¤ãƒãŒæ±ºå®šã—ãªã‹ã£ãŸå ´åˆã€HELã‚’ç”¨ã„ã‚‹
 			if (!D3Z.lpDD)
 				TRY_DD(DirectDrawCreate(NULL, &D3Z.lpDD, NULL));
 			
-			// DirectDrawƒn[ƒhƒEƒFƒA”\—Í‚ğæ“¾
+			// DirectDrawãƒãƒ¼ãƒ‰ã‚¦ã‚§ã‚¢èƒ½åŠ›ã‚’å–å¾—
 			
 			memset(&DriverCaps, 0, sizeof(DDCAPS));
 			DriverCaps.dwSize = sizeof(DDCAPS);
@@ -802,20 +802,20 @@ BOOL D3Z_ChangeDisplayMode(int t)
 
 			D3Z.lpDD->GetCaps(&DriverCaps, &HELCaps);
 			
-			// ƒJƒ‰[ƒ‚ƒfƒ‹Œˆ’è
+			// ã‚«ãƒ©ãƒ¼ãƒ¢ãƒ‡ãƒ«æ±ºå®š
 			if(!D3Z.bUseRGB)
-				D3Z.model = D3DCOLOR_MONO; // ƒfƒtƒHƒ‹ƒg‚Å‚Í‚‘¬‚ÈMONO(RAMP)ƒ‚ƒfƒ‹
+				D3Z.model = D3DCOLOR_MONO; // ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã§ã¯é«˜é€ŸãªMONO(RAMP)ãƒ¢ãƒ‡ãƒ«
 			else
-				D3Z.model = D3DCOLOR_RGB; // RGBƒ‚ƒfƒ‹‚Ì‘I‘ğ‚à‰Â”\
+				D3Z.model = D3DCOLOR_RGB; // RGBãƒ¢ãƒ‡ãƒ«ã®é¸æŠã‚‚å¯èƒ½
 			if(!D3Z.bUseHEL){
 				if (DriverCaps.dwCaps & DDCAPS_3D && 
 					DriverCaps.ddsCaps.dwCaps & DDSCAPS_TEXTURE ) {
-					// 3Dƒn[ƒhƒEƒFƒAx‰‡{ƒeƒNƒXƒ`ƒƒ”\—Í—L‚è‚Ìê‡‚Ì‚İARGBƒ‚ƒfƒ‹‚É
+					// 3Dãƒãƒ¼ãƒ‰ã‚¦ã‚§ã‚¢æ”¯æ´ï¼‹ãƒ†ã‚¯ã‚¹ãƒãƒ£èƒ½åŠ›æœ‰ã‚Šã®å ´åˆã®ã¿ã€RGBãƒ¢ãƒ‡ãƒ«ã«
 					D3Z.model = D3DCOLOR_RGB;
 				}
 			}
 
-			// ‰æ–Êè—Lƒ‚[ƒh
+			// ç”»é¢å æœ‰ãƒ¢ãƒ¼ãƒ‰
 			// full screen
 			if(D3Z.lpDD->SetCooperativeLevel( hwnd, 
 					DDSCL_EXCLUSIVE | DDSCL_FULLSCREEN | DDSCL_ALLOWMODEX )!=DD_OK){
@@ -827,11 +827,11 @@ BOOL D3Z_ChangeDisplayMode(int t)
 			}
 
 
-			// ƒfƒBƒXƒvƒŒƒCƒ‚[ƒhİ’è
+			// ãƒ‡ã‚£ã‚¹ãƒ—ãƒ¬ã‚¤ãƒ¢ãƒ¼ãƒ‰è¨­å®š
 			if(D3Z.lpDD->SetDisplayMode( D3Z.ScreenW, D3Z.ScreenH, D3Z.BPP ) != DD_OK){
 				if(!D3Z.bCustomScreenMode){
-					// ƒfƒtƒHƒ‹ƒg‚Ì‰ğ‘œ“x‚Å‰Šú‰»‚Å‚«‚È‚©‚Á‚½ê‡A“TŒ^“I‚ÈƒfƒBƒXƒvƒŒƒCƒ‚[ƒh‚ğ
-					// ‡Ÿ‚µ‚Ä‚¢‚­B
+					// ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã®è§£åƒåº¦ã§åˆæœŸåŒ–ã§ããªã‹ã£ãŸå ´åˆã€å…¸å‹çš„ãªãƒ‡ã‚£ã‚¹ãƒ—ãƒ¬ã‚¤ãƒ¢ãƒ¼ãƒ‰ã‚’
+					// é †æ¬¡è©¦ã—ã¦ã„ãã€‚
 					for(int i=0; i < numTryMode ; i++){
 						char str[200];
 						sprintf(str,"D3Z:Try %d %d %d\n",TryMode[i].x,TryMode[i].y,TryMode[i].bpp);
@@ -851,16 +851,16 @@ BOOL D3Z_ChangeDisplayMode(int t)
 						OutputDebugString("D3Z:Error: failed to Set Display Mode!\n");
 						OutputDebugString("D3Z:I'll try to run at Window mode");
 
-						// ‘S‚Ä‚Ì‰ğ‘œ“x‚É¸”s‚µ‚½ê‡Ad•û‚È‚¢‚Ì‚ÅWindowƒ‚[ƒh‚Å‚ÌÀs‚ğ‚İ‚éB
+						// å…¨ã¦ã®è§£åƒåº¦ã«å¤±æ•—ã—ãŸå ´åˆã€ä»•æ–¹ãªã„ã®ã§Windowãƒ¢ãƒ¼ãƒ‰ã§ã®å®Ÿè¡Œã‚’è©¦ã¿ã‚‹ã€‚
 						D3Z_Cleanup();
 						return D3Z_CreateDirectDrawWin(hwnd);
 					}
-				}else{//ƒ†[ƒUw’è‚Ì‰ğ‘œ“x‚Å‰Šú‰»‚Å‚«‚È‚©‚Á‚½ê‡AWindowƒ‚[ƒh‚Å‚ÌÀs‚ğ‚İ‚éB
+				}else{//ãƒ¦ãƒ¼ã‚¶æŒ‡å®šã®è§£åƒåº¦ã§åˆæœŸåŒ–ã§ããªã‹ã£ãŸå ´åˆã€Windowãƒ¢ãƒ¼ãƒ‰ã§ã®å®Ÿè¡Œã‚’è©¦ã¿ã‚‹ã€‚
 					OutputDebugString("D3Z:Error: failed to Set Display Mode!\n");
 					OutputDebugString("D3Z:custom display mode can not use!\n");
 					OutputDebugString("D3Z:I'll try to run at Window mode");
 
-					// ‘S‚Ä‚Ì‰ğ‘œ“x‚É¸”s‚µ‚½ê‡Ad•û‚È‚¢‚Ì‚ÅWindowƒ‚[ƒh‚Å‚ÌÀs‚ğ‚İ‚éB
+					// å…¨ã¦ã®è§£åƒåº¦ã«å¤±æ•—ã—ãŸå ´åˆã€ä»•æ–¹ãªã„ã®ã§Windowãƒ¢ãƒ¼ãƒ‰ã§ã®å®Ÿè¡Œã‚’è©¦ã¿ã‚‹ã€‚
 					D3Z_Cleanup();
 					return D3Z_CreateDirectDrawWin(hwnd);
 				}
@@ -872,7 +872,7 @@ BOOL D3Z_ChangeDisplayMode(int t)
 
 			
 			
-			// ƒT[ƒtƒFƒX¶¬
+			// ã‚µãƒ¼ãƒ•ã‚§ã‚¹ç”Ÿæˆ
 			
 			ZeroMemory( &ddsd, sizeof( ddsd ) );
 			ddsd.dwSize = sizeof( ddsd );
@@ -881,16 +881,16 @@ BOOL D3Z_ChangeDisplayMode(int t)
 									DDSCAPS_COMPLEX | DDSCAPS_3DDEVICE;
 			ddsd.dwBackBufferCount = 1;
 
-			// ƒvƒ‰ƒCƒ}ƒŠƒT[ƒtƒFƒX‚ğ¶¬
+			// ãƒ—ãƒ©ã‚¤ãƒãƒªã‚µãƒ¼ãƒ•ã‚§ã‚¹ã‚’ç”Ÿæˆ
 			TRY_DD(D3Z.lpDD->CreateSurface( &ddsd, &D3Z.lpPrimary, NULL ));
 			
-			// ƒoƒbƒNƒoƒbƒtƒ@‚Ö‚ÌƒCƒ“ƒ^[ƒtƒF[ƒX‚ğæ“¾
+			// ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡ã¸ã®ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹ã‚’å–å¾—
 			DDSCAPS ddscaps;
 			
 			ddscaps.dwCaps = DDSCAPS_BACKBUFFER;
 			D3Z.lpPrimary->GetAttachedSurface( &ddscaps, &D3Z.lpBackBuffer );
 			
-			// ‰Šú‰»Ï‚İƒtƒ‰ƒO‚ğ—§‚Ä‚é
+			// åˆæœŸåŒ–æ¸ˆã¿ãƒ•ãƒ©ã‚°ã‚’ç«‹ã¦ã‚‹
 			D3Z.bInitialized = TRUE;
 			D3Z.bUseWindow = FALSE;
 			
@@ -910,11 +910,11 @@ BOOL D3Z_ChangeDisplayMode(int t)
 			D3Z.ScreenH = D3Z.rcClient.bottom - D3Z.rcClient.top;
 
 
-			// DirectDrawƒhƒ‰ƒCƒo‚ğ¶¬‚·‚é
-			// ƒEƒBƒ“ƒhƒEEƒ‚[ƒh‚Å‚Íƒvƒ‰ƒCƒ}ƒŠƒhƒ‰ƒCƒo(NULL‚É‚æ‚éƒfƒtƒHƒ‹ƒgj‚ğg‚¤
+			// DirectDrawãƒ‰ãƒ©ã‚¤ãƒã‚’ç”Ÿæˆã™ã‚‹
+			// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒ»ãƒ¢ãƒ¼ãƒ‰ã§ã¯ãƒ—ãƒ©ã‚¤ãƒãƒªãƒ‰ãƒ©ã‚¤ãƒ(NULLã«ã‚ˆã‚‹ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆï¼‰ã‚’ä½¿ã†
 			TRY_DD(DirectDrawCreate(NULL, &D3Z.lpDD, NULL));
 
-			// DirectDrawƒn[ƒhƒEƒFƒA”\—Í‚ğæ“¾
+			// DirectDrawãƒãƒ¼ãƒ‰ã‚¦ã‚§ã‚¢èƒ½åŠ›ã‚’å–å¾—
 
 			memset(&DriverCaps, 0, sizeof(DDCAPS));
 			DriverCaps.dwSize = sizeof(DDCAPS);
@@ -925,29 +925,29 @@ BOOL D3Z_ChangeDisplayMode(int t)
 			D3Z.lpDD->GetCaps(&DriverCaps, &HELCaps);
 
 
-			// ƒJƒ‰[ƒ‚ƒfƒ‹Œˆ’è
-			D3Z.model = D3DCOLOR_MONO; // ƒfƒtƒHƒ‹ƒg‚Å‚Í‚‘¬‚ÈMONO(RAMP)ƒ‚ƒfƒ‹
-			if(!D3Z.bUseHEL){		// © ƒRƒƒ“ƒg‰»‰ğœ
+			// ã‚«ãƒ©ãƒ¼ãƒ¢ãƒ‡ãƒ«æ±ºå®š
+			D3Z.model = D3DCOLOR_MONO; // ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã§ã¯é«˜é€ŸãªMONO(RAMP)ãƒ¢ãƒ‡ãƒ«
+			if(!D3Z.bUseHEL){		// â† ã‚³ãƒ¡ãƒ³ãƒˆåŒ–è§£é™¤
 				if (DriverCaps.dwCaps & DDCAPS_3D && 
 					DriverCaps.ddsCaps.dwCaps & DDSCAPS_TEXTURE ) {
-					// 3Dƒn[ƒhƒEƒFƒAx‰‡{ƒeƒNƒXƒ`ƒƒ”\—Í—L‚è‚Ìê‡‚Ì‚İARGBƒ‚ƒfƒ‹‚É
+					// 3Dãƒãƒ¼ãƒ‰ã‚¦ã‚§ã‚¢æ”¯æ´ï¼‹ãƒ†ã‚¯ã‚¹ãƒãƒ£èƒ½åŠ›æœ‰ã‚Šã®å ´åˆã®ã¿ã€RGBãƒ¢ãƒ‡ãƒ«ã«
 					D3Z.model = D3DCOLOR_RGB;
 				}
 			}
 
-			// ‹¦’²ƒŒƒxƒ‹İ’è
+			// å”èª¿ãƒ¬ãƒ™ãƒ«è¨­å®š
 			TRY_DD(D3Z.lpDD->SetCooperativeLevel( hwnd, DDSCL_NORMAL));
 
-			// ƒT[ƒtƒFƒX¶¬
+			// ã‚µãƒ¼ãƒ•ã‚§ã‚¹ç”Ÿæˆ
 
 			ZeroMemory( &ddsd, sizeof( ddsd ) );
 			ddsd.dwSize = sizeof( ddsd );
 			ddsd.dwFlags = DDSD_CAPS;
 			ddsd.ddsCaps.dwCaps =	DDSCAPS_PRIMARYSURFACE ;
-			// ƒvƒ‰ƒCƒ}ƒŠƒT[ƒtƒFƒX‚ğ¶¬
+			// ãƒ—ãƒ©ã‚¤ãƒãƒªã‚µãƒ¼ãƒ•ã‚§ã‚¹ã‚’ç”Ÿæˆ
 			TRY_DD(D3Z.lpDD->CreateSurface( &ddsd, &D3Z.lpPrimary, NULL ));
 
-			// ƒoƒbƒNƒoƒbƒtƒ@‚ğ‚Â‚­‚é
+			// ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡ã‚’ã¤ãã‚‹
 
 			ddsd.dwFlags = DDSD_WIDTH | DDSD_HEIGHT | DDSD_CAPS;
 			ddsd.dwWidth = D3Z.ScreenW;
@@ -961,7 +961,7 @@ BOOL D3Z_ChangeDisplayMode(int t)
 
 			TRY_DD(D3Z.lpDD->CreateSurface( &ddsd, &D3Z.lpBackBuffer, NULL ));
 
-			// ƒNƒŠƒbƒp[‚ğ‰Šú‰»EƒAƒ^ƒbƒ`
+			// ã‚¯ãƒªãƒƒãƒ‘ãƒ¼ã‚’åˆæœŸåŒ–ãƒ»ã‚¢ã‚¿ãƒƒãƒ
 
 			TRY_DD(D3Z.lpDD->CreateClipper(0,&D3Z.lpClipper,NULL));
 			TRY_DD(D3Z.lpClipper->SetHWnd(0,hwnd));
@@ -984,18 +984,18 @@ BOOL D3Z_ChangeDisplayMode(int t)
 
 //////////////////////////////////////////////////
 //
-//	Às‚ÉƒEƒBƒ“ƒhƒEƒ‚[ƒh‚ğƒŠƒTƒCƒY‚·‚é
+//	å®Ÿè¡Œæ™‚ã«ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒ¢ãƒ¼ãƒ‰ã‚’ãƒªã‚µã‚¤ã‚ºã™ã‚‹
 //
 //////////////////////////////////////////////////
-// ’‚PFviewport‰Šú‰»‚³‚ê‚é
-// ’‚QFMONOƒ‚ƒfƒ‹ŒÅ’è
+// æ³¨ï¼‘ï¼šviewportåˆæœŸåŒ–ã•ã‚Œã‚‹
+// æ³¨ï¼’ï¼šMONOãƒ¢ãƒ‡ãƒ«å›ºå®š
 BOOL D3Z_ResizeWindow(HWND hwnd,int w,int h)
 {
     DDCAPS DriverCaps, HELCaps;
 	HDC	dc;
 	POINT pAdj;
 	BOOL Is3D;
-	DDSURFACEDESC ddsd;	//ƒT[ƒtƒFƒX‹Lqq
+	DDSURFACEDESC ddsd;	//ã‚µãƒ¼ãƒ•ã‚§ã‚¹è¨˜è¿°å­
 
 	D3Z.hwnd = hwnd;
 
@@ -1036,11 +1036,11 @@ BOOL D3Z_ResizeWindow(HWND hwnd,int w,int h)
 	OutputDebugString(str);
 
 
-	// DirectDrawƒhƒ‰ƒCƒo‚ğ¶¬‚·‚é
-	// ƒEƒBƒ“ƒhƒEEƒ‚[ƒh‚Å‚Íƒvƒ‰ƒCƒ}ƒŠƒhƒ‰ƒCƒo(NULL‚É‚æ‚éƒfƒtƒHƒ‹ƒgj‚ğg‚¤
+	// DirectDrawãƒ‰ãƒ©ã‚¤ãƒã‚’ç”Ÿæˆã™ã‚‹
+	// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒ»ãƒ¢ãƒ¼ãƒ‰ã§ã¯ãƒ—ãƒ©ã‚¤ãƒãƒªãƒ‰ãƒ©ã‚¤ãƒ(NULLã«ã‚ˆã‚‹ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆï¼‰ã‚’ä½¿ã†
 	TRY_DD(DirectDrawCreate(NULL, &D3Z.lpDD, NULL));
 
-	// DirectDrawƒn[ƒhƒEƒFƒA”\—Í‚ğæ“¾
+	// DirectDrawãƒãƒ¼ãƒ‰ã‚¦ã‚§ã‚¢èƒ½åŠ›ã‚’å–å¾—
 
 	memset(&DriverCaps, 0, sizeof(DDCAPS));
 	DriverCaps.dwSize = sizeof(DDCAPS);
@@ -1051,24 +1051,24 @@ BOOL D3Z_ResizeWindow(HWND hwnd,int w,int h)
 	D3Z.lpDD->GetCaps(&DriverCaps, &HELCaps);
 
 
-	// ƒJƒ‰[ƒ‚ƒfƒ‹Œˆ’è
-	D3Z.model = D3DCOLOR_MONO; // ƒfƒtƒHƒ‹ƒg‚Å‚Í‚‘¬‚ÈMONO(RAMP)ƒ‚ƒfƒ‹
+	// ã‚«ãƒ©ãƒ¼ãƒ¢ãƒ‡ãƒ«æ±ºå®š
+	D3Z.model = D3DCOLOR_MONO; // ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã§ã¯é«˜é€ŸãªMONO(RAMP)ãƒ¢ãƒ‡ãƒ«
 	if(!D3Z.bUseHEL){
 	}
 
-	// ‹¦’²ƒŒƒxƒ‹İ’è
+	// å”èª¿ãƒ¬ãƒ™ãƒ«è¨­å®š
 	TRY_DD(D3Z.lpDD->SetCooperativeLevel( hwnd, DDSCL_NORMAL));
 
-	// ƒT[ƒtƒFƒX¶¬
+	// ã‚µãƒ¼ãƒ•ã‚§ã‚¹ç”Ÿæˆ
 
 	ZeroMemory( &ddsd, sizeof( ddsd ) );
 	ddsd.dwSize = sizeof( ddsd );
 	ddsd.dwFlags = DDSD_CAPS;
 	ddsd.ddsCaps.dwCaps =	DDSCAPS_PRIMARYSURFACE ;
-	// ƒvƒ‰ƒCƒ}ƒŠƒT[ƒtƒFƒX‚ğ¶¬
+	// ãƒ—ãƒ©ã‚¤ãƒãƒªã‚µãƒ¼ãƒ•ã‚§ã‚¹ã‚’ç”Ÿæˆ
 	TRY_DD(D3Z.lpDD->CreateSurface( &ddsd, &D3Z.lpPrimary, NULL ));
 
-	// ƒoƒbƒNƒoƒbƒtƒ@‚ğ‚Â‚­‚é
+	// ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡ã‚’ã¤ãã‚‹
 
 	ddsd.dwFlags = DDSD_WIDTH | DDSD_HEIGHT | DDSD_CAPS;
 	ddsd.dwWidth = D3Z.ScreenW;
@@ -1078,7 +1078,7 @@ BOOL D3Z_ResizeWindow(HWND hwnd,int w,int h)
 
 	TRY_DD(D3Z.lpDD->CreateSurface( &ddsd, &D3Z.lpBackBuffer, NULL ));
 
-	// ƒNƒŠƒbƒp[‚ğ‰Šú‰»EƒAƒ^ƒbƒ`
+	// ã‚¯ãƒªãƒƒãƒ‘ãƒ¼ã‚’åˆæœŸåŒ–ãƒ»ã‚¢ã‚¿ãƒƒãƒ
 
 	TRY_DD(D3Z.lpDD->CreateClipper(0,&D3Z.lpClipper,NULL));
 	TRY_DD(D3Z.lpClipper->SetHWnd(0,hwnd));
@@ -1098,7 +1098,7 @@ BOOL D3Z_ResizeWindow(HWND hwnd,int w,int h)
 
 //////////////////////////////////////////////////
 //
-//	Direct3D RM ‚ğƒtƒŠƒbƒv‚·‚é
+//	Direct3D RM ã‚’ãƒ•ãƒªãƒƒãƒ—ã™ã‚‹
 //
 //////////////////////////////////////////////////
 BOOL D3Z_Flip3D(LPDIRECT3DRMFRAME3 scene)
@@ -1107,7 +1107,7 @@ BOOL D3Z_Flip3D(LPDIRECT3DRMFRAME3 scene)
 	if(!D3Z.bInitialized)return FALSE;
 	if(scene == NULL)return FALSE;
 
-	if(D3Z.bUseWindow){// ƒEƒBƒ“ƒhƒEƒ‚[ƒh‚Ìê‡
+	if(D3Z.bUseWindow){// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒ¢ãƒ¼ãƒ‰ã®å ´åˆ
 
 		RECT	src;
 
@@ -1120,7 +1120,7 @@ BOOL D3Z_Flip3D(LPDIRECT3DRMFRAME3 scene)
 		TRY_D3DRM(D3Z.lpD3DRMDevice->Update());
 		TRY_DD(D3Z.lpPrimary->Blt(&D3Z.rcClient, D3Z.lpBackBuffer,&src,  DDBLT_WAIT,NULL));
 
-	}else{	// ƒtƒ‹ƒXƒNƒŠ[ƒ“ƒ‚[ƒh‚Ìê‡
+	}else{	// ãƒ•ãƒ«ã‚¹ã‚¯ãƒªãƒ¼ãƒ³ãƒ¢ãƒ¼ãƒ‰ã®å ´åˆ
 
 		TRY_D3DRM(D3Z.viewport->Clear(D3DRMCLEAR_ALL));
 		TRY_D3DRM(D3Z.viewport->Render(scene));
@@ -1132,7 +1132,7 @@ BOOL D3Z_Flip3D(LPDIRECT3DRMFRAME3 scene)
 
 //////////////////////////////////////////////////
 //
-//	DirectDraw ‚ğƒtƒŠƒbƒv‚·‚é
+//	DirectDraw ã‚’ãƒ•ãƒªãƒƒãƒ—ã™ã‚‹
 //
 //////////////////////////////////////////////////
 BOOL D3Z_FlipDD()
@@ -1140,7 +1140,7 @@ BOOL D3Z_FlipDD()
 	if(D3Z.bDisableFlip)return FALSE;
 	if(!D3Z.bInitialized)return FALSE;
 
-	if(D3Z.bUseWindow){// ƒEƒBƒ“ƒhƒEƒ‚[ƒh‚Ìê‡
+	if(D3Z.bUseWindow){// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒ¢ãƒ¼ãƒ‰ã®å ´åˆ
 
 		RECT	src;
 
@@ -1150,7 +1150,7 @@ BOOL D3Z_FlipDD()
 
 		TRY_DD(D3Z.lpPrimary->Blt(&D3Z.rcClient, D3Z.lpBackBuffer,&src,  DDBLT_WAIT,NULL));
 
-	}else{	// ƒtƒ‹ƒXƒNƒŠ[ƒ“ƒ‚[ƒh‚Ìê‡
+	}else{	// ãƒ•ãƒ«ã‚¹ã‚¯ãƒªãƒ¼ãƒ³ãƒ¢ãƒ¼ãƒ‰ã®å ´åˆ
 
 		TRY_DD(D3Z.lpPrimary->Flip(D3Z.lpBackBuffer,DDFLIP_WAIT));
 	}
@@ -1158,11 +1158,11 @@ BOOL D3Z_FlipDD()
 }
 //////////////////////////////////////////////////
 //
-//	‰æ–Ê‚ğ•`‰æ‚·‚é(Direct3DRM)
+//	ç”»é¢ã‚’æç”»ã™ã‚‹(Direct3DRM)
 //
-//	‚±‚ÌŠÖ”‚ÍAD3Z_FlipDD‚Æ‘g‚İ‡‚í‚¹‚Äg‚¤B
-//	•¡”‚Ìscene‚ğ•`‰æ‚µ‚½‚¢‚Æ‚«‚ÉAD3Z_Flip3D‚ğg‚í‚¸‚ÉA‚±‚ê‚ç‘g‚İ‡‚í‚¹‚ğg‚¤‚ÆA
-//  ‚¤‚Ü‚­‚Å‚«‚éB
+//	ã“ã®é–¢æ•°ã¯ã€D3Z_FlipDDã¨çµ„ã¿åˆã‚ã›ã¦ä½¿ã†ã€‚
+//	è¤‡æ•°ã®sceneã‚’æç”»ã—ãŸã„ã¨ãã«ã€D3Z_Flip3Dã‚’ä½¿ã‚ãšã«ã€ã“ã‚Œã‚‰çµ„ã¿åˆã‚ã›ã‚’ä½¿ã†ã¨ã€
+//  ã†ã¾ãã§ãã‚‹ã€‚
 //////////////////////////////////////////////////
 BOOL D3Z_Render3D(LPDIRECT3DRMFRAME3 scene)
 {
@@ -1180,12 +1180,12 @@ BOOL D3Z_Render3D(LPDIRECT3DRMFRAME3 scene)
 
 //////////////////////////////////////////////////
 //
-//	Direct3D RM viewport‚ğ€”õ‚·‚é
+//	Direct3D RM viewportã‚’æº–å‚™ã™ã‚‹
 //
 //////////////////////////////////////////////////
 BOOL D3Z_CreateViewport(LPDIRECT3DRMFRAME3 camera)
 {
-	// Viewport¶¬
+	// Viewportç”Ÿæˆ
 
 	OutputDebugString("D3Z:D3ZViewport\n");
 	char str[200];
@@ -1209,7 +1209,7 @@ BOOL D3Z_CreateViewport(LPDIRECT3DRMFRAME3 camera)
 }
 //////////////////////////////////////////////////
 //
-//	ƒŒƒ“ƒ_ƒŠƒ“ƒO€”õŠ®—¹ƒtƒ‰ƒO‚ğİ’è‚·‚é
+//	ãƒ¬ãƒ³ãƒ€ãƒªãƒ³ã‚°æº–å‚™å®Œäº†ãƒ•ãƒ©ã‚°ã‚’è¨­å®šã™ã‚‹
 //
 //////////////////////////////////////////////////
 BOOL D3Z_ReadyToRender(BOOL ready)
@@ -1226,7 +1226,7 @@ BOOL D3Z_ReadyToRender(BOOL ready)
 }
 //////////////////////////////////////////////////
 //
-//	WM_MOVEƒƒbƒZ[ƒW—pƒnƒ“ƒhƒ‰
+//	WM_MOVEãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ç”¨ãƒãƒ³ãƒ‰ãƒ©
 //
 //////////////////////////////////////////////////
 BOOL D3Z_MoveHandle(HWND win)
@@ -1245,7 +1245,7 @@ BOOL D3Z_MoveHandle(HWND win)
 
 //////////////////////////////////////////////////
 //
-//	WM_ACTIVATEAPPƒƒbƒZ[ƒW—pƒnƒ“ƒhƒ‰
+//	WM_ACTIVATEAPPãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ç”¨ãƒãƒ³ãƒ‰ãƒ©
 //
 //////////////////////////////////////////////////
 BOOL D3Z_ActivateHandle(WPARAM wparam)
@@ -1257,24 +1257,24 @@ BOOL D3Z_ActivateHandle(WPARAM wparam)
 	if(D3Z.bIsActive)OutputDebugString("Active\n");
 	else OutputDebugString("Non Active\n");
 
-    if(!D3Z.bInitialized) // ‰Šú‰»‚³‚ê‚Ä‚È‚¯‚ê‚ÎƒŠƒ^[ƒ“
+    if(!D3Z.bInitialized) // åˆæœŸåŒ–ã•ã‚Œã¦ãªã‘ã‚Œã°ãƒªã‚¿ãƒ¼ãƒ³
         return FALSE;
 
 	if(D3Z.bDisableFlip)return FALSE;
 
-	if(D3Z.bUseWindow){// ƒEƒBƒ“ƒhƒEƒ‚[ƒh‚Ìê‡‚Ì‚İ
+	if(D3Z.bUseWindow){// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒ¢ãƒ¼ãƒ‰ã®å ´åˆã®ã¿
 		D3Z.lpD3DRMDevice->QueryInterface(IID_IDirect3DRMWinDevice, (void **) &lpD3DRMWinDev);
 		lpD3DRMWinDev->HandleActivate((WORD) wparam);
 		lpD3DRMWinDev->Release();
 	}
-	D3Z.lpPrimary->SetPalette(D3Z.lpPalette); // ƒpƒŒƒbƒg‚ğ–ß‚·
+	D3Z.lpPrimary->SetPalette(D3Z.lpPalette); // ãƒ‘ãƒ¬ãƒƒãƒˆã‚’æˆ»ã™
 	
 
 	return TRUE;
 }
 //////////////////////////////////////////////////
 //
-//	WM_SIZEƒƒbƒZ[ƒW—pƒnƒ“ƒhƒ‰
+//	WM_SIZEãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ç”¨ãƒãƒ³ãƒ‰ãƒ©
 //
 //////////////////////////////////////////////////
 BOOL D3Z_SizeHandle(HWND win,WORD wparam,LPARAM lparam)
@@ -1286,7 +1286,7 @@ BOOL D3Z_SizeHandle(HWND win,WORD wparam,LPARAM lparam)
 		case SIZE_MAXIMIZED:D3Z.bDisableFlip = TRUE;return TRUE;
 		case SIZE_RESTORED:D3Z.bDisableFlip = FALSE;
 			OutputDebugString("D3Z:SizeHandle   restored\n");
-			if(D3Z.bInitialized)D3Z.lpPrimary->SetPalette(D3Z.lpPalette); // ƒpƒŒƒbƒg‚ğ–ß‚·
+			if(D3Z.bInitialized)D3Z.lpPrimary->SetPalette(D3Z.lpPalette); // ãƒ‘ãƒ¬ãƒƒãƒˆã‚’æˆ»ã™
 /*			break;
 		default:*/
 			OutputDebugString("D3Z:SizeHandle   default\n");
@@ -1298,7 +1298,7 @@ BOOL D3Z_SizeHandle(HWND win,WORD wparam,LPARAM lparam)
 
 //////////////////////////////////////////////////
 //
-//	WM_PAINTƒƒbƒZ[ƒW—pƒnƒ“ƒhƒ‰
+//	WM_PAINTãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ç”¨ãƒãƒ³ãƒ‰ãƒ©
 //
 //////////////////////////////////////////////////
 BOOL D3Z_PaintHandle(HWND win)
@@ -1307,10 +1307,10 @@ BOOL D3Z_PaintHandle(HWND win)
 	RECT	r;
 	PAINTSTRUCT	ps;
 
-    if(!D3Z.bInitialized) // ‰Šú‰»‚³‚ê‚Ä‚¢‚È‚¯‚ê‚ÎƒŠƒ^[ƒ“
+    if(!D3Z.bInitialized) // åˆæœŸåŒ–ã•ã‚Œã¦ã„ãªã‘ã‚Œã°ãƒªã‚¿ãƒ¼ãƒ³
         return FALSE;
 
-	if(!D3Z.bUseWindow) // ƒEƒBƒ“ƒhƒEEƒ‚[ƒh‚Å‚È‚¯‚ê‚ÎƒŠƒ^[ƒ“
+	if(!D3Z.bUseWindow) // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒ»ãƒ¢ãƒ¼ãƒ‰ã§ãªã‘ã‚Œã°ãƒªã‚¿ãƒ¼ãƒ³
 		return FALSE;
 
 	if(D3Z.bDisableFlip)return FALSE;
@@ -1329,18 +1329,18 @@ BOOL D3Z_PaintHandle(HWND win)
 
 //////////////////////////////////////////////////
 //
-//	DirectDraw surface‚ğ•œŒ³‚·‚é
+//	DirectDraw surfaceã‚’å¾©å…ƒã™ã‚‹
 //
 ////////////////////////////////////////////////////
 BOOL D3Z_IfLostThenRestore()
 {
 	if((D3Z.bInitialized)&&(D3Z.bIsActive)){
 		if(D3Z.lpPrimary != NULL){
-			if(D3Z.lpPrimary->IsLost()){//ƒvƒ‰ƒCƒ}ƒŠƒT[ƒtƒFƒX‚ğ•œŒ³
+			if(D3Z.lpPrimary->IsLost()){//ãƒ—ãƒ©ã‚¤ãƒãƒªã‚µãƒ¼ãƒ•ã‚§ã‚¹ã‚’å¾©å…ƒ
 				D3Z.lpPrimary->Restore();
 				D3Z.viewport->ForceUpdate(0, 0, D3Z.ScreenW, D3Z.ScreenH);
 			}
-			if(D3Z.lpZBuffer->IsLost()){//‚yƒoƒbƒtƒ@‚ğ•œŒ³
+			if(D3Z.lpZBuffer->IsLost()){//ï¼ºãƒãƒƒãƒ•ã‚¡ã‚’å¾©å…ƒ
 				D3Z.lpZBuffer->Restore();
 				D3Z.viewport->ForceUpdate(0, 0, D3Z.ScreenW, D3Z.ScreenH);
 			}
@@ -1579,7 +1579,7 @@ void D3Z_TraceErrorD3DRM(HRESULT hErr, char *sFile, int nLine)
 
 //////////////////////////////////////////////////
 //
-//	IMŒ`®‚ÌƒeƒNƒXƒ`ƒƒƒtƒH[ƒ}ƒbƒg‚ğ’²¸
+//	IMå½¢å¼ã®ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆã‚’èª¿æŸ»
 //
 //////////////////////////////////////////////////
 BOOL D3Z_InitIMTextureFormats()
@@ -1599,29 +1599,29 @@ BOOL D3Z_InitIMTextureFormats()
 
 //////////////////////////////////////////////////
 //
-//	IMŒ`®‚ÌƒeƒNƒXƒ`ƒƒ‚ğPPMƒtƒ@ƒCƒ‹‚©‚çƒ[ƒh‚·‚é
+//	IMå½¢å¼ã®ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’PPMãƒ•ã‚¡ã‚¤ãƒ«ã‹ã‚‰ãƒ­ãƒ¼ãƒ‰ã™ã‚‹
 //
 //////////////////////////////////////////////////
 BOOL D3Z_LoadIMTextureFromPPM(char* imagefile,D3DTEXTUREHANDLE *lpHTEX,LPDIRECTDRAWSURFACE lpTEXsurf,LPDIRECT3DTEXTURE lpTEX)
 {
     /*
-		Œ»İ‚Ìƒhƒ‰ƒCƒo[‚ªƒeƒNƒXƒ`ƒƒƒ}ƒbƒsƒ“ƒO‚ğƒTƒ|[ƒg‚µ‚Ä‚¢‚½‚çAƒeƒNƒXƒ`ƒƒ‚ğƒ[ƒh‚·‚éB
-		‚±‚ÌƒeƒXƒg‚ÍƒfƒoƒCƒX‚ª¶¬‚³‚ê‚Ä‚¢‚é‚Æ‚«‚É‚Ì‚İs‚¤B
+		ç¾åœ¨ã®ãƒ‰ãƒ©ã‚¤ãƒãƒ¼ãŒãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒãƒƒãƒ”ãƒ³ã‚°ã‚’ã‚µãƒãƒ¼ãƒˆã—ã¦ã„ãŸã‚‰ã€ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’ãƒ­ãƒ¼ãƒ‰ã™ã‚‹ã€‚
+		ã“ã®ãƒ†ã‚¹ãƒˆã¯ãƒ‡ãƒã‚¤ã‚¹ãŒç”Ÿæˆã•ã‚Œã¦ã„ã‚‹ã¨ãã«ã®ã¿è¡Œã†ã€‚
      */
      BOOL bInVideo;
 
 	 lpTexture = lpTEX;
 	 lpTextureSurf = lpTEXsurf;
 
-	// ‚±‚±‚ÅƒeƒNƒXƒ`ƒƒ‚ğƒ[ƒh
+	// ã“ã“ã§ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’ãƒ­ãƒ¼ãƒ‰
     ATTEMPT(D3Z_ILoadTextureSurf(imagefile,&bInVideo)); 
 
         if (!bInVideo && D3Z.bHardware3D) {
-			// ƒrƒfƒIƒƒ‚ƒŠ‚Éƒ[ƒh‚µ‚Ä‚È‚­‚ÄA‚©‚Âƒn[ƒhƒEƒFƒAƒfƒoƒCƒX‚È‚ç‚Î
-			// ƒeƒNƒXƒ`ƒƒ‚ğƒŠƒŠ[ƒX‚·‚éB
+			// ãƒ“ãƒ‡ã‚ªãƒ¡ãƒ¢ãƒªã«ãƒ­ãƒ¼ãƒ‰ã—ã¦ãªãã¦ã€ã‹ã¤ãƒãƒ¼ãƒ‰ã‚¦ã‚§ã‚¢ãƒ‡ãƒã‚¤ã‚¹ãªã‚‰ã°
+			// ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’ãƒªãƒªãƒ¼ã‚¹ã™ã‚‹ã€‚
             D3Z_IReleaseTexture();
         } else {
-			// ƒeƒNƒXƒ`ƒƒƒnƒ“ƒhƒ‹‚ğæ“¾‚·‚éB
+			// ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒãƒ³ãƒ‰ãƒ«ã‚’å–å¾—ã™ã‚‹ã€‚
             ATTEMPT(D3Z_IGetTextureHandle(lpHTEX));
         }
     return TRUE;
@@ -1684,7 +1684,7 @@ static HRESULT CALLBACK EnumTextureFormatsCallback(LPDDSURFACEDESC lpDDSD, LPVOI
 
 
     if (/*(D3Z.model == D3DCOLOR_MONO)&&*/(D3Z.TextureFormat.bPalettized)&&(
-		D3Z.TextureFormat.IndexBPP >= 8)) {//ƒpƒŒƒbƒg‘Î‰‚ÌƒeƒNƒXƒ`ƒƒƒtƒH[ƒ}ƒbƒg‚ğ‘I‘ğ
+		D3Z.TextureFormat.IndexBPP >= 8)) {//ãƒ‘ãƒ¬ãƒƒãƒˆå¯¾å¿œã®ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆã‚’é¸æŠ
         
 		char str[200];
 		sprintf(str,"Texture Format Palettized :: IndexBPP %d\n",D3Z.TextureFormat.IndexBPP);
@@ -1709,14 +1709,14 @@ static BOOL D3Z_ILoadTextureSurf(const char *imagefile, BOOL* bInVideo)
     DWORD pcaps;
     /*
      * Release the surface if it is hanging around
-		‚Ü‚¾ƒnƒ“ƒhƒ‹‚ğ‚Á‚Ä‚¢‚½‚çAƒeƒNƒXƒ`ƒƒƒT[ƒtƒFƒX‚ğƒŠƒŠ[ƒX‚·‚éB
+		ã¾ã ãƒãƒ³ãƒ‰ãƒ«ã‚’æŒã£ã¦ã„ãŸã‚‰ã€ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚µãƒ¼ãƒ•ã‚§ã‚¹ã‚’ãƒªãƒªãƒ¼ã‚¹ã™ã‚‹ã€‚
      */
     RELEASE(lpTextureSurf);
     /*
      * Create a surface in system memory and load the PPM file into it.
      * Query for the texture interface.
-		ƒVƒXƒeƒ€ƒƒ‚ƒŠ‚ÉƒT[ƒtƒFƒX‚ğ¶¬‚µAPPMƒtƒ@ƒCƒ‹‚ğ‚»‚±‚Éƒ[ƒh‚·‚éB
-		‚»‚µ‚ÄTextureƒCƒ“ƒ^[ƒtƒF[ƒX‚ğQuery‚·‚éB
+		ã‚·ã‚¹ãƒ†ãƒ ãƒ¡ãƒ¢ãƒªã«ã‚µãƒ¼ãƒ•ã‚§ã‚¹ã‚’ç”Ÿæˆã—ã€PPMãƒ•ã‚¡ã‚¤ãƒ«ã‚’ãã“ã«ãƒ­ãƒ¼ãƒ‰ã™ã‚‹ã€‚
+		ãã—ã¦Textureã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹ã‚’Queryã™ã‚‹ã€‚
      */
     lpSrcTextureSurf = D3Z_ILoadSurface(D3Z.lpDD, imagefile,
                                           &D3Z.TextureFormat.ddsd,
@@ -1735,12 +1735,12 @@ static BOOL D3Z_ILoadTextureSurf(const char *imagefile, BOOL* bInVideo)
      * we may not know how much memory the texture will take up (e.g. it
      * could be compressed to an unknown size in video memory).
      * Make sure SW renderers get textures in system memory
-		ƒ\[ƒXƒeƒNƒXƒ`ƒƒ‚ğƒ[ƒh‚·‚é‚½‚ß‚Ì‹ó‚ÌƒeƒNƒXƒ`ƒƒEƒT[ƒtƒFƒX‚ğ¶¬‚·‚éB
-		DDSCAPLS_ALLOCONLOADƒtƒ‰ƒO‚ÍDirectDrawƒhƒ‰ƒCƒo‚ÉALoadƒR[ƒ‹‚ª‚­‚é‚Ü‚Å
-		ƒeƒNƒXƒ`ƒƒ—Ìˆæ‚ğŠm•Û‚·‚é‚È‚Æ‚¢‚¤w’è‚Å‚ ‚éB
-		‰äX‚ÍAƒeƒNƒXƒ`ƒƒ‚ª‚Ç‚Ì‚­‚ç‚¢‚Ìƒƒ‚ƒŠ‚ğ•K—v‚Æ‚·‚é‚©Œv‚éè’i‚ª‚È‚¢B
-		i‚à‚µ‚©‚µ‚½‚çƒ[ƒh‚É“à•”‚Åˆ³k‚³‚ê‚é‚©‚à‚µ‚ê‚È‚¢‚Ì‚¾j
-		–³˜_Aƒ\ƒtƒgƒEƒFƒAEƒŒƒ“ƒ_ƒ‰[‚ÍƒVƒXƒeƒ€Eƒƒ‚ƒŠ‚ÉƒeƒNƒXƒ`ƒƒ‚ğæ“¾‚·‚éB
+		ã‚½ãƒ¼ã‚¹ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’ãƒ­ãƒ¼ãƒ‰ã™ã‚‹ãŸã‚ã®ç©ºã®ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ»ã‚µãƒ¼ãƒ•ã‚§ã‚¹ã‚’ç”Ÿæˆã™ã‚‹ã€‚
+		DDSCAPLS_ALLOCONLOADãƒ•ãƒ©ã‚°ã¯DirectDrawãƒ‰ãƒ©ã‚¤ãƒã«ã€Loadã‚³ãƒ¼ãƒ«ãŒãã‚‹ã¾ã§
+		ãƒ†ã‚¯ã‚¹ãƒãƒ£é ˜åŸŸã‚’ç¢ºä¿ã™ã‚‹ãªã¨ã„ã†æŒ‡å®šã§ã‚ã‚‹ã€‚
+		æˆ‘ã€…ã¯ã€ãƒ†ã‚¯ã‚¹ãƒãƒ£ãŒã©ã®ãã‚‰ã„ã®ãƒ¡ãƒ¢ãƒªã‚’å¿…è¦ã¨ã™ã‚‹ã‹è¨ˆã‚‹æ‰‹æ®µãŒãªã„ã€‚
+		ï¼ˆã‚‚ã—ã‹ã—ãŸã‚‰ãƒ­ãƒ¼ãƒ‰æ™‚ã«å†…éƒ¨ã§åœ§ç¸®ã•ã‚Œã‚‹ã‹ã‚‚ã—ã‚Œãªã„ã®ã ï¼‰
+		ç„¡è«–ã€ã‚½ãƒ•ãƒˆã‚¦ã‚§ã‚¢ãƒ»ãƒ¬ãƒ³ãƒ€ãƒ©ãƒ¼ã¯ã‚·ã‚¹ãƒ†ãƒ ãƒ»ãƒ¡ãƒ¢ãƒªã«ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’å–å¾—ã™ã‚‹ã€‚
      */
     if( D3Z_IGetSurfDesc(&ddsd, lpSrcTextureSurf)   != DD_OK) {
         D3Z_RegError("Could not get the surface description of the source texture.\n"
@@ -1763,7 +1763,7 @@ static BOOL D3Z_ILoadTextureSurf(const char *imagefile, BOOL* bInVideo)
     } else {
         pcaps = 0;
     }
-    if (pcaps) {// ƒpƒŒƒbƒg‚ğŠÜ‚Şê‡
+    if (pcaps) {// ãƒ‘ãƒ¬ãƒƒãƒˆã‚’å«ã‚€å ´åˆ
         memset(ppe, 0, sizeof(PALETTEENTRY) * 256);
         if( D3Z.lpDD->CreatePalette(pcaps,ppe, &lpDstPalette, NULL)!= DD_OK) {
             D3Z_RegError("Failed to create a palette for the destination texture.\n"
@@ -1779,7 +1779,7 @@ static BOOL D3Z_ILoadTextureSurf(const char *imagefile, BOOL* bInVideo)
     }
     /*
      * Query our destination surface for a texture interface
-		ƒfƒBƒXƒeƒBƒl[ƒVƒ‡ƒ“EƒT[ƒtƒFƒX‚Ö‚ÌƒCƒ“ƒ^[ƒtƒF[ƒX‚ğQuery‚·‚éB
+		ãƒ‡ã‚£ã‚¹ãƒ†ã‚£ãƒãƒ¼ã‚·ãƒ§ãƒ³ãƒ»ã‚µãƒ¼ãƒ•ã‚§ã‚¹ã¸ã®ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹ã‚’Queryã™ã‚‹ã€‚
      */
     if( lpTextureSurf->QueryInterface(IID_IDirect3DTexture,
                                              (LPVOID*)&lpTexture) != DD_OK) {
@@ -1791,9 +1791,9 @@ static BOOL D3Z_ILoadTextureSurf(const char *imagefile, BOOL* bInVideo)
      * Load the source texture into the destination.  During this call, a
      * driver could compress or reformat the texture surface and put it in
      * video memory.
-		ƒ\[ƒXƒeƒNƒXƒ`ƒƒ‚ğƒfƒBƒXƒeƒBƒl[ƒVƒ‡ƒ“‚Öƒ[ƒh‚·‚éB
-		‚±‚ÌƒR[ƒ‹‚ÌŠÔAƒhƒ‰ƒCƒo‚ÍƒeƒNƒXƒ`ƒƒ‚ğˆ³k‚µ‚½‚èÄƒtƒH[ƒ}ƒbƒg‚µ‚½‚è
-		‚µ‚Ä‚©‚çAƒrƒfƒIƒƒ‚ƒŠ‚ÉƒRƒs[‚·‚éB
+		ã‚½ãƒ¼ã‚¹ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’ãƒ‡ã‚£ã‚¹ãƒ†ã‚£ãƒãƒ¼ã‚·ãƒ§ãƒ³ã¸ãƒ­ãƒ¼ãƒ‰ã™ã‚‹ã€‚
+		ã“ã®ã‚³ãƒ¼ãƒ«ã®é–“ã€ãƒ‰ãƒ©ã‚¤ãƒã¯ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’åœ§ç¸®ã—ãŸã‚Šå†ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆã—ãŸã‚Š
+		ã—ã¦ã‹ã‚‰ã€ãƒ“ãƒ‡ã‚ªãƒ¡ãƒ¢ãƒªã«ã‚³ãƒ”ãƒ¼ã™ã‚‹ã€‚
      */
     if( lpTexture->Load(lpSrcTexture) != DD_OK) {
         D3Z_RegError("Could not load a source texture into a destination texture.\n"
@@ -1803,14 +1803,14 @@ static BOOL D3Z_ILoadTextureSurf(const char *imagefile, BOOL* bInVideo)
 
     /* 
      * Now we are done with the source texture
-		ƒ\[ƒXƒeƒNƒXƒ`ƒƒ‚Í‚à‚¤—pÏ‚İ‚¾B
+		ã‚½ãƒ¼ã‚¹ãƒ†ã‚¯ã‚¹ãƒãƒ£ã¯ã‚‚ã†ç”¨æ¸ˆã¿ã ã€‚
      */
     RELEASE(lpSrcTexture);
     RELEASE(lpSrcTextureSurf);
 
     /*
      * Did the texture end up in video memory?
-		ÅI“I‚ÉƒeƒNƒXƒ`ƒƒ‚ÍƒrƒfƒIƒƒ‚ƒŠ‚É‚ ‚é‚©H
+		æœ€çµ‚çš„ã«ãƒ†ã‚¯ã‚¹ãƒãƒ£ã¯ãƒ“ãƒ‡ã‚ªãƒ¡ãƒ¢ãƒªã«ã‚ã‚‹ã‹ï¼Ÿ
      */
     if( D3Z_IGetSurfDesc(&ddsd, lpTextureSurf) != DD_OK) {
         D3Z_RegError("Could not get the surface description of the loaded texture surface.\n"
@@ -1848,8 +1848,8 @@ static BOOL D3Z_IGetTextureHandle(D3DTEXTUREHANDLE *lpHTEX)
  * Loads a ppm file into a texture map DD surface of the given format.  The
  * memory flag specifies DDSCAPS_SYSTEMMEMORY or DDSCAPS_VIDEOMEMORY.
 
-	ppmƒtƒ@ƒCƒ‹‚ğ—^‚¦‚ç‚ê‚½ƒtƒH[ƒ}ƒbƒg‚ÅƒeƒNƒXƒ`ƒƒƒ}ƒbƒvDirectDrawƒT[ƒtƒFƒX‚Öƒ[ƒh‚·‚éB
-	ƒƒ‚ƒŠƒtƒ‰ƒbƒO‚ÍDDSCAPS_SYSTEMMEMORY‚©DDSCAPS_VIDEOMEMORY‚©‚Í‚Á‚«‚è‚³‚¹‚Ä‚¨‚­B
+	ppmãƒ•ã‚¡ã‚¤ãƒ«ã‚’ä¸ãˆã‚‰ã‚ŒãŸãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆã§ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒãƒƒãƒ—DirectDrawã‚µãƒ¼ãƒ•ã‚§ã‚¹ã¸ãƒ­ãƒ¼ãƒ‰ã™ã‚‹ã€‚
+	ãƒ¡ãƒ¢ãƒªãƒ•ãƒ©ãƒƒã‚°ã¯DDSCAPS_SYSTEMMEMORYã‹DDSCAPS_VIDEOMEMORYã‹ã¯ã£ãã‚Šã•ã›ã¦ãŠãã€‚
  */
 static LPDIRECTDRAWSURFACE
 D3Z_ILoadSurface(LPDIRECTDRAW lpDD, LPCSTR lpName,
@@ -1873,7 +1873,7 @@ D3Z_ILoadSurface(LPDIRECTDRAW lpDD, LPCSTR lpName,
 
     /*
      * Find the image file and open it
-		ƒCƒ[ƒWƒtƒ@ƒCƒ‹‚ğ’T‚µo‚µAŠJ‚­
+		ã‚¤ãƒ¡ãƒ¼ã‚¸ãƒ•ã‚¡ã‚¤ãƒ«ã‚’æ¢ã—å‡ºã—ã€é–‹ã
      */
     fp = fopen(lpName, "rb");
     if (fp == NULL) {
@@ -1882,7 +1882,7 @@ D3Z_ILoadSurface(LPDIRECTDRAW lpDD, LPCSTR lpName,
     }
     /*
      * Parse the PPM header
-		PPM ƒtƒ@ƒCƒ‹Eƒwƒbƒ_‚ğ‰ğÍ
+		PPM ãƒ•ã‚¡ã‚¤ãƒ«ãƒ»ãƒ˜ãƒƒãƒ€ã‚’è§£æ
      */
     if (!loadPPMHeader(fp, &dwWidth, &dwHeight, &i)) {
         fclose(fp);
@@ -1897,7 +1897,7 @@ D3Z_ILoadSurface(LPDIRECTDRAW lpDD, LPCSTR lpName,
     /*
      * Create a surface of the given format using the dimensions of the PPM
      * file.
-		ƒT[ƒtƒFƒX‚ğ—^‚¦‚ç‚ê‚½ƒtƒH[ƒ}ƒbƒg‚ÆPPMƒtƒ@ƒCƒ‹‚Ì‘å‚«‚³‚Å¶¬B
+		ã‚µãƒ¼ãƒ•ã‚§ã‚¹ã‚’ä¸ãˆã‚‰ã‚ŒãŸãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆã¨PPMãƒ•ã‚¡ã‚¤ãƒ«ã®å¤§ãã•ã§ç”Ÿæˆã€‚
      */
     memcpy(&format, lpFormat, sizeof(DDSURFACEDESC));
     if (format.ddpfPixelFormat.dwFlags & DDPF_PALETTEINDEXED8) {
@@ -1923,13 +1923,13 @@ D3Z_ILoadSurface(LPDIRECTDRAW lpDD, LPCSTR lpName,
         return NULL;
     }
 
-	// 3ztest.cpp‚Å‚İ‚Ä‚İ‚é‚½‚ß‚ÌƒeƒXƒg—pˆ—
+	// 3ztest.cppã§ã¿ã¦ã¿ã‚‹ãŸã‚ã®ãƒ†ã‚¹ãƒˆç”¨å‡¦ç†
 //	lpTest = lpDDS;
 //	lpTest->AddRef();
 
     /*
      * Lock the surface so it can be filled with the PPM file
-		ƒT[ƒtƒFƒX‚ğƒƒbƒN‚µAPPMƒtƒ@ƒCƒ‹‚Ì“à—e‚ğ“]‘—‚Å‚«‚é‚æ‚¤‚É‚·‚éB
+		ã‚µãƒ¼ãƒ•ã‚§ã‚¹ã‚’ãƒ­ãƒƒã‚¯ã—ã€PPMãƒ•ã‚¡ã‚¤ãƒ«ã®å†…å®¹ã‚’è»¢é€ã§ãã‚‹ã‚ˆã†ã«ã™ã‚‹ã€‚
      */
     memset(&ddsd, 0, sizeof(DDSURFACEDESC));
     ddsd.dwSize = sizeof(DDSURFACEDESC);
@@ -1942,12 +1942,12 @@ D3Z_ILoadSurface(LPDIRECTDRAW lpDD, LPCSTR lpName,
     }
     /*
      * The method of loading depends on the pixel format of the dest surface
-		ƒfƒBƒXƒeƒBƒl[ƒVƒ‡ƒ“EƒT[ƒtƒFƒX‚ÌƒsƒNƒZƒ‹Œ`®‚ÉˆË‘¶‚µ‚Äƒ[ƒh‚·‚éB
+		ãƒ‡ã‚£ã‚¹ãƒ†ã‚£ãƒãƒ¼ã‚·ãƒ§ãƒ³ãƒ»ã‚µãƒ¼ãƒ•ã‚§ã‚¹ã®ãƒ”ã‚¯ã‚»ãƒ«å½¢å¼ã«ä¾å­˜ã—ã¦ãƒ­ãƒ¼ãƒ‰ã™ã‚‹ã€‚
      */
     if (!bQuant) {
         /*
          * The texture surface is not palettized
-			ƒeƒXƒNƒ`ƒƒEƒT[ƒtƒFƒX‚ªƒpƒŒƒbƒg‚ğg‚í‚È‚¢ê‡B
+			ãƒ†ã‚¹ã‚¯ãƒãƒ£ãƒ»ã‚µãƒ¼ãƒ•ã‚§ã‚¹ãŒãƒ‘ãƒ¬ãƒƒãƒˆã‚’ä½¿ã‚ãªã„å ´åˆã€‚
          */
         unsigned long* lpLP;
         unsigned short* lpSP;
@@ -1959,7 +1959,7 @@ D3Z_ILoadSurface(LPDIRECTDRAW lpDD, LPCSTR lpName,
         int blue_shift, blue_scale;
         /*
          * Determine the red, green and blue masks' shift and scale.
-			RGBƒ}ƒXƒN‚ÌƒVƒtƒg’l‚ÆƒXƒP[ƒ‹’l‚ğŒˆ’è‚·‚éB
+			RGBãƒã‚¹ã‚¯ã®ã‚·ãƒ•ãƒˆå€¤ã¨ã‚¹ã‚±ãƒ¼ãƒ«å€¤ã‚’æ±ºå®šã™ã‚‹ã€‚
          */
         for (s = 0, m = format.ddpfPixelFormat.dwRBitMask; !(m & 1);
                                                                s++, m >>= 1);
@@ -1975,7 +1975,7 @@ D3Z_ILoadSurface(LPDIRECTDRAW lpDD, LPCSTR lpName,
         blue_scale = 255 / (format.ddpfPixelFormat.dwBBitMask >> s);
         /*
          * Each RGB bit count requires different pointers
-			‚»‚ê‚¼‚ê‚ÌRGBƒrƒbƒgƒJƒEƒ“ƒg‚É•ÊX‚Ìƒ|ƒCƒ“ƒ^‚ğ—^‚¦‚éB
+			ãã‚Œãã‚Œã®RGBãƒ“ãƒƒãƒˆã‚«ã‚¦ãƒ³ãƒˆã«åˆ¥ã€…ã®ãƒã‚¤ãƒ³ã‚¿ã‚’ä¸ãˆã‚‹ã€‚
          */
         switch (format.ddpfPixelFormat.dwRGBBitCount) {
             case 32 :
@@ -2041,7 +2041,7 @@ D3Z_ILoadSurface(LPDIRECTDRAW lpDD, LPCSTR lpName,
         }
         /*
          * Unlock the texture and return the surface pointer
-			ƒeƒNƒXƒ`ƒƒ‚ğƒAƒ“ƒƒbƒN‚µ‚ÄAƒT[ƒtƒFƒXƒ|ƒCƒ“ƒ^‚ğ•Ô‚·B
+			ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’ã‚¢ãƒ³ãƒ­ãƒƒã‚¯ã—ã¦ã€ã‚µãƒ¼ãƒ•ã‚§ã‚¹ãƒã‚¤ãƒ³ã‚¿ã‚’è¿”ã™ã€‚
          */
         lpDDS->Unlock( NULL);
         fclose(fp);
@@ -2050,13 +2050,13 @@ D3Z_ILoadSurface(LPDIRECTDRAW lpDD, LPCSTR lpName,
 
     /*
      * We assume the 8-bit palettized case
-		‚WƒrƒbƒgˆÈ‰º‚ÌƒpƒŒƒbƒg‚ğg‚Á‚Ä‚¢‚é‚Æ‰ß’ö‚µ‚½ê‡‚Ìˆ—
+		ï¼˜ãƒ“ãƒƒãƒˆä»¥ä¸‹ã®ãƒ‘ãƒ¬ãƒƒãƒˆã‚’ä½¿ã£ã¦ã„ã‚‹ã¨éç¨‹ã—ãŸå ´åˆã®å‡¦ç†
      */
-    color_count = 0;    /* number of colors in the texture ƒeƒXƒNƒ`ƒƒ‚Ìg‚Á‚Ä‚¢‚éF”*/
+    color_count = 0;    /* number of colors in the texture ãƒ†ã‚¹ã‚¯ãƒãƒ£ã®ä½¿ã£ã¦ã„ã‚‹è‰²æ•°*/
     for (j = 0; j < (int)dwHeight; j++) {
         /*
          * Point to next row in surface
-			ƒT[ƒtƒFƒX‚ÌŸ‚Ì—ñ‚ğƒ|ƒCƒ“ƒg‚·‚é
+			ã‚µãƒ¼ãƒ•ã‚§ã‚¹ã®æ¬¡ã®åˆ—ã‚’ãƒã‚¤ãƒ³ãƒˆã™ã‚‹
          */
         lpC = ((char*)ddsd.lpSurface) + ddsd.lPitch * j;
         for (i = 0; i < (int)dwWidth; i++) {
@@ -2064,7 +2064,7 @@ D3Z_ILoadSurface(LPDIRECTDRAW lpDD, LPCSTR lpName,
             /*
              * Get the next red, green and blue values and turn them into a
              * D3DCOLOR
-				‚q‚f‚a’l‚ğæ“¾‚µA‚»‚ê‚ğD3DCOLOR‚É•ÏŠ·‚·‚éB
+				ï¼²ï¼§ï¼¢å€¤ã‚’å–å¾—ã—ã€ãã‚Œã‚’D3DCOLORã«å¤‰æ›ã™ã‚‹ã€‚
              */
             r = getc(fp);
             g = getc(fp);
@@ -2072,19 +2072,19 @@ D3Z_ILoadSurface(LPDIRECTDRAW lpDD, LPCSTR lpName,
             c = RGB_MAKE(r, g, b);
             /*
              * Search for this color in a table of colors in this texture
-				‚³‚Á‚«•ÏŠ·‚µ‚½F‚ğA‚±‚ÌƒeƒNƒXƒ`ƒƒ‚ÌƒJƒ‰[ƒe[ƒuƒ‹‚©‚ç’T‚µo‚·
+				ã•ã£ãå¤‰æ›ã—ãŸè‰²ã‚’ã€ã“ã®ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®ã‚«ãƒ©ãƒ¼ãƒ†ãƒ¼ãƒ–ãƒ«ã‹ã‚‰æ¢ã—å‡ºã™
              */
             for (k = 0; k < color_count; k++)
                 if (c == colors[k]) break;
             if (k == color_count) {
                 /*
                  * This is a new color, so add it to the list
-					‚±‚ê‚ÍV‚µ‚¢F‚È‚Ì‚ÅAƒŠƒXƒg‚É‰Á‚¦‚éB
+					ã“ã‚Œã¯æ–°ã—ã„è‰²ãªã®ã§ã€ãƒªã‚¹ãƒˆã«åŠ ãˆã‚‹ã€‚
                  */
                 color_count++;
                 /*
                  * More than 256 and we fail (8-bit) 
-					‚Q‚T‚UF‚ğ’´‚¦‚Ä‚µ‚Ü‚Á‚½ê‡‚ÍA¸”s‚Æ”»’f‚·‚éi‚¤‚Ğ‚¡j
+					ï¼’ï¼•ï¼–è‰²ã‚’è¶…ãˆã¦ã—ã¾ã£ãŸå ´åˆã¯ã€å¤±æ•—ã¨åˆ¤æ–­ã™ã‚‹ï¼ˆã†ã²ãƒï¼‰
                  */
                 if (color_count > psize) {
                     color_count--;
@@ -2096,7 +2096,7 @@ D3Z_ILoadSurface(LPDIRECTDRAW lpDD, LPCSTR lpName,
             /*
              * Set the "pixel" value on the surface to be the index into the
              * color table
-				uPixelv’l‚ğƒJƒ‰[ƒe[ƒuƒ‹‚ÌƒCƒ“ƒfƒNƒX‚Æ‚µ‚ÄƒZƒbƒg‚·‚éB
+				ã€ŒPixelã€å€¤ã‚’ã‚«ãƒ©ãƒ¼ãƒ†ãƒ¼ãƒ–ãƒ«ã®ã‚¤ãƒ³ãƒ‡ã‚¯ã‚¹ã¨ã—ã¦ã‚»ãƒƒãƒˆã™ã‚‹ã€‚
              */
             if (psize == 16) {
                 if ((i & 1) == 0)
@@ -2113,7 +2113,7 @@ D3Z_ILoadSurface(LPDIRECTDRAW lpDD, LPCSTR lpName,
     }
     /*
      * Close the file and unlock the surface
-		ƒtƒ@ƒCƒ‹‚ğƒNƒ[ƒY‚µAƒT[ƒtƒFƒX‚ğƒAƒ“ƒƒbƒN‚·‚éB
+		ãƒ•ã‚¡ã‚¤ãƒ«ã‚’ã‚¯ãƒ­ãƒ¼ã‚ºã—ã€ã‚µãƒ¼ãƒ•ã‚§ã‚¹ã‚’ã‚¢ãƒ³ãƒ­ãƒƒã‚¯ã™ã‚‹ã€‚
      */
     fclose(fp);
     lpDDS->Unlock(NULL);
@@ -2122,8 +2122,8 @@ D3Z_ILoadSurface(LPDIRECTDRAW lpDD, LPCSTR lpName,
     if (color_count > psize) {
         /*
          * If there are more than 256 colors, we overran our palette
-			256FˆÈã‚Å‚ ‚ê‚ÎAƒpƒŒƒbƒg‚ª’´‰ß‚µ‚½‚±‚Æ‚É‚È‚éB
-			‚Â‚Ü‚èƒGƒ‰[‚Æ‚È‚éB
+			256è‰²ä»¥ä¸Šã§ã‚ã‚Œã°ã€ãƒ‘ãƒ¬ãƒƒãƒˆãŒè¶…éã—ãŸã“ã¨ã«ãªã‚‹ã€‚
+			ã¤ã¾ã‚Šã‚¨ãƒ©ãƒ¼ã¨ãªã‚‹ã€‚
          */
         lpDDS->Unlock(NULL);
         lpDDS->Release();
@@ -2133,7 +2133,7 @@ D3Z_ILoadSurface(LPDIRECTDRAW lpDD, LPCSTR lpName,
 
     /*
      * Create a palette with the colors in our color table
-		‚³‚Á‚«ì‚Á‚½ƒJƒ‰[ƒe[ƒuƒ‹‚ğ‚à‚Æ‚ÉAPalette‚ğ¶¬‚·‚éB
+		ã•ã£ãä½œã£ãŸã‚«ãƒ©ãƒ¼ãƒ†ãƒ¼ãƒ–ãƒ«ã‚’ã‚‚ã¨ã«ã€Paletteã‚’ç”Ÿæˆã™ã‚‹ã€‚
      */
     memset(ppe, 0, sizeof(PALETTEENTRY) * 256);
     for (i = 0; i < color_count; i++) {
@@ -2144,15 +2144,15 @@ D3Z_ILoadSurface(LPDIRECTDRAW lpDD, LPCSTR lpName,
     /*
      * Set all remaining entry flags to D3DPAL_RESERVED, which are ignored by
      * the renderer.
-		‚·‚×‚Ä‚ÌƒGƒ“ƒgƒŠ‚ÉD3DPAL_RESERVED‚ğƒZƒbƒg‚·‚éB
+		ã™ã¹ã¦ã®ã‚¨ãƒ³ãƒˆãƒªã«D3DPAL_RESERVEDã‚’ã‚»ãƒƒãƒˆã™ã‚‹ã€‚
      */
     for (; i < 256; i++)
         ppe[i].peFlags = D3DPAL_RESERVED;
     /*
      * Create the palette with the DDPCAPS_ALLOW256 flag because we want to
      * have access to all entries.
-		DDPCAPS_ALLOW256ƒtƒ‰ƒO‚ğ”º‚Á‚ÄƒpƒŒƒbƒg‚ğ¶¬‚·‚éB
-		‚È‚º‚È‚çA‘S‚Ä‚ÌƒGƒ“ƒgƒŠ‚ÉƒAƒNƒZƒX‚·‚é•K—v‚ª‚ ‚é‚©‚ç‚¾B
+		DDPCAPS_ALLOW256ãƒ•ãƒ©ã‚°ã‚’ä¼´ã£ã¦ãƒ‘ãƒ¬ãƒƒãƒˆã‚’ç”Ÿæˆã™ã‚‹ã€‚
+		ãªãœãªã‚‰ã€å…¨ã¦ã®ã‚¨ãƒ³ãƒˆãƒªã«ã‚¢ã‚¯ã‚»ã‚¹ã™ã‚‹å¿…è¦ãŒã‚ã‚‹ã‹ã‚‰ã ã€‚
      */
     ddrval = lpDD->CreatePalette( DDPCAPS_INITIALIZE | pcaps,
                                          ppe, &lpDDPal, NULL);
@@ -2164,7 +2164,7 @@ D3Z_ILoadSurface(LPDIRECTDRAW lpDD, LPCSTR lpName,
     }
     /*
      * Finally, bind the palette to the surface
-		ÅŒã‚ÉAƒpƒŒƒbƒg‚ğƒT[ƒtƒFƒX‚ÉƒoƒCƒ“ƒh‚·‚éB
+		æœ€å¾Œã«ã€ãƒ‘ãƒ¬ãƒƒãƒˆã‚’ã‚µãƒ¼ãƒ•ã‚§ã‚¹ã«ãƒã‚¤ãƒ³ãƒ‰ã™ã‚‹ã€‚
      */
     ddrval = lpDDS->SetPalette(lpDDPal);
     if (ddrval != DD_OK) {

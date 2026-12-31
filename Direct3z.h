@@ -1,14 +1,14 @@
 /*//////////////////////////////////////////////////////////////////////
 	Direct3Z	a nucleus of DirectDraw and Direct3D programing
-				‹É‚ß‚Ä‚¢‚¢‰ÁŒ¸‚ÈDirectDraw/3D—pŒä•‚¯ƒ‹[ƒ`‚ñƒY
+				æ¥µã‚ã¦ã„ã„åŠ æ¸›ãªDirectDraw/3Dç”¨å¾¡åŠ©ã‘ãƒ«ãƒ¼ãƒã‚“ã‚º
 					Copryright 1997 Ryo Shi-3z
 //////////////////////////////////////////////////////////////////////*/
 
 
 // Project ACHOO
-// “K“–‚ÉC³’†B
+// é©å½“ã«ä¿®æ­£ä¸­ã€‚
 // ---------------------
-// D3DRM3‚É‘Î‰(00.4.23)
+// D3DRM3ã«å¯¾å¿œ(00.4.23)
 
 
 #ifndef __Direct3Z_H_
@@ -29,7 +29,7 @@ typedef struct tagD3Z_TextureFormat {
 } D3Z_TextureFormat;
 
 typedef struct {
-// Direct3Z‚ªg—p‚·‚é•Ï”ŒQ‚ğ‚Ü‚Æ‚ß‚ÄŠÇ—‚·‚é
+// Direct3ZãŒä½¿ç”¨ã™ã‚‹å¤‰æ•°ç¾¤ã‚’ã¾ã¨ã‚ã¦ç®¡ç†ã™ã‚‹
 
 
 	// DirectX object Interfaces
@@ -94,36 +94,36 @@ typedef struct {
 }D3Zvars;
 
 #ifndef D3Z_CODE
-						// D3Z•Ï”‚ğŠO•”’è‹`
+						// D3Zå¤‰æ•°ã‚’å¤–éƒ¨å®šç¾©
 	extern D3Zvars D3Z;
 #endif
 
-// ŠÖ”ƒvƒƒgƒ^ƒCƒv
+// é–¢æ•°ãƒ—ãƒ­ãƒˆã‚¿ã‚¤ãƒ—
 
-BOOL D3Z_Initialize();	// D3ZƒVƒXƒeƒ€‰Šú‰»
-BOOL D3Z_InitScreenMode(int,int,int); // “à•”•Ï”‚ÉƒXƒNƒŠ[ƒ“‰ğ‘œ“x‚ğİ’è
-BOOL D3Z_InitUseHEL(BOOL); // “à•”•Ï”‚ÉHEL‚ğ‹­§g—p‚·‚é‚©‚Ç‚¤‚©‚ğİ’è
-BOOL D3Z_InitUseRGB(BOOL); // “à•”•Ï”‚ÉRGBƒ‚ƒfƒ‹‚ğ‹­§g—p‚·‚é‚©‚Ç‚¤‚©‚ğİ’è
-BOOL D3Z_Cleanup();		// D3ZƒIƒuƒWƒFƒNƒgEƒNƒŠ[ƒ“ƒAƒbƒv
-BOOL D3Z_CreateDirectDraw(HWND hwnd);// DirectDrawƒIƒuƒWƒFƒNƒg¶¬
-BOOL D3Z_CreateDirectDrawWin(HWND hwnd);// DirectDrawƒIƒuƒWƒFƒNƒg¶¬
-BOOL D3Z_CreateDirect3DRM();	// Direct3D-RMƒIƒuƒWƒFƒNƒg¶¬
-BOOL D3Z_CreateViewport(LPDIRECT3DRMFRAME3 camera); // viewport¶¬
-BOOL D3Z_IfLostThenRestore();	// DirectDrawƒT[ƒtƒFƒX‚ğ•œŒ³
-BOOL D3Z_Flip3D(LPDIRECT3DRMFRAME3 scene); //D3DRM‚ğ•`‰æEƒtƒŠƒbƒv‚·‚é
-BOOL D3Z_FlipDD(); //ƒtƒŠƒbƒv‚·‚é
-BOOL D3Z_Render3D(LPDIRECT3DRMFRAME3 scene); //D3DRM‚ğ•`‰æ‚·‚é
-BOOL D3Z_PaintHandle(HWND win); // WM_PAINTƒƒbƒZ[ƒWƒnƒ“ƒhƒ‰
-BOOL D3Z_ActivateHandle(WPARAM wparam);	// WM_ACTIVATEƒƒbƒZ[ƒWƒnƒ“ƒhƒ‰
-BOOL D3Z_SizeHandle(HWND win,WORD wparam,LPARAM lparam);// WM_SIZEƒƒbƒZ[ƒWƒnƒ“ƒhƒ‰
-BOOL D3Z_MoveHandle(HWND win); // WM_MOVEƒƒbƒZ[ƒWƒnƒ“ƒhƒ‰
-BOOL D3Z_ReadyToRender(BOOL ready); //D3Z‚ÉƒŒƒ“ƒ_ƒŠƒ“ƒO€”õŠ®—¹‚ğ’Ê’m
-BOOL D3Z_InitIMTextureFormats(); // ‚±‚¿‚ç‚Ì–Ú“I‚É‡’v‚µ‚½ƒeƒNƒXƒ`ƒƒƒtƒH[ƒ}ƒbƒg‚ğŒŸõ‚·‚é
-BOOL D3Z_LoadIMTextureFromPPM(char *,D3DTEXTUREHANDLE *,LPDIRECTDRAWSURFACE,LPDIRECT3DTEXTURE); // PPMŒ`®‚ÌƒeƒNƒXƒ`ƒƒ‚ğƒ[ƒh‚·‚é
+BOOL D3Z_Initialize();	// D3Zã‚·ã‚¹ãƒ†ãƒ åˆæœŸåŒ–
+BOOL D3Z_InitScreenMode(int,int,int); // å†…éƒ¨å¤‰æ•°ã«ã‚¹ã‚¯ãƒªãƒ¼ãƒ³è§£åƒåº¦ã‚’è¨­å®š
+BOOL D3Z_InitUseHEL(BOOL); // å†…éƒ¨å¤‰æ•°ã«HELã‚’å¼·åˆ¶ä½¿ç”¨ã™ã‚‹ã‹ã©ã†ã‹ã‚’è¨­å®š
+BOOL D3Z_InitUseRGB(BOOL); // å†…éƒ¨å¤‰æ•°ã«RGBãƒ¢ãƒ‡ãƒ«ã‚’å¼·åˆ¶ä½¿ç”¨ã™ã‚‹ã‹ã©ã†ã‹ã‚’è¨­å®š
+BOOL D3Z_Cleanup();		// D3Zã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆãƒ»ã‚¯ãƒªãƒ¼ãƒ³ã‚¢ãƒƒãƒ—
+BOOL D3Z_CreateDirectDraw(HWND hwnd);// DirectDrawã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆç”Ÿæˆ
+BOOL D3Z_CreateDirectDrawWin(HWND hwnd);// DirectDrawã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆç”Ÿæˆ
+BOOL D3Z_CreateDirect3DRM();	// Direct3D-RMã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆç”Ÿæˆ
+BOOL D3Z_CreateViewport(LPDIRECT3DRMFRAME3 camera); // viewportç”Ÿæˆ
+BOOL D3Z_IfLostThenRestore();	// DirectDrawã‚µãƒ¼ãƒ•ã‚§ã‚¹ã‚’å¾©å…ƒ
+BOOL D3Z_Flip3D(LPDIRECT3DRMFRAME3 scene); //D3DRMã‚’æç”»ãƒ»ãƒ•ãƒªãƒƒãƒ—ã™ã‚‹
+BOOL D3Z_FlipDD(); //ãƒ•ãƒªãƒƒãƒ—ã™ã‚‹
+BOOL D3Z_Render3D(LPDIRECT3DRMFRAME3 scene); //D3DRMã‚’æç”»ã™ã‚‹
+BOOL D3Z_PaintHandle(HWND win); // WM_PAINTãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒãƒ³ãƒ‰ãƒ©
+BOOL D3Z_ActivateHandle(WPARAM wparam);	// WM_ACTIVATEãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒãƒ³ãƒ‰ãƒ©
+BOOL D3Z_SizeHandle(HWND win,WORD wparam,LPARAM lparam);// WM_SIZEãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒãƒ³ãƒ‰ãƒ©
+BOOL D3Z_MoveHandle(HWND win); // WM_MOVEãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒãƒ³ãƒ‰ãƒ©
+BOOL D3Z_ReadyToRender(BOOL ready); //D3Zã«ãƒ¬ãƒ³ãƒ€ãƒªãƒ³ã‚°æº–å‚™å®Œäº†ã‚’é€šçŸ¥
+BOOL D3Z_InitIMTextureFormats(); // ã“ã¡ã‚‰ã®ç›®çš„ã«åˆè‡´ã—ãŸãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆã‚’æ¤œç´¢ã™ã‚‹
+BOOL D3Z_LoadIMTextureFromPPM(char *,D3DTEXTUREHANDLE *,LPDIRECTDRAWSURFACE,LPDIRECT3DTEXTURE); // PPMå½¢å¼ã®ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’ãƒ­ãƒ¼ãƒ‰ã™ã‚‹
 BOOL D3Z_ChangeDisplayMode(int t);
-BOOL D3Z_ResizeWindow(HWND win,int w,int h); // ƒEƒBƒ“ƒhƒEƒTƒCƒY‚ğ•ÏX‚·‚é
+BOOL D3Z_ResizeWindow(HWND win,int w,int h); // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚µã‚¤ã‚ºã‚’å¤‰æ›´ã™ã‚‹
 
-	//ƒGƒ‰[ˆ—Œn
+	//ã‚¨ãƒ©ãƒ¼å‡¦ç†ç³»
 
 void D3Z_RegError(char *sErr);
 void D3Z_TraceErrorDD(HRESULT hErr, char *sFile, int nLine);
@@ -133,7 +133,7 @@ void D3Z_TraceErrorD3DRM(HRESULT hErr, char *sFile, int nLine);
 
 // Macros
 
-// ‰º‹L‚Ìƒ}ƒNƒ‚ÍDirectDraw,Direct3D,Direct3D-RM‚ÌƒGƒ‰[ƒnƒ“ƒhƒ‹—p‚Å‚·
+// ä¸‹è¨˜ã®ãƒã‚¯ãƒ­ã¯DirectDraw,Direct3D,Direct3D-RMã®ã‚¨ãƒ©ãƒ¼ãƒãƒ³ãƒ‰ãƒ«ç”¨ã§ã™
 #define TRY_DD(exp) { { HRESULT rval = exp; if (rval != DD_OK) { D3Z_TraceErrorDD(rval, __FILE__, __LINE__); D3Z_Cleanup();return FALSE; } } }
 #define TRY_D3D(exp) { { HRESULT rval = exp; if (rval != D3D_OK) { D3Z_TraceErrorD3D(rval, __FILE__, __LINE__); D3Z_Cleanup();return FALSE; } } }
 #define TRY_D3DRM(exp) { { HRESULT rval = exp; if (rval != D3DRM_OK) { D3Z_TraceErrorD3DRM(rval, __FILE__, __LINE__); D3Z_Cleanup();return FALSE; } } }
