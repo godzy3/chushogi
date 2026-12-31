@@ -6,7 +6,7 @@
 #include <stop_token>
 
 namespace chushogi::ai {
-enum class Level { Easy, Normal, Deep };
+enum class Level { Easy, Normal, Deep, Long };
 struct Limits {
     int depth;
     int exchanges;

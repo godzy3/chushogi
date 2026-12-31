@@ -26,12 +26,14 @@ void Interface::computer_panel(const Canvas& box) {
     if (box.button("先手",30,137,213,45,human==Side::Black)) human=Side::Black;
     if (box.button("後手",257,137,213,45,human==Side::White)) human=Side::White;
     box.text("AI の強さ",30,219,19,paper);
-    if (box.button("入門",30,245,138,45,level==Easy)) level=Easy;
-    if (box.button("標準",181,245,138,45,level==Normal)) level=Normal;
-    if (box.button("じっくり",332,245,138,45,level==Deep)) level=Deep;
+    if (box.button("入門",30,245,104,45,level==Easy)) level=Easy;
+    if (box.button("標準",142,245,104,45,level==Normal)) level=Normal;
+    if (box.button("じっくり",254,245,104,45,level==Deep)) level=Deep;
+    if (box.button("長考",366,245,104,45,level==Long)) level=Long;
     box.text(level==Easy?"一手先の局面で判断します":
              level==Normal?"相手の応手と駒の取り合いを読みます":
-                           "一手に最長約 3 秒かけて深く読みます",250,322,18,subdued,.5f);
+             level==Deep?"一手に最長約 3 秒かけて深く読みます":
+                         "一手に最長約 15 秒。終盤は最大 13 手先まで",250,322,18,subdued,.5f);
     box.stroke(30,356,470,356,line);
     const bool resume=match.game.ending()==Ending::Ongoing && match.game.ply()!=0;
     if (match.has_record()) box.text("平手で始めると未保存の棋譜が失われます",250,389,17,red,.5f);

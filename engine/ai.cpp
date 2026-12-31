@@ -13,6 +13,7 @@ Limits limits(Level level) {
     switch (level) {
     case Level::Easy: return {1, 0, 250ms};
     case Level::Deep: return {5, 4, 3000ms};
+    case Level::Long: return {9, 6, 15s, 13};
     default: return {3, 2, 900ms, 5};
     }
 }
@@ -73,6 +74,69 @@ int distance(Square a, Square b) {
     return std::max(std::abs(a.x - b.x), std::abs(a.y - b.y));
 }
 
+constexpr std::uint64_t kind_bit(Kind kind) {
+    return std::uint64_t{1} << static_cast<int>(kind);
+}
+
+// A lion can eat an adjacent defender and return home. Conversely, a
+// distant lion's geometric control does not imply a legal lion capture.
+int capture_risk(const Board& board, Square target, Piece victim, int defence,
+                 std::uint64_t attackers) {
+    using enum Kind;
+    constexpr auto lions = kind_bit(Lion) | kind_bit(PromotedKirin);
+    constexpr auto twice = lions | kind_bit(HornedFalcon) | kind_bit(SoaringEagle);
+    if (!(attackers & twice)) return exposure(victim.kind, defence, attackers);
+    // With no visible defender an attacking lion can still uncover a ray
+    // behind it. For other undefended pieces any attacker suffices.
+    const bool lion_duel = (lions & kind_bit(victim.kind)) && (lions & attackers);
+    if (!defence && (!lion_duel || (attackers & ~lions))) return value(victim.kind);
+
+    const Side opponent = opposite(victim.side);
+    const int front = opponent == Side::Black ? -1 : 1;
+    for (int dy = -1; dy <= 1; ++dy) {
+        for (int dx = -1; dx <= 1; ++dx) {
+            Square from{target.x - dx, target.y - dy};
+            if (!from.valid() || from == target) continue;
+            const auto p = board.at(from);
+            if (!p || p->side != opponent) continue;
+            if ((lions & kind_bit(p->kind)) ||
+                (dy == front && p->kind == (dx == 0 ? HornedFalcon : SoaringEagle)))
+                return value(victim.kind);
+        }
+    }
+    if (lion_duel) {
+        // Use the rules engine for two-step exceptions (the first victim
+        // must be more than a pawn or go-between). This is a static threat.
+        Game attack(board, opponent);
+        for (int dy = -2; dy <= 2; ++dy) {
+            for (int dx = -2; dx <= 2; ++dx) {
+                Square from{target.x + dx, target.y + dy};
+                if (!from.valid() || distance(from, target) != 2) continue;
+                const auto p = board.at(from);
+                if (!p || p->side != opponent || !(lions & kind_bit(p->kind))) continue;
+                for (const auto& move : attack.moves_from(from, Game::Filter::CapturesOrPromotions))
+                    if (move.to == target) return exposure(victim.kind, defence, attackers);
+            }
+        }
+        attackers &= ~lions;
+    }
+    return attackers ? exposure(victim.kind, defence, attackers) : 0;
+}
+
+int king_pressure(Square king, int side, const Board::ControlMap& controls) {
+    int pressure = 0;
+    for (int dy = -1; dy <= 1; ++dy) {
+        for (int dx = -1; dx <= 1; ++dx) {
+            Square s{king.x + dx, king.y + dy};
+            if (!s.valid() || s == king) continue;
+            const int i = (s.y - 1) * board_size + s.x - 1;
+            const int attacks = controls[1 - side][i];
+            if (attacks) pressure += 1 + (attacks >= controls[side][i]);
+        }
+    }
+    return pressure * (4 + pressure / 2);
+}
+
 // Encourage supported attacks and restrict the last royal's escape routes.
 // Use direct controls as a heuristic only. Game still decides check and mate.
 struct EndingPieces {
@@ -90,7 +154,7 @@ struct EndingPieces {
         else force[side] += value(p.kind);
     }
 
-    int activity(int side, const Board& b, const Board::ControlMap& controls) const {
+    int activity(int side, bool to_move, const Board& b, const Board::ControlMap& controls) const {
         const int other = 1 - side;
         const auto us = king[side], them = king[other];
         int exits = 0;
@@ -134,8 +198,20 @@ struct EndingPieces {
                 const int step = side == 0 ? -1 : 1;
                 const int rank = side == 0 ? s.y : board_size + 1 - s.y;
                 const Square next{s.x,s.y+step};
-                if (rank > 4 && !b.at(next) && !controls[other][(next.y-1)*board_size+next.x-1])
-                    score += 80 / (rank-4);
+                if (rank > 4 && !b.at(next) && !controls[other][(next.y-1)*board_size+next.x-1]) {
+                    const int steps = rank - 4;
+                    score += 80 / steps;
+                    // Against a bare king, count the recapture after promotion
+                    // as well as an extra tempo if the defender moves first.
+                    const Square promotion{s.x, s.y + steps * step};
+                    const int replies = steps + (to_move ? 0 : 1);
+                    if (count == 3 && distance(them, promotion) > replies) {
+                        bool clear = true;
+                        for (int n = 2; n <= steps; ++n)
+                            if (b.at({s.x, s.y + n * step})) clear = false;
+                        if (clear) score += value(*promotion_of(p.kind)) - value(p.kind);
+                    }
+                }
             }
         }
         return score - 16 * nearest;
@@ -148,6 +224,7 @@ Evaluation evaluate(const Game& game) {
     const auto controls = board.control_map(&attackers);
     int scores[2]{}, royals[2]{}, worst[2]{};
     int live = 0, endgame[2]{}, royal_risk[2]{};
+    Square king[2]{};
     EndingPieces ending;
     bool attacked[2]{};
     const int us = static_cast<int>(game.turn());
@@ -172,6 +249,7 @@ Evaluation evaluate(const Game& game) {
             int score = value(kind);
             if (royal(kind)) {
                 ++royals[side];
+                king[side] = {x,y};
                 attacked[side] |= threat > 0;
                 score += std::min(3, defence) * 15 - advance * 5;
                 // With few pieces left the king needs to support the advance.
@@ -188,7 +266,7 @@ Evaluation evaluate(const Game& game) {
             }
             if (threat) {
                 // A fork is valuable, but most moves cannot cash in every threat at once.
-                const int risk = exposure(kind, defence, attackers[1 - side][index]);
+                const int risk = capture_risk(board, {x,y}, *p, defence, attackers[1 - side][index]);
                 score -= risk / 10;
                 if (royal(kind)) royal_risk[side] = std::max(royal_risk[side], risk);
                 else worst[side] = std::max(worst[side], risk);
@@ -206,9 +284,10 @@ Evaluation evaluate(const Game& game) {
         if (sparse) {
             // Do not count an escapable check as a hanging piece.
             scores[s] += royal_risk[s] / 10;
-            endgame[s] += ending.activity(s, board, controls);
+            endgame[s] += ending.activity(s, s == us, board, controls);
         } else {
             worst[s] = std::max(worst[s], royal_risk[s]);
+            if (royals[s] == 1) scores[s] -= king_pressure(king[s], s, controls);
         }
     }
     // Fade in endgame terms to avoid a sharp jump after a capture.
@@ -297,7 +376,33 @@ int return_penalty(const Game& game, bool sparse) {
 struct Candidate {
     Move move;
     int priority;
+    bool quiet;
 };
+
+// Only cache information that can be shared between different move histories.
+// The hint is matched against legal moves. Search scores can depend on the
+// repetition history and the one-turn ban on counter-capturing a lion.
+struct Entry {
+    std::uint64_t key = 0;
+    std::optional<Evaluation> evaluation;
+    std::optional<Move> hint;
+};
+
+std::uint64_t position_key(const Game& game) {
+    // Keep the turn outside the bits used by the first square/piece pair.
+    std::uint64_t key = (1ULL + static_cast<int>(game.turn())) << 32;
+    for (int y = 1; y <= board_size; ++y) {
+        for (int x = 1; x <= board_size; ++x) {
+            if (auto p = game.board().at({x,y})) {
+                const auto square = (y - 1) * board_size + x - 1;
+                const int id = square * 128 + static_cast<int>(p->side) * 64 + static_cast<int>(p->kind);
+                key = (key ^ (id + 1)) * 0x9e3779b97f4a7c15ULL;
+                key ^= key >> 32;
+            }
+        }
+    }
+    return key;
+}
 
 class Search {
 public:
@@ -307,7 +412,7 @@ public:
     Result run(Game& game) {
         Result best;
         if (game.ending() != Ending::Ongoing || stop_.stop_requested()) return best;
-        auto roots = generate(game, false);
+        auto roots = generate(game, false, 0, {});
         if (roots.empty() || stop_.stop_requested()) return best;
         best.move = roots.front().move;
         int count = 0;
@@ -315,6 +420,8 @@ public:
             for (int x = 1; x <= board_size; ++x)
                 count += game.board().at({x,y}).has_value();
         const int cap = count <= 8 ? std::max(limits_.depth, limits_.endgame_depth) : limits_.depth;
+        if (cap > 1 && !expired()) table_.resize(cap >= 7 ? 262144 : 32768);
+        const bool checked = game.in_check();
         for (int depth = 1; depth <= cap && !expired(); ++depth) {
             int alpha = -infinity;
             auto chosen = roots.begin();
@@ -322,8 +429,9 @@ public:
                 if (expired()) break;
                 if (!game.play(it->move)) continue;
                 // Always get a quick one-ply answer before extending exchanges.
-                int score = -negamax(game, depth - 1, depth == 1 ? 0 : limits_.exchanges,
-                                     -infinity, -alpha, 1);
+                const bool reduce = depth >= 4 && it - roots.begin() >= 10 && it->quiet && !checked;
+                int score = child_score(game, depth - 1, depth == 1 ? 0 : limits_.exchanges,
+                                        alpha, infinity, 1, it == roots.begin(), reduce);
                 if (score > alpha && std::abs(score) < win / 2) score -= return_penalty(game, count < 16);
                 game.undo();
                 if (aborted_) break;
@@ -351,15 +459,25 @@ private:
     std::uint64_t nodes_ = 0;
     // Try a quiet refutation early in sibling positions at the same depth.
     // Ordering only: repetition and lion restrictions still apply on every path.
-    std::array<std::optional<Move>, 16> refutations_{};
+    std::array<std::optional<Move>, 24> refutations_{};
+    std::vector<Entry> table_;
+    using History = std::array<std::array<int, board_size * board_size>, static_cast<int>(Kind::Count)>;
+    History history_[2]{};
+
+    int& history(Piece piece, Square to) {
+        return history_[static_cast<int>(piece.side)][static_cast<int>(piece.kind)]
+                       [(to.y - 1) * board_size + to.x - 1];
+    }
 
     bool expired() {
         if (stop_.stop_requested() || Clock::now() >= deadline_) aborted_ = true;
         return aborted_;
     }
 
-    std::vector<Candidate> generate(const Game& game, bool tactical, int distance = 0) const {
+    std::vector<Candidate> generate(const Game& game, bool tactical, int distance,
+                                    const std::optional<Move>& hint) {
         std::vector<Candidate> moves;
+        moves.reserve(tactical ? 12 : 96);
         bool pass = false;
         const auto& board = game.board();
         const auto filter = tactical ? Game::Filter::CapturesOrPromotions : Game::Filter::All;
@@ -380,10 +498,15 @@ private:
                     const bool stay = move.to == from && !capture;
                     if (stay && std::exchange(pass, true)) continue;
                     const int bonus = move.promote ? value(*promotion_of(piece->kind)) - cost : 0;
+                    const bool quiet = !capture && !move.promote;
                     int priority = 16 * (capture + bonus) - (capture ? cost : 0);
-                    if (!priority && distance < int(refutations_.size()) && refutations_[distance] == move)
-                        priority = 1;
-                    moves.push_back({move, stay ? -1 : priority});
+                    if (quiet) {
+                        priority = stay ? -1 : history(*piece, move.to);
+                        if (distance < int(refutations_.size()) && refutations_[distance] == move)
+                            priority = 900;
+                    }
+                    if (hint == move) priority = infinity;
+                    moves.push_back({move, priority, quiet});
                 }
             }
         }
@@ -393,6 +516,21 @@ private:
         return moves;
     }
 
+    // Search the principal variation with a full window. A late, quiet
+    // alternative must beat alpha again at full depth before we trust it.
+    int child_score(Game& game, int depth, int exchanges, int alpha, int beta,
+                    int ply, bool first, bool reduce) {
+        if (!first) {
+            if (reduce && !game.in_check()) {
+                int score = -negamax(game, depth - 1, exchanges, -alpha - 1, -alpha, ply);
+                if (aborted_ || score <= alpha) return score;
+            }
+            int score = -negamax(game, depth, exchanges, -alpha - 1, -alpha, ply);
+            if (aborted_ || score <= alpha || score >= beta) return score;
+        }
+        return -negamax(game, depth, exchanges, -beta, -alpha, ply);
+    }
+
     int negamax(Game& game, int depth, int exchanges, int alpha, int beta, int distance) {
         ++nodes_;
         if (expired()) return 0;
@@ -400,10 +538,15 @@ private:
             if (!game.winner()) return 0;
             return game.winner() == game.turn() ? win - distance : distance - win;
         }
+        if (table_.empty()) return evaluate(game).score;
+        const auto key = position_key(game);
+        auto& entry = table_[key % table_.size()];
+        if (entry.key != key) entry = Entry{key, {}, {}};
         int best = -infinity;
         bool tactical = false;
         if (!depth) {
-            auto eval = evaluate(game);
+            if (!entry.evaluation) entry.evaluation = evaluate(game);
+            const auto eval = *entry.evaluation;
             if (!exchanges) return eval.score;
             // Search captures and promotions past the horizon. In check, also
             // consider quiet escapes and creating a second royal.
@@ -414,20 +557,36 @@ private:
                 alpha = std::max(alpha, best);
             }
         }
-        for (auto candidate : generate(game, tactical, distance)) {
+        const bool can_reduce = depth >= 3 && !game.in_check();
+        int tried = 0;
+        std::optional<Move> best_move;
+        for (auto candidate : generate(game, tactical, distance, entry.hint)) {
             if (expired()) return 0;
             if (!game.play(candidate.move)) continue;
-            const int score = -negamax(game, depth ? depth - 1 : 0, depth ? exchanges : exchanges - 1,
-                                       -beta, -alpha, distance + 1);
+            const bool reduce = can_reduce && candidate.quiet && tried >= 5;
+            const int score = depth
+                ? child_score(game, depth - 1, exchanges, alpha, beta, distance + 1, tried == 0, reduce)
+                : -negamax(game, 0, exchanges - 1, -beta, -alpha, distance + 1);
             game.undo();
             if (aborted_) return 0;
-            best = std::max(best, score);
+            ++tried;
+            if (score > best) {
+                best = score;
+                best_move = candidate.move;
+            }
             alpha = std::max(alpha, best);
             if (alpha >= beta) {
-                if (candidate.priority == 0 && distance < int(refutations_.size()))
+                if (candidate.quiet && depth && distance < int(refutations_.size())) {
                     refutations_[distance] = candidate.move;
+                    int& merit = history(*game.board().at(candidate.move.from), candidate.move.to);
+                    merit += depth * depth * (800 - merit) / 256;
+                }
                 break;
             }
+        }
+        if (best_move && depth) {
+            if (entry.key != key) entry = Entry{key, {}, {}};
+            entry.hint = best_move;
         }
         return best == -infinity ? evaluate(game).score : best;
     }

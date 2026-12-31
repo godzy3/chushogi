@@ -173,7 +173,7 @@ void help() {
                  "  from via to    two steps, use from == to to return\n"
                  "  4e 4d+         promote (omit + to decline)\n"
                  "  history | save NAME | load NAME | replay NAME PLY\n"
-                 "  ai black|white [easy|normal|deep] (computer side) | ai off\n"
+                 "  ai black|white [easy|normal|deep|long] (computer side) | ai off\n"
                  "  resign | draw (then accept or decline)\n"
                  "  board | undo | new | help | quit\n";
 }
@@ -215,8 +215,9 @@ int main(int argc, char** argv) {
                 continue;
             }
             if ((words.size() != 2 && words.size() != 3) || (words[1] != "black" && words[1] != "white") ||
-                (words.size() == 3 && words[2] != "easy" && words[2] != "normal" && words[2] != "deep")) {
-                std::cout << "Usage: ai black|white [easy|normal|deep] | ai off\n";
+                (words.size() == 3 && words[2] != "easy" && words[2] != "normal" &&
+                 words[2] != "deep" && words[2] != "long")) {
+                std::cout << "Usage: ai black|white [easy|normal|deep|long] | ai off\n";
                 continue;
             }
             if (game.ending() != Ending::Ongoing) { status(game); continue; }
@@ -225,7 +226,8 @@ int main(int argc, char** argv) {
             auto start = computer && computer->side == side ? computer->start : game.ply();
             const auto next = computer && computer->side == side ? computer->next_offer : 0;
             computer = ai::Opponent{side, level == "easy" ? ai::Level::Easy :
-                level == "deep" ? ai::Level::Deep : ai::Level::Normal, start, next};
+                level == "deep" ? ai::Level::Deep :
+                level == "long" ? ai::Level::Long : ai::Level::Normal, start, next};
             std::cout << "AI plays " << words[1] << " (" << level << ").\n";
         } else if (cmd == "save" || cmd == "load" || cmd == "replay") {
             if (!record_command(game, words)) continue;

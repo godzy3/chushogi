@@ -90,7 +90,7 @@ void computer() {
     CHECK(m.game.turn()==White && m.game.ply()==1 && !m.can_undo());
     m.undo();
     CHECK(m.game.ply()==1);
-    CHECK(m.start_computer(Black, ai::Level::Deep, true));
+    CHECK(m.start_computer(Black, ai::Level::Long, true));
     m.commit(parse_move("4e 4f").value());
     CHECK(m.poll_computer() && m.thinking.active());
     m.undo();

@@ -35,6 +35,7 @@ void tactics() {
     CHECK(!ai::search(capture, ai::limits(ai::Level::Normal)).move);
 
     Game evade(b, White);
+    CHECK(evade.in_check());
     CHECK(evade.play(choose(evade)));
     CHECK(evade.ending() == Ending::Ongoing || evade.winner() == White);
     for (int x = 1; x <= board_size; ++x) {
@@ -51,6 +52,7 @@ void tactics() {
     pair.place({6,4}, Piece{White, King});
     pair.place({1,12}, Piece{Black, King});
     Game two(pair);
+    CHECK(!Game(pair, White).in_check()); // a second royal remains
     CHECK(choose(two) == parse("6f 6e 6d"));
     CHECK(two.play(choose(two)) && two.winner() == Black);
 
@@ -100,6 +102,29 @@ void endgame() {
     CHECK(save.play(choose(save)) && save.ending() == Ending::BareDraw);
     CHECK(ai::limits(ai::Level::Normal).endgame_depth == 5);
     CHECK(ai::limits(ai::Level::Deep).time == 3s);
+    auto long_search = ai::limits(ai::Level::Long);
+    CHECK(long_search.time == 15s && long_search.depth == 9 && long_search.endgame_depth == 13);
+    auto forced = ai::search(Game(b), long_search);
+    CHECK(forced.move == parse("10j 11k") && forced.depth == 3);
+
+    // Only an immediate pawn push promotes before the bare king can
+    // recapture. The win by material is seven plies away.
+    Board race;
+    race.place({1,12}, Piece{Black, King});
+    race.place({4,8}, Piece{Black, Pawn});
+    race.place({9,4}, Piece{White, King});
+    Game sprint(race);
+    CHECK(choose(sprint) == parse("4h 4g"));
+    auto advance = ai::search(sprint, long_search);
+    CHECK(advance.move == parse("4h 4g") && advance.depth == 7);
+    for (auto move : {"4h 4g","9d 8d","4g 4f","8d 7d","4f 4e","7d 6d","4e 4d+"})
+        CHECK(sprint.play(parse(move)));
+    CHECK(sprint.ending() == Ending::MaterialWin && sprint.winner() == Black);
+    Game late(race);
+    for (auto move : {"1l 2k","9d 8d","4h 4g","8d 7d","4g 4f","7d 6d","4f 4e","6d 5d",
+                      "4e 4d+","5d 4d"})
+        CHECK(late.play(parse(move)));
+    CHECK(late.ending() == Ending::BareDraw);
 }
 
 void history() {
@@ -118,7 +143,7 @@ void history() {
     chasing.place({9,4}, Piece{White,Rook});
     Game game(chasing);
     CHECK(game.play(parse("1d 1a")));
-    CHECK(choose(game) != parse("9d 5d"));
+    CHECK(choose(game, 3) != parse("9d 5d"));
     CHECK(game.ply() == 1 && game.try_play(parse("9d 5d")) == MoveError::CounterLion);
 
     Board quiet;
@@ -127,7 +152,7 @@ void history() {
     Game cycle(quiet);
     const char* moves[] = {"1h 1g","12e 12f","1g 1h","12f 12e"};
     for (int i = 0; i < 10; ++i) CHECK(cycle.play(parse(moves[i%4])));
-    CHECK(choose(cycle) != parse(moves[2]));
+    CHECK(choose(cycle, 4) != parse(moves[2]));
     CHECK(cycle.ply() == 10 && cycle.turn() == Black);
 }
 
@@ -146,6 +171,30 @@ void exchanges() {
     CHECK(counts[0][index] == 2 && counts[1][index] == 1);
     CHECK(kinds[0][index] == ((1ull << int(Queen)) | (1ull << int(Pawn))));
     CHECK(kinds[1][index] == (1ull << int(Pawn)));
+
+    // The other queen guards 6f, but cannot recapture a lion eating in place.
+    Board bait;
+    bait.place({2,6}, Piece{Black, Queen});
+    bait.place({6,11}, Piece{Black, PromotedPhoenix});
+    bait.place({6,6}, Piece{White, Bishop});
+    bait.place({7,5}, Piece{White, Lion});
+    CHECK(choose(Game(bait)).to != Square{6,6});
+    Game line(bait);
+    CHECK(line.play(parse("2f 6f")) && line.play(parse("7e 6f 7e")));
+    CHECK(!line.board().at({6,6}) && line.board().at({7,5}) == Piece{White,Lion});
+
+    // After 1c-1a the white lion blocks the guarding queen's diagonal.
+    // Leaving 3c would uncover it, so 3c-1a is forbidden.
+    Board shadow;
+    shadow.place({1,3}, Piece{Black, Lion});
+    shadow.place({7,7}, Piece{Black, Queen});
+    shadow.place({1,1}, Piece{White, Queen});
+    shadow.place({3,3}, Piece{White, Lion});
+    shadow.place({3,2}, Piece{White, Gold});
+    Game safe(shadow);
+    CHECK(choose(safe) == parse("1c 1a"));
+    CHECK(safe.play(parse("1c 1a")) && !safe.board().controls(Black,{1,1}));
+    CHECK(safe.try_play(parse("3c 1a")) == MoveError::ProtectedLion);
 }
 
 void draw_policy() {

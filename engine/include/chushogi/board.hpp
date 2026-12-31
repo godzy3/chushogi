@@ -89,6 +89,7 @@ public:
     Move move_at(std::size_t index) const { return history_.at(index).move; }
     const Board& board_before(std::size_t index) const { return history_.at(index).before.board; }
     Ending ending() const { return ending_; }
+    bool in_check() const;
     std::optional<Side> winner() const;
     enum class Filter { All, CapturesOrPromotions };
     std::vector<Move> moves_from(Square from, Filter filter = Filter::All) const;

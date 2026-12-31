@@ -147,9 +147,13 @@ void verify_computer(Interface& ui,const Assets& assets) {
     verify_record(ui);
     ui.computer_menu();
     ui.human=Side::White;
+    ui.level=ai::Level::Long;
+    frame(ui,assets,v,"ai-long.png");
     ui.start_computer(true);
     if (!ui.reverse || m.game.ply()!=2 || !m.computer_turn() || !m.poll_computer())
         throw std::runtime_error("AI resume from record failed");
+    ui.expires=0;
+    frame(ui,assets,View(v.width,v.height,0,ui.reverse),"ai-long-thinking.png");
     m.stop_computer();
     if (m.thinking.active() || !m.can_act()) throw std::runtime_error("AI cancellation failed");
 

@@ -304,6 +304,11 @@ void Interface::overlay(const View& v) {
     diagram(c,preview);
     std::string hint="駒を選んで移動先を指定";
     if (game.ending()!=Ending::Ongoing) hint = m.net.playing()?"終局　棋譜を保存できます":"終局　新しい対局を始められます";
+    else if (m.computer_turn() && m.computer->level==ai::Level::Long && m.thinking.active()) {
+        const auto cap=std::chrono::duration_cast<std::chrono::seconds>(ai::limits(ai::Level::Long).time);
+        const auto elapsed=std::min(cap,m.thinking.elapsed());
+        hint="長考中　"+std::to_string(elapsed.count())+" 秒 / "+std::to_string(cap.count())+" 秒";
+    }
     else if (m.computer_turn()) hint="AI が次の一手を読んでいます";
     else if (m.net.interrupted()) hint="再接続を試みています";
     else if (m.net.pending()) hint="相手の確認を待っています";
@@ -334,7 +339,8 @@ void Interface::overlay(const View& v) {
         if (c.button("切断",224,560,78,38)) network_menu();
     } else if (m.computer) {
         c.text(m.computer->side==Side::Black?"AI 先手":"AI 後手",29,579,19,gold);
-        c.text(m.computer->level==ai::Level::Easy?"入門":m.computer->level==ai::Level::Normal?"標準":"じっくり",
+        c.text(m.computer->level==ai::Level::Easy?"入門":m.computer->level==ai::Level::Normal?"標準":
+               m.computer->level==ai::Level::Deep?"じっくり":"長考",
                153,579,17,subdued,.5f);
         if (c.button("AI 設定",205,560,97,38)) computer_menu();
     } else {
