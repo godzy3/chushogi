@@ -10,6 +10,12 @@
 #include <string>
 #include <string_view>
 
+#ifdef _WIN32
+#define WIN32_LEAN_AND_MEAN
+#define NOMINMAX
+#include <windows.h>
+#endif
+
 namespace {
 using namespace chushogi;
 
@@ -46,25 +52,51 @@ void status(const Game& game) {
     }
 }
 
+void print_board(const std::string& board) {
+#ifdef _WIN32
+    // A console interprets narrow output using its active code page. Write
+    // Unicode directly there, leaving redirected streams in UTF-8.
+    const HANDLE output = GetStdHandle(STD_OUTPUT_HANDLE);
+    DWORD mode;
+    if (GetConsoleMode(output, &mode)) {
+        std::wstring wide(board.size(), L'\0');
+        const int length = MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS,
+            board.data(), static_cast<int>(board.size()), wide.data(), static_cast<int>(wide.size()));
+        if (length > 0) {
+            std::cout.flush();
+            DWORD written;
+            if (!WriteConsoleW(output, wide.data(), length, &written, nullptr) ||
+                written != static_cast<DWORD>(length)) {
+                std::cout.setstate(std::ios::badbit);
+            }
+            return;
+        }
+    }
+#endif
+    std::cout << board;
+}
+
 void display(const Game& game, bool ascii) {
-    std::cout << "\n   ";
-    for (int x = 1; x <= board_size; ++x) std::cout << std::setw(3) << x << "  ";
-    std::cout << '\n';
+    std::ostringstream board;
+    board << "\n   ";
+    for (int x = 1; x <= board_size; ++x) board << std::setw(3) << x << "  ";
+    board << '\n';
     for (int y = 1; y <= board_size; ++y) {
-        std::cout << ' ' << static_cast<char>('a' + y - 1) << ' ';
+        board << ' ' << static_cast<char>('a' + y - 1) << ' ';
         for (int x = 1; x <= board_size; ++x) {
             const auto piece = game.board().at({x, y});
             if (!piece) {
-                std::cout << "  .  ";
+                board << "  .  ";
                 continue;
             }
             const auto label = labels[static_cast<std::size_t>(piece->kind)];
-            std::cout << (piece->side == Side::Black ? '+' : '-')
-                      << (ascii ? label.ascii : label.kanji)
-                      << (piece->kind >= Kind::Tokin ? "* " : "  ");
+            board << (piece->side == Side::Black ? '+' : '-')
+                  << (ascii ? label.ascii : label.kanji)
+                  << (piece->kind >= Kind::Tokin ? "* " : "  ");
         }
-        std::cout << '\n';
+        board << '\n';
     }
+    print_board(board.str());
     status(game);
 }
 

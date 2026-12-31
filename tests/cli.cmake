@@ -1,3 +1,19 @@
+execute_process(COMMAND "${CLI}"
+    INPUT_FILE "${CMAKE_CURRENT_LIST_DIR}/cli.txt"
+    OUTPUT_VARIABLE kanji OUTPUT_STRIP_TRAILING_WHITESPACE ENCODING UTF-8
+    RESULT_VARIABLE status TIMEOUT 10)
+if(NOT status EQUAL 0)
+    message(FATAL_ERROR "CLI failed: ${status}")
+endif()
+foreach(row IN ITEMS
+        "a -香  -豹  -銅  -銀  -金  -酔  -玉  -金  -銀  -銅  -豹  -香"
+        "j +横  +竪  +飛  +馬  +龍  +獅  +奔  +龍  +馬  +飛  +竪  +横")
+    string(FIND "${kanji}" "${row}" pos)
+    if(pos LESS 0)
+        message(FATAL_ERROR "Missing UTF-8 board row: ${row}")
+    endif()
+endforeach()
+
 execute_process(COMMAND "${CLI}" --ascii
     INPUT_FILE "${CMAKE_CURRENT_LIST_DIR}/cli.txt"
     OUTPUT_VARIABLE output RESULT_VARIABLE status TIMEOUT 10)
