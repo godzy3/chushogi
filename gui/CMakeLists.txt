@@ -6,6 +6,11 @@ target_link_libraries(chushogi_ui PUBLIC chushogi_assets chushogi_lan)
 add_executable(chushogi main.cpp)
 target_link_libraries(chushogi PRIVATE chushogi_ui)
 set_target_properties(chushogi PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
+if(CHUSHOGI_EOS_SDK)
+    add_custom_command(TARGET chushogi POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different "${eos_dll}" "$<TARGET_FILE_DIR:chushogi>"
+        VERBATIM)
+endif()
 if(MSVC)
     target_link_options(chushogi PRIVATE /SUBSYSTEM:WINDOWS /ENTRY:mainCRTStartup)
 endif()

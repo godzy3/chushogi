@@ -188,8 +188,9 @@ void Interface::input(const View& v) {
         const auto& clips=cast->motions(cast->kind(page));
         if (!clips.empty()) playback.tick(GetFrameTime(),clips.at(playback.index).last);
     }
-    if (m.dialog==Dialog::Lan && m.net.offline()) form.input();
+    if (m.dialog==Dialog::Lan && !form.internet && m.net.offline()) form.input();
     if (m.dialog != Dialog::None) return;
+    if (IsKeyPressed(KEY_O)) {network_menu(true);return;}
     if (IsKeyPressed(KEY_N)) {network_menu();return;}
     if (IsKeyPressed(KEY_A) && m.net.offline()) {computer_menu();return;}
     if (IsKeyPressed(KEY_F1)) {open(Dialog::Help);return;}
@@ -304,7 +305,8 @@ void Interface::overlay(const View& v) {
     std::string hint="駒を選んで移動先を指定";
     if (game.ending()!=Ending::Ongoing) hint = m.net.playing()?"終局　棋譜を保存できます":"終局　新しい対局を始められます";
     else if (m.computer_turn()) hint="AI が次の一手を読んでいます";
-    else if (m.net.pending()) hint="ホストの確認を待っています";
+    else if (m.net.interrupted()) hint="再接続を試みています";
+    else if (m.net.pending()) hint="相手の確認を待っています";
     else if (m.net.offered()) hint="持将棋の返答を待っています";
     else if (m.net.playing() && !m.net.can_act()) hint="相手の手を待っています";
     else if (inspecting) hint = piece ? "緑は味方、赤は相手の利き" : "緑は先手、赤は後手の利き";
@@ -327,7 +329,7 @@ void Interface::overlay(const View& v) {
     for (auto i=start;i<game.ply();++i) move_row(c,game,i,458+30.f*(i-start));
     const bool local=m.net.offline();
     if (m.net.playing()) {
-        c.text(m.net.side()==Side::Black?"LAN   先手":"LAN   後手",29,579,19,gold);
+        c.text(std::string(m.net.internet()?"ネット ":"LAN  ")+(m.net.side()==Side::Black?"先手":"後手"),29,579,18,gold);
         c.text(game.ending()!=Ending::Ongoing?"終局":m.net.can_act()?"自分の番":"待機中",173,579,18,paper,.5f);
         if (c.button("切断",224,560,78,38)) network_menu();
     } else if (m.computer) {
@@ -336,8 +338,9 @@ void Interface::overlay(const View& v) {
                153,579,17,subdued,.5f);
         if (c.button("AI 設定",205,560,97,38)) computer_menu();
     } else {
-        if (c.button("AI 対局",28,560,131,38,false,local,gold)) computer_menu();
-        if (c.button("LAN 対局",171,560,131,38,false,local,gold)) network_menu();
+        if (c.button("AI 対局",28,560,94,38,false,local,gold)) computer_menu();
+        if (c.button("LAN",129,560,72,38,false,local,gold)) network_menu();
+        if (c.button("ネット",208,560,94,38,false,local,gold)) network_menu(true);
     }
     if (c.button("待った",28,604,131,38,false,m.can_undo())) m.undo();
     if (c.button("新規対局",171,604,131,38,local,local)) open(Dialog::New);
@@ -363,9 +366,11 @@ void Interface::overlay(const View& v) {
         if (d==Dialog::Computer) {
             computer_panel(box);
         } else if (d==Dialog::Lan) {
-            network_panel(box);
+            if (form.internet) online_panel(box);
+            else network_panel(box);
         } else if (d==Dialog::Lost) {
-            box.text(m.net.error()==lan::Error::Protocol?"通信内容に誤りがあります":
+            box.text(m.net.error()==lan::Error::Mismatch?"局面が一致しません":
+                     m.net.error()==lan::Error::Protocol?"通信内容に誤りがあります":
                      m.net.error()==lan::Error::Timeout?"相手の応答がありません":"接続が切れました",250,52,27,paper,.5f);
             box.text("現在の局面と棋譜を手元に残します",250,107,21,subdued,.5f);
             if (box.button("ローカルに戻る",135,155,230,54,true)) dismiss();
@@ -456,7 +461,7 @@ void Interface::overlay(const View& v) {
                 "元の升に戻ると居食い。同じ升なら一歩止め。","じっとは選択した駒をもう一度クリック。",
                 "Tab  盤面反転　　 V  視点変更　　 U  待った","C  通常駒・キャラ切替　　 G  駒図鑑",
                 "図鑑は左右で駒、上下で動作を変更。","空白キーで図鑑を一時停止、対局中は早送り。",
-                "A  AI 対局・設定　　 N  LAN 対局・切断",
+                "A  AI 対局　 N  LAN　 O  ネット対局",
                 "S  棋譜保存　　 L  読込　　 Esc  取消・終了"})
                 box.text(message,32,101+j++*37.f,18);
             if (box.button("閉じる",170,545,160,46,true)) m.cancel();
@@ -476,7 +481,7 @@ void Interface::overlay(const View& v) {
             case Dialog::Respond:
                 title=m.computer_offer?"AI から持将棋の提案です":"持将棋の提案です";
                 detail="合意すると引き分けになります";yes="合意する";no="断る";break;
-            case Dialog::Disconnect: title="LAN 対局を切断しますか？";detail="現在の局面と棋譜を手元に残します";yes="切断する";break;
+            case Dialog::Disconnect: title=m.net.internet()?"ネット対局を切断しますか？":"LAN 対局を切断しますか？";detail="現在の局面と棋譜を手元に残します";yes="切断する";break;
             case Dialog::Resign: title="投了しますか？";detail=game.turn()==Side::Black?"先手の負けとなります":"後手の負けとなります";break;
             case Dialog::Quit: title="終了しますか？";detail="未保存の対局は失われます";break;
             case Dialog::ConfirmLoad: title="棋譜を読み込みますか？";detail="未保存の対局は失われます";break;

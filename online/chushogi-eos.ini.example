@@ -1,0 +1,6 @@
+# Use only the EOS game client for this deployment. Never put server credentials here.
+ProductId=
+SandboxId=
+DeploymentId=
+ClientId=
+ClientSecret=

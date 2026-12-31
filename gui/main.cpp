@@ -66,6 +66,13 @@ void verify_lan(Interface& host,const Assets& assets) {
     }
     guest.form.port="24680";
     frame(guest,assets,v,"lan.png");
+    // Render the two EOS forms without loading credentials or making a network request.
+    host.form.internet=true;
+    host.form.setup=online::Setup::Available;
+    frame(host,assets,v,"online.png");
+    host.form.join=true;
+    frame(host,assets,v,"online-join.png");
+    host.form={}; host.form.addresses={ip};
     if (!h.net.start(true,ip,0)) throw std::runtime_error("Loopback listener failed");
     guest.form.port=std::to_string(h.net.port());
     if (!c.net.start(false,ip,guest.form.number())) throw std::runtime_error("Loopback connect failed");

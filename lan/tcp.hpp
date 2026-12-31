@@ -1,5 +1,6 @@
 #pragma once
 
+#include "channel.hpp"
 #include <cstdint>
 #include <memory>
 #include <string>
@@ -12,17 +13,16 @@ std::vector<std::string> local_interfaces();
 
 // A single non-blocking IPv4 connection. The listener is closed on accept.
 // No Windows headers in the public interface (raylib also declares CloseWindow).
-class Tcp {
+class Tcp final : public Channel {
 public:
-    enum class Result { Idle, Connected, Line, Closed, Invalid, Failed };
     Tcp();
-    ~Tcp();
+    ~Tcp() override;
     Tcp(const Tcp&)=delete;
     Tcp& operator=(const Tcp&)=delete;
     bool start(bool host,const std::string& ip,std::uint16_t port);
-    Result poll(std::string& line);
-    bool write(std::string_view line);
-    void close();
+    Result poll(std::string& line) override;
+    bool write(std::string_view line) override;
+    void close() override;
     const std::string& peer() const;
     std::uint16_t port() const;
 private:

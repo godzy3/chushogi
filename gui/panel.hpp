@@ -5,6 +5,10 @@
 namespace gui {
 struct Canvas;
 struct LanForm {
+    bool internet=false, resume=false;
+    online::Setup setup=online::Setup::NoSdk;
+    std::optional<online::Invite> invite;
+    std::string message;
     std::vector<std::string> addresses;
     std::size_t adapter=0;
     std::string ip, port="24680";
@@ -42,7 +46,8 @@ struct Interface {
     void computer_menu();
     void computer_panel(const Canvas& box);
     void start_computer(bool from_here);
-    void network_menu();
+    void network_menu(bool internet=false);
+    void online_panel(const Canvas& box);
     void network_tick();
     void network_panel(const Canvas& box);
     void connected();

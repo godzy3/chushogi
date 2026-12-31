@@ -74,5 +74,10 @@ Testing/
 # Visual Studio local state
 /.vs/
 
+# Epic Online Services C SDK and per-installation credentials
+/SDK/
+/EOS-SDK*/
+chushogi-eos.ini
+
 # Local game records
 chushogi-*.csk
